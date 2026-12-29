@@ -149,6 +149,35 @@ body:not(.atTitle){background:radial-gradient(ellipse at 50% 0,#edf0ff,transpare
 }
 
 
+/* Life preferences are read-only. A graph replaces the old picker. */
+.statusLine .dayGoal{display:inline-flex;align-items:center;white-space:nowrap}
+.incEntry{width:100%;min-height:40px;text-align:left}
+.incEntry .line{color:#6451bf;white-space:nowrap;gap:4px}
+.incLetter{border-radius:16px;background:linear-gradient(115deg,#f2efff,#f2f5ff);padding:16px 18px;color:#4f4881;line-height:1.65;font-size:15px}
+.incLetter .line,.incLetter small{color:#70649e;font-size:13px}
+.incLetter strong{display:block;color:#443882;font-size:21px;margin:5px 0 3px}
+.incLetter>small{display:block;margin-top:6px}
+.incHead{margin-top:4px}
+.incHead small,.incInfo small{font-size:13px}
+.incList{display:grid;gap:1px;font-variant-numeric:tabular-nums}
+.incItem{display:flex;align-items:center;gap:10px;padding:7px 8px;font-size:14px;color:#545e79;border-radius:10px}
+.incItem .line{align-items:center;gap:7px;font-size:14px;white-space:nowrap}
+.incItem progress{margin:0;flex:1;min-width:20px;width:auto;height:6px;--fill:#acb9db}
+.incItem b{width:40px;text-align:right;font-weight:600}
+.incItem.primary{background:#f5f2ff;color:#6046be}
+.incItem.primary .line{color:inherit;font-weight:650}
+.incItem.primary progress{--fill:#876cea}
+.incItem.also progress{--fill:#9988e9}
+.incDelta{width:30px;text-align:right;font-size:13px;color:#747991}
+.incDelta.gain{color:#24816d}
+.incTrace{padding:8px 11px;background:#f7f8fc;color:#525b79;border-radius:10px}
+.incInfo{font-size:14px;color:#6052b5}
+.incInfo small{display:block;margin:8px 0;line-height:1.75}
+.incInfo summary{cursor:pointer}
+.incIdea{background:#f1f8f6;color:#286f68}
+.incIdea:hover:not(:disabled){background:#eaf5f1}
+@media(max-width:420px){.incItem{gap:6px;padding:7px 5px}.incLetter{padding:12px 14px}.incItem b{width:36px}.incItem .line{gap:5px}.incView>small{font-size:13px;line-height:1.6}}
+
 /* Daily wish & habits */
 .grStrip{display:flex;align-items:center;width:100%;border-radius:12px;gap:12px;background:#fff5e6;color:#88511d;padding:11px 14px;font-size:14px}
 .grStrip:hover{background:#fff0d6}
@@ -1412,7 +1441,7 @@ function newMonth(s){
 function init(j=true){
  const date=j?'2027-06-01':'2026-09-01';
  const s={v:4,date,seed:319328,id:j?'june':'sep',cash:j?58128:3200,weight:j?63.2:45.2,mean:j?63.2:45.2,
- goal:j?'enjoy':'friends',trust:j?95:34,spark:j?67:45,bond:j?96:12,energy:j?82:91,fans:j?1037000:0,likes:j?20460000:0,
+ goal:'neutral',trust:j?95:34,spark:j?67:45,bond:j?96:12,energy:j?82:91,fans:j?1037000:0,likes:j?20460000:0,
  flags:j?Object.fromEntries('met dating together channel signed modelJob newHome fair renew privatePic photoPair foursome warned bellStory ferry halfAlbum summerShoot'.split(' ').map(k=>[k,true])):{},
  loveStart:j?'2026-09-05':null,gear:0,equipment:j?{projector:true}:{},habit:{},logs:[],reports:[],weeks:[],ach:[],seen:{},pending:null,decisions:[],npc:[],discovery:[],annual:null,locked:[],weekStart:null,
  closet:j?[1,...Array.from({length:25},(_,k)=>k+6),5].map(i=>wardrobeItem(i,i<19?'L':i===30?'L':'XL',i<19?'2027-02-01':'2027-04-01')):[0,1,2,3,4,5].map(i=>wardrobeItem(i,i===5?'M':'S',date)),
@@ -1456,16 +1485,23 @@ function allowed(s,k,i){
 }
 function routine(s){
  let d=+s.date.slice(8),wk=dow(s.date),t=jobs(s),m=s.month;
+ const axis=plannerAxis(s);
+ const balanced=[
+  ['walk','photo','family'],['class','train','home'],['workout','friends','spa'],
+  ['photo',s.flags.met?'date':'club','review'],['class','walk','solo'],
+  ['friends','edit','dinner'],['rest','cafe',s.flags.met?'cook':'home']
+ ];
  let a={
+ neutral:balanced[wk],
  enjoy:[wk%2?'rest':'photo',wk%3?'home':'cafe',s.flags.met?'cook':'home'],
  love:[wk%2?'photo':'rest',s.flags.met?'date':'club',wk%2?'cook':'partner'],
  study:['class',wk%2?'review':'photo',wk%3?'talk':'spa'],
  career:['train',wk%2?'shoot':'model',wk%3?'edit':'live'],
  friends:[wk%2?'walk':'friends',wk%2?'cafe':'talk',wk%3?'dinner':'family'],
  fit:['workout',wk%2?'class':'walk',wk%3?'spa':'solo']
- }[s.goal].slice();
+ }[axis].slice();
  growthPlan(s,a);
- if(s.flags.warned&&!s.flags.counseled&&s.date<='2027-06-03'&&s.goal==='study')a[0]='consult';
+ if(s.flags.warned&&!s.flags.counseled&&s.date<='2027-06-03'&&axis==='study')a[0]='consult';
  if(s.energy<44)a[0]='rest';
  if(s.energy<28)a[2]='home';
  if(t.paid&&m.posts<Math.ceil(d*t.posts/30))a[1]='shoot';
@@ -1474,8 +1510,8 @@ function routine(s){
  if(s.cash<260)a[1]='job';
  if(s.cash<0)a[0]='job';
  if(s.date==='2026-09-01')a=['checkin','club','dinner'];
- if(s.date==='2027-06-01'&&s.id==='june'&&s.goal==='enjoy')a=['rest','shoot','home'];
- if(s.routine)a=copy(s.routine);
+ if(s.date==='2027-06-01'&&s.id==='june'&&axis==='neutral')a=['rest','shoot','home'];
+ if(s.routine)a=copy(s.routine).map(p=>({...p,manual:false,repeat:true}));
  return a
 }
 function suggest(s){
@@ -1483,7 +1519,7 @@ function suggest(s){
  let a=routine(s);return a.map((x,i)=>{
  if(s.noon&&i===0)return {id:'checkin'};
  let p=typeof x==='string'?{id:x}:x;
- return allowed(s,p.id,i)?p:{id:['class','photo','home'][i]}
+ return allowed(s,p.id,i)?p:{id:['class','photo','home'][i],fallback:true}
  })
 }
 function selectStory(s){
@@ -1500,7 +1536,7 @@ function selectStory(s){
 function visibleChoices(s,e){return e.choices.map((c,i)=>({c,i})).filter(({c})=>!c[3]||c[3](s))}
 function resolve(s,i,auto=false){
  let e=byId(s.pending),c=e.choices[i];if(!c||c[3]&&!c[3](s)||c[2]?.cash<0&&-c[2].cash>s.cash)throw Error('该选择暂时不可用');
- fx(s,c[2],e.title);s.decisions.push({date:s.date,id:e.id,title:e.title,pick:c[0],text:c[1],auto,goal:s.goal,matched:c[4]===s.goal});
+ fx(s,c[2],e.title);s.decisions.push({date:s.date,id:e.id,title:e.title,pick:c[0],text:c[1],auto,axis:c[4]||null,goal:s.goal,matched:s.growth.auto!==false&&s.inclination.active.includes(c[4])});
  s.seen[e.id]=s.date;s.seen['@'+s.date]=1;s.pending=null;
  if(e.id==='juneLive')s.month.lives++;
  chatStory(s,e,c);
@@ -1508,7 +1544,13 @@ function resolve(s,i,auto=false){
 }
 function chooseAuto(s,e){
  let list=visibleChoices(s,e).filter(({c})=>!(c[2]?.cash<0&&s.cash< -c[2].cash));
- let preferred=list.filter(({c})=>c[4]===s.goal);
+ let preferred=[];
+ if(s.growth.auto!==false){
+  for(const axis of [s.goal,...s.inclination.active.filter(k=>k!==s.goal)]){
+   preferred=list.filter(({c})=>c[4]===axis);
+   if(preferred.length)break;
+  }
+ }
  const tilt=growthGoal(s), pool=preferred.length?preferred:list;
  const instinct=tilt?pool.filter(({c})=>c[4]===tilt):[];
  return pick(s,instinct.length?instinct:pool).i
@@ -1531,7 +1573,7 @@ function action(s,p,i,log){
  if(i===0&&s.discipline<35&&s.lazy>70&&s.energy<48&&k!=='rest'&&random(s)<.24){log.notes.push('闹钟响了三次，上午的安排落空。');k='rest';s.month.missed++}
  let [name,place,cost,en,g]=acts[k],m=s.month;
  log.actions.push(p.text&&requested===k?p.text+'〔'+name+'〕':name);
- money(s,-cost,name);m.count[g]=(m.count[g]||0)+1;s.habit[k]=(s.habit[k]||0)+1;fx(s,{energy:en,mood:g===s.goal?2:0});
+ money(s,-cost,name);m.count[g]=(m.count[g]||0)+1;s.habit[k]=(s.habit[k]||0)+1;fx(s,{energy:en,mood:inclinationBonus(s,g)});
  if(cost>0&&['dinner','cafe','solo','cook'].includes(k))m.meal+=cost;
  let good=()=>random(s)<clamp(.51+(s.energy+s.discipline)/470+(s.mood-65)/450,.32,.95);
  let effects={
@@ -1614,8 +1656,8 @@ function settle(s,log){
  if(s.flags.outsource&&s.date>='2027-06-01')money(s,-m.posts*95,'外包剪辑');
  if(s.flags.dating&&s.trust<35)out.push('予安提出各自冷静一阵。你们该聊聊最近的生活了。');
  let main=Object.entries(m.count).sort((a,b)=>b[1]-a[1])[0]?.[0]||'enjoy';
- let outcome='这个月最常做的事是'+activityNames[main]+'。'+(main===s.goal?'你给想过的生活留出了最多时间。':'月初选的「'+goals[s.goal]+'」让位给了别的事。');
- let report={...m,date:s.date,finish:sample(s),body:body(s),out,main,outcome};
+ let outcome='这个月，留给「'+activityNames[main]+'」的时间最多。'+(s.goal==='neutral'?'我还在摸索自己喜欢的生活。':(main===s.goal?'这正是我最近喜欢的节奏。':'忙完这些，我还是想给「'+goals[s.goal]+'」多留点时间。'));
+ let report={...m,goal:s.goal,date:s.date,finish:sample(s),body:body(s),out,main,outcome};
  s.reports.push(report);s.history.push([s.date,s.weight]);
  if(s.date==='2027-08-31'){
  let top=Object.entries(s.reports.reduce((a,r)=>{for(let k in r.count)a[k]=(a[k]||0)+r.count[k];return a},{})).sort((a,b)=>b[1]-a[1])[0][0];
@@ -1628,13 +1670,18 @@ function settle(s,log){
 }
 function advance(s){
  if(s.pending)throw Error('请先处理剧情');
+ const reserved=!!s.planned?.[s.date];
  if(s.planned)delete s.planned[s.date];
  delete s.seen['@'+s.date];
- let old=sample(s),m=s.month,log={date:s.date,actions:[],keys:[],notes:[],snacks:[],meals:[],before:old};
- if(s.wardSnacks){log.snacks.push(...s.wardSnacks);s.wardSnacks=[]}
+ let old=sample(s),m=s.month,log={date:s.date,actions:[],keys:[],intent:'',notes:[],snacks:[],meals:[],before:old};
+ if(s.wardSnacks?.length){log.treat=true;log.snacks.push(...s.wardSnacks);s.wardSnacks=[]}
  let already=m.ledger.filter(r=>r[0]===s.date).reduce((a,r)=>a+r[1],0);
  for(let i=0;i<3;i++){
- let k;if(s.date==='2027-06-07'&&s.flags.renew&&i===2){k='live';log.actions.push('首次带货直播');fx(s,{energy:-15})}else if(s.date==='2027-06-04'&&s.flags.renew&&i===1){k='meeting';log.actions.push(s.flags.rehearsed?'参加直播联排':'处理返校安排');fx(s,{energy:-6})}else k=action(s,s.plan[i],i,log);log.keys.push(k);eat(s,k,i,log)
+ const p=s.plan[i];
+ let source=reserved?'M':p.repeat?'R':p.manual?'M':s.routine?'R':'A';
+ let k;if(s.date==='2027-06-07'&&s.flags.renew&&i===2){source='X';k='live';log.actions.push('首次带货直播');fx(s,{energy:-15})}else if(s.date==='2027-06-04'&&s.flags.renew&&i===1){source='X';k='meeting';log.actions.push(s.flags.rehearsed?'参加直播联排':'处理返校安排');fx(s,{energy:-6})}else k=action(s,p,i,log);
+ log.intent+=k!==p.id||k==='checkin'||p.fallback?'X':source;
+ log.keys.push(k);eat(s,k,i,log)
  }
  if(random(s)<(s.greed*.006-s.discipline*.002+.08)&&log.snacks.length<2){
  let n=snack(s);if(n)log.snacks.push(n)
@@ -1646,7 +1693,9 @@ function advance(s){
  fx(s,{study:log.keys.some(k=>['class','review'].includes(k))?0:-.22});
  }
  updateBody(s,log);
+ log.events=s.decisions.filter(d=>d.date===s.date);
  growthDay(s,log);
+ recordInclination(s,log);
  mobileDay(s,log);
  let memory=memoryLine(s,log);if(memory)log.notes.push(memory);
  if(!log.notes.length)log.notes.push(pick(s,['今天的天空很好看，知晴拍了一张，存在自己的相册里。','听完最后一首歌，她才想起来给手机充电。','可可发了一张糊掉的晚霞，寝室群里有人接了一张月亮。','知晴把今天的票根夹进书里，给未来的自己当一枚书签。']));
@@ -1662,7 +1711,7 @@ function advance(s){
  chatDay(s,log);socialDay(s,log);
  if(monthEnd){growthEnd(s,log);settle(s,log)}
  log.after=sample(s);log.delta=s.cash-old.cash+already;log.afterEnergy=s.energy;
- log.events=s.decisions.filter(d=>d.date===s.date);s.logs.push(log);s.logs=s.logs.slice(-400);
+ s.logs.push(log);s.logs=s.logs.slice(-400);
  for(let [name,yes] of Object.entries({'第一卷胶片':s.photo>=3,'手里有余':s.cash>=10000,'恋爱一百天':s.loveStart&&s.date>=shift(s.loveStart,99),'十万人的餐桌':s.fans>=100000,'百万人认识我':s.fans>=1e6,'还好有你':s.mian>80&&s.ke>80&&s.ruo>60,'店主的邀请':s.flags.brand,'一整本日记':s.annual})){
  if(yes&&!s.ach.some(x=>x[1]===name))s.ach.push([s.date,name]);
  }
@@ -1679,6 +1728,122 @@ function simulate(s,until,auto){
  if(s.date==='2027-09-01')break;
  }
  return {done}
+}
+
+;
+// Six independent, slowly changing preferences. Only completed dates count.
+// The old goal field is a derived label for the planner and historical reports.
+const axes=Object.keys(goals);
+const goalLabel=k=>goals[k]||'尚在探索';
+const inclinationThought={
+ neutral:'有些事，得多试几次才知道自己喜不喜欢。',
+ enjoy:'最近总想把傍晚空出来，慢慢吃饭，看完一整集剧。',
+ love:'碰见好玩的事，我总想留到和予安见面时再讲。',
+ study:'翻回开学时的笔记，才发现有些问题我已经会答了。',
+ career:'刚交完一份作品，回来的路上，我又想好了下一支片子的开头。',
+ friends:'听见楼道里有人笑，我就想去敲敲 306 的门。',
+ fit:'早起的好处，是能在操场上看见长长的影子。'
+};
+function inclinationOrder(p){
+ return axes.slice().sort((a,b)=>p.levels[b]-p.levels[a]);
+}
+function inclinationDay(p,log){
+ if(!log?.date||p.through>=log.date)return;
+ const evidence=Object.fromEntries(axes.map(k=>[k,0]));
+ let deliberate=false;
+ function add(k,n){
+  if(!Object.hasOwn(evidence,k)||!n)return;
+  // Repetition within one day has diminishing returns.
+  evidence[k]+=(1-evidence[k])*n;
+  if(n>.10)deliberate=true;
+ }
+ const keys=Array.isArray(log.keys)?log.keys:[];
+ // Legacy journals have the completed activity but no per-slot provenance.
+ for(let i=0;i<keys.length;i++){
+  const source=log.intent?.[i];
+  // M = personal / calendar, R = repeating template, A = smart plan, X = forced.
+  const weight=({M:.80,R:.54,A:.08,X:0})[source]??.44;
+  add(acts[keys[i]]?.[4],weight);
+ }
+ for(const choice of Array.isArray(log.events)?log.events:[]){
+  if(!choice)continue;
+  const axis=choice.axis||byId(choice.id)?.choices.find(c=>c[0]===choice.pick)?.[4];
+  add(axis,choice.auto ? .04 : .55);
+ }
+ if(log.treat)add('enjoy',.34);
+ // A day entirely delegated to the game should neither establish a preference
+ // on its own nor erase weeks of personal choices in a short fast-forward.
+ const rate=deliberate ? .052 : .014;
+ for(const k of axes){
+  const target=100*Math.min(deliberate?1:.16,evidence[k]);
+  p.levels[k]=Math.round((p.levels[k]+(target-p.levels[k])*rate)*1000)/1000;
+ }
+ p.days++;p.through=log.date;
+ const ranked=inclinationOrder(p);
+ p.active=ranked.filter(k=>p.days>=7&&Math.round(p.levels[k])>=(p.active.includes(k)?18:30));
+ const leader=p.active[0];
+ if(!p.active.includes(p.primary)||Math.round(p.levels[leader])>=Math.round(p.levels[p.primary])+8)p.primary=leader||'neutral';
+ p.week.push(axes.map(k=>Math.round(p.levels[k])));
+ if(p.week.length>8)p.week.shift();
+}
+function ensureInclination(s){
+ let p=s.inclination;
+ if(!p||p.v!==1||!Array.isArray(p.active)||!Array.isArray(p.week)||p.week.length>8||
+    !p.week.every(row=>Array.isArray(row)&&row.length===axes.length&&row.every(Number.isFinite))||
+    !Number.isInteger(p.days)||!axes.every(k=>Number.isFinite(p.levels?.[k])&&p.levels[k]>=0&&p.levels[k]<=100)||
+    !p.active.every(k=>axes.includes(k))||!(p.primary==='neutral'||p.active.includes(p.primary))){
+  p=s.inclination={v:1,days:0,through:'',levels:Object.fromEntries(axes.map(k=>[k,0])),active:[],primary:'neutral',week:[]};
+  // Replay evidence only. No action, RNG, story, award or plan is replayed.
+  for(const log of (s.logs||[]).slice(-400))if(log?.date<s.date)inclinationDay(p,log);
+ }
+ s.goal=p.primary;
+ return p;
+}
+function recordInclination(s,log){
+ const p=s.inclination,old=p.primary;
+ inclinationDay(p,log);
+ s.goal=p.primary;
+ if(old!==s.goal){
+  const text=s.goal==='neutral'?'最近的生活换了节奏，我想给自己留一点余地。':
+    '生活倾向 · '+goals[s.goal]+'。'+inclinationThought[s.goal];
+  growthRemember(s,text,log);
+ }
+}
+function inclinationBonus(s,k){
+ return k===s.goal?2:s.inclination.active.includes(k)?1:0;
+}
+function plannerAxis(s){
+ if(s.growth?.auto===false)return 'neutral';
+ const others=s.inclination.active.filter(k=>k!==s.goal);
+ const day=utc(s.date)/DAY;
+ return others.length&&day%4===0?others[Math.floor(day/4)%others.length]:s.goal;
+}
+// A quiet day offers one optional suggestion. Preview and dismissal cost nothing.
+const inclinationIdeas={
+ enjoy:[['solo','想试试那道没记下分量的菜，这次就凭感觉吧。'],['home','攒了两集没看，想把沙发靠窗的位置留给自己。']],
+ love:[['date','江边的灯该亮了，想约予安沿着河走走。','zhou'],['cook','我洗菜，他掌勺。想约予安一起做晚饭。','zhou']],
+ study:[['review','上课记到一半的那张图，我想趁还记得补上。'],['class','图书馆靠窗的位子，说不定今天还能抢到。']],
+ career:[['edit','昨晚想到了一个新片头，想剪出来看看。'],['train','想把那段开场白练到不用看稿。']],
+ friends:[['talk','想去找雨眠聊聊，听她说说最近拍了什么。','mian'],['cafe','想约可可去大学路，看那家小店有没有换菜单。','ke']],
+ fit:[['walk','想约若曦去操场走两圈，顺便聊聊今天的事。','ruo'],['spa','今晚想敷张面膜，早点把手机放下。']]
+};
+function inclinationIdea(s){
+ const day=utc(s.date)/DAY;
+ if(s.growth.auto===false||!s.inclination.active.length||day%5||s.routine||s.planned?.[s.date]||
+    s.noon||s.pending||s.ideaSkipped===s.date||s.cash<260||s.energy<44)return null;
+ const list=s.inclination.active,n=Math.floor(day/5),k=list[n%list.length];
+ const options=inclinationIdeas[k];
+ for(let j=0;j<options.length;j++){
+  const [id,line,who]=options[(Math.floor(n/list.length)+j)%options.length];
+  if(s.plan.some(p=>p.id===id)||acts[id][2]>s.cash)continue;
+  const slot=[2,1,0].find(i=>{
+   const p=s.plan[i];
+   return !p.manual&&!p.meet&&!['job','live','shoot','model','consult','meeting'].includes(p.id)
+    &&allowed(s,id,i)&&!(s.flags.renew&&((s.date==='2027-06-04'&&i===1)||(s.date==='2027-06-07'&&i===2)));
+  });
+  if(slot!=null)return {id,line,who,slot};
+ }
+ return null;
 }
 
 ;
@@ -1754,7 +1919,7 @@ function growthOptions(s){
  });
  const score=id=>{
   let t=growthWishes[id][1],recency=(g.recent||[]).indexOf(id);
-  return g.levels[t]+(g.active[t]?12:0)+(traitDefs[t].goal===s.goal?20:0)+(id===season?118:0)
+  return g.levels[t]+(g.active[t]?12:0)+10*inclinationBonus(s,traitDefs[t].goal)+(id===season?118:0)
    +(t==='love'&&s.flags.dating&&s.trust>65?16:0)+(id==='sugar'?s.greed*.25:0)+(id==='window'?s.lazy*.36:0)
    +(id==='table'&&g.active.food?25:0)+(id==='slow'&&g.active.work?24:0)
    +(id==='paper'&&s.study<60?25:0)+(id.charCodeAt(0)*month+id.length)%13-([210,150,105,65,40][recency]||0);
@@ -1778,6 +1943,7 @@ function chooseWish(s,id){
  return true;
 }
 function ensureGrowth(s){
+ ensureInclination(s);
  let g=s.growth;
  if(!g||!g.levels||!g.active||!Array.isArray(g.history)||!g.stories||!g.counts){
   g=s.growth={levels:{},active:{},history:[],stories:{},counts:{},auto:true,month:'',wish:null,recent:[],later:null,day:''};
@@ -2781,7 +2947,7 @@ function jrDelta(a,b){
 }
 function jrChoice(o,full=false){
  let e=byId(o.id);
- let why=o.auto?(o.matched?'按「'+(goals[o.goal]||'当日目标')+'」选择':'托管自由选择'):'亲自选择';
+ let why=o.auto?(o.matched?'按「'+(goals[o.axis||o.goal]||'当日倾向')+'」选择':'托管自由选择'):'亲自选择';
  return `<div class="stack" style="overflow-wrap:anywhere"><div class="row"><b>${esc(o.title)}</b><small>${esc(why)}</small></div>${e&&full?`<small>${esc(yd(o.date))} · ${esc(e.where)}</small><p>${esc(e.body)}</p>`:''}<div class="msg"><strong>${esc(o.pick)}</strong><div style="margin-top:6px">${esc(o.text)}</div></div></div>`
 }
 function jrMoments(start,end){
@@ -2806,7 +2972,7 @@ function monthHTML(r){
  const income=total(r.ledger.map(x=>Math.max(x[1],0))),spend=total(r.ledger.map(x=>Math.max(-x[1],0)));
  const lines=r.ledger.map(([d,n,name])=>`<tr><td>${esc(md(d))}</td><td>${esc(name)}</td><td class="${n>0?'up':'down'}">${jrMoney(n)}</td></tr>`).join('');
  return `<div class="stack" style="overflow-wrap:anywhere">
- <div class="row"><h3>${esc(r.date.slice(0,4))} 年 ${+r.date.slice(5,7)} 月 · ${+r.days} 天</h3><span class="pill">${esc(goals[r.goal]||'月度回顾')}</span></div>
+ <div class="row"><h3>${esc(r.date.slice(0,4))} 年 ${+r.date.slice(5,7)} 月 · ${+r.days} 天</h3><span class="pill">${esc(goalLabel(r.goal))}</span></div>
  <div class="msg">${esc(r.outcome)}</div>${r.wishText?`<div class="grReview"><b>本月心愿</b>　${esc(r.wishText)}</div>`:""}${jrSummary(r.finish)}
  <div class="wrap">${Object.entries(r.count).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<small>${esc(activityNames[k]||k)} ${+v} 次</small>`).join('')}</div>
  <div class="row"><b>出勤 ${+r.attend} 天</b><small>错过安排或点名 ${+r.missed} 次</small></div>
@@ -2835,7 +3001,7 @@ function journalPage(){
  for(let i=b;i>=Math.max(0,b-7);i--){
   let x=list[i],d=jrTab===4?x[0]:x.date;
   if(jrTab===4){rows.push(`<div class="agenda"><time>★</time><span><b>${esc(x[1])}</b><small>${esc(yd(d))} 达成</small></span></div>`);continue}
-  let title=jrTab===0?(x.events[0]?.title||x.actions.join(' · ')):jrTab===1?x.msg:jrTab===2?(goals[x.goal]||'生活回顾')+' · '+x.days+' 天':x.title;
+  let title=jrTab===0?(x.events[0]?.title||x.actions.join(' · ')):jrTab===1?x.msg:jrTab===2?(goalLabel(x.goal))+' · '+x.days+' 天':x.title;
   let sub=jrTab===0?(x.memo||x.notes[0]||''):jrTab===1?'体重 '+round(x.finish.weight)+' kg · 余额 '+jrMoney(x.finish.cash):jrTab===2?x.outcome:x.pick;
   rows.push(`<button class="agenda" onclick="jrOpen(${i})"><time>${esc(d.slice(0,4))}<br>${esc(jrTab===2?+d.slice(5,7)+' 月':d.slice(5).replace('-','/'))}</time><span style="overflow-wrap:anywhere;min-width:0"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span aria-hidden="true" style="flex:none;color:var(--v);font-size:21px">›</span></button>`);
  }
@@ -3066,13 +3232,14 @@ function growthPanel(){
  const ids=growthIds.slice().sort((x,y)=>Number(!!g.active[y])-Number(!!g.active[x])||g.levels[y]-g.levels[x]);
  return `<section class="panel stack grPanel">
  <div class="row">${title('star','自主成长')}<button class="btn light" onclick="growthRecord()">成长记录</button></div>
+ ${inclinationRow()}
  ${wishStrip()}
  <div class="grTraits">${ids.map(id=>{
  const t=traitDefs[id],on=g.active[id];
  return `<button class="grOne ${on?'formed':''}" onclick="traitOpen('${id}')"><span>${icon(grSymbols[id],16)}<b>${t.name}</b></span><span>${on?'已养成':g.levels[id]?'养成中':'未养成'}<strong>${Math.round(g.levels[id])}</strong></span><progress value="${g.levels[id]}" max="100" aria-label="${t.name}"></progress></button>`}).join('')}</div>
  <small>点习惯看知晴的想法。反复做一件事会让习惯加深，换种生活也会慢慢淡忘。</small>
  <div class="row"><span>自主建议</span><button class="btn ${g.auto?'light':''}" role="switch" aria-checked="${!!g.auto}" onclick="toggleInstinct()">${g.auto?'已开启':'已关闭'}</button></div>
- <small>影响之后的智能日程和托管选择，不改手动日程。关闭后习惯和心愿仍会继续成长。</small>
+ <small>开启后，知晴会根据倾向和习惯提出想法，安排空闲时间并做托管选择。关闭后仍记录成长，手动日程始终优先。</small>
  </section>`
 }
 function toggleInstinct(){s.growth.auto=!s.growth.auto;draw();toast(s.growth.auto?'知晴会参考自己的习惯':'已关闭自主建议，保留今天的安排')}
@@ -3232,7 +3399,7 @@ const storageKey='nanchuan.life.v4.',dlg=$('dlg');
 let inMemory=false,timer,page=0,cal=null,filter='全部',result=null;
 function get(key){try{return JSON.parse(localStorage.getItem(storageKey+key)||'null')}catch{return null}}
 function put(key,obj){try{localStorage.setItem(storageKey+key,JSON.stringify(obj));return true}catch{return false}}
-function valid(v){return v&&v.v===4&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&isFinite(utc(v.date))&&Number.isFinite(v.cash)&&['energy','weight','fans',...Object.keys(names),...Object.keys(skills),...Object.keys(people)].every(k=>Number.isFinite(v[k]))&&Object.hasOwn(goals,v.goal)&&v.plan?.length===3&&v.plan.every(x=>x&&typeof x.id==='string'&&(x.id==='checkin'||Object.hasOwn(acts,x.id)))&&v.closet.every(a=>Number.isInteger(a.i)&&clothes[a.i]&&(sizes.includes(a.size)||a.size==='36'))&&v.stock.length===items.length&&v.month?.ledger&&v.seen&&v.flags&&Array.isArray(v.decisions)&&(!v.pending||byId(v.pending))}
+function valid(v){return v&&v.v===4&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&isFinite(utc(v.date))&&Number.isFinite(v.cash)&&['energy','weight','fans',...Object.keys(names),...Object.keys(skills),...Object.keys(people)].every(k=>Number.isFinite(v[k]))&&(v.goal==='neutral'||Object.hasOwn(goals,v.goal))&&v.plan?.length===3&&v.plan.every(x=>x&&typeof x.id==='string'&&(x.id==='checkin'||Object.hasOwn(acts,x.id)))&&v.closet.every(a=>Number.isInteger(a.i)&&clothes[a.i]&&(sizes.includes(a.size)||a.size==='36'))&&v.stock.length===items.length&&v.month?.ledger&&v.seen&&v.flags&&Array.isArray(v.decisions)&&(!v.pending||byId(v.pending))}
 // UI state is transient. Keep the 4.0 namespace and the simulation format.
 let autoData=get('auto'),hasProgress=false;
 try{hasProgress=!!valid(autoData)}catch{}
@@ -3252,7 +3419,7 @@ function menuPage(){
  <button class="menuBtn" onclick="starts()">${icon('plus',19)}新游戏</button>`:`<button class="startAction" onclick="starts()">${icon('play',20)}开始游戏</button>`}
  <button class="menuBtn" onclick="saves(true)">${icon('book',19)}读取存档</button>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 4.4</small></section>`
+ <small class="version">Ver. 4.5</small></section>`
 }
 function returnTitle(){closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();gotoPage(0)}
@@ -3338,7 +3505,7 @@ function calendarPage(){
  let list=[...schedule,...events].sort((a,b)=>a.date.localeCompare(b.date));
  return `<div class="duo calPage"><div class="stack">
  <div class="panel calendar">${renderCal()}<div class="divider"></div><div class="row"><small>选未来日期排日程，选过去日期看手帐。</small>${isThisMonth?'':'<button class="text" onclick="cal=null;draw()">回到本月</button>'}</div></div>
- <div class="panel stack">${wishStrip()}<button class="row" onclick="goalDialog()">${title('target','生活倾向')}<span class="line">${goals[s.goal]} ${icon('edit',16)}</span></button><button class="row" onclick="routineDialog()">${title('reload','日程模板')}<span class="line">${s.routine?'每日重复':'智能安排'} ${icon('edit',16)}</span></button></div></div>
+ <div class="panel stack">${wishStrip()}${inclinationRow()}<button class="row" onclick="routineDialog()">${title('reload','日程模板')}<span class="line">${s.routine?'每日重复':'智能安排'} ${icon('edit',16)}</span></button></div></div>
  <section class="panel"><div class="row">${title('clock',+month.slice(5)+' 月安排')}<button class="text" onclick="allDates()">全部日程</button></div>
  ${list.map(agendaRow).join('')||'<p class="muted">这个月没有待办安排。</p>'}
  </section></div>`
@@ -3358,13 +3525,13 @@ function todayPage(){
   <button class="line" onclick="gotoPage(1)" aria-label="夏知晴，查看属性"><img src="${portrait}" alt=""><b>夏知晴</b></button>
   <button class="line" onclick="gotoPage(1)" aria-label="精力 ${Math.round(s.energy)}">${icon('zap',16)}${Math.round(s.energy)}</button>
   <button class="line" onclick="gotoPage(2)" aria-label="余额 ${yuan(s.cash)}">${icon('wallet',16)}${yuan(s.cash)}</button>
-  <button onclick="goalDialog()" class="dayGoal">${goals[s.goal]}${icon('down',15)}</button>
+  <button onclick="goalDialog()" class="dayGoal" aria-label="查看生活倾向，${goalLabel(s.goal)}">${icon('chart',15)}${goalLabel(s.goal)}</button>
  </div>
  <div class="dayBody">
  ${wishStrip()}
  ${e||resolved?`<button class="dayStory" onclick="${e?'goDay()':'todayChoice()'}">
  <span class="row"><span class="line">${icon('msg',18)}<b>${esc(headline)}</b></span>${icon('right',16)}</span>
- <span class="dayText">${esc(copyText)}</span></button>`:''}
+ <span class="dayText">${esc(copyText)}</span></button>`:ideaCard()}
  <div class="row dayHead"><h2>今日安排</h2><button class="text" onclick="routineDialog()">${icon('reload',15)}日程模板</button></div>
  <div class="slotlist">${s.plan.map((p,i)=>{
  let forced=lockedSlot(s.date,i),a=acts[p.id]||['新生报到','南川大学',0],lock=forced||s.noon&&!i;
@@ -3425,12 +3592,63 @@ function customSlot(i){
  modal('自定义'+slots[i],`<div class="stack"><label>写下想做的事</label><input id="customName" class="form" maxlength="44" value="${esc(s.plan[i].text||'')}" placeholder="比如和可可去拍冰淇淋测评"><label>选择对应的结算规则</label>
  <select id="customAct" class="form">${Object.entries(acts).filter(([k])=>allowed(s,k,i)).map(([k,o])=>`<option ${k===s.plan[i].id?'selected':''} value="${k}">${o[0]} · ${yuan(o[2])}</option>`).join('')}</select><small>自定义文字会写入手帐。费用和结果按所选行动计算，不需要联网。</small><button class="btn main" onclick="pickSlot(${i},$('customAct').value,$('customName').value)">加入日程</button></div>`)
 }
-function goalDialog(){
- modal('生活倾向',`<div class="stack">${wishStrip()}<p>${chapters[chapter(s.date)][1]}</p><div class="duo">${Object.entries(goals).map(([k,v])=>`<button class="tile ${s.goal===k?'on':''}" onclick="setGoal('${k}')">${v}${s.goal===k?' ✓':''}</button>`).join('')}</div><small>决定自动日程和托管时的首选。已预排的日期、手动安排和本月心愿都会保留。</small></div>`)
+function inclinationRow(){
+ return `<button class="row incEntry" onclick="goalDialog()">${title('chart','生活倾向')}<span class="line">${goalLabel(s.goal)} ${icon('right',16)}</span></button>`
 }
-function setGoal(g){s.goal=g;s.month.goal=g;if(!s.routine){const fresh=suggest(s);s.plan=s.plan.map((p,i)=>p.manual?p:fresh[i])}closeModal();draw()}
+function goalDialog(){
+ const p=s.inclination,order=inclinationOrder(p);
+ const symbols={enjoy:'cup',love:'heart',study:'book',career:'film',friends:'people',fit:'zap'};
+ const top=p.primary,others=p.active.filter(k=>k!==top);
+ const past=p.week.length===8?p.week[0]:null;
+ const recent=s.logs.slice(-14),counts={};
+ for(const log of recent)for(const key of log.keys||[]){
+  if(Object.hasOwn(acts,key)&&acts[key][4]===(top==='neutral'?order[0]:top))counts[key]=(counts[key]||0)+1;
+ }
+ const examples=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,2);
+ const trace=examples.length?'近 '+recent.length+' 天，'+examples.map(k=>acts[k][0]+' '+counts[k]+' 次').join('、')+'。':'';
+ const voice=top==='love'&&!s.flags.met?'有点好奇，下回去美食社会遇见谁呢？':inclinationThought[top];
+ modal('生活倾向',`<div class="stack incView">
+ <div class="incLetter"><div class="row"><span class="line">${icon('star',16)} 知晴的心声</span><small>${md(s.date)}</small></div>
+ <strong>${goalLabel(top)}</strong><div>「${voice}」</div>
+ ${others.length?`<small>也在意　${others.map(k=>goals[k]).join(' · ')}</small>`:''}</div>
+ <div class="row incHead"><b>六项倾向</b><small>${past?'强度　/　近 7 天变化':'强度各自独立'}</small></div>
+ <div class="incList">${order.map(k=>{
+  const level=Math.round(p.levels[k]),change=past?level-past[axes.indexOf(k)]:0;
+  const label=k===top?'主要倾向':p.active.includes(k)?'已形成':'积累中';
+  return `<div class="incItem ${k===top?'primary':p.active.includes(k)?'also':''}">
+   <span class="line">${icon(symbols[k],16)}${goals[k]}</span>
+   <progress aria-label="${goals[k]}，${label}" max="100" value="${level}"></progress>
+   <b>${level}%</b>${past?`<span class="incDelta ${change>0?'gain':''}">${change>0?'+':''}${change}</span>`:''}</div>`
+ }).join('')}</div>
+ ${trace?`<small class="incTrace">${esc(trace)}</small>`:''}
+ <small>倾向随实际行动和剧情选择慢慢形成，可以同时拥有多种。亲自安排的影响最大，托管的影响很小。</small>
+ <details class="incInfo"><summary>倾向怎么变化？</summary>
+ <small>至少经历 7 天，强度达到 30% 后形成，低于 18% 才会淡去。另一项已形成的倾向领先 8 个百分点后，才会取代当前主要倾向。<br>日历预排和亲自安排同等计入。重复模板影响较小。符合主要倾向的行动额外增加 2 点心情，其他已形成的倾向增加 1 点。倾向也会影响心愿、智能日程和托管抉择。</small></details>
+ ${wishStrip()}</div>`)
+}
+function ideaCard(){
+ const idea=inclinationIdea(s);
+ return idea?`<button class="dayStory incIdea" onclick="openIdea()"><span class="row"><span class="line">${icon('bubble',17)}<b>知晴想做的事</b></span>${icon('right',16)}</span><span class="dayText">${idea.line}</span></button>`:'';
+}
+function openIdea(){
+ const a=inclinationIdea(s);
+ if(!a)return;
+ const [name,place,cost]=acts[a.id];
+ modal('知晴想做的事',`<div class="stack"><div class="incLetter">「${a.line}」</div>
+ <b>${slots[a.slot]} · ${name}</b><small>${place==='住处'?homeLabel(s):place} · ${cost?yuan(cost):'免费'}</small>
+ <div>会替换${slots[a.slot]}的「${esc(acts[s.plan[a.slot].id][0])}」，其他安排不变。</div>
+ <div class="actions"><button class="btn main" onclick="answerIdea(true)">加入今天</button><button class="btn" onclick="answerIdea(false)">按原计划</button></div></div>`)
+}
+function answerIdea(yes){
+ const a=inclinationIdea(s);
+ if(!a)return closeModal();
+ s.ideaSkipped=s.date;
+ if(!yes){closeModal();draw();return}
+ if(a.who)meetToday(a.who,a.id,a.slot);
+ else pickSlot(a.slot,a.id);
+}
 function routineDialog(){
- modal('日程模板',`<div class="stack"><p>${s.routine?'正在每天重复这份安排。':'正在根据目标、精力和工作进度安排每天。'}</p>${s.plan.map((p,i)=>`<div class="row"><small>${slots[i]}</small><b>${esc(p.text||acts[p.id]?.[0]||'已报到')}</b></div>`).join('')}<br><button class="btn main" onclick="repeatPlan(true)">每天重复今日安排</button><button class="btn" onclick="repeatPlan(false)">恢复智能安排</button><small>将来的预排优先。在日历点击某一天可以单独设置。</small></div>`)
+ modal('日程模板',`<div class="stack"><p>${s.routine?'正在每天重复这份安排。':'正在结合精力、工作进度和自主建议安排每天。'}</p>${s.plan.map((p,i)=>`<div class="row"><small>${slots[i]}</small><b>${esc(p.text||acts[p.id]?.[0]||'已报到')}</b></div>`).join('')}<br><button class="btn main" onclick="repeatPlan(true)">每天重复今日安排</button><button class="btn" onclick="repeatPlan(false)">恢复智能安排</button><small>将来的预排优先。在日历点击某一天可以单独设置。</small></div>`)
 }
 function repeatPlan(t){s.routine=t?copy(s.plan):null;if(!t)s.plan=suggest(s);draw();closeModal();toast(t?'已套用模板':'已恢复智能安排')}
 function goDay(){runTo(s.pending&&s.journey?.until>=s.date?s.journey.until:s.date,false)}
@@ -3455,7 +3673,7 @@ function fastDialog(d=last(s.date)){
  let end=s.date<'2027-09-01'?'2027-08-31':shift(s.date,364);
  modal('快进模拟',`<div class="stack"><div class="wrap">${[['七天',shift(s.date,6)],['月底',last(s.date)],['三十天',shift(s.date,29)],['暑假结束','2027-08-31']].filter(x=>x[1]<=end&&x[1]>=s.date).map(([v,k])=>`<button class="btn" onclick="$('toDate').value='${k}'">${v}</button>`).join('')}</div><small>模拟至以下日期结束</small>
  <input type="date" class="form" id="toDate" min="${s.date}" max="${end}" value="${d>end?end:d}">
- <div class="msg">目标 · ${goals[s.goal]}<br>${s.routine?'重复保存的日程模板':'按生活目标和合约自动安排'}，逐日记录三餐、收支和关系。日历预排优先。</div>
+ <div class="msg">生活倾向 · ${goalLabel(s.goal)}<br>${s.routine?'重复保存的日程模板':'结合精力、合约和自主建议安排'}，逐日记录三餐、收支和关系。日历预排优先。</div>
  <button class="tile on" onclick="doFast(false)"><b>剧情暂停</b><small>遇到新剧情等你做决定，再继续快进。</small></button>
  <button class="tile" onclick="doFast(true)"><b>全托管</b><small>含合约与恋爱等重大抉择，知晴会自己决定。可在手帐回看。</small></button><small>快进前自动备份，可在「存档」恢复。</small></div>`)
 }
@@ -3516,6 +3734,7 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>从哪里开始</b>开始游戏时可选「九月新生」或「六月续篇」。九月开局会播放漫画片头，也可在标题页点「回看片头」，不影响存档。点击左上角的南川日记或右上角的小屋回到标题，继续游戏会接着上次的进度。
  <b>日历与快进</b>在「手机」打开「日历」，点未来日期可预排日程，选择过去日期可翻看日记。快进可选择全托管，或每逢选择暂停。学年在 2027 年 8 月 31 日结算，之后可自由生活，沿用日常活动和偶遇。
  <b>生活与经营</b>「属性」看身体、技能和习惯。手机第一排是日历、经营、手帐和通讯录。点「今日」的日期能打开日历，点余额能查看经营账本。通讯录里可以看好感、恋爱状态和约见面。「衣柜」试穿和购买服装，「背包」使用物品和补货。账号发布和模特交付按月结算，请到「手机」的「经营」查看工作量。兼职能临时补贴开支。余额可因房租和基本伙食变为负数。
+ <b>生活倾向</b>点「今日」状态栏右侧或「属性」里的生活倾向，查看知晴的想法和六项强度。倾向由长期行动和剧情选择形成。多种倾向可以共存，改变习惯后也会慢慢转变。读入旧存档时，会根据已有手帐估算。
  <b>知晴的心愿</b>每天的实际行动会养成或淡化习惯。点「今日」的心愿可更换、暂停或查看进度。自动安排会参考习惯，日历预排和手动安排优先。可以在属性页关闭自主建议。
  <b>手机消息</b>点手机进入消息与宿舍群。回复采用剧情选项，每个会话每天一次，部分对话次日有下文。外卖、网购、发动态和邀约都只影响游戏内的角色和账本。
  <b>记录和备份</b>存档保存在当前浏览器。手机里的手帐保留最近 400 天的日记、48 期月报。换设备前导出 JSON。所有故事与数值均为虚构。
