@@ -1009,6 +1009,22 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
  .pkTitle small{font-size:12px}
  .wkItem .pkNumbers{font-size:12px}
 }
+.pkBrief .pkGrid{grid-template-columns:minmax(0,1fr)}
+.pkBrief .pkHeader{padding:0}
+.pkBrief .pkActions{display:flex;justify-content:space-between;gap:5px}
+.pkBrief .pkActions>b{color:var(--pkInk);font-size:14px;margin-right:auto}
+.pkBrief .pkActions small{font-weight:400;font-size:13px}
+.pkBrief .pkActions button.text{margin:0;padding-inline:3px}
+.pkNew{flex:none;background:#e0f6ec;color:#157358;font-size:12px;line-height:19px;border-radius:6px;padding:0 6px}
+.pkNext{grid-column:1/-1;display:grid;gap:3px;font-size:13px;color:#666784;background:#f5f5fd;border-radius:11px;padding:11px 13px;line-height:1.45}
+.pkNext b{display:flex;gap:6px;align-items:center;color:#555095;font-weight:600}
+.pkNext span{padding-left:20px}
+.pkMore{flex:none;background:#f1efff;color:var(--pkAccent);display:flex;justify-content:center;align-items:center;gap:5px;min-height:44px;margin-top:12px;border-radius:12px;font-weight:600;font-size:14px}
+.pkPages{display:flex;align-items:center;font-size:13px;color:var(--pkMuted);gap:7px}
+.pkPages button{font-size:22px;line-height:30px;width:34px;height:34px;border-radius:9px;background:#f1efff;color:var(--pkAccent)}
+.pkPages button:disabled{background:#f4f5f9;color:#9b9bac}
+@media(max-width:410px){.pkBrief .pkActions:has(button+button) small{display:none}}
+@media(min-width:701px){.pkBrief .pkCard{padding:12px}}
 
 .trPanel,.hcStress{--stress:#207165;--wash:#e2f6ef}
 .trPanel.steady,.hcStress.steady{--stress:#3e5da0;--wash:#e4efff}
@@ -1053,6 +1069,25 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
  .playView.hcHome .statusLine button:first-child b{max-width:4em}
 }
 @media(max-width:365px){.playView.hcHome .statusLine button:first-child b{display:none}.playView.hcHome .statusLine{padding-inline:8px;gap:4px}}
+
+.trNow>.row:first-child,.trLong>.row:first-child{flex-wrap:wrap;gap:6px}
+.trNow .section,.trLong .section{margin:0}
+.trLong .pill{background:#fff2e5;color:#87511e}
+.trLongNote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 12px;border-top:1px solid var(--hair);margin-top:15px;padding-top:12px}
+.trLongNote small{color:#62667d;line-height:1.6}
+.trLongNote button{padding-block:5px}
+.trUnlock .trOther{grid-column:1/-1}
+.trMonthly{padding:12px 14px 6px;border-radius:14px;background:#fff7ed}
+.trMonthly .row{margin-bottom:5px;color:#754313}
+.trMonthly .row small{color:#83582d}
+.trMonthly .data td,.trMonthly .data th{border-color:#efdfce;white-space:nowrap;padding-block:6px}
+.trMonthly .data th,.trMonthly .data td.muted{color:#746457}
+.trMonthly .data tbody tr:last-child td{border:none}
+.trMonthly .trShift{color:#70461a;font-weight:650}
+@media(max-width:365px){
+ .trMonthly{padding-inline:9px}
+ .trMonthly .data{font-size:13px}
+}
 
 /* A quiet cover page for the current moment. Only the schedule tab edits plans. */
 .playView.hcHome{max-width:810px;margin-top:min(2.5vh,20px);box-shadow:0 16px 44px #36457812,0 2px 4px #3d437b08}
@@ -1315,6 +1350,7 @@ function skillGain(s,k,n){
 function changesSince(before,after){
  const changes=[];
  for(const key of statKeys){
+  if(isSlow(key))continue;
   if(!Number.isFinite(after[key])||!Number.isFinite(before[key]))continue;
   const to=precise(after[key]),from=precise(before[key]),delta=precise(to-from);
   if(delta)changes.push({key,label:statLabels[key],from,to,delta})
@@ -1422,7 +1458,7 @@ function planPreview(s,p,i){
    const quote=freeEffects(s,k,i,prior);
    for(const [key,n] of Object.entries(quote.values))if(typeof n==='number')values[key]=(values[key]||0)+n;
    hint=acts[k][7];
-   locked=activityLock(s,k);
+   locked=lockHint(s,k);
    if(!locked&&s.cash<acts[k][2]&&acts[k][2]>0)hint='当前余额不足，执行时会重新核对。';
    else if(quote.notes.length)hint=quote.notes[0];
    if(k==='model'||k==='business'||k==='brand'){
@@ -1441,7 +1477,7 @@ function planPreview(s,p,i){
   if(n>0&&!values[key]&&(key==='major'||key in skills))capped.push(statLabels[key])
  }
  if(capped.length)hint=capped.join('、')+'已满。'+hint;
- const effects=Object.entries(values).filter(([key,n])=>statLabels[key]&&Number.isFinite(n)&&precise(n)!==0).map(([key,n])=>({key,label:statLabels[key],delta:precise(n)}));
+ const effects=Object.entries(values).filter(([key,n])=>!isSlow(key)&&statLabels[key]&&Number.isFinite(n)&&precise(n)!==0).map(([key,n])=>({key,label:statLabels[key],delta:precise(n)}));
  return {effects,hint,locked}
 }
 function restNight(s,log){
@@ -1453,6 +1489,156 @@ function restNight(s,log){
  }
  // Overnight effects are applied once, before the next morning’s schedule.
  return {energy:gain,stress:-5}
+}
+
+;
+// Ordinary values change in the slot. Long-term attributes collect evidence until month close.
+const slowKeys=['discipline','lazy','greed','appetite'];
+const isSlow=k=>slowKeys.includes(k);
+function accrueTrait(s,k,v){
+ if(!Number.isFinite(v)||!v)return;
+ const pending=s.month.traitWork??={};
+ pending[k]=(pending[k]||0)+v
+}
+function settleTraits(s){
+ const work=s.month.traitWork||{},traits={};
+ for(const k of slowKeys){
+  const from=precise(s[k]),v=Number.isFinite(work[k])?work[k]:0;
+  // A single intense week cannot completely replace a character's disposition.
+  const resistance=v>0?1-clamp((from-65)/46,0,.78):1-clamp((35-from)/46,0,.78);
+  const change=round(6*Math.tanh(v*resistance/6));
+  if(change)s[k]=precise(clamp(from+change));
+  const to=precise(s[k]);traits[k]={from,to,delta:precise(to-from)}
+ }
+ delete s.month.traitWork;
+ return traits
+}
+
+// At arrival each time window has one small set. Familiar activities fit more
+// periods later. A locked plan never counts as experience.
+const firstSteps=[
+ ['sunrise','family','rest'],['class','walk','rest'],['pause','talk','home'],
+ ['club','photo','friends'],['walk','dusk','talk'],['dinner','class','home']
+];
+const introActs=new Set(firstSteps.flat());
+// Give each opportunity a natural place in the day. First-day actions keep
+// their regular slots. Old bookings can use their original hours as well.
+const activityHours=[
+ ['review','workout','quiet','practice','train','danceFit','letter','walk'],
+ ['press','seminar','review','cafe','quiet','swim','practice','model','assist','job','tutor','travel','consult','volunteer','shoot','shop'],
+ ['cafe','solo','shop','review','quiet','consult','date','retouch'],
+ ['edit','home','meeting','quiet','press','shoot','retouch','model','job','business','brand','bake','improv','travel','assist','seminar','consult','review','talk'],
+ ['workout','shop','danceFit','garden','date','cook','job','meeting','volunteer','thrift','quiet','tutor','shoot'],
+ ['spa','talk','family','partner','edit','live','cook','letter','column','solo','train','quiet','review','improv']
+];
+const routes={
+ retouch:['参加过校园摄影或摄影社活动',(s,n)=>n('photo')],
+ assist:['完成两次后期修图',(s,n)=>n('retouch')>=2],
+ business:['做过两次影棚助理',(s,n)=>n('assist')>=2],
+ column:['完成三次校报采写',(s,n)=>n('press')>=3],
+ review:['上过一次课或自习一次', (s,n)=>n('class')],
+ cafe:['和室友聚餐或串门一次',(s,n)=>n('dinner','friends')],
+ date:['在美食社认识予安',s=>s.flags.met],
+ solo:['参加两次试吃或烹饪实践',(s,n)=>n('club','cook')>=2||precise(s.cook)>=.3],
+ workout:['和若曦散步两次',(s,n)=>n('walk')>=2],
+ quiet:['午休两天，或压力达到 60',(s,n)=>n('pause')>=2||s.stress>=60],
+ shop:['在家追剧或探店两次',(s,n)=>n('home','cafe')>=2],
+ spa:['追剧两次，或给家里打两次电话',(s,n)=>n('home')>=2||n('family')>=2],
+ train:['参加两次课堂学习或自习',(s,n)=>n('class')>=2],
+ press:['整理两次课堂笔记，或专业能力达到 18',(s,n)=>n('review')>=2||s.major>=18],
+ practice:['出门拍过两次照片',(s,n)=>n('photo')>=2],
+ shoot:['摄影两次、摄影达到 1.5 或开通账号',(s,n)=>n('photo')>=2||precise(s.photo)>=1.5||s.flags.channel],
+ edit:['拍一次美食视频、视频制作达到 1.5 或开通账号',(s,n)=>n('shoot')||precise(s.edit)>=1.5||s.flags.channel],
+ job:['在校园度过三天，或余额低于 260 元',s=>s.paths.days>=3||s.cash<260],
+ volunteer:['串门两次或跟雨眠聊过三次',(s,n)=>n('friends')>=2||n('talk')>=3],
+ garden:['和若曦散步三次',(s,n)=>n('walk')>=3],
+ bake:['下厨两次或厨艺达到 1',(s,n)=>n('solo','cook')>=2||precise(s.cook)>=1],
+ letter:['认识予安，并一起散过步或好感达到 15',(s,n)=>s.flags.met&&(n('date')||precise(s.zhou)>=15)],
+ cook:['认识予安，并一起散步两次或好感达到 20',(s,n)=>s.flags.met&&(n('date')>=2||precise(s.zhou)>=20)],
+ partner:['与予安确定恋爱关系',s=>s.flags.dating],
+ danceFit:['慢跑三次或参加舞蹈社活动',(s,n)=>n('workout')>=3||s.campus?.current?.records?.dance?.attend],
+ swim:['慢跑或排练舞步累计五次',(s,n)=>n('workout','danceFit')>=5],
+ thrift:['练习两次妆容或穿搭达到 2',(s,n)=>n('practice')>=2||precise(s.style)>=2],
+ improv:['练习三次口播或镜头表现达到 2',(s,n)=>n('train')>=3||precise(s.camera)>=2],
+ model:['练习三次妆容，或收到拍摄邀请',(s,n)=>n('practice')>=3||s.flags.modelJob||s.mobile?.offers?.some(o=>phCampaigns[o.i]?.[3]==='model')],
+ travel:['校园摄影、探店或室友聚餐累计五次',(s,n)=>n('photo','cafe','dinner')>=5],
+ meeting:['和可可开通账号',s=>s.flags.channel],
+ live:['开通账号并发过一期作品',(s,n)=>s.flags.channel&&(s.month.posts>0||s.reports.some(r=>r.posts>0)||s.flags.renew)],
+ brand:['和雨桐建立品牌合作',s=>s.flags.brand],
+ consult:['收到六月的出勤提醒',s=>s.flags.warned]
+};
+const routeIds=[...new Set([...Object.keys(routes),...Object.keys(prerequisites)])];
+function lockHint(s,k){
+ const p=s.paths;
+ if(!p||p.open[k]||introActs.has(k))return '';
+ const rule=routes[k],n=(...keys)=>keys.reduce((sum,key)=>sum+(p.done[key]||0),0);
+ // The June scenario comes with an established portfolio and social circle.
+ if(rule&&s.id!=='june'&&!rule[1](s,n))return rule[0];
+ return activityLock(s,k)
+}
+function pathAllows(s,k,i){
+ const p=s.paths;
+ if(!p)return !activityLock(s,k);
+ if(firstSteps[i]?.includes(k)||p.saved?.[i]?.includes(k))return true;
+ if(!activityHours[i].includes(k))return false;
+ if(p.open[k])return true;
+ if(introActs.has(k))return false;
+ if(!p.days&&s.id!=='june')return false;
+ return !lockHint(s,k)
+}
+function countPractice(p,log){
+ p.days++;
+ for(const k of log.keys||[]){
+  if(Object.hasOwn(acts,k))p.done[k]=(p.done[k]||0)+1
+ }
+}
+function checkPaths(s,log){
+ const p=s.paths,news=[];
+ for(const k of introActs){
+  if(!p.open[k]&&(p.days>=3&&p.done[k]>=2||k==='family'&&p.days>=1))p.open[k]=true
+ }
+ for(const k of routeIds){
+  if(p.open[k]||lockHint(s,k))continue;
+  // The calendar and story still control the times at which these are offered.
+  if(k==='consult'&&(!s.flags.warned||s.flags.counseled||s.date>='2027-06-04'))continue;
+  p.open[k]=true;
+  if(log)news.push(k)
+ }
+ if(log){
+  p.recent=news;
+  if(news.length)log.notes.push('新日程 · '+news.map(k=>acts[k][0]).join('、')+'。')
+ }
+}
+function ensurePaths(s){
+ if(s.paths?.v===1&&s.paths.open&&s.paths.done&&Array.isArray(s.paths.recent))return;
+ const p=s.paths={v:1,days:0,open:{},done:{},recent:[]};
+ if(s.id==='june')for(const k of introActs)p.open[k]=true;
+ // A legacy save keeps real prior experience and pre-booked plans. Do not
+ // replay rewards, fill the preference meter, or re-apply old trait changes.
+ for(const log of s.logs||[])countPractice(p,log);
+ const keep=(k,i)=>{
+  if(!Object.hasOwn(acts,k))return;
+  p.open[k]=true;
+  if(i!=null&&!firstSteps[i]?.includes(k)&&!activityHours[i]?.includes(k)){
+   const list=((p.saved??={})[i]??=[]);
+   if(!list.includes(k))list.push(k)
+  }
+ };
+ for(const k of Object.keys(p.done))keep(k);
+ for(const k of Object.keys(s.habit||{}))if(s.habit[k]>0)keep(k);
+ for(const row of [s.plan,s.routine,...Object.values(s.planned||{})]){
+  if(!Array.isArray(row))continue;
+  for(const [i,a] of row.entries()){
+   if(!a||a.autoFill||row===s.plan&&s.noon&&!a.manual&&!a.meet&&!a.text)continue;
+   if(!a.fixed||['leave','skip'].includes(a.mode))keep(a.id,i);
+   if(a.spare)keep(a.spare.id,i)
+  }
+ }
+ for(const c of s.flow?.offer?.choices||[])if(c.action)keep(c.action,c.target);
+ if(p.days||s.id==='june')checkPaths(s)
+}
+function finishPaths(s,log){
+ countPractice(s.paths,log);checkPaths(s,log)
 }
 
 ;
@@ -2252,6 +2438,7 @@ function fx(s,o,note='剧情收支'){
  for(let [k,v] of Object.entries(o||{})){
  if(k==='flag'||k==='flags'){for(let flag of [].concat(v)){if(flag==='dating'&&!s.flags.dating)s.loveStart=s.date;s.flags[flag]=true;}continue}
  if(k==='cash'){money(s,v,note);continue}
+ if(isSlow(k)){accrueTrait(s,k,v);continue}
  if(typeof s[k]==='number'){
   s[k]=clamp(s[k]+v,0,k==='fans'?1e10:k in skills?10:100);
   if(k==='major'||k==='stress')s[k]=precise(s[k])
@@ -2355,9 +2542,9 @@ function action(s,p,i,log){
  if(k==='checkin'){log.actions.push('新生报到');return k}
  let requested=k;
  if(!allowed(s,k,i)){k=naturalSlots[i];log.notes.push(acts[requested][0]+'今天不便安排，换成了'+acts[k][0]+'。')}
- if(acts[k][2]>0&&s.cash<acts[k][2]){log.notes.push(acts[k][0]+'预算不足，临时换了安排。');k=i===0||i===2?naturalSlots[i]:'job'}
- if(s.energy<12&&acts[k][3]<0){log.notes.push('没力气去'+acts[k][0]+'，临时休息了一会儿。');k=i===5?'home':'rest'}
- if(i<=1&&s.discipline<35&&s.lazy>70&&s.energy<48&&k!=='rest'&&random(s)<.24){log.notes.push('闹钟响了三次，上午的安排落空。');k='rest';s.month.missed++}
+ if(acts[k][2]>0&&s.cash<acts[k][2]){log.notes.push(acts[k][0]+'预算不足，临时换了安排。');k=allowed(s,'job',i)?'job':naturalSlots[i]}
+ if(s.energy<12&&acts[k][3]<0){log.notes.push('没力气去'+acts[k][0]+'，临时休息了一会儿。');k=restPlan(s,i)}
+ if(i<=1&&s.discipline<35&&s.lazy>70&&s.energy<48&&k!=='rest'&&random(s)<.24){log.notes.push('闹钟响了三次，上午的安排落空。');k=restPlan(s,i);s.month.missed++}
  const [name,,cost,,g]=acts[k],m=s.month;
  log.actions.push(p.text&&requested===k?p.text+'〔'+name+'〕':name);
  const {values,notes}=freeEffects(s,k,i,log.keys);
@@ -2419,7 +2606,7 @@ function updateBody(s,log){
  s.mean=clamp(s.mean+tendency,44,108);
  s.weight=round(clamp(s.mean+(random(s)-.5)*.4,44,108));
  fx(s,{sport:moves?-Math.max(0,(s.sport-70)*.008):-.22,appetite:(s.greed-s.appetite)*.006+log.snacks.length*.032-.025,greed:log.snacks.length*.09-.05,
- lazy:moves?-.34:-.05,
+ lazy:moves>1?-.22:moves?-.12:-.025,
  study:campusTerm(s.date)?-Math.max(0,(s.study-60)*.009):0,
  social:Math.min(0,(72-s.social)*.009)-(log.keys.includes('home')?.06:0),
  mood:(70-s.mood)*.12+(s.energy<20?-5:0),looks:((88+s.style*.38+(s.energy-50)*.03-clamp(Math.abs(s.weight-49)*.42,0,15))-s.looks)*.028});
@@ -2444,7 +2631,8 @@ function settle(s,log){
  if(s.flags.dating&&s.trust<35)out.push('予安提出各自冷静一阵。你们该聊聊最近的生活了。');
  let main=Object.entries(m.count).sort((a,b)=>b[1]-a[1])[0]?.[0]||'enjoy';
  let outcome='这个月，留给「'+activityNames[main]+'」的时间最多。'+(s.goal==='neutral'?'我还在摸索自己喜欢的生活。':(main===s.goal?'这正是我最近喜欢的节奏。':'忙完这些，我还是想给「'+goals[s.goal]+'」多留点时间。'));
- let report={...m,goal:s.goal,date:s.date,finish:sample(s),body:body(s),out,main,outcome};
+ const traits=settleTraits(s);
+ let report={...m,traits,goal:s.goal,date:s.date,finish:sample(s),body:body(s),out,main,outcome};
  s.reports.push(report);s.history.push([s.date,s.weight]);
  if(s.date==='2027-08-31'){
  let top=Object.entries(s.reports.reduce((a,r)=>{for(let k in r.count)a[k]=(a[k]||0)+r.count[k];return a},{})).sort((a,b)=>b[1]-a[1])[0][0];
@@ -2484,6 +2672,7 @@ function finishDay(s){
  let monthEnd=last(s.date)===s.date;
  chatDay(s,log);socialDay(s,log);
  if(monthEnd){growthEnd(s,log);settle(s,log)}
+ finishPaths(s,log);
  log.after=sample(s);log.delta=s.cash-old.cash+already;log.afterEnergy=s.energy;
  s.logs.push(log);s.logs=s.logs.slice(-400);
  if(s.logs.length>35)delete s.logs[s.logs.length-36].changes;
@@ -3358,7 +3547,7 @@ function scCounter(c){
  return `<b class="scNumber" aria-hidden="true" data-roll="${ticks.join('&#10;')}" style="--steps:${steps}">${esc(deltaText(c))}</b>`
 }
 function sceneChanges(changes){
- const entries=(changes||[]).filter(c=>Number.isFinite(c.delta)&&Math.abs(c.delta)>=.005);
+ const entries=(changes||[]).filter(c=>!isSlow(c.key)&&Number.isFinite(c.delta)&&Math.abs(c.delta)>=.005);
  if(!entries.length)return '';
  return `<ul class="scChanges" role="list" aria-label="属性变化">${entries.map((c,n)=>{
   const format=v=>c.key==='cash'?yuan(v):v.toLocaleString('zh-CN',{maximumFractionDigits:2});
@@ -3453,7 +3642,7 @@ function sceneAsk(offer,choose){
 ;
 // The clock is persisted after every completed slot. Neither rendering nor opening a save consumes a turn.
 const schoolModes={attend:'准时参加',late:'迟到',early:'早退',leave:'请假',skip:'缺席'};
-const naturalSlots=['sunrise','review','pause','photo','dusk','home'];
+const naturalSlots=['sunrise','class','pause','photo','dusk','home'];
 const arrivalNames=['乘车来南川','新生报到','和室友吃午饭'];
 function examName(d){
  if(d==='2027-01-13')return '英语口试';
@@ -3470,7 +3659,14 @@ function slotDone(s,i){return !!(s.noon&&i<3||s.flow&&i<s.flow.i)}
 function canEditSlot(s,i){
  return !s.flow?.offer&&!slotDone(s,i)&&!lockedStory(s,s.date,i)&&!!s.plan[i]
 }
-function allowed(s,k,i){return potentialAction(s,k,i)&&!activityLock(s,k)}
+function allowed(s,k,i){return potentialAction(s,k,i)&&pathAllows(s,k,i)}
+function restPlan(s,i){
+ return ['home','rest','friends','pause','walk','dusk','talk','family'].find(k=>allowed(s,k,i))||naturalSlots[i]
+}
+function fallbackPlan(s,i){
+ if(s.energy<32||s.stress>=60)return restPlan(s,i);
+ return naturalSlots[i]
+}
 function potentialAction(s,k,i){
  if(!Object.hasOwn(acts,k)||!Number.isInteger(i)||i<0||i>5)return false;
  if(k==='sunrise'||k==='pause'||k==='dusk')return i===({sunrise:0,pause:2,dusk:4})[k];
@@ -3528,7 +3724,14 @@ function routine(s){
  }
  if(s.energy<32)morning='rest';
  if(s.cash<260&&campusAt(s,s.date,3))evening='job';
- return [morning,am,mid,pm,evening,night]
+ // Auto-fill chooses an unlocked option before scheduling, so the resulting
+ // slot remains automatic rather than counting as a cancelled personal plan.
+ return [morning,am,mid,pm,evening,night].map((k,i)=>{
+  if(allowed(s,k,i))return k;
+  if(s.energy<32||s.stress>=60)return restPlan(s,i);
+  const same=firstSteps[i].find(id=>acts[id][4]===acts[k]?.[4]);
+  return same||naturalSlots[i]
+ })
 }
 function cleanPlan(p,i){
  const v=p?.fixed?p.spare:p;
@@ -3546,12 +3749,15 @@ function applyCampus(s,raw,date=s.date){
   if(forced)return {id:i===1?'class':i===3?'meeting':'live'};
   const ev=campusAt(ctx,date,i);
   if(ev&&p?.fixed?.id===ev.id&&Object.hasOwn(schoolModes,p.mode||'attend')){
+   if(['skip','leave'].includes(p.mode)&&!allowed(ctx,p.id,i)){
+    return {id:fallbackPlan(ctx,i),fixed:ev,mode:p.mode,spare:p.spare,fallback:true}
+   }
    return {...p,fixed:ev}
   }
   // A cancelled class or club removes attendance, not the replacement the player chose.
   const replacement=p?.fixed&&['leave','skip'].includes(p.mode);
   const rawAction=cleanPlan(replacement?{...p,fixed:null}:p,i);
-  const spare=allowed(ctx,rawAction.id,i)?rawAction:{id:naturalSlots[i],fallback:true};
+  const spare=allowed(ctx,rawAction.id,i)?rawAction:{id:fallbackPlan(ctx,i),fallback:true,...(rawAction.autoFill?{autoFill:true}:{})};
   if(!ev)return spare;
   return {id:ev.kind==='club'?'club':'class',mode:'attend',fixed:ev,spare}
  })
@@ -4560,7 +4766,7 @@ function forumPage(){
 // Local game-only transactions. No wall clock, network or random draws.
 function ensureLife(s){
  ensureTraining(s);
- ensureGrowth(s);ensureChat(s);ensureSocial(s);ensureSchedule(s);
+ ensureGrowth(s);ensureChat(s);ensureSocial(s);ensureSchedule(s);ensurePaths(s);
  s.mobile??={};
  const m=s.mobile;
  m.orders??=[];m.offers??=[];m.album??=[];m.wall??=1;
@@ -4928,7 +5134,7 @@ function jrSummary(o){
  return `<div class="wrap"><span class="pill">余额 ${jrMoney(o.cash)}</span><span class="pill">体重 ${round(o.weight)} kg</span><span class="pill">粉丝 ${fan(o.fans)}</span></div>`
 }
 function jrDelta(a,b){
- let html=changesSince(a,b).map(({key:k,label:v,delta:d})=>{
+ let html=changesSince(a,b).filter(c=>!isSlow(c.key)).map(({key:k,label:v,delta:d})=>{
   let val=x=>k==='cash'?jrMoney(x):k==='fans'?num(x):precise(x);
   return `<tr><td>${v}</td><td>${val(a[k])}</td><td>${val(b[k])}</td><td class="${d>0?'up':'down'}">${d>0?'+':''}${val(d)}</td></tr>`
  }).join('');
@@ -4959,12 +5165,31 @@ function weekHTML(w){
  const start=[shift(w.date,-6),s.id==='june'?'2027-06-01':'2026-09-01'].sort().pop();
  return `<div class="stack"><h3>${esc(yd(start))} 至 ${esc(md(w.date))}</h3>${jrSummary(w.finish)}${jrLearning(w.start,w.finish)}<div class="msg">${esc(w.msg)}</div>${jrMoments(start,w.date)}${jrDelta(w.start,w.finish)}</div>`
 }
+function jrTraits(r){
+ const rows=slowKeys.map(k=>{
+  const item=r.traits?.[k];
+  if(!item||![item.from,item.to,item.delta].every(Number.isFinite))return '';
+  const change=item.delta?deltaText({key:k,delta:item.delta}):'持平';
+  return `<tr><td>${statLabels[k]}</td><td>${precise(item.from)}</td><td>${precise(item.to)}</td><td class="${item.delta?'trShift':'muted'}">${change}</td></tr>`
+ }).join('');
+ if(!rows)return '';
+ return `<section class="trMonthly"><div class="row"><b>长期属性</b><small>${md(r.date)} 结算</small></div>
+ <table class="data" aria-label="长期属性月度变化"><thead><tr><th>项目</th><th>结算前</th><th>结算后</th><th>变化</th></tr></thead>
+ <tbody>${rows}</tbody></table></section>`
+}
+function jrPastMonths(from,end){
+ // A fast-forward may cross several settlements. The final date has its own report.
+ const items=s.reports.filter(r=>r.date>=from&&r.date<end&&r.traits);
+ if(!items.length)return '';
+ return `<details><summary>长期属性 · 此前 ${items.length} 个月的结算</summary><div class="stack">${items.map(jrTraits).join('')}</div></details>`
+}
 function monthHTML(r){
  const income=total(r.ledger.map(x=>Math.max(x[1],0))),spend=total(r.ledger.map(x=>Math.max(-x[1],0)));
  const lines=r.ledger.map(([d,n,name])=>`<tr><td>${esc(md(d))}</td><td>${esc(name)}</td><td class="${n>0?'up':'down'}">${jrMoney(n)}</td></tr>`).join('');
  return `<div class="stack" style="overflow-wrap:anywhere">
  <div class="row"><h3>${esc(r.date.slice(0,4))} 年 ${+r.date.slice(5,7)} 月 · ${+r.days} 天</h3><span class="pill">${esc(goalLabel(r.goal))}</span></div>
- <div class="msg">${esc(r.outcome)}</div>${r.wishText?`<div class="grReview"><b>本月心愿</b>　${esc(r.wishText)}</div>`:""}${jrSummary(r.finish)}${jrLearning(r.start,r.finish)}
+ <div class="msg">${esc(r.outcome)}</div>${r.wishText?`<div class="grReview"><b>本月心愿</b>　${esc(r.wishText)}</div>`:""}${jrSummary(r.finish)}
+ ${jrTraits(r)}${jrLearning(r.start,r.finish)}
  <div class="wrap">${Object.entries(r.count).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<small>${esc(activityNames[k]||k)} ${+v} 次</small>`).join('')}</div>
  <div class="row"><b>出勤 ${+r.attend} 次</b><small>错过安排或点名 ${+r.missed} 次</small></div>
  <div>视频 ${+r.posts} 条　直播 ${+r.lives} 场　试拍 ${+r.models} 组<br><small>播放 ${fan(r.views)} 次 · 成交 ${num(r.orders)} 单 · 新增关注 ${jrDiff(r.finish.fans-r.start.fans)}</small></div>
@@ -4998,7 +5223,7 @@ function journalPage(){
  }
  const nav=pages<2?'':`<div class="row"><button class="btn" ${jrPage?'':'disabled'} onclick="jrChange(${jrTab},${jrPage-1})">较新</button><small>${jrPage+1} / ${pages}</small><button class="btn" ${jrPage+1>=pages?'disabled':''} onclick="jrChange(${jrTab},${jrPage+1})">更早</button></div>`;
  return `<section class="panel stack"><div class="wrap">${jrTabs.map((t,i)=>`<button class="btn ${jrTab===i?'main':''}" aria-pressed="${jrTab===i}" onclick="jrChange(${i})">${t}</button>`).join('')}</div>
- ${jrTab===5?annualHTML():rows.length?`<div>${rows.join('')}</div>${nav}`:`<div class="msg">${['安排好今天的生活，结束一天后就会留下第一篇日记。','每个周日结束后，会留下这一周的变化。','月末结算后，可以查看收支、作品与身体记录。','做出第一次剧情选择后，就能在这里重温。','旅途刚开始，第一枚成就等你来收集。'][jrTab]}</div>`}</section>`;
+ ${jrTab===5?annualHTML():rows.length?`<div>${rows.join('')}</div>${nav}`:`<div class="msg">${['安排好今天的生活，结束一天后就会留下第一篇日记。','每个周日结束后，会留下这一周的变化。','月末结算后，可以查看长期属性、收支、作品与身体记录。','做出第一次剧情选择后，就能在这里重温。','旅途刚开始，第一枚成就等你来收集。'][jrTab]}</div>`}</section>`;
 }
 
 ;
@@ -5180,6 +5405,7 @@ function phReels(){
  ${recent.length?`<section class="phWhite"><b>最近作品</b>${recent.map(l=>`<p>${md(l.date)}　${esc(l.notes.find(t=>t.includes('上线，新增'))||'视频已发布')}</p>`).join('')}</section>`:''}</div>`
 }
 function phSchedule(k){
+ const why=lockHint(s,k);if(why)return modal(acts[k][0],'<div class="stack"><b>解锁条件</b><p>'+esc(why)+'</p><button class="btn" onclick="gotoPage(8)">查看日程</button></div>');
  modal('安排'+acts[k][0],`<div class="stack"><small>选择今天要替换的时段</small>${slots.map((v,i)=>`<button class="btn" onclick="pickSlot(${i},'${k}');gotoPage(0)" ${!availableFor(k,i)?'disabled':''}>${v} · ${esc(lockedSlot(s.date,i)||planName(s.plan[i],i))}</button>`).join('')}</div>`)
 }
 function phAlbum(){
@@ -5420,6 +5646,7 @@ function fixedSlotDialog(i){
 }
 function restoreSpare(i){
  const p=s.plan[i];if(!canEditSlot(s,i)||!p.fixed||!p.spare)return;
+ if(!allowed(s,p.spare.id,i))return toast(lockHint(s,p.spare.id)||'原安排暂时不可用，请另选活动');
  s.plan[i]=changeAttendance(p,'leave',p.spare);closeModal();draw()
 }
 function markSchedule(i,mode){
@@ -5442,8 +5669,11 @@ function customSlot(i,mode='',g=''){
 }
 function availableFor(k,i){return canEditSlot(s,i)&&!s.plan[i].fixed&&allowed(s,k,i)}
 function invite(k){
+ if(!Object.hasOwn(people,k))return;
  const a={zhou:s.flags.met?'date':'club',ke:'cafe',mian:'talk',ruo:'walk',su:'model',wang:'class'}[k];
  const indexes=[3,4,5,1,2,0].filter(i=>availableFor(a,i));
+ const reason=indexes.length?'':lockHint(s,a);
+ if(reason)return modal(people[k],`<div class="stack"><b>${esc(acts[a][0])}</b><div>${esc(reason)}</div><button class="btn" onclick="gotoPage(8)">查看日程</button></div>`);
  modal(people[k],`<div class="stack"><b>${acts[a][0]}${acts[a][2]?' · '+yuan(acts[a][2]):''}</b>
  <small>${indexes.length?'选一个空闲时段，替换原来的安排。':'没有合适的空档，可以先在「日程」调整课表或处理临时事件。'}</small>
  ${indexes.map(i=>`<button class="btn" onclick="meetToday('${k}','${a}',${i})">${slots[i]} · ${esc(planName(s.plan[i],i))}</button>`).join('')}</div>`)
@@ -5456,16 +5686,20 @@ function meetToday(k,a,i){
 }
 function planFuture(d){
  if(d<=s.date||d>weekLimit())return;
- const rows=applyCampus(s,weekRaw(d),d);
+ const raw=weekRaw(d),rows=applyCampus(s,raw,d);
  const ctx=pickerState(d);
  function optionsFor(i,state){
   const p=rows[i],lock=lockedStory(s,d,i);
   if(lock)return `<option value="${p.id}">${esc(lock)} · 固定剧情</option>`;
   const attend=p.fixed&&{id:p.fixed.kind==='club'?'club':'class',fixed:p.fixed,mode:'attend'};
-  const initial=p.fixed?`<option value="attend">${esc(p.fixed.name+' · 正常参加'+pickerHint(state,i,attend))}</option>${p.mode&&p.mode!=='attend'?`<option value="current" selected>${modeName(p)} · ${esc(planName(p,i)+pickerHint(state,i,p))}</option>`:''}`:
-   `<option value="dynamic" ${p.autoFill?'selected':''}>${s.routine?'跟随模板':'智能安排'}</option>`;
+  // A saved choice may predate its prerequisites. Leave it intact when editing
+  // another slot, without offering it as a new selection.
+  const old=raw[i],held=!old.autoFill&&(!old.fixed||['skip','leave'].includes(old.mode))&&!allowed(state,old.id,i);
+  const prior=held?'<option value="current" selected>保留已有预排 · 暂不可用</option>':'';
+  const initial=p.fixed?`<option value="attend">${esc(p.fixed.name+' · 正常参加'+pickerHint(state,i,attend))}</option>${prior||(p.mode&&p.mode!=='attend'?`<option value="current" selected>${modeName(p)} · ${esc(planName(p,i)+pickerHint(state,i,p))}</option>`:'')}`:
+   `<option value="dynamic" ${old.autoFill?'selected':''}>${s.routine?'跟随模板':'智能安排'}</option>${prior}`;
   return initial+Object.entries(acts).filter(([k])=>allowed(state,k,i)).map(([k,o])=>{
-   const selected=p.id===k&&!p.autoFill&&!p.fixed;
+   const selected=p.id===k&&!old.autoFill&&!held&&!p.fixed;
    const a=pickerAlternative(p,k,p.fixed?'leave':'');
    return `<option value="${k}" ${selected?'selected':''}>${esc((selected&&p.text?p.text+' · ':'')+o[0]+pickerHint(state,i,a))}</option>`
   }).join('')
@@ -5490,8 +5724,8 @@ function readDayDraft(d){
  const old=weekRaw(d),rows=applyCampus(s,old,d),ctx=pickerState(d);
  return rows.map((p,i)=>{
   const id=$('pre'+i).value;
-  if(lockedStory(s,d,i))return {id:p.id,autoFill:true};
-  if(id==='current'||id==='attend'&&p.fixed&&p.mode==='attend')return old[i];
+  if(lockedStory(s,d,i))return old[i];
+  if(id==='current'||id==='attend'&&p.fixed&&p.mode==='attend'&&!['leave','skip'].includes(old[i].mode))return old[i];
   if(id==='attend'||id==='dynamic'||!id)return {id:naturalSlots[i],autoFill:true};
   if(!allowed(ctx,id,i))return old[i];
   const act=id===p.id&&!p.autoFill&&!p.fixed?{...p,manual:true}:{id,manual:true};
@@ -5506,13 +5740,22 @@ function future(d,remove=false){
  else s.planned[d]=draft;
  closeModal();draw();toast(remove?'已恢复自动安排':'日程已保存')
 }
+function routineDraft(){
+ return s.plan.map((p,i)=>{
+  const a=cleanPlan(p,i);
+  if(!a.meet&&!lockedStory(s,s.date,i)&&!(s.noon&&i<3)&&allowed(s,a.id,i))
+   return {id:a.id,...(a.text?{text:a.text}:{})};
+  const id=allowed(s,naturalSlots[i],i)?naturalSlots[i]:Object.keys(acts).find(k=>allowed(s,k,i));
+  return {id}
+ })
+}
 function routineDialog(){
- const rows=s.plan.map(cleanPlan);
- modal('日程模板',`<div class="stack"><p>${s.routine?'正在每天重复这份安排。':'正在结合精力、工作进度和自主建议安排每天。'}课表优先，模板只填自由时段。请假和缺席不会重复。</p>${rows.map((p,i)=>`<div class="row"><small>${slots[i]}</small><b>${esc(planName(p,i))}</b></div>`).join('')}
- <button class="btn main" onclick="repeatPlan(true)">每天重复空闲安排</button><button class="btn" onclick="repeatPlan(false)">恢复智能安排</button><small>在手机日历可以单独预排一天。</small></div>`)
+ const rows=routineDraft();
+ modal('日程模板',`<div class="stack"><p>按今天的自由活动生成。课表优先，单次约见、请假和未解锁的活动不重复。</p>${rows.map((p,i)=>`<div class="row"><small>${slots[i]}</small><b>${esc(planName(p,i))}</b></div>`).join('')}
+ <button class="btn main" onclick="repeatPlan(true)">${s.routine?'用这份安排替换模板':'每天重复空闲安排'}</button><button class="btn" onclick="repeatPlan(false)">恢复智能安排</button><small>在手机日历可以单独预排一天。</small></div>`)
 }
 function repeatPlan(t){
- if(t)s.routine=s.plan.map(cleanPlan);
+ if(t)s.routine=routineDraft();
  else{
   s.routine=null;
   const next=suggest(s);
@@ -5658,7 +5901,7 @@ function weekChoice(d,i,mode='',g=''){
  if(d>s.date&&d<=weekLimit())return pickerChoices(d,i,g,mode)
 }
 function weekPick(d,i,k,mode='',text=''){
- if(d<=s.date||d>weekLimit()||!allowed({...s,date:d,noon:false},k,i)||lockedStory(s,d,i))return;
+ if(d<=s.date||d>weekLimit()||!allowed(pickerState(d),k,i)||lockedStory(s,d,i))return;
  const p=weekPlan(d)[i],a={id:k,manual:true,text:text.trim().replace(/[<>]/g,'').slice(0,44)};
  if(p.fixed){
   if(!['leave','skip'].includes(mode))return;
@@ -5668,6 +5911,10 @@ function weekPick(d,i,k,mode='',text=''){
 }
 function saveWeekCell(d,i,p){
  if(d<=s.date||d>weekLimit()||lockedStory(s,d,i)||!slots[i])return;
+ if(p&&!p.autoFill){
+  const ev=campusAt(s,d,i),attend=ev&&p.fixed?.id===ev.id&&['attend','early','late'].includes(p.mode);
+  if(!attend&&!allowed(pickerState(d),p.id,i))return;
+ }
  const arr=weekRaw(d);arr[i]=p||{id:naturalSlots[i],autoFill:true};
  s.planned??={};
  if(arr.every(x=>x.autoFill))delete s.planned[d];else s.planned[d]=arr;
@@ -5679,7 +5926,7 @@ function weekTargets(d){
 }
 function weekCopy(){
  const d=weekFocus,days=weekTargets(d);
- modal('复制到多天',`<div class="stack"><p>用 ${md(d)} 的自由活动填入勾选日期的空档，保留课表、社团、已排活动和已完成时段。单独约好的见面不复制。</p>
+ modal('复制到多天',`<div class="stack"><p>用 ${md(d)} 已解锁的自由活动填入空档。保留课程、社团、已有安排和已完成时段。单独约好的见面不复制。</p>
  <div class="wrap"><button class="btn" onclick="weekCheck('all')">全选</button><button class="btn" onclick="weekCheck('work')">工作日</button><button class="btn" onclick="weekCheck('none')">清空勾选</button></div>
  <div class="wkTargets">${days.map((date,j)=>`<label><input type="checkbox" id="wkT${j}" ${weekStart5(d)===weekStart5(date)?'checked':''}>${+date.slice(5,7)}/${+date.slice(8)} · 周${'日一二三四五六'[dow(date)]}</label>`).join('')}</div>
  <button class="btn main" onclick="weekApply('${d}',weekTargets('${d}').filter((_,i)=>$('wkT'+i).checked))">保存到所选日期</button></div>`)
@@ -5693,10 +5940,10 @@ function weekApply(d,targets){
  let count=0,days=0;
  for(const dest of new Set(targets)){
   if(!weekTargets(d).includes(dest))continue;
-  const now=dest===s.date,base=now?s.plan:weekRaw(dest),ctx=now?s:{...s,date:dest};
+  const now=dest===s.date,base=now?s.plan:weekRaw(dest),ctx=now?s:pickerState(dest);
   let n=0;
   for(const [i,p] of src.entries()){
-   if(p.autoFill||p.fixed||p.meet||lockedStory(s,d,i)||p.id==='checkin'||(d===s.date&&s.noon&&i<3))continue;
+   if(p.autoFill||p.fixed||p.meet||p.fallback||lockedStory(s,d,i)||p.id==='checkin'||(d===s.date&&s.noon&&i<3))continue;
    if((now&&s.planned?.[dest]&&!base[i].infill)||base[i].manual||base[i].meet||base[i].text||base[i].fixed||(!now&&!base[i].autoFill&&!base[i].infill))continue;
    if(campusAt(s,dest,i)||lockedStory(s,dest,i)||!allowed(ctx,p.id,i)||now&&!canEditSlot(s,i))continue;
    base[i]={id:p.id,text:p.text||'',manual:true};n++
@@ -5737,7 +5984,7 @@ function pickerTone({key,delta}){
  return delta<0?'cost':'gain'
 }
 function pickerNumbers(effects){
- return `<span class="pkNumbers">${effects.filter(e=>e.delta).map(e=>`<span class="pk${pickerTone(e)}">${esc(e.label)} <b>${esc(deltaText(e))}</b></span>`).join('')}</span>`
+ return `<span class="pkNumbers">${effects.filter(e=>e.delta&&!isSlow(e.key)).map(e=>`<span class="pk${pickerTone(e)}">${esc(e.label)} <b>${esc(deltaText(e))}</b></span>`).join('')}</span>`
 }
 function pickerSummary(estimate){
  const {effects,hint,locked}=estimate;
@@ -5776,50 +6023,91 @@ function pickerForecast(ctx,p,i){
 function pickerAlternative(p,id,mode){
  return p.fixed&&mode?{id,mode,fixed:p.fixed}:{id}
 }
-function pickerChoices(d,i,group='',mode=''){
+// The first screen stays short even in a late-game save. Sorting uses only
+// the game state, never a random draw or an effectful dry run.
+function shortlist(ctx,i,p,entries){
+ const byId=k=>entries.find(e=>e.id===k);
+ const picked=[],fresh=ctx.paths.recent,add=entry=>{
+  if(entry&&!picked.includes(entry)&&picked.length<3)picked.push(entry)
+ };
+ if(!p.autoFill&&!p.fixed)add(byId(p.id));
+ const strained=ctx.stress>=60||ctx.energy<32;
+ if(strained)add(entries.filter(e=>e.o[2]===0).sort((a,b)=>ctx.energy<32?b.o[3]-a.o[3]:a.relief-b.relief)[0]);
+ if(ctx.cash<260)add(byId('job'));
+ if(entries.length>3){
+  const wish=growthWishes[ctx.growth.wish.id];
+  add(entries.find(e=>fresh.includes(e.id)));
+  const preferred=entries.find(e=>!ctx.growth.wish.done&&!ctx.growth.wish.paused&&wish?.[3]?.includes(e.id)&&e.o[4]!==picked[0]?.o[4]);
+  add(preferred);
+  if(!picked.some(e=>e.relief<0))add(entries.find(e=>e.relief<0&&e.o[2]===0));
+  if(ctx.goal!=='neutral')add(entries.find(e=>e.o[4]===ctx.goal))
+ }
+ for(const k of firstSteps[i])add(byId(k));
+ entries.forEach(add);
+ return picked
+}
+function nextPath(ctx,i){
+ const related=[
+  ['spa','review','quiet','practice'],['review','workout','job','press','swim','seminar','tutor'],
+  ['quiet','shop','cafe','retouch'],['shoot','practice','solo','assist','business'],
+  ['workout','garden','letter','cook','danceFit'],['cafe','shop','spa','edit','bake','column']
+ ][i];
+ const k=[...new Set([...related,...activityHours[i]])].find(k=>k!=='consult'&&lockHint(ctx,k));
+ return k?`<small class="pkNext"><b>${icon('star',14)}解锁 · ${esc(acts[k][0])}</b><span>${esc(lockHint(ctx,k))}</span></small>`:''
+}
+function pickerChoices(d,i,group='',mode='',index=0){
  const day=weekPlan(d),ctx=pickerState(d,day),p=day?.[i],now=d===s.date;
  if(!p||lockedStory(ctx,d,i)||now&&!canEditSlot(s,i))return;
  if(p.fixed&&!['leave','skip'].includes(mode))return pickerAttendance(d,i);
- const entries=Object.entries(acts).filter(([id])=>potentialAction(ctx,id,i)).map(([id,o])=>{
+ const entries=Object.entries(acts).filter(([id])=>allowed(ctx,id,i)).map(([id,o])=>{
   const estimate=planPreview(ctx,pickerAlternative(p,id,mode),i);
   return {id,o,estimate,relief:estimate.effects.find(e=>e.key==='stress'&&e.delta<0)?.delta||0}
  });
- const groups=[['','全部'],['relief','减压'],...Object.entries(activityNames)].filter(([id])=>id===''||entries.some(e=>id==='relief'?e.relief:e.o[4]===id));
+ const groups=[['all','全部'],['relief','减压'],...Object.entries(activityNames)].filter(([id])=>id==='all'||entries.some(e=>id==='relief'?e.relief:e.o[4]===id));
  const focusKeys=['major','energy','cash',...Object.keys(skills),...Object.keys(names),...Object.keys(people),'bond','spark','trust'];
  const upside=(e,key)=>e.estimate.effects.find(c=>c.key===key&&c.delta>0)?.delta||0;
- const focus=[...new Set(focusKeys)].filter(k=>k!=='stress'&&entries.some(e=>upside(e,k)));
+ const focus=[...new Set(focusKeys)].filter(k=>!isSlow(k)&&entries.some(e=>upside(e,k)));
  const target=group.startsWith('stat_')&&focus.includes(group.slice(5))?group.slice(5):'';
- const choices=entries.filter(e=>!group||(target?upside(e,target):group==='relief'?e.relief:e.o[4]===group));
- choices.sort((a,b)=>Number(!!a.estimate.locked)-Number(!!b.estimate.locked)||(target?upside(b,target)-upside(a,target):group==='relief'?a.relief-b.relief:0));
- const targetMenu=`<select aria-label="按属性筛选，预估增幅从高到低" class="pkTarget ${target?'selected':''}" onchange="pickerChoices('${d}',${i},this.value,'${mode}')"><option value="">按属性找</option>${focus.map(key=>`<option value="stat_${key}" ${key===target?'selected':''}>${esc(statLabels[key])}</option>`).join('')}</select>`;
+ if(!target&&!groups.some(([id])=>id===group))group='';
+ const expanded=!!group;
+ const choices=expanded?entries.filter(e=>group==='all'||(target?upside(e,target):group==='relief'?e.relief:e.o[4]===group)):shortlist(ctx,i,p,entries);
+ if(target)choices.sort((a,b)=>upside(b,target)-upside(a,target));
+ else if(group==='relief')choices.sort((a,b)=>a.relief-b.relief);
+ const perPage=5,pages=Math.ceil(choices.length/perPage),n=clamp(index,0,Math.max(0,pages-1));
+ const targetMenu=`<select aria-label="按属性筛选，预估增幅从高到低" class="pkTarget ${target?'selected':''}" onchange="pickerChoices('${d}',${i},this.value,'${mode}')"><option value="all">按属性找</option>${focus.map(key=>`<option value="stat_${key}" ${key===target?'selected':''}>${esc(statLabels[key])}</option>`).join('')}</select>`;
  const area={study:'book',career:'work',love:'heart',friends:'people',enjoy:'cup',fit:'sun'};
- const callback=g=>now?`slotDialog(${i},'${g}','${mode}')`:`weekChoice('${d}',${i},'${mode}','${g}')`;
- const button=now?`customSlot(${i},'${mode}','${group}')`:`pickerCustom('${d}',${i},'${mode}','${group}')`;
+ const callback=(g,page=0)=>`pickerChoices('${d}',${i},'${g}','${mode}',${page})`;
+ const button=`pickerCustom('${d}',${i},'${mode}','${group}')`;
  const title=md(d)+' · '+slots[i]+' '+clock[i]+(mode?' · '+(mode==='skip'&&p.fixed?.kind!=='club'?'逃课':schoolModes[mode]):'');
- modal(title,`<section class="pkPicker">
+ const alt=!now?`<button class="text" onclick="saveWeekCell('${d}',${i},null)">${p.fixed?'正常出勤':s.routine?'跟随模板':'智能安排'}</button>`:mode?`<button class="text" onclick="fixedSlotDialog(${i})">出勤选择</button>`:'';
+ modal(title,`<section class="pkPicker ${expanded?'':'pkBrief'}">
   ${pickerValues()}
   <div class="pkHeader">
-   <div class="pkFilters" role="group" aria-label="筛选活动">${groups.map(([id,label])=>`<button type="button" aria-pressed="${id===group}" class="${id==='relief'?'pkRelax':''}" onclick="${callback(id)}">${label==='运动与休息'?'运动休息':esc(label)}</button>`).join('')}</div>
-   <div class="pkActions">${targetMenu}<button class="text" onclick="${button}">${icon('edit',15)}自定义行动</button>
-    ${!now?`<button class="text" onclick="saveWeekCell('${d}',${i},null)">${p.fixed?'正常出勤':s.routine?'跟随模板':'智能安排'}</button>`:mode?`<button class="text" onclick="fixedSlotDialog(${i})">出勤选择</button>`:''}</div>
+   ${expanded?`<div class="pkFilters" role="group" aria-label="筛选活动">${groups.map(([id,label])=>`<button type="button" aria-pressed="${id===group}" class="${id==='relief'?'pkRelax':''}" onclick="${callback(id)}">${label==='运动与休息'?'运动休息':esc(label)}</button>`).join('')}</div>`:''}
+   <div class="pkActions">
+    ${expanded?targetMenu:`<b>${entries.length>3?'推荐安排':'可选安排'}<small> · 预估变化</small></b>`}
+    ${expanded?`<button class="text" onclick="${callback('')}">收起</button>`:`<button class="text" onclick="${button}">${icon('edit',15)}自定义行动</button>`}
+    ${expanded&&pages>1?`<div class="pkPages"><button aria-label="上一页" ${n?'':'disabled'} onclick="${callback(group,n-1)}">‹</button><span>${n+1}/${pages}</span><button aria-label="下一页" ${n+1<pages?'':'disabled'} onclick="${callback(group,n+1)}">›</button></div>`:expanded?'':alt}
+   </div>
   </div>
-  <small class="pkNote">${target?esc(statLabels[target])+' · 预估增幅从高到低':group==='relief'?'按预估减压效果排序':'按当前状态预估'}，实际变化以执行时为准。</small>
-  <div class="pkGrid">${choices.map(({id,o,estimate})=>{
+  <div class="pkGrid">${choices.slice(n*perPage,n*perPage+perPage).map(({id,o,estimate})=>{
    const chosen=!p.autoFill&&(!p.fixed||p.mode===mode)&&p.id===id;
    const select=now?`pickSlot(${i},'${id}','','${mode}')`:`weekPick('${d}',${i},'${id}','${mode}')`;
-   const locked=!!estimate.locked||!allowed(ctx,id,i);
-   return `<button class="pkCard ${chosen?'selected':''}" aria-pressed="${chosen}" ${locked?'disabled':`onclick="${select}"`}>
-    <span class="pkTitle"><i class="pkIcon ${o[4]}">${icon(area[o[4]]||'star',16)}</i><strong>${esc(o[0])}</strong>${chosen?`<span class="pkChosen">${icon('check',13)}已排</span>`:`<small>${esc(o[1]==='住处'?homeLabel(ctx):o[1])}</small>`}</span>
+   return `<button class="pkCard ${chosen?'selected':''}" aria-pressed="${!!chosen}" onclick="${select}">
+    <span class="pkTitle"><i class="pkIcon ${o[4]}">${icon(area[o[4]]||'star',16)}</i><strong>${esc(o[0])}</strong>${ctx.paths.recent.includes(id)?'<span class="pkNew">新</span>':''}${chosen?`<span class="pkChosen">${icon('check',13)}已排</span>`:`<small>${esc(o[1]==='住处'?homeLabel(ctx):o[1])}</small>`}</span>
     ${pickerSummary(estimate)}
    </button>`
-  }).join('')||'<small>这个时段没有符合条件的活动。</small>'}</div>
- </section>`,true)
+  }).join('')}
+  ${expanded?'':nextPath(ctx,i)}
+  </div>
+  ${!expanded&&entries.length>3?`<button class="pkMore" onclick="${callback('all')}">更多已解锁行动 · 另有 ${entries.length-3} 项 ${icon('right',15)}</button>`:''}
+ </section>`,expanded)
 }
 function pickerAttendance(d,i){
  const p=weekPlan(d)?.[i],now=d===s.date,ctx=pickerState(d);
  if(!p?.fixed||now&&!canEditSlot(s,i))return;
  const e=p.fixed,club=e.kind==='club',a=p.spare;
- const prior=now&&a&&(a.manual||a.meet||a.text||a.repeat||s.planned?.[d])&&!a.infill;
+ const prior=now&&a&&allowed(ctx,a.id,i)&&(a.manual||a.meet||a.text||a.repeat||s.planned?.[d])&&!a.infill;
  const rows=[['attend',club?'准时赴约':'准时到课',e.desc],['late','迟到','晚一点赶到，错过开头'],['early','早退','提前离开，落下收尾'],['leave','请假','向'+(club?'社团':'老师')+'说明，换一项安排'],['skip',club?'缺席':'逃课',club?'不去这一次，换一项安排':'记一次缺勤，换一项安排']];
  modal(e.name,`<div class="stack pkAttendance">
   <div class="row"><span class="pill">${md(d)} · ${slots[i]} ${clock[i]}</span><small>${esc(e.place)}</small></div>
@@ -5956,9 +6244,8 @@ function stressAdvice(x){
 }
 function trainingPanel(){
  const tone=stressTone(s.stress);
- const moves=[{k:'tutor',min:20},{k:'seminar',min:30},{k:'column',min:60}];
- const next=moves.find(o=>activityLock(s,o.k));
- const message=next?'下一项 · '+acts[next.k][0]+'，'+activityLock(s,next.k):s.major<85?'专业能力达到 85 后，专题研讨还能锻炼直播表达。':'你已经能独立完成一整期专栏。';
+ const next=['tutor','seminar','column'].find(k=>lockHint(s,k));
+ const message=next?'下一项 · '+acts[next][0]+'，'+lockHint(s,next):s.major<85?'专业能力达到 85 后，专题研讨还能锻炼直播表达。':'你已经能独立完成一整期专栏。';
  return `<div class="panel trPanel ${tone}">
  <div class="row"><h2 class="section">${icon('book',19)} 专业能力</h2><button class="text" onclick="trainingHelp()">${icon('help',16)} 成长规则</button></div>
  <div class="trValue"><span>${majorTitle(s.major)}</span><strong>${precise(s.major)} <small>/ 100</small></strong></div>
@@ -5975,17 +6262,24 @@ function trainingHelp(){
  <div class="msg"><b>压力 ${precise(s.stress)} · ${stressLabel(s.stress)}　练习效率 ${Math.round(effortFactor(s)*100)}%</b><br>${stressAdvice(s)}</div>
  <h3>安排学习和工作</h3>
  <div>必修和选修都会提升专业能力及对应专项技能。学业体现功课掌握情况，专业能力影响学期成绩、课外机会和稿酬。高水平时成长会放慢。</div>
- <div class="trUnlock">${Object.entries(prerequisites).map(([k,req])=>`<div><b>${acts[k][0]}</b><small>${Object.entries(req).map(([id,n])=>statLabels[id]+' '+n).join(' · ')}</small><span class="${activityLock(s,k)?'wait':''}">${activityLock(s,k)?'未达标':'已达标'}</span></div>`).join('')}</div>
+ <div class="trUnlock">${Object.entries(prerequisites).map(([k,req])=>{
+  const need=lockHint(s,k),met=Object.entries(req).every(([id,n])=>precise(s[id])>=n);
+  return `<div><b>${acts[k][0]}</b><small>${Object.entries(req).map(([id,n])=>statLabels[id]+' '+n).join(' · ')}</small><span class="${need?'wait':''}">${need?'未达标':'已达标'}</span>
+  ${need&&met?`<small class="trOther">${esc(need)}</small>`:''}</div>`
+ }).join('')}</div>
  <h3>穿插着排，给自己喘口气</h3>
  <div>压力低于 30 时练习有加成，60 起会影响练习、工作表现和夜间恢复，85 起兼职报酬也会减少。精力不足 40 或心情低于 35 时学习效率下降。每晚自然缓解 5 点压力。</div>
  <div>清晨和午间比较短，紧张的训练收益会少一些。同一天反复做同一项活动，收益递减。试试上完课再整理笔记，或先拍摄再剪片。</div>
  <button class="btn main" onclick="gotoPage(8)">查看周日程</button></div>`)
 }
 function jrSlotChanges(log){
- const rows=Object.entries(log.changes||{}).filter(([,changes])=>Object.keys(changes).length);
+ // Legacy saves may still include long-term values in per-slot summaries.
+ const rows=Object.entries(log.changes||{}).map(([i,values])=>[i,Object.entries(values||{})
+  .filter(([k,d])=>Object.hasOwn(statLabels,k)&&!isSlow(k)&&Number.isFinite(d)&&d)
+  .map(([key,delta])=>({key,label:statLabels[key],delta}))]).filter(([,changes])=>changes.length);
  if(!rows.length)return '';
  return `<details class="trLog"><summary>逐段变化 · ${rows.length} 个时段</summary>${rows.map(([i,values])=>`<div><strong>${slots[i]} · ${esc(log.actions[i])}</strong>
- ${pickerNumbers(Object.entries(values).filter(([k,d])=>Object.hasOwn(statLabels,k)&&Number.isFinite(d)).map(([key,delta])=>({key,label:statLabels[key],delta})))}</div>`).join('')}<small>显示行动与三餐的实际变化。剧情选择、习惯和日末结算另计，逐段明细保留最近 35 天。</small></details>`
+ ${pickerNumbers(values)}</div>`).join('')}<small>显示行动与三餐的实际变化。剧情选择、习惯和日末结算另计，逐段明细保留最近 35 天。</small></details>`
 }
 function jrLearning(a,b){
  if(!a||!b)return '';
@@ -6078,7 +6372,7 @@ function menuPage(){
  <button class="menuBtn" onclick="starts()">${icon('plus',19)}新游戏</button>`:`<button class="startAction" onclick="starts()">${icon('play',20)}开始游戏</button>`}
  <button class="menuBtn" onclick="saves(true)">${icon('book',19)}读取存档</button>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 5.1</small></section>`
+ <small class="version">Ver. 5.2</small></section>`
 }
 function returnTitle(){closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
@@ -6124,7 +6418,7 @@ function profile(){return `<div class="panel prof">
  ${identityDetail()}
  <div class="resources"><button onclick="gotoPage(2)"><small>${icon('wallet',16)}余额</small><strong class="n">${yuan(s.cash)}</strong></button><button onclick="gotoPage(2)"><small>${icon('people',16)}粉丝</small><strong class="n">${fan(s.fans)}</strong></button></div></div>`}
 function bars(obj,max=100){
- return '<div class="stats">'+Object.entries(obj).map(([k,v],i)=>`<div class="stat"><div class="row"><span>${v}</span><b class="n">${precise(s[k])}</b></div><progress aria-label="${v}" max="${max}" value="${s[k]}" style="--fill:${['#9080eb','#a492ee','#699ce4','#4eb9a8','#7399e0','#5dbca7','#efa25c','#eda36b','#efa362','#9080eb','#e78eae','#6fbeb8'][i%12]}"></progress></div>`).join('')+'</div>'
+ return '<div class="stats">'+Object.entries(obj).map(([k,v],i)=>`<div class="stat"><div class="row"><span>${v}</span><b class="n">${precise(s[k])}</b></div><progress aria-label="${v}" max="${max}" value="${s[k]}" style="--fill:${isSlow(k)?'#dcaa6b':['#9080eb','#a492ee','#699ce4','#4eb9a8','#7399e0','#5dbca7','#efa25c','#eda36b','#efa362','#9080eb','#e78eae','#6fbeb8'][i%12]}"></progress></div>`).join('')+'</div>'
 }
 
 const specialNames={juneRehearsal:'学业说明与直播联排',juneLive:'首场带货直播',juneTrack:'体育期末测试',juneNotebook:'六月第一张便利贴',namePhoto:'第一份摄影作业',firstTable:'寝室合照'};
@@ -6151,7 +6445,7 @@ function openDate(d){
  if(d<s.date){let log=s.logs.find(a=>a.date===d);return modal(yd(d),log?dayHTML(log):'<p>这一天没有可查看的记录。</p>')}
  if(d>shift(s.date,364)){toast('请选择一年内的日期');return}
  let cards=dayCards(d),set=s.planned?.[d];
- modal(yd(d)+' · '+week(d),`<div class="stack">${cards.map(e=>`<div class="msg"><b>${esc(agendaTitle(e))}</b><br>${clock[storyHour(e)]} · ${esc(e.where)}</div>`).join('')}${d===last(d)?'<b>当日结束时结算收入、房租与月报。</b>':''}
+ modal(yd(d)+' · '+week(d),`<div class="stack">${cards.map(e=>`<div class="msg"><b>${esc(agendaTitle(e))}</b><br>${clock[storyHour(e)]} · ${esc(e.where)}</div>`).join('')}${d===last(d)?'<b>当日结束时结算收支和长期属性，生成月报。</b>':''}
  ${slots.map((n,i)=>{const e=campusAt(s,d,i);return e?`<div class="row"><span class="pill">${n} ${clock[i]}</span><b>${e.name}</b><small>${e.place}</small></div>`:''}).join('')}
  ${d===s.date?'<button class="btn main" onclick="goDay()">开始今天</button>':`<button class="btn main" onclick="fastDialog('${d}')">快进到这天结束</button><button class="btn" onclick="weekJump('${d}')">${set?'编辑已排日程':'预排这一天'}</button>${set?`<small>${weekPlan(d).map((p,i)=>esc(weekMeta(d,i,p).name)).join(' · ')}</small>`:''}`}</div>`)
 }
@@ -6189,12 +6483,18 @@ function statsPage(){
  const f=s.flags,prev=s.reports.at(-1)?.body||(s.id==='june'?[63.2,93,80,104,61,37,32]:null);
  let habits=Object.entries(s.habit).filter(([k,n])=>n>=2.5&&acts[k]).sort((a,b)=>b[1]-a[1]).slice(0,6);
  return `<div class="duo"><section class="stack">${profile()}
- ${trainingPanel()}
- ${growthPanel()}
- <div class="panel">${title('chart','个人状态')}${bars(names)}
+ <div class="panel trNow"><div class="row">${title('chart','普通属性')}<small>随行动变化</small></div>
+ ${bars(Object.fromEntries(Object.entries(names).filter(([key])=>!isSlow(key))))}
  <div class="divider"></div><div class="row"><span>精力</span><b>${Math.round(s.energy)} / 100</b></div>
  <progress max="100" aria-label="精力" value="${s.energy}"></progress></div>
- <div class="panel">${title('star','专项能力')}${bars(skills,10)}</div></section>
+ <div class="panel trLong">
+ <div class="row">${title('calendar','长期属性')}<span class="pill">${md(last(s.date))} 结算</span></div>
+ ${bars(Object.fromEntries(slowKeys.map(key=>[key,names[key]])))}
+ <div class="trLongNote"><small>日常选择会累积到月末，最后一天结束后统一更新。</small>
+ ${s.reports.at(-1)?.traits?`<button class="text" onclick="modal('上月月报',monthHTML(s.reports.at(-1)),true)">查看上月月报 ${icon('right',15)}</button>`:''}</div></div>
+ ${trainingPanel()}
+ <div class="panel">${title('star','专项能力')}${bars(skills,10)}</div>
+ ${growthPanel()}</section>
  <section class="stack"><div class="panel">${title('user','身体记录')}<p class="muted">身高 158.6 cm · 游戏内模拟值</p>
  <table class="data"><tr><th>测量项</th><th>上月末</th><th>今天</th></tr>${body(s).map((n,i)=>`<tr><td>${bodyLabels[i]}</td><td>${prev?prev[i]:'·'}</td><td>${n.toFixed(1)}</td></tr>`).join('')}</table>
  <br><details><summary>历次称重</summary>${[...s.history].reverse().map(([d,w])=>`<div class="row"><small>${esc(d)}</small><b>${w.toFixed(1)} kg</b></div>`).join('')}</details></div>
@@ -6286,6 +6586,7 @@ function summary(from){
  ${win?annualHTML():''}${termNotice(from,d)}
  ${many&&s.growth.history.some(x=>x.date>=from)?`<details><summary>这段时间的成长</summary>${s.growth.history.filter(x=>x.date>=from).map(x=>`<p>${md(x.date)}　${esc(x.text)}</p>`).join('')}</details>`:''}
  ${phCount()?`<button class="text" onclick="closeModal();phOpen('inbox')">${icon('bubble',18)} 手机有 ${phCount()} 条未读消息</button>`:''}${monthly?(win?'<details><summary>八月结算</summary>'+monthHTML(r)+'</details>':monthHTML(r)):''}
+ ${many?jrPastMonths(from,d):''}
  ${many?`<div class="msg">本次模拟 ${1+(utc(d)-utc(from))/DAY} 天，完成 ${recent.length} 次抉择。${recent.length?'最近一次 · '+esc(recent.at(-1).pick):''}</div>`:''}
  ${w?.date===d?'<details><summary>本周结算</summary>'+weekHTML(w)+'</details>':''}
  ${monthly||many?'<details><summary>最后一天的记录</summary>'+dayHTML(log)+'</details>':dayHTML(log)}
@@ -6331,7 +6632,9 @@ $('importer').onchange=async e=>{
 function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>入学登记</b>选择开局后填写名字和生日。生日每年触发，遇上考试或其他故事会按顺序进行。旧档可在「属性」补填一次。
  <b>一天六个时段</b>从清晨到晚上，${heroNick(s)}会先排好一天。在「日程」点任意一天的自由时段可以换行动，也能复制到多天。早餐、午餐、晚餐仍自动结算。普通片段自动播放，随时能略过演出。临时邀约可能改变后续日程，关闭后可从原时段继续。
- <b>培养与压力</b>点日程格子预览收益，播放时显示实际变化。暂停可核对前后值。压力达到 60 会降低效率，85 起兼职收入也会减少。每夜缓解 5 点压力，运动和听歌也能放松。专业能力越高，可选的研讨和有偿工作越多。
+ <b>解锁行动</b>九月开局时，每个自由时段有三项可选。上课、练习和结识朋友后会逐步解锁新行动。选项多时，可以展开查看其他已解锁的行动。
+ <b>两类属性</b>普通属性随行动变化，播放时可暂停核对前后值。自律、懒惰、贪食和食量属于长期属性，每月最后一天结束后统一更新。在「手机」的「手帐」里打开月报，可以看到四项变化。
+ <b>培养与压力</b>压力达到 60 会降低效率，85 起兼职收入也会减少。每夜缓解 5 点压力，运动和听歌也能放松。专业能力越高，可选的研讨和有偿工作越多。
  <b>选课与社团</b>九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
  <b>从哪里开始</b>开始游戏时可选「九月新生」或「六月续篇」。九月开局会播放漫画片头，也可在标题页点「回看片头」，不影响存档。点击左上角的南川日记或右上角的小屋回到标题，继续游戏会接着上次的进度。
  <b>日历与快进</b>在「手机」打开「日历」，点未来日期可预排日程，选择过去日期可翻看日记。快进可选择全托管，或每逢选择暂停。学年在 2027 年 8 月 31 日结算，之后可自由生活，沿用日常活动和偶遇。
