@@ -920,17 +920,15 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
 .pkNow>span>i,.pkNow i>i{display:block;height:5px;border-radius:5px;background:#dfdff1}
 .pkNow>span>i{flex:1;overflow:hidden;margin-left:4px}
 .pkNow i>i{background:var(--tone)}
-.pkFilters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:0}
+.pkFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 5px}
 .pkHeader{padding-top:10px;background:white}
-.pkFilters button{color:var(--pkMuted);border-radius:10px;background:#f5f6fb;font-size:14px;line-height:1.3;font-weight:550;min-height:38px;padding:6px 0}
-.pkFilters .pkRelax{color:#206f63;background:#e5f7f0}
+.pkFilters button{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--pkMuted);border-radius:10px;background:#f5f6fb;font-size:14px;line-height:1.3;font-weight:550;min-height:42px;padding:6px 0}
 .pkFilters button[aria-pressed="true"]{color:white;background:var(--pkAccent);box-shadow:0 2px 8px #5043bc24}
-.pkFilters .pkRelax[aria-pressed="true"]{background:#327d70}
 .pkActions,.pkTitle,.pkLoad>div,.pkChosen{display:flex;align-items:center}
 .pkActions,.pkLoad>div{justify-content:space-between;gap:8px}
 .pkActions button.text{min-height:42px;gap:5px;font-size:14px}
 .pkNote{display:block;color:var(--pkMuted);line-height:1.5;padding:0 0 10px;font-size:13px}
-.pkGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.pkGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
 .pkCard{width:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;min-width:0;padding:13px;border-radius:14px;border:1px solid #e3e4ef;text-align:left;color:var(--pkInk);background:white}
 .pkCard.selected{border-color:#afa4ef;background:#f8f7ff}
 .pkCard:disabled{opacity:1;background:#f6f7fa;color:var(--pkMuted);border-style:dashed}
@@ -963,7 +961,8 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
 .pkTarget{max-width:38%;padding:7px 26px 7px 9px;border:1px solid #dedff0;border-radius:9px;font-size:14px;color:var(--pkAccent);cursor:pointer;background-position:right 5px center;font-weight:550}
 .pkTarget.selected{background-color:#efeefe;border-color:#b2a9ed}
 .pkTarget:focus-visible{outline:3px solid #eea534;outline-offset:2px}
-.pkActions button.text:first-of-type{margin-right:auto}
+/* Keep the category grid under the same finger as card counts change. */
+.dialog[open]:has(.pkPicker){margin-block-start:max(5dvh,calc(50dvh - 356px))}
 @media(min-height:560px){
  .dialog[open]:has(.pkPicker),.dialog:has(.pkPicker) .dcontent,.pkPicker{display:flex;flex-direction:column;overflow:hidden}
  .dialog:has(.pkPicker) .dhead,.pkPicker>.pkNow,.pkPicker>.pkHeader,.pkPicker>.pkNote{flex-shrink:0}
@@ -983,8 +982,6 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
 .wkItem .pkNumbers{font-size:13px;gap:3px 9px;margin-top:3px}
 .wkItem:not(.past,.free){padding-block:9px}
 @media(max-width:700px){
- .pkGrid{grid-template-columns:minmax(0,1fr)}
- .pkFilters{grid-template-columns:repeat(4,minmax(0,1fr))}
  .pkCard{padding:11px 12px;gap:5px}
  .pkNow{gap:9px;padding:10px 11px}
  .pkNow>span+span{padding-left:9px}
@@ -1009,22 +1006,20 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
  .pkTitle small{font-size:12px}
  .wkItem .pkNumbers{font-size:12px}
 }
-.pkBrief .pkGrid{grid-template-columns:minmax(0,1fr)}
-.pkBrief .pkHeader{padding:0}
-.pkBrief .pkActions{display:flex;justify-content:space-between;gap:5px}
-.pkBrief .pkActions>b{color:var(--pkInk);font-size:14px;margin-right:auto}
-.pkBrief .pkActions small{font-weight:400;font-size:13px}
-.pkBrief .pkActions button.text{margin:0;padding-inline:3px}
 .pkNew{flex:none;background:#e0f6ec;color:#157358;font-size:12px;line-height:19px;border-radius:6px;padding:0 6px}
 .pkNext{grid-column:1/-1;display:grid;gap:3px;font-size:13px;color:#666784;background:#f5f5fd;border-radius:11px;padding:11px 13px;line-height:1.45}
 .pkNext b{display:flex;gap:6px;align-items:center;color:#555095;font-weight:600}
 .pkNext span{padding-left:20px}
-.pkMore{flex:none;background:#f1efff;color:var(--pkAccent);display:flex;justify-content:center;align-items:center;gap:5px;min-height:44px;margin-top:12px;border-radius:12px;font-weight:600;font-size:14px}
-.pkPages{display:flex;align-items:center;font-size:13px;color:var(--pkMuted);gap:7px}
-.pkPages button{font-size:22px;line-height:30px;width:34px;height:34px;border-radius:9px;background:#f1efff;color:var(--pkAccent)}
+.pkPages{display:flex;flex:none;justify-content:center;padding-top:10px;align-items:center;font-size:13px;color:var(--pkMuted);gap:7px}
+.pkPages button{font-size:22px;line-height:32px;width:44px;height:38px;border-radius:9px;background:#f1efff;color:var(--pkAccent)}
 .pkPages button:disabled{background:#f4f5f9;color:#9b9bac}
-@media(max-width:410px){.pkBrief .pkActions:has(button+button) small{display:none}}
-@media(min-width:701px){.pkBrief .pkCard{padding:12px}}
+.pkFilters button small{line-height:18px;min-width:18px;background:#e7e9f6;color:#5b6488;border-radius:6px;font-size:12px;font-weight:600}
+.pkFilters button[aria-pressed="true"] small{background:#ffffff30;color:#fff}
+.pkActions{padding-bottom:4px;flex-wrap:wrap}
+.pkActions button.text{padding-inline:2px}
+.pkActions button.text:last-child{margin-left:auto}
+@media(max-width:365px){.pkFilters button{gap:4px}.pkFilters .icon{display:none}.pkActions{gap:2px}}
+@media(max-height:650px){.pkFilters button{min-height:36px}.pkHeader{padding-top:6px}.pkNow{padding-block:7px}}
 
 .trPanel,.hcStress{--stress:#207165;--wash:#e2f6ef}
 .trPanel.steady,.hcStress.steady{--stress:#3e5da0;--wash:#e4efff}
@@ -1230,6 +1225,10 @@ const wearText=s=>s.worn.map(k=>s.closet[k]).filter(Boolean).map(a=>clothes[a.i]
 // [activity, place, spending, energy, preference, stress, base changes, design note]
 // The planner and the resolver consult this same table. Money from work is calculated separately.
 const acts={
+ proof:['校报校对','线上兼职',0,-8,'career',5,{major:.08,study:.1,discipline:.08},'检查错字和引文。学业与专业能力越高，稿费越多。'],
+ transcribe:['音频转写','线上兼职',0,-10,'career',6,{edit:.08,live:.05,discipline:.06},'把访谈录音整理成文稿。剪辑和直播能力影响报酬。'],
+ stretch:['拉伸放松','住处',0,6,'fit',-5,{sport:.16,mood:1},'舒展肩颈，缓一缓久坐的疲惫。'],
+ journalLove:['写心动日记','住处',0,3,'love',-4,{mood:2,aura:.11},'记下让自己心动的小事，想想喜欢什么样的人。'],
  sunrise:['整理今天的书包','住处',0,4,'fit',-1,{discipline:.18},'准备好上课资料，轻松出门。'],
  pause:['午间小憩','住处',0,13,'enjoy',-6,{mood:1},'恢复精力，留出下午的专注时间。'],
  dusk:['湖边散心','南川湖',0,3,'fit',-5,{sport:.14,mood:1},'不用花钱，在晚风里慢慢放松。'],
@@ -1287,7 +1286,7 @@ const meals=[
  ['蘑菇鸡肉面','土豆炖牛肉','清蒸鱼和蔬菜','鸡丝凉面','豉油鸡腿饭','番茄鸡蛋面','荷包蛋焖饭'],
  ['红烧肉配米饭','酱香排骨和玉米汤','芦笋煎三文鱼','奶油蘑菇意面','盐焗鸡与冬瓜汤','蜜汁叉烧配时蔬','香菇炖鸡','照烧鸡排饭']];
 const projects={lamp:['柔光灯',580,'试拍的成片更稳定'],mic:['领夹麦',860,'直播时减少收音失误'],cameraKit:['微单相机',3960,'拍摄的视频更容易吸引观众'],studio:['独立工作室',12900,'提高商单报价，每月另付 900 元租金'],projector:['家用投影仪',1980,'在家放映电影，增加相处的新鲜感']};
-const activityNames={study:'学习',career:'事业',love:'恋爱',friends:'朋友',enjoy:'休闲',fit:'运动与休息'};
+const activityNames={study:'学习',enjoy:'休闲',career:'工作',friends:'朋友',fit:'运动',love:'恋爱'};
 
 // Character names are plain text. Only game-authored lines get personalized.
 const monthLength=[31,29,31,30,31,30,31,31,30,31,30,31];
@@ -1377,7 +1376,8 @@ const extraHours={press:[1,3,4],seminar:[1,3],improv:[1,3,4,5],retouch:[1,2,3,4,
  assist:[1,3],column:[1,3,5],practice:[0,1,2,3,4,5],thrift:[1,3,4],danceFit:[0,1,3,4,5],
  swim:[0,1,3,4],quiet:[0,1,2,3,4,5],garden:[0,1,2,3,4],volunteer:[1,3,4],bake:[1,3,4,5],letter:[0,1,2,3,4,5]};
 function paidShift(s,k){
- const rate={job:78+s.social*.23+2*s.biz,tutor:86+s.study*.46+s.major*.63,assist:96+s.photo*7+s.style*2,
+ const rate={proof:22+s.study*.18+s.major*.12,transcribe:24+s.edit*2+s.live,
+ job:78+s.social*.23+2*s.biz,tutor:86+s.study*.46+s.major*.63,assist:96+s.photo*7+s.style*2,
  column:118+s.major*1.1+s.edit*10}[k];
  if(!rate)return 0;
  return Math.round(rate*(s.stress>=85?.85:1))
@@ -1514,12 +1514,12 @@ function settleTraits(s){
  return traits
 }
 
-// At arrival each time window has one small set. Familiar activities fit more
-// periods later. A locked plan never counts as experience.
+// Each free window opens with two or three choices per category. The
+// contextual extras keep short breaks and the roommate dinner time-specific.
+const starterPool=['class','photo','rest','home','proof','transcribe','friends','talk','walk','stretch','club','journalLove'];
 const firstSteps=[
- ['sunrise','family','rest'],['class','walk','rest'],['pause','talk','home'],
- ['club','photo','friends'],['walk','dusk','talk'],['dinner','class','home']
-];
+ ['family','sunrise'],['family'],['family','pause'],['family'],['family','dusk'],['dinner']
+].map(extras=>[...starterPool,...extras]);
 const introActs=new Set(firstSteps.flat());
 // Give each opportunity a natural place in the day. First-day actions keep
 // their regular slots. Old bookings can use their original hours as well.
@@ -3453,6 +3453,10 @@ function sceneResolve(s,day,index,auto=false){
 // Individual beats are chosen independently from the simulation seed, with
 // separate memories by activity. Changing playback speed never changes a day.
 const scLines={
+ proof:['一篇稿子里，南川湖有了三个名字。她给编辑圈出来，收到了三个捂脸的表情。','她对着采访录音改了一处引号，原来后半句是旁边卖花的阿姨说的。','校样发回来，自己改的那个字也跟着上了头版。'],
+ transcribe:['把进度条往回拉了三次，终于听清了老店的名字。','采访里有一段长长的笑声。她在括号里端端正正地敲下了「众人笑」。','最后一句藏在关门声里。戴上耳机，才听清那声谢谢。'],
+ stretch:['窗边刚好够铺一张瑜伽垫。她伸直胳膊，指尖碰到了晾着的衬衫。','她跟着视频慢慢转动肩膀。做完一组，脖子终于松快了。','收好垫子，她给自己倒了杯水，拉开了一点窗帘。'],
+ journalLove:['她给这页起了个标题，叫「会让我多看一眼的瞬间」。第一行只写了四个字，认真听讲。','纸上列了好几条理想型，最后画了个圈，圈住了「一起笑」。','她想起路口那对共用一副耳机的情侣，在页脚画了两颗相连的小音符。'],
  press:['值班编辑划掉了第一段。她重新读了一遍，原来故事从第二段才开始。','校车换了站点。知晴在新旧站牌间跑了两趟，把等车的人也写进了稿子。','排版还剩两行，她把版面留给了门卫师傅的一句原话。'],
  seminar:['研讨室里只剩下白板笔的沙沙声。她站起来，把黑板两端的观点连在一起。','有人问了个她答不上来的问题。散场后，两个人留下来一起找答案。','每人只能带走一条结论。知晴把那张画满圈的便签夹在了书页里。'],
  improv:['同伴递来一个根本不存在的箱子。知晴双手去接，顺势被压得坐到了地上。','灯一亮，台上只有一把伞。三个人即兴演完了一整天的雨。','有人忽然忘了下一句。她学着后台的猫叫了一声，戏居然又接上了。'],
@@ -3669,7 +3673,8 @@ function fallbackPlan(s,i){
 }
 function potentialAction(s,k,i){
  if(!Object.hasOwn(acts,k)||!Number.isInteger(i)||i<0||i>5)return false;
- if(k==='sunrise'||k==='pause'||k==='dusk')return i===({sunrise:0,pause:2,dusk:4})[k];
+ if(firstSteps[i].includes(k))return true;
+ if(['sunrise','pause','dusk'].includes(k))return false;
  if(extraHours[k])return (k!=='letter'||s.flags.met)&&extraHours[k].includes(i);
  if(k==='live'&&s.flags.renew&&s.date<'2027-06-07')return false;
  if(k==='consult')return !!(s.flags.warned&&s.date>='2027-06-01'&&s.date<'2027-06-04'&&!s.flags.counseled&&(i===1||i===3||i===2));
@@ -5698,11 +5703,11 @@ function planFuture(d){
   const prior=held?'<option value="current" selected>保留已有预排 · 暂不可用</option>':'';
   const initial=p.fixed?`<option value="attend">${esc(p.fixed.name+' · 正常参加'+pickerHint(state,i,attend))}</option>${prior||(p.mode&&p.mode!=='attend'?`<option value="current" selected>${modeName(p)} · ${esc(planName(p,i)+pickerHint(state,i,p))}</option>`:'')}`:
    `<option value="dynamic" ${old.autoFill?'selected':''}>${s.routine?'跟随模板':'智能安排'}</option>${prior}`;
-  return initial+Object.entries(acts).filter(([k])=>allowed(state,k,i)).map(([k,o])=>{
+  return initial+groupedOptions(Object.entries(acts).filter(([k])=>allowed(state,k,i)),([k,o])=>{
    const selected=p.id===k&&!old.autoFill&&!held&&!p.fixed;
    const a=pickerAlternative(p,k,p.fixed?'leave':'');
    return `<option value="${k}" ${selected?'selected':''}>${esc((selected&&p.text?p.text+' · ':'')+o[0]+pickerHint(state,i,a))}</option>`
-  }).join('')
+  })
  }
  modal('预排 · '+md(d),`<div class="stack pkDay">${pickerValues()}
  <small>数字按当前状态预估。固定课或社团改为其他活动时，会自动为这次请假。</small>
@@ -5806,6 +5811,7 @@ const weekStart5=d=>shift(d,-((dow(d)+6)%7));
 const weekDays5=d=>Array.from({length:7},(_,i)=>shift(weekStart5(d),i));
 const weekLimit=()=>shift(s.date,364);
 const weekNames={
+ proof:'校对',transcribe:'转写',stretch:'拉伸',journalLove:'心事',
  press:'采写',seminar:'研讨',improv:'即兴',retouch:'修图',tutor:'家教',assist:'助理',column:'约稿',practice:'试妆',thrift:'搭配',danceFit:'舞蹈',swim:'游泳',quiet:'听歌',garden:'园艺',volunteer:'志愿',bake:'烘焙',letter:'写信',
  sunrise:'洗漱',pause:'午休',dusk:'湖畔',class:'自习',review:'笔记',workout:'慢跑',rest:'补觉',cafe:'探店',shoot:'拍片',dinner:'聚餐',home:'追剧',date:'约会',cook:'做饭',consult:'辅导员',edit:'剪辑',model:'试拍',live:'直播',job:'兼职',photo:'扫街',walk:'散步',talk:'聊天',shop:'补货',club:'试吃',spa:'护肤',solo:'下厨',business:'商单',meeting:'开会',travel:'海边',brand:'打版',friends:'串门',family:'电话',train:'口播',partner:'电影',checkin:'报到'};
 const weekSubjects={news:'新闻',field:'影像',writing:'采访',photo:'摄影',psych:'心理',nutrition:'营养',drama:'表演',kitchen:'烹饪',cutting:'剪辑',food:'美食社',dance:'舞蹈社',lens:'摄影社',council:'学生会'};
@@ -6023,39 +6029,18 @@ function pickerForecast(ctx,p,i){
 function pickerAlternative(p,id,mode){
  return p.fixed&&mode?{id,mode,fixed:p.fixed}:{id}
 }
-// The first screen stays short even in a late-game save. Sorting uses only
-// the game state, never a random draw or an effectful dry run.
-function shortlist(ctx,i,p,entries){
- const byId=k=>entries.find(e=>e.id===k);
- const picked=[],fresh=ctx.paths.recent,add=entry=>{
-  if(entry&&!picked.includes(entry)&&picked.length<3)picked.push(entry)
- };
- if(!p.autoFill&&!p.fixed)add(byId(p.id));
- const strained=ctx.stress>=60||ctx.energy<32;
- if(strained)add(entries.filter(e=>e.o[2]===0).sort((a,b)=>ctx.energy<32?b.o[3]-a.o[3]:a.relief-b.relief)[0]);
- if(ctx.cash<260)add(byId('job'));
- if(entries.length>3){
-  const wish=growthWishes[ctx.growth.wish.id];
-  add(entries.find(e=>fresh.includes(e.id)));
-  const preferred=entries.find(e=>!ctx.growth.wish.done&&!ctx.growth.wish.paused&&wish?.[3]?.includes(e.id)&&e.o[4]!==picked[0]?.o[4]);
-  add(preferred);
-  if(!picked.some(e=>e.relief<0))add(entries.find(e=>e.relief<0&&e.o[2]===0));
-  if(ctx.goal!=='neutral')add(entries.find(e=>e.o[4]===ctx.goal))
- }
- for(const k of firstSteps[i])add(byId(k));
- entries.forEach(add);
- return picked
+// The picker and the two form menus share the same categories and gates.
+function groupedOptions(options,render){
+ return Object.entries(activityNames).map(([id,name])=>{
+  const items=options.filter(([,o])=>o[4]===id);
+  return items.length?`<optgroup label="${esc(name)}">${items.map(render).join('')}</optgroup>`:''
+ }).join('')
 }
-function nextPath(ctx,i){
- const related=[
-  ['spa','review','quiet','practice'],['review','workout','job','press','swim','seminar','tutor'],
-  ['quiet','shop','cafe','retouch'],['shoot','practice','solo','assist','business'],
-  ['workout','garden','letter','cook','danceFit'],['cafe','shop','spa','edit','bake','column']
- ][i];
- const k=[...new Set([...related,...activityHours[i]])].find(k=>k!=='consult'&&lockHint(ctx,k));
+function nextPath(ctx,i,group){
+ const k=activityHours[i].find(k=>k!=='consult'&&acts[k][4]===group&&lockHint(ctx,k)&&potentialAction(ctx,k,i));
  return k?`<small class="pkNext"><b>${icon('star',14)}解锁 · ${esc(acts[k][0])}</b><span>${esc(lockHint(ctx,k))}</span></small>`:''
 }
-function pickerChoices(d,i,group='',mode='',index=0){
+function pickerChoices(d,i,group='',mode='',index=null){
  const day=weekPlan(d),ctx=pickerState(d,day),p=day?.[i],now=d===s.date;
  if(!p||lockedStory(ctx,d,i)||now&&!canEditSlot(s,i))return;
  if(p.fixed&&!['leave','skip'].includes(mode))return pickerAttendance(d,i);
@@ -6063,31 +6048,36 @@ function pickerChoices(d,i,group='',mode='',index=0){
   const estimate=planPreview(ctx,pickerAlternative(p,id,mode),i);
   return {id,o,estimate,relief:estimate.effects.find(e=>e.key==='stress'&&e.delta<0)?.delta||0}
  });
- const groups=[['all','全部'],['relief','减压'],...Object.entries(activityNames)].filter(([id])=>id==='all'||entries.some(e=>id==='relief'?e.relief:e.o[4]===id));
+ const groups=Object.entries(activityNames).map(([key,name])=>[key,name,entries.filter(e=>e.o[4]===key).length]).filter(g=>g[2]);
  const focusKeys=['major','energy','cash',...Object.keys(skills),...Object.keys(names),...Object.keys(people),'bond','spark','trust'];
  const upside=(e,key)=>e.estimate.effects.find(c=>c.key===key&&c.delta>0)?.delta||0;
  const focus=[...new Set(focusKeys)].filter(k=>!isSlow(k)&&entries.some(e=>upside(e,k)));
  const target=group.startsWith('stat_')&&focus.includes(group.slice(5))?group.slice(5):'';
- if(!target&&!groups.some(([id])=>id===group))group='';
- const expanded=!!group;
- const choices=expanded?entries.filter(e=>group==='all'||(target?upside(e,target):group==='relief'?e.relief:e.o[4]===group)):shortlist(ctx,i,p,entries);
+ const relief=group==='relief'&&entries.some(e=>e.relief);
+ if(!target&&!relief&&!groups.some(([id])=>id===group)){
+  const current=!p.autoFill&&(!p.fixed||p.mode===mode)&&entries.find(e=>e.id===p.id);
+  group=current?current.o[4]:groups[0][0]
+ }
+ const choices=entries.filter(e=>target?upside(e,target):relief?e.relief:e.o[4]===group);
  if(target)choices.sort((a,b)=>upside(b,target)-upside(a,target));
- else if(group==='relief')choices.sort((a,b)=>a.relief-b.relief);
- const perPage=5,pages=Math.ceil(choices.length/perPage),n=clamp(index,0,Math.max(0,pages-1));
- const targetMenu=`<select aria-label="按属性筛选，预估增幅从高到低" class="pkTarget ${target?'selected':''}" onchange="pickerChoices('${d}',${i},this.value,'${mode}')"><option value="all">按属性找</option>${focus.map(key=>`<option value="stat_${key}" ${key===target?'selected':''}>${esc(statLabels[key])}</option>`).join('')}</select>`;
+ else if(relief)choices.sort((a,b)=>a.relief-b.relief);
+ const perPage=3,pages=Math.ceil(choices.length/perPage);
+ const selected=!p.autoFill&&(!p.fixed||p.mode===mode)?choices.findIndex(e=>e.id===p.id):-1;
+ const n=clamp(index??Math.floor(selected/perPage),0,Math.max(0,pages-1));
+ const targetMenu=`<select aria-label="按属性筛选，预估增幅从高到低" class="pkTarget ${target||relief?'selected':''}" onchange="pickerChoices('${d}',${i},this.value,'${mode}')"><option value="">按属性找</option>${entries.some(e=>e.relief)?`<option value="relief" ${relief?'selected':''}>减压</option>`:''}${focus.map(key=>`<option value="stat_${key}" ${key===target?'selected':''}>${esc(statLabels[key])}</option>`).join('')}</select>`;
  const area={study:'book',career:'work',love:'heart',friends:'people',enjoy:'cup',fit:'sun'};
- const callback=(g,page=0)=>`pickerChoices('${d}',${i},'${g}','${mode}',${page})`;
+ const callback=(g,page=null)=>`pickerChoices('${d}',${i},'${g}','${mode}',${page})`;
  const button=`pickerCustom('${d}',${i},'${mode}','${group}')`;
  const title=md(d)+' · '+slots[i]+' '+clock[i]+(mode?' · '+(mode==='skip'&&p.fixed?.kind!=='club'?'逃课':schoolModes[mode]):'');
  const alt=!now?`<button class="text" onclick="saveWeekCell('${d}',${i},null)">${p.fixed?'正常出勤':s.routine?'跟随模板':'智能安排'}</button>`:mode?`<button class="text" onclick="fixedSlotDialog(${i})">出勤选择</button>`:'';
- modal(title,`<section class="pkPicker ${expanded?'':'pkBrief'}">
+ modal(title,`<section class="pkPicker">
   ${pickerValues()}
   <div class="pkHeader">
-   ${expanded?`<div class="pkFilters" role="group" aria-label="筛选活动">${groups.map(([id,label])=>`<button type="button" aria-pressed="${id===group}" class="${id==='relief'?'pkRelax':''}" onclick="${callback(id)}">${label==='运动与休息'?'运动休息':esc(label)}</button>`).join('')}</div>`:''}
+   <div class="pkFilters" role="group" aria-label="日程分类">${groups.map(([id,label,count])=>`<button type="button" aria-label="${label}，${count} 项" aria-pressed="${id===group}" onclick="${callback(id)}">${icon(area[id],16)}${esc(label)}<small>${count}</small></button>`).join('')}</div>
    <div class="pkActions">
-    ${expanded?targetMenu:`<b>${entries.length>3?'推荐安排':'可选安排'}<small> · 预估变化</small></b>`}
-    ${expanded?`<button class="text" onclick="${callback('')}">收起</button>`:`<button class="text" onclick="${button}">${icon('edit',15)}自定义行动</button>`}
-    ${expanded&&pages>1?`<div class="pkPages"><button aria-label="上一页" ${n?'':'disabled'} onclick="${callback(group,n-1)}">‹</button><span>${n+1}/${pages}</span><button aria-label="下一页" ${n+1<pages?'':'disabled'} onclick="${callback(group,n+1)}">›</button></div>`:expanded?'':alt}
+    ${targetMenu}
+    <button class="text" onclick="${button}">${icon('edit',15)}自定义行动</button>
+    ${alt}
    </div>
   </div>
   <div class="pkGrid">${choices.slice(n*perPage,n*perPage+perPage).map(({id,o,estimate})=>{
@@ -6098,10 +6088,10 @@ function pickerChoices(d,i,group='',mode='',index=0){
     ${pickerSummary(estimate)}
    </button>`
   }).join('')}
-  ${expanded?'':nextPath(ctx,i)}
+  ${nextPath(ctx,i,group)}
   </div>
-  ${!expanded&&entries.length>3?`<button class="pkMore" onclick="${callback('all')}">更多已解锁行动 · 另有 ${entries.length-3} 项 ${icon('right',15)}</button>`:''}
- </section>`,expanded)
+  ${pages>1?`<div class="pkPages"><button aria-label="上一页" ${n?'':'disabled'} onclick="${callback(group,n-1)}">‹</button><span>${n+1} / ${pages}</span><button aria-label="下一页" ${n+1<pages?'':'disabled'} onclick="${callback(group,n+1)}">›</button></div>`:''}
+ </section>`)
 }
 function pickerAttendance(d,i){
  const p=weekPlan(d)?.[i],now=d===s.date,ctx=pickerState(d);
@@ -6128,7 +6118,9 @@ function pickerCustom(d,i,mode='',group=''){
  if(!p||lockedStory(ctx,d,i)||now&&!canEditSlot(s,i))return;
  const opts=Object.entries(acts).filter(([id])=>allowed(ctx,id,i));
  const field=now?'customName':'weekText',rule=now?'customAct':'weekAct';
- const first=opts.find(([id])=>id===p.id)?.[0]||opts[0]?.[0];
+ const preferred=opts.filter(([,o])=>o[4]===group);
+ const pool=preferred.length?preferred:opts;
+ const first=pool.find(([id])=>id===p.id)?.[0]||pool[0]?.[0];
  if(!first)return;
  const apply=now?`pickSlot(${i},$('customAct').value,$('customName').value,'${mode}')`:`weekPick('${d}',${i},$('weekAct').value,'${mode}',$('weekText').value)`;
  const forecast=id=>pickerSummary(planPreview(ctx,pickerAlternative(p,id,mode),i));
@@ -6137,7 +6129,7 @@ function pickerCustom(d,i,mode='',group=''){
   ${pickerValues()}
   <label for="${field}">写下想做的事</label><input id="${field}" class="form" maxlength="44" value="${esc(p.text||'')}" placeholder="比如和可可去拍冰淇淋测评">
   <label for="${rule}">选择结算规则</label>
-  <select class="form" id="${rule}">${opts.map(([id,a])=>`<option ${first===id?'selected':''} value="${id}">${esc(a[0]+pickerHint(ctx,i,pickerAlternative(p,id,mode)))}</option>`).join('')}</select>
+  <select class="form" id="${rule}">${groupedOptions(opts,([id,a])=>`<option ${first===id?'selected':''} value="${id}">${esc(a[0]+pickerHint(ctx,i,pickerAlternative(p,id,mode)))}</option>`)}</select>
   <div id="pkForecast" class="pkForecast" aria-live="polite">${forecast(first)}</div>
   <small>文字会写进手帐。属性和费用按所选规则结算，这里显示预估值。</small>
   <button class="btn main" onclick="${apply}">加入日程</button></div>`);
@@ -6372,7 +6364,7 @@ function menuPage(){
  <button class="menuBtn" onclick="starts()">${icon('plus',19)}新游戏</button>`:`<button class="startAction" onclick="starts()">${icon('play',20)}开始游戏</button>`}
  <button class="menuBtn" onclick="saves(true)">${icon('book',19)}读取存档</button>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 5.2</small></section>`
+ <small class="version">Ver. 5.3</small></section>`
 }
 function returnTitle(){closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
@@ -6632,7 +6624,7 @@ $('importer').onchange=async e=>{
 function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>入学登记</b>选择开局后填写名字和生日。生日每年触发，遇上考试或其他故事会按顺序进行。旧档可在「属性」补填一次。
  <b>一天六个时段</b>从清晨到晚上，${heroNick(s)}会先排好一天。在「日程」点任意一天的自由时段可以换行动，也能复制到多天。早餐、午餐、晚餐仍自动结算。普通片段自动播放，随时能略过演出。临时邀约可能改变后续日程，关闭后可从原时段继续。
- <b>解锁行动</b>九月开局时，每个自由时段有三项可选。上课、练习和结识朋友后会逐步解锁新行动。选项多时，可以展开查看其他已解锁的行动。
+ <b>解锁行动</b>九月开局时，每个自由时段都能选学习、休闲、工作、朋友、运动和恋爱，每类有两到三项。点分类切换，数字代表当前可选数量。实际参加活动后能解锁新安排。
  <b>两类属性</b>普通属性随行动变化，播放时可暂停核对前后值。自律、懒惰、贪食和食量属于长期属性，每月最后一天结束后统一更新。在「手机」的「手帐」里打开月报，可以看到四项变化。
  <b>培养与压力</b>压力达到 60 会降低效率，85 起兼职收入也会减少。每夜缓解 5 点压力，运动和听歌也能放松。专业能力越高，可选的研讨和有偿工作越多。
  <b>选课与社团</b>九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
