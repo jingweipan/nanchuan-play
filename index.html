@@ -1692,9 +1692,9 @@ function dressFigure(base,ids,kg,shape){
     continue;
    }
    if(y>legEnd+3||(!a&&!(trouser||long)))continue;
-   if(y<970&&y>800&&x<at(241,216,109))continue;
+   if(y<970&&y>800&&x<at(241,216,109)&&(!long||a&&y<947))continue;
    const low=belt+at(3,18,39)*(dx/waistR)**2;
-   const bag=y<bagY+314&&x<leftBag+3&&y>bagY-10;
+   const bag=y<bagY+314&&x<leftBag+3&&y>Math.min(bagY-10,waist-16);
    const charm=((x-bagX+12)/40)**2+((y-bagY-153)/56)**2<1;
    if(bag||charm)continue;
    // Split the painted skirt at the belt. Keep open space and the small
@@ -1755,6 +1755,7 @@ function dressFigure(base,ids,kg,shape){
     const coverage=ease(-1,2,outside)*ease(-2,1.2,inside+1-ease(hem+10,hem+80,y))*(1-ease(end-1,end+1,y));
     const depth=d/reach;
     let shade=.91+.092*Math.sin(depth*5.6)+noise-.21*thin(outside,3)-.14*thin(inside,4);
+    shade+=ease(waist+62,hem,y)*(-.20*(1-ease(0,.19,depth))+.05*thin(inside-9,3));
     shade+=.05*Math.cos(depth*14+Math.sin(y*.027))+.025*Math.sin((x+y)*1.3);
     shade+=.018*Math.sin(x*.32+Math.cos(y*.11))+.016*Math.cos(y*.098+depth*32);
     shade-=.073*thin(y-1142+Math.sin(depth*4)*28,3)*ease(.1,.66,depth);
@@ -1767,7 +1768,7 @@ function dressFigure(base,ids,kg,shape){
     const under=y>hemY-2&&!skirt?pixel:0;
     base[j]=blend(under,panel,Math.round(256*coverage));
    }else if(long&&y>hem-175){
-    const reach=mix(waistR+25,legR+(blue?91:70),clamp((y-waist)/(hem-waist)))+54*ease(hem,legEnd,y);
+    const reach=mix(waistR+25,legR+(blue?91:70)+shape.upper*(blue?16:46),clamp((y-waist)/(hem-waist)))+54*ease(hem,legEnd,y);
     const edge=reach-d;
     const coverage=ease(-2,1,edge)*ease(hem-175,hem-63,y)*(1-ease(legEnd-3,legEnd,y+27*(d/reach)**2+Math.cos(dx*.09)*3));
     const shade=.92+.11*Math.sin(dx*48/reach)+.042*Math.cos(dx*85/reach)+noise-.20*thin(edge,3)-.14*thin(legEnd-17-y-27*(d/reach)**2,2);
