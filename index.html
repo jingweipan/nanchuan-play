@@ -548,7 +548,7 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
  .menuExtras .how{font-size:14px}
 }
 @keyframes opFill{to{transform:scaleX(1)}}
-@keyframes opPaperIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes opPaperIn{from{clip-path:inset(0 48% 0 0);filter:brightness(1.08)}to{clip-path:inset(0);filter:brightness(1)}}
 @keyframes opOpen{from{filter:brightness(1.42)}to{filter:brightness(1)}}
 @keyframes opSlice{from{translate:107% 0}to{translate:0 0}}
 @keyframes opDown{from{translate:0 105%}to{translate:0 0}}
@@ -565,6 +565,8 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
 @keyframes opLift{0%{opacity:0;transform:scale(.4)}16%{opacity:1}100%{opacity:0;transform:translate(var(--side),-143px) rotate(22deg)}}
 @keyframes opSign{from{stroke-dashoffset:500}to{stroke-dashoffset:0}}
 #opening.opPaused *{animation-play-state:paused!important}
+/* Finish the panel and text entrances for reading. Hold the camera, light and counter at their current frame. */
+#opening .opReading :is(.opSheet,.opFirst,.opSecond,.opCap,.opPrint,.opFlash,.opSignature,.opStroke){animation:none!important}
 #opening .opStill .opSheet,#opening .opStill .opArt *,#opening .opStill .opCap{animation:none!important}
 #opening .opStill .opCount>span{translate:0 -14em}
 #opening .opStill .opGlare{opacity:.45}
@@ -3144,6 +3146,7 @@ function introRender(){
  const stage=$('opStage');
  // Manual page turns while paused show a complete page. Resume without replaying its entrance.
  stage.classList.toggle('opStill',a.paused);
+ stage.classList.remove('opReading');
  stage.innerHTML='<div class="opSheet op-'+scene.id+'" style="--opTime:'+scene.ms+'ms">'+
   '<div class="opArt" role="img" aria-label="'+scene.art+'">'+introPicture(i)+'</div>'+
   '<div class="opLines">'+scene.lines.map((t,j)=>'<p class="opCap opCap'+j+'">'+t+'</p>').join('')+'</div></div>';
@@ -3172,7 +3175,10 @@ function introGo(i){
 function introPause(){
  const a=introActive;if(!a)return;
  if(!a.paused)a.remaining=Math.max(1,a.remaining-performance.now()+a.since);
- a.paused=!a.paused;introSchedule()
+ a.paused=!a.paused;
+ // A pause on the first frame of a cut must never leave an empty page.
+ if(a.paused&&!a.autoResume)$('opStage').classList.add('opReading');
+ introSchedule()
 }
 function introNext(){
  if(!introActive)return;
