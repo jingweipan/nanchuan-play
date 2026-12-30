@@ -2354,12 +2354,15 @@ const cat=i=>[1,29,37].includes(i)?'鞋子':[0,5,18,26,27,28,31,32,36,38,...star
 // Per-size base measurements in cm, plus the usable ease of the individual cut.
 // Sizes are fixed on the garment. Recommendations are only for newly added items.
 const wardrobeItem=(i,size,date)=>({i,size:cat(i)==='鞋子'?'36':size,date});
-const sizes=['S','M','L','XL','XXL','3XL','4XL','5XL','6XL','7XL','8XL','9XL','10XL','11XL','12XL'];
-const sizeCap=[64,69,74,79,84,90,97,105,114,123,132,141,150,160,171];
+const sizes=['XXS','XS','S','M','L','XL','XXL','3XL','4XL','5XL','6XL','7XL','8XL','9XL','10XL','11XL','12XL'];
+const sizeCap=[56,60,64,69,74,79,84,90,97,105,114,123,132,141,150,160,171];
 const clothingCost=i=>({套装:229,鞋子:169,上衣:98,下装:129,外套:279}[cat(i)]+i%4*10);
 function body(s){
- let w=s.weight;
- return [w,...[93,80,104,61,37,32].map((v,i)=>round(v+(w-63.2)*[.64,.96,.9,.64,.29,.4][i]))];
+ const w=s.weight;
+ // Retain the original tape measurements at every existing save weight.
+ // Reduce the change in structural girths at the bottom of the new range.
+ const low=(Math.max(0,44-w)/6)**2;
+ return [w,...[93,80,104,61,37,32].map((v,i)=>round(v+(w-63.2)*[.64,.96,.9,.64,.29,.4][i]+low*[.6,0,.7,0,.24,.18][i]))];
 }
 // Indexes match bodyLabels. The narrowest part of the cut determines the fit.
 const sizeZones={
@@ -3863,8 +3866,8 @@ function updateBody(s,log){
  let moves=log.keys.filter(k=>['workout','walk','travel','photo','date','swim','danceFit','garden'].includes(k)).length;
  let sedentary=log.keys.filter(k=>['home','rest','partner'].includes(k)).length;
  let tendency=(s.appetite-50)*.00058+(s.greed-50)*.00026+(log.snacks.length-.55)*.018+sedentary*.007-moves*.019-(s.mean-49)*.00091+(random(s)-.5)*.044;
- s.mean=clamp(s.mean+tendency,44,150);
- s.weight=round(clamp(s.mean+(random(s)-.5)*.4,44,150));
+ s.mean=clamp(s.mean+tendency,38,150);
+ s.weight=round(clamp(s.mean+(random(s)-.5)*.4,38,150));
  checkWornSize(s);
  fx(s,{sport:moves?-Math.max(0,(s.sport-70)*.008):-.22,appetite:(s.greed-s.appetite)*.006+log.snacks.length*.032-.025,greed:log.snacks.length*.09-.05,
  lazy:moves>1?-.22:moves?-.12:-.025,
@@ -6410,10 +6413,10 @@ function wardBodyText(at){
 }
 function wardFitStage(kg){
  // Cap the wider drawings by available width without stretching the texture.
- return (270-57*Math.min(1,(kg-44)/33.125)-31*Math.max(0,(kg-77.125)/72.875)).toFixed(1)+'cqw'
+ return (270-57*Math.max(0,Math.min(1,(kg-44)/33.125))-31*Math.max(0,(kg-77.125)/72.875)).toFixed(1)+'cqw'
 }
 function wardTestWeight(v){
- wardKg=round(clamp(+v,44,150));
+ wardKg=round(clamp(+v,38,150));
  const stage=$('closetStage');
  stage.dataset.kg=wardKg;
  $('wcKg').textContent=wardKg.toFixed(1);
@@ -6629,7 +6632,7 @@ function wardDrawer(d){
 function wardScalePanel(d){
  return `<div class="wcTest" aria-label="体型预览">
   <div class="wcMeasure"><strong>体型预览</strong><div>实际 ${s.weight.toFixed(1)} kg · 不写入存档</div><button onclick="wardScale()" aria-label="结束预览">结束预览</button></div>
-  <label class="wcSlider"><span>44</span><input type="range" min="44" max="150" step="0.1" aria-label="预览体重，千克" value="${d.at.weight}" oninput="wardTestWeight(this.value)"><span>150 kg</span></label>
+  <label class="wcSlider"><span>38</span><input type="range" min="38" max="150" step="0.1" aria-label="预览体重，千克" value="${d.at.weight}" oninput="wardTestWeight(this.value)"><span>150 kg</span></label>
   <div class="wcMeasures" id="wcMeasures">${wardBodyText(d.at)}</div>
   ${wardType?'':'<div id="wcStatus" aria-live="polite">'+wardStatus(d)+'</div>'}
  </div>`
@@ -8016,7 +8019,7 @@ function menuPage(){
  <button class="menuBtn" onclick="starts()">${icon('plus',19)}新游戏</button>`:`<button class="startAction" onclick="starts()">${icon('play',20)}开始游戏</button>`}
  <button class="menuBtn" onclick="saves(true)">${icon('book',19)}读取存档</button>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 5.7</small></section>`
+ <small class="version">Ver. 5.7.1</small></section>`
 }
 function returnTitle(){closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
@@ -8292,7 +8295,7 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>选课与社团</b>九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
  <b>从哪里开始</b>开始游戏时可选「九月新生」或「六月续篇」。九月开局会播放漫画片头，也可在标题页点「回看片头」，不影响存档。点击左上角的南川日记或右上角的小屋回到标题，继续游戏会接着上次的进度。
  <b>日历与快进</b>在「手机」打开「日历」，点未来日期可预排日程，选择过去日期可翻看日记。快进可选择全托管，或每逢选择暂停。学年在 2027 年 8 月 31 日结算，之后可自由生活，沿用日常活动和偶遇。
- <b>生活与经营</b>「属性」看身体、技能和习惯。手机第一排是日历、经营、手帐和通讯录。点「今日」的日期能打开日历，点余额能查看经营账本。通讯录里可以看好感、恋爱状态和约见面。进入「衣柜」后，点右侧分类打开选衣菜单。在「我的」或「选购」里点衣物试穿，手机上可左右滑动。点左下角眼睛可隐藏菜单看全身，再点一次恢复。点「穿上」保存搭配并收起菜单。穿搭加成随换装切换，属性页显示加成后的数值。点左下角体重数字可预览体型，不会改变存档。衣柜显示每件衣物的尺码和松紧度。超码会自动换下，衣物仍保留，可点「选购」买合适的尺码。「背包」使用物品和补货。账号发布和模特交付按月结算，请到「手机」的「经营」查看工作量。兼职能临时补贴开支。余额可因房租和基本伙食变为负数。
+ <b>生活与经营</b>「属性」看身体、技能和习惯。手机第一排是日历、经营、手帐和通讯录。点「今日」的日期能打开日历，点余额能查看经营账本。通讯录里可以看好感、恋爱状态和约见面。进入「衣柜」后，点右侧分类打开选衣菜单。在「我的」或「选购」里点衣物试穿，手机上可左右滑动。点左下角眼睛可隐藏菜单看全身，再点一次恢复。点「穿上」保存搭配并收起菜单。穿搭加成随换装切换，属性页显示加成后的数值。点左下角体重数字可预览 38～150 kg 的体型变化，不会改变存档。衣柜显示每件衣物的尺码和松紧度。超码会自动换下，衣物仍保留，可点「选购」买合适的尺码。「背包」使用物品和补货。账号发布和模特交付按月结算，请到「手机」的「经营」查看工作量。兼职能临时补贴开支。余额可因房租和基本伙食变为负数。
  <b>生活倾向</b>点「今日」状态栏右侧或「属性」里的生活倾向，查看${heroNick(s)}的想法和六项强度。倾向由长期行动和剧情选择形成。多种倾向可以共存，改变习惯后也会慢慢转变。读入旧存档时，会根据已有手帐估算。
  <b>${heroNick(s)}的心愿</b>每天的实际行动会养成或淡化习惯。点「今日」的心愿可更换、暂停或查看进度。自动安排会参考习惯，日历预排和手动安排优先。可以在属性页关闭自主建议。
  <b>手机消息</b>点手机进入消息与宿舍群。回复采用剧情选项，每个会话每天一次，部分对话次日有下文。外卖、网购、发动态和邀约都只影响游戏内的角色和账本。
