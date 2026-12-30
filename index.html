@@ -2001,7 +2001,7 @@ dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:1
  .rhRow>button{padding-inline:7px}
  .rhRow>button.open{padding-inline:6px}
  .rhNight>span,.rhNight b{font-size:12px}
- .pkActions .pkTarget{width:80px;max-width:30%}
+ .pkActions .pkTarget{width:104px;max-width:41%}
 }
 @media(max-height:700px){
  .playView.rhythmHome .dayArt{min-height:118px;padding-block:11px}
@@ -2402,6 +2402,62 @@ dialog.dialog.n76Dialog>.dcontent{padding:0;width:100%;height:100%;overflow:hidd
  .n76Stage.n76End .n76Dock{padding-top:12px}
  .n76Stage.n76End .n76Time div{font-size:31px}
  .n76Stage.n76End .t78Conversation{font-size:13px}
+}
+
+.sk79Panel>.row small,.sk79Panel .sk79Help{font-size:13px;color:#686b82}
+.sk79Panel .sk79Help{display:block;margin-top:14px;line-height:1.6}
+.sk79Panel .stat{min-width:0}
+.sk79Panel .stat .row{gap:3px}
+.sk79Panel .stat .row b{font-variant-numeric:tabular-nums}
+.sk79Pop{position:fixed;inset:max(12px,env(safe-area-inset-top)) 0 auto;width:min(calc(100vw - 26px),328px);pointer-events:none;user-select:none;box-sizing:border-box;margin:0 auto;padding:11px 14px;border:1px solid #ffffff40;border-radius:17px;background:#292850f5;color:white;box-shadow:0 5px 22px #1d1c4230;z-index:99999;line-height:1.5;font:inherit;font-size:14px;overflow:visible}
+.sk79Pop{align-items:center;gap:9px}
+.sk79Pop:not([popover]){display:flex}
+.sk79Pop:popover-open{display:flex}
+.sk79Pop::backdrop{background:transparent;pointer-events:none}
+.sk79Pop>div,.sk79Recap{display:grid;gap:5px;flex:1;line-height:1.45}
+.sk79Pop>.icon{flex:none;color:#ddd8ff}
+.sk79Gain{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.sk79Gain b{font-variant-numeric:tabular-nums;color:#a2f1da;font-weight:650}
+.sk79Pop.sk79New{background:#463682fa}
+.sk79New .sk79Gain b,.sk79New>.icon{color:#ffe0a3}
+.sk79Pop small{font-size:12px;color:#e2dcff}
+.sk79Recap{padding:13px 16px;color:#443c76;border-radius:14px;background:linear-gradient(105deg,#f4f0ff,#f2f7ff);font-size:14px}
+.sk79Recap>b{display:flex;gap:6px;align-items:center;color:#5849ad;margin-bottom:2px}
+.sk79Recap .sk79Gain b{color:#387973}
+@media(max-width:355px){.sk79Panel .stat .row{font-size:13px}.sk79Pop{font-size:13px}.sk79Panel .stat b{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){
+ .sk79Pop{animation:sk79Enter .24s ease-out both}
+ @keyframes sk79Enter{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+}
+
+.prof .resources.res79{grid-template-columns:1.35fr 1fr .88fr;gap:10px;align-items:stretch}
+.res79>div:last-child{border-left:1px solid var(--hair);padding-left:12px}
+.res79>div:last-child svg{color:#49a099}
+.res79>div,.res79>button{min-width:0;padding-top:0;padding-bottom:0}
+.prof .res79 strong.n{font-size:clamp(14px,4.1vw,18px);font-weight:630;letter-spacing:0;white-space:nowrap}
+.res79 small{display:flex;align-items:center}
+.trNow .stats{margin:4px 0 5px}
+.trNow .load79{display:flex;align-items:center;gap:6px;border-radius:10px;background:var(--wash);color:var(--stress);padding:10px 11px;font-size:13px}
+.load79 b{margin-left:auto;font-weight:550}
+.major79 .next79{border-top:1px solid var(--hair);padding-top:10px;color:#625995}
+.trLong .stat,.trNow .stat{min-width:0}
+.trLong .stat .row,.trNow .stat .row{gap:2px}
+.trLong .stat b,.trNow .stat b{font-variant-numeric:tabular-nums}
+.trLongNote .text{font-size:14px;padding:2px 0;gap:2px}
+.trLong .stats{margin-top:14px}
+.trLong .pill,.trNow>.row small{font-size:13px}
+@media(max-width:390px){
+ .prof .resources.res79{gap:7px;grid-template-columns:1.42fr 1.07fr .85fr}
+ .res79>div:last-child,.res79 button+button{padding-left:7px}
+ .trLong .stats,.sk79Panel .stats{column-gap:12px}
+ .trLong .wcBoost{padding:1px 4px;margin-right:2px}
+ .trLong .stat b,.sk79Panel .stat b{font-size:14px}
+ .trLong .stat span{font-size:13px}
+}
+@media(max-width:350px){
+ .res79 strong.n,.trLong .stat b,.sk79Panel .stat b{font-size:13px}
+ .trLong .stat .wcBoost{font-size:10px}
+ .trLong .pill{font-size:12px}
 }
 </style></head>
 <body><header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
@@ -3550,8 +3606,8 @@ const chapters=[
  ['再拍一张合照','回到最初的约定，写完大一最后一页。'],
  ['往后的每一天','自由生活已开放。继续工作、相聚，或跟着自己的节奏过日子。']];
 const chapter=d=>d>='2027-09-01'?12:(+d.slice(5,7)+3)%12;
-const goals={enjoy:'享受生活',love:'甜蜜恋爱',study:'专心学业',career:'经营事业',friends:'珍惜友情',fit:'规律作息'};
-const names={looks:'颜值',aura:'气质',study:'学业',sport:'运动',social:'社交',discipline:'自律',greed:'贪食',lazy:'懒惰',appetite:'食量',fame:'人气',mood:'心情',full:'饱腹'};
+const goals={enjoy:'享受生活',love:'甜蜜恋爱',study:'用心读书',career:'经营事业',friends:'珍惜友情',fit:'规律作息'};
+const names={looks:'颜值',aura:'气质',study:'智力',sport:'运动',social:'社交',discipline:'自律',greed:'贪食',lazy:'懒惰',appetite:'食量',fame:'人气',mood:'心情',full:'饱腹'};
 const skills={photo:'摄影',makeup:'化妆',style:'穿搭',cook:'厨艺',edit:'视频制作',taste:'美食品鉴',camera:'镜头表现',biz:'商业谈判',model:'服装模特',live:'直播'};
 const people={zhou:'周予安',ke:'唐可可',mian:'陈雨眠',ruo:'林若曦',su:'苏雨桐',wang:'王老师'};
 const bodyLabels=['体重 kg','胸围 cm','腰围 cm','臀围 cm','大腿围 cm','小腿围 cm','上臂围 cm'];
@@ -3686,62 +3742,62 @@ function ensureWardrobe(s){
  }else s.worn=worn;
  checkWornSize(s)
 }
-// [activity, place, spending, energy, preference, stress, base changes, design note]
+// [activity, place, spending, reserved, preference, stress, base changes, design note]
 // The planner and the resolver consult this same table. Money from work is calculated separately.
 const acts={
- proof:['校报校对','线上兼职',0,-8,'career',5,{major:.08,study:.1,discipline:.08},'检查错字和引文。学业与专业能力越高，稿费越多。'],
- transcribe:['音频转写','线上兼职',0,-10,'career',6,{edit:.08,live:.05,discipline:.06},'把访谈录音整理成文稿。剪辑和直播能力影响报酬。'],
- stretch:['拉伸放松','住处',0,6,'fit',-5,{sport:.16,mood:1},'舒展肩颈，缓一缓久坐的疲惫。'],
- journalLove:['写心动日记','住处',0,3,'love',-4,{mood:2,aura:.11},'记下让自己心动的小事，想想喜欢什么样的人。'],
- sunrise:['整理今天的书包','住处',0,-3,'fit',0,{discipline:.18},'准备好上课资料，轻松出门。'],
- pause:['午间小憩','住处',0,5,'enjoy',-2,{mood:1},'恢复精力，留出下午的专注时间。'],
- dusk:['湖边散心','南川湖',0,3,'fit',-5,{sport:.14,mood:1},'不用花钱，在晚风里慢慢放松。'],
- class:['图书馆自习','图书馆',0,-12,'study',8,{study:.65,major:.16,discipline:.22,lazy:-.1},'巩固学业，也能积累专业基础。'],
- review:['整理课堂笔记','自习室',0,-6,'study',4,{study:.37,major:.1,discipline:.14},'当天上过课，再整理笔记会加深理解。'],
- press:['校报采写','新闻楼',0,-12,'study',8,{major:.43,edit:.07,social:.18,wang:.3},'练习采访和叙事，积累约稿资格。'],
- seminar:['专题研讨','研讨室',0,-15,'study',11,{major:.64,study:.45,camera:.11,wang:.38},'专业进阶训练，适合精力充沛时。'],
- improv:['即兴表演','小剧场',15,-9,'study',3,{camera:.16,live:.07,social:.2,aura:.14},'和陌生人搭戏，练习临场表达。'],
- retouch:['后期修图','机房',0,-8,'study',5,{photo:.08,edit:.14,style:.05},'当天先拍照再修图，素材可以直接用。'],
- photo:['校园扫街摄影','南川大学',0,-7,'study',2,{photo:.14,sport:.1,fame:.12},'给作品集攒素材，摄影熟练后可以接商单。'],
- consult:['找辅导员说明情况','教务楼',0,-5,'study',-7,{flag:'counseled',wang:6,study:2,discipline:1,major:.25},'及时说明出勤情况，完成这次学业约谈。'],
- workout:['操场慢跑','校田径场',0,-14,'fit',-5,{sport:.85,discipline:.28,lazy:-.22,mood:1},'锻炼耐力，也能缓解紧张。'],
- danceFit:['排练舞步','舞蹈房',6,-11,'fit',-3,{sport:.47,aura:.26,camera:.08,model:.08},'花一点场地费，兼顾体能和舞台感。'],
- swim:['校队泳道训练','游泳馆',12,-17,'fit',-8,{sport:1.02,discipline:.24,mood:2},'消耗较多精力，换来明显的放松。'],
- walk:['和若曦散步','操场',0,3,'fit',-4,{ruo:1,sport:.34,social:.1},'一起聊聊近况，走几圈就回去。'],
- spa:['护肤，早点睡','住处',0,22,'fit',-9,{mood:1,discipline:.24},'有面膜时自动用一张，额外改善颜值。'],
- rest:['补个觉','住处',0,24,'enjoy',-6,{lazy:.32,mood:1,discipline:-.18},'优先补回体力，偶尔也会顺手拿零食。'],
- quiet:['静心听歌','住处',0,6,'enjoy',-10,{mood:2},'把手机调成静音，让脑子休息一下。'],
- home:['窝在沙发追剧','住处',0,13,'enjoy',-7,{mood:3,lazy:.31,discipline:-.19},'喜欢宅家时格外放松。有库存会吃零食。'],
- shop:['去超市囤货','校园超市',62,-6,'enjoy',-3,{mood:2,greed:.16},'补充巧克力、薯片、可乐、奶茶和冰淇淋。'],
- solo:['做一道拿手菜','共享厨房',16,-6,'enjoy',-4,{cook:.17,taste:.08,discipline:.09},'练厨艺，可以抵这一餐的费用。'],
- bake:['烘焙试方','共享厨房',24,-8,'enjoy',-3,{cook:.2,taste:.14,greed:.16,mood:1},'做好后带回一份甜点，品鉴能力高会多做一份。'],
- practice:['练习妆容','住处',6,-4,'enjoy',-2,{makeup:.19,style:.06,looks:.1},'先试妆再去试拍，更容易进入状态。'],
- thrift:['二手店搭配','大学路',12,-6,'enjoy',-4,{style:.19,model:.06,aura:.18},'试配同一件衣服，找出自己的镜头风格。'],
- travel:['坐车去海边','鹿港',96,-8,'enjoy',-17,{mood:6,photo:.09,aura:.14},'花半天离开校园，给自己放个假。'],
- cafe:['和可可探店','大学路',42,-5,'friends',-6,{ke:1.5,taste:.13,social:.18,greed:.26},'和可可分着尝新口味，餐费已含。'],
- dinner:['和室友聚餐','南门餐馆',38,-4,'friends',-7,{ke:1,mian:1,ruo:1,mood:3,social:.17,greed:.22},'晚餐一起吃，三位室友都会来。'],
- talk:['找雨眠聊聊','图书馆外',0,4,'friends',-4,{mian:1.3,edit:.06,social:.17},'互相看一段素材，聊剪辑也聊心事。'],
- friends:['回寝室串门','306 寝室',0,5,'friends',-4,{ke:.9,mian:.9,ruo:.9,mood:1,social:.18},'和大家一起坐一会儿，保持联系。'],
- family:['给家里打电话','住处',0,5,'friends',-6,{mood:3,aura:.08},'听几句家常，心里踏实一点。'],
- volunteer:['图书馆志愿服务','图书馆',0,-8,'friends',3,{social:.38,fame:.42,discipline:.19,wang:.58},'在咨询台轮值，认识别的系的同学。'],
- garden:['屋顶花园值日','天台',0,-4,'friends',-7,{sport:.18,mood:2,ruo:.7,discipline:.1},'陪若曦给花浇水，花不了多少力气。'],
- date:['和予安散步','沿江步道',0,2,'love',-5,{zhou:1.5,trust:.66,bond:.21,sport:.12,spark:.85},'边走边说话，积累信任和默契。'],
- cook:['一起做晚饭','住处',22,-5,'love',-5,{cook:.16,taste:.07,zhou:1.4,bond:.48,greed:.2},'请予安教你一道菜，包含餐费。'],
- letter:['给予安写信','住处',0,3,'love',-4,{zhou:.75,trust:.55,major:.07,mood:1},'把当面没说出口的事写下来。'],
- partner:['两人电影之夜','住处',0,11,'love',-8,{zhou:1.2,trust:.4,bond:.35,spark:.38},'有投影仪时，约会会更有新鲜感。'],
- club:['去美食社试吃','美食社',12,-3,'love',-3,{flag:'met',zhou:1.7,cook:.08,taste:.12,social:.12},'开放试吃日，不必先加入社团。'],
- shoot:['拍摄美食视频','街角小店',18,-13,'career',8,{photo:.11,taste:.07,camera:.08,major:.12},'未开账号前积累作品，开通后每天最多发一条。'],
- edit:['剪辑和发片','工作桌',0,-11,'career',7,{edit:.16,discipline:.08,major:.1},'当天拍完再剪有额外练习效果，发片每日一次。'],
- model:['服装试拍','雨桐工作室',12,-14,'career',9,{model:.15,makeup:.07,style:.07,camera:.06,aura:.11},'妆容、模特能力与状态影响交付。合约内按月结算。'],
- live:['直播带货','直播间',0,-17,'career',12,{live:.18,biz:.07,social:.08},'表现受口播、设备和状态影响，按成交量结佣金。'],
- job:['咖啡店轮班','咖啡店',0,-16,'career',9,{biz:.04,discipline:.17,social:.09},'基础时薪稳定，沟通与谈判能力影响小费。'],
- tutor:['一对一家教','自习室',0,-13,'career',8,{study:.18,major:.19,live:.08},'学业和专业能力越扎实，家教报酬越高。'],
- assist:['影棚助理','摄影棚',0,-14,'career',7,{photo:.08,style:.06,model:.03},'学习灯光与造型，摄影能力影响日薪。'],
- column:['专栏约稿','编辑部',0,-18,'career',13,{major:.36,edit:.13,fame:.26},'凭专业能力和剪辑经验接稿，稿酬随水平提高。'],
- business:['接拍本地商单','摄影棚',0,-18,'career',13,{biz:.12,photo:.06,major:.1},'摄影和谈判决定报价，客户验收后才结尾款。'],
- meeting:['和团队开会','工作室',0,-9,'career',6,{biz:.14,mian:1.3,ke:1.3,trust:.22},'和可可、雨眠对齐下一支视频的分工。'],
- brand:['选款和样衣打版','设计室',36,-14,'career',10,{style:.16,biz:.12,su:1},'和雨桐挑选样衣，验收后收取尾款。'],
- train:['练习口播','住处',0,-7,'career',4,{camera:.1,live:.12,major:.08},'练习对镜说话，为直播打基础。']
+ proof:['校报校对','线上兼职',0,null,'career',5,{major:.08,study:.1,discipline:.08},'检查错字和引文。智力和采编水平越高，稿费越多。'],
+ transcribe:['音频转写','线上兼职',0,null,'career',6,{edit:.08,live:.05,discipline:.06},'把访谈录音整理成文稿。剪辑和直播能力影响报酬。'],
+ stretch:['拉伸放松','住处',0,null,'fit',-5,{sport:.16,mood:1},'舒展肩颈，缓一缓久坐的疲惫。'],
+ journalLove:['写心动日记','住处',0,null,'love',-4,{mood:2,aura:.11},'记下让自己心动的小事，想想喜欢什么样的人。'],
+ sunrise:['整理今天的书包','住处',0,null,'fit',0,{discipline:.18},'准备好上课资料，轻松出门。'],
+ pause:['午间小憩','住处',0,null,'enjoy',-2,{mood:1},'缓解压力，给下午留一点余裕。'],
+ dusk:['湖边散心','南川湖',0,null,'fit',-5,{sport:.14,mood:1},'不用花钱，在晚风里慢慢放松。'],
+ class:['图书馆自习','图书馆',0,null,'study',8,{study:.65,major:.16,discipline:.22,lazy:-.1},'积累智力，也能提高采编水平。'],
+ review:['整理课堂笔记','自习室',0,null,'study',4,{study:.37,major:.1,discipline:.14},'当天上过课，再整理笔记会加深理解。'],
+ press:['校报采写','新闻楼',0,null,'study',8,{major:.43,edit:.07,social:.18,wang:.3},'练习采访和叙事，积累约稿资格。'],
+ seminar:['专题研讨','研讨室',0,null,'study',11,{major:.64,study:.45,camera:.11,wang:.38},'练习新闻选题和采写，适合压力较低时。'],
+ improv:['即兴表演','小剧场',15,null,'study',3,{camera:.16,live:.07,social:.2,aura:.14},'和陌生人搭戏，练习临场表达。'],
+ retouch:['后期修图','机房',0,null,'study',5,{photo:.08,edit:.14,style:.05},'当天先拍照再修图，素材可以直接用。'],
+ photo:['校园扫街摄影','南川大学',0,null,'study',2,{photo:.14,sport:.1,fame:.12},'给作品集攒素材，摄影熟练后可以接商单。'],
+ consult:['找辅导员说明情况','教务楼',0,null,'study',-7,{flag:'counseled',wang:6,study:2,discipline:1,major:.25},'及时说明出勤情况，完成这次教务约谈。'],
+ workout:['操场慢跑','校田径场',0,null,'fit',-5,{sport:.85,discipline:.28,lazy:-.22,mood:1},'锻炼耐力，也能缓解紧张。'],
+ danceFit:['排练舞步','舞蹈房',6,null,'fit',-3,{sport:.47,aura:.26,camera:.08,model:.08},'花一点场地费，兼顾体能和舞台感。'],
+ swim:['校队泳道训练','游泳馆',12,null,'fit',-8,{sport:1.02,discipline:.24,mood:2},'完成几组游泳训练，放松身心。'],
+ walk:['和若曦散步','操场',0,null,'fit',-4,{ruo:1,sport:.34,social:.1},'一起聊聊近况，走几圈就回去。'],
+ spa:['护肤，早点睡','住处',0,null,'fit',-9,{mood:1,discipline:.24},'有面膜时自动用一张，额外改善颜值。'],
+ rest:['补个觉','住处',0,null,'enjoy',-6,{lazy:.32,mood:1,discipline:-.18},'优先补回体力，偶尔也会顺手拿零食。'],
+ quiet:['静心听歌','住处',0,null,'enjoy',-10,{mood:2},'把手机调成静音，让脑子休息一下。'],
+ home:['窝在沙发追剧','住处',0,null,'enjoy',-7,{mood:3,lazy:.31,discipline:-.19},'喜欢宅家时格外放松。有库存会吃零食。'],
+ shop:['去超市囤货','校园超市',62,null,'enjoy',-3,{mood:2,greed:.16},'补充巧克力、薯片、可乐、奶茶和冰淇淋。'],
+ solo:['做一道拿手菜','共享厨房',16,null,'enjoy',-4,{cook:.17,taste:.08,discipline:.09},'练厨艺，可以抵这一餐的费用。'],
+ bake:['烘焙试方','共享厨房',24,null,'enjoy',-3,{cook:.2,taste:.14,greed:.16,mood:1},'做好后带回一份甜点，品鉴能力高会多做一份。'],
+ practice:['练习妆容','住处',6,null,'enjoy',-2,{makeup:.19,style:.06,looks:.1},'先试妆再去试拍，更容易进入状态。'],
+ thrift:['二手店搭配','大学路',12,null,'enjoy',-4,{style:.19,model:.06,aura:.18},'试配同一件衣服，找出自己的镜头风格。'],
+ travel:['坐车去海边','鹿港',96,null,'enjoy',-17,{mood:6,photo:.09,aura:.14},'花半天离开校园，给自己放个假。'],
+ cafe:['和可可探店','大学路',42,null,'friends',-6,{ke:1.5,taste:.13,social:.18,greed:.26},'和可可分着尝新口味，餐费已含。'],
+ dinner:['和室友聚餐','南门餐馆',38,null,'friends',-7,{ke:1,mian:1,ruo:1,mood:3,social:.17,greed:.22},'晚餐一起吃，三位室友都会来。'],
+ talk:['找雨眠聊聊','图书馆外',0,null,'friends',-4,{mian:1.3,edit:.06,social:.17},'互相看一段素材，聊剪辑也聊心事。'],
+ friends:['回寝室串门','306 寝室',0,null,'friends',-4,{ke:.9,mian:.9,ruo:.9,mood:1,social:.18},'和大家一起坐一会儿，保持联系。'],
+ family:['给家里打电话','住处',0,null,'friends',-6,{mood:3,aura:.08},'听几句家常，心里踏实一点。'],
+ volunteer:['图书馆志愿服务','图书馆',0,null,'friends',3,{social:.38,fame:.42,discipline:.19,wang:.58},'在咨询台轮值，认识别的系的同学。'],
+ garden:['屋顶花园值日','天台',0,null,'friends',-7,{sport:.18,mood:2,ruo:.7,discipline:.1},'陪若曦给花浇水，花不了多少力气。'],
+ date:['和予安散步','沿江步道',0,null,'love',-5,{zhou:1.5,trust:.66,bond:.21,sport:.12,spark:.85},'边走边说话，积累信任和默契。'],
+ cook:['一起做晚饭','住处',22,null,'love',-5,{cook:.16,taste:.07,zhou:1.4,bond:.48,greed:.2},'请予安教你一道菜，包含餐费。'],
+ letter:['给予安写信','住处',0,null,'love',-4,{zhou:.75,trust:.55,major:.07,mood:1},'把当面没说出口的事写下来。'],
+ partner:['两人电影之夜','住处',0,null,'love',-8,{zhou:1.2,trust:.4,bond:.35,spark:.38},'有投影仪时，约会会更有新鲜感。'],
+ club:['去美食社试吃','美食社',12,null,'love',-3,{flag:'met',zhou:1.7,cook:.08,taste:.12,social:.12},'开放试吃日，不必先加入社团。'],
+ shoot:['拍摄美食视频','街角小店',18,null,'career',8,{photo:.11,taste:.07,camera:.08,major:.12},'未开账号前积累作品，开通后每天最多发一条。'],
+ edit:['剪辑和发片','工作桌',0,null,'career',7,{edit:.16,discipline:.08,major:.1},'当天拍完再剪有额外练习效果，发片每日一次。'],
+ model:['服装试拍','雨桐工作室',12,null,'career',9,{model:.15,makeup:.07,style:.07,camera:.06,aura:.11},'妆容、模特能力与状态影响交付。合约内按月结算。'],
+ live:['直播带货','直播间',0,null,'career',12,{live:.18,biz:.07,social:.08},'表现受口播、设备和状态影响，按成交量结佣金。'],
+ job:['咖啡店轮班','咖啡店',0,null,'career',9,{biz:.04,discipline:.17,social:.09},'基础时薪稳定，沟通与谈判能力影响小费。'],
+ tutor:['一对一家教','自习室',0,null,'career',8,{study:.18,major:.19,live:.08},'智力和采编水平越高，家教报酬越高。'],
+ assist:['影棚助理','摄影棚',0,null,'career',7,{photo:.08,style:.06,model:.03},'学习灯光与造型，摄影能力影响日薪。'],
+ column:['专栏约稿','编辑部',0,null,'career',13,{major:.36,edit:.13,fame:.26},'凭新闻采编和剪辑经验接稿，稿酬随水平提高。'],
+ business:['接拍本地商单','摄影棚',0,null,'career',13,{biz:.12,photo:.06,major:.1},'摄影和谈判决定报价，客户验收后才结尾款。'],
+ meeting:['和团队开会','工作室',0,null,'career',6,{biz:.14,mian:1.3,ke:1.3,trust:.22},'和可可、雨眠对齐下一支视频的分工。'],
+ brand:['选款和样衣打版','设计室',36,null,'career',10,{style:.16,biz:.12,su:1},'和雨桐挑选样衣，验收后收取尾款。'],
+ train:['练习口播','住处',0,null,'career',4,{camera:.1,live:.12,major:.08},'练习对镜说话，为直播打基础。']
 };
 const slots=['清晨','上午','午间','下午','傍晚','晚上'],clock=['07:00','09:00','12:00','14:00','17:00','20:00'];
 const meals=[
@@ -3774,9 +3830,9 @@ function heroLine(x,t){
 
 ;
 // Daily decisions and previews share one simulation. Nothing here reads the DOM or draws RNG.
-const statLabels={major:'专业能力',...skills,study:'学业',sport:'运动',social:'社交',discipline:'自律',looks:'颜值',aura:'气质',fame:'人气',...people,
+const statLabels={major:'新闻采编',...skills,study:'智力',sport:'运动',social:'社交',discipline:'自律',looks:'颜值',aura:'气质',fame:'人气',...people,
  trust:'信任',bond:'默契',spark:'心动',fans:'粉丝',mood:'心情',greed:'贪食',lazy:'懒惰',appetite:'食量',
- stress:'压力',energy:'精力',cash:'余额',full:'饱腹',weight:'体重'};
+ stress:'压力',cash:'余额',full:'饱腹',weight:'体重'};
 const statKeys=Object.keys(statLabels);
 const precise=n=>Math.round(n*100)/100;
 const stressTone=n=>n>=85?'overload':n>=60?'strained':n>=30?'steady':'calm';
@@ -3793,9 +3849,9 @@ function ensureTraining(s){
 }
 function effortFactor(s){
  const strain=s.stress>=85?.62:s.stress>=60?.82:s.stress<30?1.04:1;
- const alert=s.energy<20?.75:s.energy<40?.9:1;
+
  const focus=s.mood<35?.9:1;
- return precise(clamp(strain*alert*focus,.45,1.12))
+ return precise(clamp(strain*focus,.45,1.12))
 }
 // Advanced work needs more practice. Even the last points stay attainable.
 function learningRate(s,key){
@@ -3818,6 +3874,8 @@ function changesSince(before,after){
   const to=precise(after[key]),from=precise(before[key]),delta=precise(to-from);
   if(delta)changes.push({key,label:statLabels[key],from,to,delta})
  }
+ const practice=progress79(after,before);
+ if(practice)workLabels79.set(changes,practice);
  return changes
 }
 function deltaText({key,delta}){
@@ -3857,12 +3915,12 @@ function performanceChance(s,k,prior){
  const key=k==='model'?'looks':k==='brand'||k==='business'?'aura':null;
  const outfit=key?(dressedStat(s,key)-s[key])*.01:0;
  const tired=s.stress>=85?.26:s.stress>=60?.13:0;
- return clamp(.27+(s.energy+s.discipline+s.mood)/600+skill*.008+boost+outfit-tired,.17,.97)
+ return clamp(.39+(s.discipline+s.mood)/600+skill*.008+boost+outfit-tired,.17,.97)
 }
 function freeEffects(s,k,i,previous){
  if(k==='idle75')return {values:idleRest77(s),notes:[]};
- const [,,cost,energy,axis,stress,base]=acts[k];
- const values={...base,energy,stress},notes=[];
+ const [,,cost,,axis,stress,base]=acts[k];
+ const values={...base,stress},notes=[];
  const times=previous.filter(key=>key===k).length,short=i===0||i===2;
  const add=(key,n)=>values[key]=(values[key]||0)+n;
  const income=paidShift(s,k);
@@ -3880,13 +3938,12 @@ function freeEffects(s,k,i,previous){
  if(k==='model'&&previous.includes('practice'))notes.push('试妆准备 · 带着调好的妆容进棚，拍摄更顺利。');
  if(['bake','solo','cafe','cook','shoot'].includes(k)&&s.greed>=65)add('taste',.05);
  if(k==='home'&&s.lazy>=60)add('stress',-2);
- if(k==='workout'||k==='swim'||k==='danceFit')add('energy',Math.floor(s.sport/25));
+ if(k==='workout'||k==='swim'||k==='danceFit')add('stress',-Math.floor(s.sport/45));
  if(k==='quiet'&&s.stress>=60)add('mood',2);
  if(k==='seminar'&&s.major>=85)add('live',.05);
  // Short windows work well for recuperation. Full practice and intensive work need time.
  const work=values.stress>0;
  if(short&&work){
-  values.energy=Math.round(values.energy*.72);
   values.stress=Math.ceil(values.stress*.75)
  }
  if(work&&previous.length&&acts[previous.at(-1)]?.[5]>=7)add('stress',2);
@@ -3897,21 +3954,21 @@ function freeEffects(s,k,i,previous){
  for(const [key,val] of Object.entries(values)){
   if(typeof val!=='number')continue;
   let v=val;
-  if(v>0&&!['cash','energy','stress','full'].includes(key)){
+  if(v>0&&!['cash','stress','full'].includes(key)){
    if(short&&work)v*=.72;
    if(times)v*=(times===1?.63:.35);
    v=skillGain(s,key,v)
   }
   if(!work&&key==='stress'&&v<0&&s.stress<30)v=Math.round(v*.65);
-  if(times&&!work&&(key==='stress'&&v<0||key==='energy'&&v>0))v=Math.round(v*(times===1?.7:.45));
+  if(times&&!work&&key==='stress'&&v<0)v=Math.round(v*(times===1?.7:.45));
   values[key]=precise(v)
  }
  if(values.cash>0&&times)values.cash=Math.round(values.cash*(times===1?.7:.5));
  return {values,notes}
 }
 function forcedEffects(s,i){
- return i===1?{major:precise(.25*effortFactor(s)),energy:-11,stress:10}:
-  i===3?{energy:-6,stress:6,major:.1}:{energy:-15,stress:12,live:.13}
+ return i===1?{major:precise(.25*effortFactor(s)),stress:10}:
+  i===3?{stress:6,major:.1}:{stress:12,live:.13}
 }
 function planPreview(s,p,i){
  const k=p.id,mode=p.mode||'attend',fixed=p.fixed,normal=fixed&&!['skip','leave'].includes(mode);
@@ -3937,52 +3994,82 @@ function planPreview(s,p,i){
    }
   }
  }
- // Cap progress at the visible limit. Keep energy, cash and stress as a planning
+ // Cap progress at the visible limit. Keep cash and stress as a planning
  // budget so a recovery slot can still be planned after a future class.
  const capped=[];
  for(const [key,n] of Object.entries(values)){
-  if(!Number.isFinite(n)||!Number.isFinite(s[key])||['cash','energy','stress','fans'].includes(key))continue;
+  if(!Number.isFinite(n)||!Number.isFinite(s[key])||['cash','stress','fans'].includes(key))continue;
   const max=Object.hasOwn(skills,key)?10:100;
   values[key]=precise(clamp(s[key]+n,0,max)-precise(s[key]));
   if(n>0&&!values[key]&&(key==='major'||key in skills))capped.push(statLabels[key])
  }
  if(capped.length)hint=capped.join('、')+'已满。'+hint;
  const effects=Object.entries(values).filter(([key,n])=>!isSlow(key)&&statLabels[key]&&Number.isFinite(n)&&precise(n)!==0).map(([key,n])=>({key,label:statLabels[key],delta:precise(n)}));
+ const practice=practice79(values);
+ if(practice){workLabels79.set(effects,practice);slotWork79.set(effects,values)}
  return {effects,hint,locked}
 }
-function idleRest77(s){return {energy:s.energy<40?3:1,stress:-1}}
+function idleRest77(s){return {stress:s.stress>=60?-2:-1}}
 function restNight(s,log){
  const high=s.stress>=85,tense=s.stress>=60;
- const gap=Math.max(0,100-s.energy);
- const base=Math.min(20+Math.floor(s.sport/25)+Math.max(0,Math.floor((gap-45)/5)),Math.round(gap*.53));
- const gain=Math.min(gap,Math.round(base*(high?.65:tense?.82:1)));
  if(tense){
   fx(s,{mood:high?-5:-2});
-  log.notes.push('压力'+stressLabel(s.stress)+'，今晚心情下降 '+(high?5:2)+' 点'+(base>gain?'，精力少恢复 '+(base-gain)+' 点':'')+'。')
+  log.notes.push('压力'+stressLabel(s.stress)+'，今晚心情下降 '+(high?5:2)+' 点。')
  }
- return log.late75?{energy:gain-18,stress:Math.max(-5,-s.stress)+8}:{energy:gain,stress:-5}
+ return {stress:log.late75?6:tense?-9:-6}
 }
 
 // Ordinary values change in the slot. Long-term attributes collect evidence until month close.
-const slowKeys=['discipline','lazy','greed','appetite'];
+const training79=['study','looks','aura','sport'];
+const slowKeys=[...training79,'discipline','lazy','greed','appetite'];
 const isSlow=k=>slowKeys.includes(k);
 function accrueTrait(s,k,v){
  if(!Number.isFinite(v)||!v)return;
  const pending=s.month.traitWork??={};
  pending[k]=(pending[k]||0)+v
 }
+function forecast79(s,k){
+ const from=precise(s[k]),raw=s.month?.traitWork?.[k],v=Number.isFinite(raw)?raw:0;
+ if(!v)return from;
+ if(training79.includes(k)){
+  const cap={study:4,looks:2.5,aura:3,sport:4}[k];
+  // When practice is already strong, improvements become gradually smaller.
+  // Apply this after the soft cap so a large story reward cannot skip the last stretch.
+  const pace=v>0?clamp((100-from)/(k==='study'?19:22),.05,1):clamp(from/40,.1,1);
+  return precise(clamp(from+cap*Math.tanh(v/cap)*pace))
+ }
+ const resistance=v>0?1-clamp((from-65)/46,0,.78):1-clamp((35-from)/46,0,.78);
+ return precise(clamp(from+round(6*Math.tanh(v*resistance/6))))
+}
 function settleTraits(s){
- const work=s.month.traitWork||{},traits={};
+ const traits={};
  for(const k of slowKeys){
-  const from=precise(s[k]),v=Number.isFinite(work[k])?work[k]:0;
-  // A single intense week cannot completely replace a character's disposition.
-  const resistance=v>0?1-clamp((from-65)/46,0,.78):1-clamp((35-from)/46,0,.78);
-  const change=round(6*Math.tanh(v*resistance/6));
-  if(change)s[k]=precise(clamp(from+change));
-  const to=precise(s[k]);traits[k]={from,to,delta:precise(to-from)}
+  const from=precise(s[k]),to=forecast79(s,k);
+  if(from!==to)s[k]=to;
+  traits[k]={from,to,delta:precise(to-from)}
  }
  delete s.month.traitWork;
  return traits
+}
+
+// The time-slot snapshots live only for as long as the corresponding UI.
+// Keep monthly practice separate from real stat deltas and archived saves.
+const slotWork79=new WeakMap(),workLabels79=new WeakMap();
+function beforeAction79(x){
+ const stamp=sample(x);
+ slotWork79.set(stamp,{...x.month?.traitWork});
+ return stamp
+}
+function slotGain79(x,before,k){
+ return (x.month?.traitWork?.[k]||0)-(slotWork79.get(before)?.[k]||0)
+}
+function practice79(values){
+ return training79.filter(k=>Number.isFinite(values[k])&&Math.abs(values[k])>=.001)
+  .map(k=>statLabels[k]+(values[k]>0?'↑':'↓')).join(' ')
+}
+function progress79(x,before){
+ if(!x.month||!slotWork79.has(before))return '';
+ return practice79(Object.fromEntries(training79.map(k=>[k,slotGain79(x,before,k)])))
 }
 
 // Each free window opens with two or three choices per category. The
@@ -4016,7 +4103,7 @@ const routes={
  shop:['在家追剧或探店两次',(s,n)=>n('home','cafe')>=2],
  spa:['追剧两次，或给家里打两次电话',(s,n)=>n('home')>=2||n('family')>=2],
  train:['参加两次课堂学习或自习',(s,n)=>n('class')>=2],
- press:['整理两次课堂笔记，或专业能力达到 18',(s,n)=>n('review')>=2||s.major>=18],
+ press:['整理两次课堂笔记，或新闻采编达到 18',(s,n)=>n('review')>=2||s.major>=18],
  practice:['出门拍过两次照片',(s,n)=>n('photo')>=2],
  shoot:['摄影两次、摄影达到 1.5 或开通账号',(s,n)=>n('photo')>=2||precise(s.photo)>=1.5||s.flags.channel],
  edit:['拍一次美食视频、视频制作达到 1.5 或开通账号',(s,n)=>n('shoot')||precise(s.edit)>=1.5||s.flags.channel],
@@ -4166,13 +4253,13 @@ const events1 = [
 ['退回邀约，把素材交还给店员','店员要了一个只存本地的副本，说想给家人看看自己上班的样子。你顺手教会了她剪片。',{edit:.6,study:2,mian:4},null,'study']
 ]},
 {date:'2026-11-14',id:'laneEight',title:'第八道的空位',where:'南川大学田径场',body:'体测名单贴在操场外，最后一组少了个领跑员。若曦一边绕胶带一边说，「教练喊我去开会，能替我照看一下最后一组吗？」',choices:[
-['带大家熟悉起跑节奏','跑完最后一圈，有人问你怎么知道她会想停。你拍了拍自己的膝盖，「因为我也想啊。」',{sport:4,ruo:7,discipline:2,energy:-5},s=>s.sport>=65&&s.energy>=35,'fit'],
+['带大家熟悉起跑节奏','跑完最后一圈，有人问你怎么知道她会想停。你拍了拍自己的膝盖，「因为我也想啊。」',{sport:4,ruo:7,discipline:2,stress:2},s=>s.sport>=65&&s.stress<75,'fit'],
 ['在终点帮大家记分段用时','有个女孩刚过线就哭了。你把两圈的成绩分开给她看，她才发现第二圈快了七秒。',{sport:1,ruo:4,study:2},null,'study'],
 ['问过每个人，录下冲线时她们最想听的话','若曦回来时，手机里十几个声音一起喊着她的名字。她把那段录音设成了起床铃。',{ruo:9,mood:3,edit:.4},null,'friends']
 ]},
 {date:'2026-11-24',id:'firstDeal',title:'合同上的第三个名字',where:'传媒公司会议室',when:s=>s.flags.channel&&!s.flags.signed,body:'12 月起签六个月，每周三条视频，团队每月保底 2 万。可可和你各拿 40%，雨眠负责剪辑，拿 20%。\n合同末页只留了两个签字位。雨眠把笔帽扣了回去。',choices:[
 ['请公司补上后期署名，三人一起签','雨眠仔细写完最后一笔。走出写字楼，你们第一次为了谁来保管合同吵了起来。',{flags:['signed','editorCredit'],mian:7,ke:6,biz:.6},null,'career'],
-['加上期末提前交稿的条款再签','你翻出排课表逐条对照。对方答应留出考试周，但需要三人提前备好两期内容。',{flags:['signed','examClause'],study:3,biz:.9,energy:-6},s=>s.study>=75&&s.social>=70,'study'],
+['加上期末提前交稿的条款再签','你翻出排课表逐条对照。对方答应留出考试周，但需要三人提前备好两期内容。',{flags:['signed','examClause'],study:3,biz:.9,stress:2},s=>s.study>=75&&s.social>=70,'study'],
 ['先不签，把账号留在自己手里','这周你们第一次没有按时发片。周日晚上，可可发来一张三个人空着手逛街的照片。',{flag:'indie',mood:6,ke:3,mian:3},null,'enjoy']
 ]},
 {date:'2026-12-11',id:'fridayChoice',title:'周五，只有一个晚上',where:'校刊编辑部',body:'校刊想拍一组「打烊后的厨房」，只能周五进去。可可发来一张空桌的照片，桌子四角摆好了筷子。\n「这个月就今晚四个人都在。给你留个位？」',choices:[
@@ -4188,8 +4275,8 @@ const events1 = [
 ]},
 {date:'2027-01-06',id:'lastDesk',title:'图书馆最后一张桌子',where:'南川大学图书馆',body:'你和一个陌生女孩同时把书放了上去。她做的英语笔记比你整学期的教材都厚，封面贴着一张小纸条，「有谁会拍人像吗？」',choices:[
 ['一人一半桌子，拿摄影课换口语陪练','你教她看窗边的光，她教你怎么念出一句话重音。闭馆前，她终于拍出了一张自己喜欢的照片。',{flag:'languageBuddy',study:6,photo:.4,social:1},s=>s.photo>=2&&s.social>=65,'study'],
-['去走廊站着背两页，给自己录音','第一遍只听见暖气管响。第三遍，你已经可以不翻书讲完这一章。',{study:4,discipline:2,energy:-5},null,'study'],
-['把位置让给她，回去睡一觉','醒来时，可可给你留了一份大纲。最后半页密密麻麻全是她画的烤串。',{mood:4,energy:12,ke:2,lazy:2},null,'enjoy']
+['去走廊站着背两页，给自己录音','第一遍只听见暖气管响。第三遍，你已经可以不翻书讲完这一章。',{study:4,discipline:2,stress:2},null,'study'],
+['把位置让给她，回去睡一觉','醒来时，可可给你留了一份大纲。最后半页密密麻麻全是她画的烤串。',{mood:4,stress:-4,ke:2,lazy:2},null,'enjoy']
 ]},
 {date:'2027-01-25',id:'ticketsHome',title:'你家还有一双拖鞋吗',where:'返乡列车',when:s=>s.flags.dating,body:'妈妈来电问，今年家里要不要多备一双拖鞋。旁边的周予安赶紧把耳机摘了下来，嘴里无声地比划了一句「我带了礼物」。',choices:[
 ['正式介绍男朋友，约好回家一起做晚饭','周予安练了一路的开场白，见面却叫了声「师傅」。爸爸愣了一下，笑着把围裙递给了他。',{flag:'metFamily',zhou:8,trust:7,bond:8},null,'love'],
@@ -4247,7 +4334,7 @@ const events1 = [
 ['拒绝固定档期，六月起自己经营','可可迟疑了一会儿，在纸上写下「没有保底的第一个月」。你们决定先把这个月好好拍完。',{flag:'indie',mood:4,ke:-2,spark:3},null,'enjoy']
 ]},
 {date:'2027-05-17',id:'twoExtra',title:'衣架末尾的两张吊牌',where:'夏装摄影棚',when:s=>s.flags.modelJob,body:'雨桐拿着度假系列的样衣来找你。加拍两场，酬劳 2,400 元，时间刚好占掉这周仅剩的两个空下午。她已经联系了另一位模特，今晚得给对方回话。',choices:[
-['接下两场，按实际尺码试穿','布景里那把遮阳伞倒了三次。最后你索性把它撑在手里，成了这次拍摄的主图。两场酬劳已经结清。',{flag:'summerShoot',cash:2400,energy:-15,study:-3,model:.9,su:8},null,'career'],
+['接下两场，按实际尺码试穿','布景里那把遮阳伞倒了三次。最后你索性把它撑在手里，成了这次拍摄的主图。两场酬劳已经结清。',{flag:'summerShoot',cash:2400,stress:4,study:-3,model:.9,su:8},null,'career'],
 ['把档期让给新人，只帮忙选款','你给新人挑了一件有口袋的裙子。下班时她把两颗糖塞进那个口袋，跑回来分了你一颗。',{style:.6,su:4,mood:3},null,'friends'],
 ['留出两个下午，把落下的课程补上','你把课件按缺课日期排开，终于找到之前一直看不懂的那张图出自哪一讲。',{study:5,discipline:3},null,'study']
 ]},
@@ -4259,7 +4346,7 @@ const events1 = [
 {date:'2027-05-28',id:'thirdNotice',title:'第三次提醒',where:'班级通知群',when:s=>s.study<65||s.discipline<24,body:'辅导员发来了英语和体育的出勤预警。6 月 4 日前需要到办公室说明情况，才能确认考试资格。手机屏幕暗了，映出你正皱着眉的脸。',choices:[
 ['列出欠交的作业，请班长核对','清单里有一项已经交过。你找到回执，剩下的只能等去办公室面谈。',{flags:['warned','receipts'],study:2,discipline:2},null,'study'],
 ['告诉室友，拜托她们提醒自己','寝室群的名字变成「六月四号前去办公室」。可可说，谁都不准改回来。',{flag:'warned',ke:4,mian:3,mood:2},null,'friends'],
-['设置截止提醒，今晚先休息','日历上多了一小块红色。你把手机扣在桌上，终于听清窗外开始下雨了。',{flag:'warned',energy:8,mood:2},null,'enjoy']
+['设置截止提醒，今晚先休息','日历上多了一小块红色。你把手机扣在桌上，终于听清窗外开始下雨了。',{flag:'warned',stress:-3,mood:2},null,'enjoy']
 ]}
 ];
 
@@ -4267,9 +4354,9 @@ const events1 = [
 // First-year side stories. Some leads only make sense after their earlier choices.
 const extra = [
 {date:'2026-10-01',id:'xPlatform',title:'末班车上有三十六个人',where:'南川南站',body:'国庆第一天，返乡的队伍拐了三个弯。学生会的许清妍揣着一叠地图，鞋跟卡在下水箅子里，还在冲远处喊「校车往左！」\n你把她拔了出来。她看了眼手表，「你愿意陪我把最后一班车送走吗？」',choices:[
-['站到最前面举牌，和她轮班','最后上车的是个抱着猫包的女生。司机让你们也坐一程。许清妍脱下鞋，从袋子里翻出两根冰棍，递给你一根。',{flag:'xLastCoach',social:3,energy:-7,mood:4},null,'friends'],
-['把手绘地图改成语音指路，留给学生会','你从出站口实走一遍，删掉「往东走」，改成「朝烤红薯香的那一头走」。回程时，站口果然排起了买红薯的队。',{flag:'xVoiceMap',study:2,edit:.5,energy:-4},null,'study'],
-['帮她找双平底鞋，赶自己的车','许清妍穿着便利店的蓝拖鞋把你送到站口。后来新生群里流传着一句话，「找穿拖鞋的学姐，肯定能回学校。」',{mood:4,energy:3},null,'enjoy']
+['站到最前面举牌，和她轮班','最后上车的是个抱着猫包的女生。司机让你们也坐一程。许清妍脱下鞋，从袋子里翻出两根冰棍，递给你一根。',{flag:'xLastCoach',social:3,stress:3,mood:4},null,'friends'],
+['把手绘地图改成语音指路，留给学生会','你从出站口实走一遍，删掉「往东走」，改成「朝烤红薯香的那一头走」。回程时，站口果然排起了买红薯的队。',{flag:'xVoiceMap',study:2,edit:.5,stress:2},null,'study'],
+['帮她找双平底鞋，赶自己的车','许清妍穿着便利店的蓝拖鞋把你送到站口。后来新生群里流传着一句话，「找穿拖鞋的学姐，肯定能回学校。」',{mood:4,stress:-1},null,'enjoy']
 ]},
 {date:'2026-10-11',id:'xPoll',title:'投票页面上，两个人挨得很近',where:'校园论坛',body:'新生人气投票里，你的照片和许清妍的挨在一起。评论区有人开始逐项比较你们的长相。\n许清妍发来第一条私信，「你知道这照片怎么换吗？我那张是闭着眼剥虾呢。」',choices:[
 ['约她一起去拍两张自己喜欢的','她穿来一双蓝拖鞋。你笑场了七次，最后留下两张都没看镜头的照片。投票帖底下吵架的人越来越少，问拖鞋链接的越来越多。',{flag:'xTwoPortraits',fame:5,camera:.7,social:2},s=>s.flags.xLastCoach&&s.social>=65,'career'],
@@ -4282,17 +4369,17 @@ const extra = [
 ['去找负责字幕的可可，把提词推到大屏','可可一急，把「主持人微笑」也投了出去。全场照做了。谢幕以后你俩靠在幕布边上，笑到保安来催。',{ke:7,mood:6,social:1},null,'friends']
 ]},
 {date:'2026-11-03',id:'xReceipt',title:'一张二十年前的饭票',where:'二食堂旧公告栏',body:'翻修公告栏时，一张背面写了字的旧饭票从木框里掉了出来。\n「周三，靠窗第三桌。要是你来了，记得带伞。」\n落款只有一个「梅」。新闻课正缺一道能追下去的线索。',choices:[
-['到校史室核对饭票的年份','档案员拿出食堂竣工那年的照片。靠窗明明只有两张桌子。你把这个问号记在采访本第一页。',{flag:'xArchive',study:3,wang:4,energy:-4},null,'study'],
+['到校史室核对饭票的年份','档案员拿出食堂竣工那年的照片。靠窗明明只有两张桌子。你把这个问号记在采访本第一页。',{flag:'xArchive',study:3,wang:4,stress:2},null,'study'],
 ['坐到窗边，问老员工当年的事','打汤的阿姨听到「第三桌」就笑了。「你去找卖面条的老彭，他当年最怕下雨。」',{flag:'xNoodleLead',social:2,taste:.5,mood:2},null,'enjoy'],
 ['把原件交还食堂，给它留个失物招领位','第二天，票旁边多了一张手写纸条。「这回一定来。彭。」可可对着它琢磨了一整顿午饭。',{flag:'xTicketReply',ke:6,mood:4},null,'friends']
 ]},
 {date:'2026-11-21',id:'xThirdTable',title:'第三张桌子原来在窗外',where:'食堂西门',body:'老彭把一张折叠桌支到窗外。二十年前，夜校的保洁员下课晚，食堂已经锁门，他就从窗口递面出来。梅姐那时上夜校，每周三替一桌人收饭票。\n「都以为是个爱情故事？」梅姐撑开伞，「快，面要凉了。」',choices:[
 ['把老照片和今天的桌子放在同一页','王老师只改了一处，把你写的「第三桌」圈出来，往旁边添了一个字，「人」。校刊把样报送到了清洁班。',{flag:'xThirdReport',study:4,wang:7,photo:.5,cash:160},s=>s.flags.xArchive&&s.study>=68&&s.photo>=1.5,'study'],
 ['请老彭教自己，面怎样放久了还不坨','他演示了三遍，梅姐在旁边拆台，「别信他，当年我们拿到的可全是面饼。」',{flag:'xNightNoodle',taste:.5,cook:.7,mood:4},null,'enjoy'],
-['给今晚值班的人凑一张桌子','最先来的是夜班保安，接着是两名刚下课的助教。可可把写着「有人」的椅子翻了过来，背面是「请坐」。',{flag:'xExtraSeat',ke:5,social:3,energy:-4},null,'friends']
+['给今晚值班的人凑一张桌子','最先来的是夜班保安，接着是两名刚下课的助教。可可把写着「有人」的椅子翻了过来，背面是「请坐」。',{flag:'xExtraSeat',ke:5,social:3,stress:2},null,'friends']
 ]},
 {date:'2026-12-02',id:'xSoloMic',title:'唐可可想单独做件事',where:'校园广播站',body:'可可报名了周末球赛的现场解说。她把报名表折成四折才掏出来。\n「他们都以为我只会说这家好吃、那家难吃。我也想知道，离开熟悉的搭档，我能不能讲满九十分钟。」',choices:[
-['把训练赛当成正式比赛，陪她练一次','你假装裁判吹停了比赛。可可没词了，开始讲守门员系鞋带的习惯。录完一听，偏偏这一段最像她。',{flag:'xKePractice',ke:7,live:.5,energy:-6},null,'friends'],
+['把训练赛当成正式比赛，陪她练一次','你假装裁判吹停了比赛。可可没词了，开始讲守门员系鞋带的习惯。录完一听，偏偏这一段最像她。',{flag:'xKePractice',ke:7,live:.5,stress:2},null,'friends'],
 ['请若曦帮她认人，自己先不听试播','若曦给她标了一整张名单。第二天可可神秘兮兮地问你，「你知道队里有三对双胞胎吗？」',{flag:'xKeRoster',ke:4,ruo:5,sport:1},null,'fit'],
 ['把备用麦克风借给她，留她独自准备','两天后可可只发来六个字，「过了，我真过了」。她给自己买了个新耳机，特地选了最显眼的橘色。',{flag:'xKeOrange',ke:3,edit:.4,mood:4},null,'enjoy']
 ]},
@@ -4304,12 +4391,12 @@ const extra = [
 {date:'2026-12-31',id:'xLastMinute',title:'离新年还有一分钟',where:'南川大学钟楼下',body:'钟楼的秒针停在五十九。人群跟着第一声欢呼倒数了一遍，又跟着赶来的第二拨人倒数了一遍。\n有人在背后轻轻拉了一下你的袖口。',choices:[
 ['把周予安拉进人群，再数一遍','你问他第三个愿望许给了谁。「第一个给爸妈，第二个给你，第三个终于轮到我自己了。」他说完就跑，不肯透露内容。',{flag:'xThirdWish',spark:6,zhou:6,mood:4},s=>s.flags.dating&&s.trust>=35,'love'],
 ['给 306 拨个群聊，把大家的时间对齐','四部手机足足差了八秒。若曦一本正经地判你抢跑，你们又规规矩矩数了一遍。',{ke:4,ruo:4,mian:4,mood:3},null,'friends'],
-['接过小孩递来的仙女棒，一个人慢慢走回去','火星落完时，整条路只剩树梢上细小的灯。这一年最后一张照片，留在了你自己的相册里。',{flag:'xAloneLight',energy:7,mood:5},null,'enjoy']
+['接过小孩递来的仙女棒，一个人慢慢走回去','火星落完时，整条路只剩树梢上细小的灯。这一年最后一张照片，留在了你自己的相册里。',{flag:'xAloneLight',stress:-3,mood:5},null,'enjoy']
 ]},
 {date:'2027-01-13',id:'xEnglishFinal',title:'英语期末的最后一道题',where:'外语楼 204',body:'口试抽签，题目是「向第一次来南川的人解释，为什么你会记住这里」。计时器亮了，考官示意可以开始。\n昨晚背熟的开场白，忽然一个词也想不起来。',choices:[
 ['把那条带烤红薯气味的回校路线讲给她听','考官笑着问，「如果那天红薯卖完了呢？」你想了想，「那就跟着拖行李箱的声音走。」她又多问了两句。',{flag:'xOralMap',study:5,aura:3,discipline:1},s=>s.flags.xVoiceMap&&(s.study>=60||s.flags.languageBuddy),'study'],
 ['讲那张搬到窗外的桌子','你想不起「折叠」怎么说，只好站起来演了一遍。考官帮你扶住差点翻倒的凳子，总算听懂了。',{flag:'xOralDesk',study:2,social:2,mood:1},null,'friends'],
-['从最熟悉的一顿早饭说起','你把每天都能看见的东西按顺序说完。出门才想起黄油的英文，差点又跑回去敲门。',{study:1,energy:4,taste:.3},null,'enjoy']
+['从最熟悉的一顿早饭说起','你把每天都能看见的东西按顺序说完。出门才想起黄油的英文，差点又跑回去敲门。',{study:1,stress:-2,taste:.3},null,'enjoy']
 ]},
 {date:'2027-01-19',id:'xFinalReview',title:'最后一堂课，自己给自己打分',where:'新闻楼阶梯教室',body:'摄影期末讲评，王老师让大家把开学第一张照片和期末最后一张并排放好。\n「先别讲参数。选一张，你现在还愿意拿给被拍的人看吗？」走廊已经堆满了准备回家的行李箱。',choices:[
 ['用《听见名字》讲那半秒，保留课堂限定','你把教室的门带上，才打开投影。「按快门的时候，我第一次希望这个人能记住我。」老师把这句话写在你的作业评语里。',{flag:'xClassOnly',study:4,wang:7,aura:2},s=>s.flags.photoPair&&s.photo>=2,'study'],
@@ -4325,12 +4412,12 @@ const extra = [
 {date:'2027-02-11',id:'xHolidayPlan',title:'妈妈第一次在家庭群里请假',where:'老家阳台',body:'妈妈在家庭群里发了张车票，宣布下周和同事去旅行。爸爸把菜篮放到你手里，「咱家主厨休假，副厨能不能帮个忙？」',choices:[
 ['跟妈妈一起把海边的小店标到地图上','她特地圈出一家只卖两种口味的冰棍店。「我想站在海边把两种都尝一遍。」',{flag:'xSeaCard',mood:6,photo:.3},s=>s.flags.xMotherSea,'friends'],
 ['和爸爸试做妈妈最爱的一道菜','第一锅汤咸得你们沉默了好久。爸爸终于承认，他一直把调料盒上的「盐」看成了「糖」。',{flag:'xSoup',cook:.8,mood:4},null,'enjoy'],
-['请爸爸掌勺，自己包下这周的家务','你把两个人的分工贴在冰箱上。爸爸在最下面补了一句，「谁先喊妈妈谁洗碗」。',{discipline:3,lazy:-2,energy:-4},null,'fit']
+['请爸爸掌勺，自己包下这周的家务','你把两个人的分工贴在冰箱上。爸爸在最下面补了一句，「谁先喊妈妈谁洗碗」。',{discipline:3,lazy:-2,stress:2},null,'fit']
 ]},
 {date:'2027-02-26',id:'xBusHome',title:'回校前，先寄出一只空箱子',where:'快递站',body:'返校的行李摊了一地。苏雨桐来寄自己的第一箱退货，翻出六件一模一样的衬衫。她说这些货一旦拆了吊牌，厂家就不收了。',choices:[
 ['拿两件比较肩线，找出退货的原因','同一张标签，袖窿竟然差了两指。雨桐拍下你用软尺对比的过程，厂家同意重新验货。',{su:9,style:.8,biz:.5},s=>s.flags.chairIdea||s.style>=2,'career'],
 ['跟她坐在台阶上，听她发完牢骚','她承认过年这几天手机一响就怕。你们把两部手机塞进空纸箱，安静地坐到太阳下山。',{su:7,mood:4},null,'friends'],
-['借她自己的空箱子，帮忙分拣打包','打包带用到最后一截，两个人终于把货分成了三类。雨桐在剩下的纸板上画了张笑脸。',{su:4,discipline:2,energy:-4},null,'enjoy']
+['借她自己的空箱子，帮忙分拣打包','打包带用到最后一截，两个人终于把货分成了三类。雨桐在剩下的纸板上画了张笑脸。',{su:4,discipline:2,stress:2},null,'enjoy']
 ]},
 {date:'2027-03-01',id:'xSpringEntry',title:'新学期，连教室都搬家了',where:'新闻楼北门',body:'开学第一天，你按旧课表推门进去，里面竟然在上水产养殖。站在门口的王老师也愣住了。\n「正好，今天第一堂课就讲消息核实。」',choices:[
 ['找教务处逐条核对，发一张勘误表','查到最后一个班，才发现两层楼的门牌装反了。教务处带着一把螺丝刀来了。',{flag:'xCheckRoom',study:4,wang:5,discipline:2},null,'study'],
@@ -4340,7 +4427,7 @@ const extra = [
 {date:'2027-04-03',id:'xTicketStub',title:'一张过期的兑换券',where:'南川旧电影院',body:'顾辰学长快毕业了，整理社团器材时翻出一沓过期电影券。「当年我们社团第一个作品就在这儿放的。下周影院停业，想不想进去看看？」',choices:[
 ['带上录音笔，问放映员最后想看什么','老人从抽屉里取出片单，指了指午夜场。「没看完过，总得提前五分钟去开门。」',{flag:'xLastShow',study:2,photo:.6,wang:3},null,'study'],
 ['帮顾辰找齐当年拍片的人','电话打到第四个，群里已经有人在订车票。顾辰看着屏幕半天没动，「他们居然都记得。」',{flag:'xReunion',social:3,mood:4},null,'friends'],
-['坐进最后一排，听空放映机转一会儿','灯泡照出一条浮着灰尘的光柱。你在背后的座椅上摸到一行字，「第一次约会，别睡着」。',{flag:'xBeam',mood:6,energy:5},null,'enjoy']
+['坐进最后一排，听空放映机转一会儿','灯泡照出一条浮着灰尘的光柱。你在背后的座椅上摸到一行字，「第一次约会，别睡着」。',{flag:'xBeam',mood:6,stress:-2},null,'enjoy']
 ]},
 {date:'2027-04-26',id:'xAudience',title:'放映室里只坐了一个人',where:'学院小礼堂',body:'旧影院停业后，顾辰借来放映机，在学院放了一场电影。他今天特地把最中间那张椅子空出来，留给以前的放映员。散场前五分钟，老人习惯性地站了起来。',choices:[
 ['替他去开门，请他看完最后五分钟','灯亮起时，他还坐在那里。片尾有一行小小的字，「感谢每一位替我们开门的人」。',{flag:'xRollCredits',wang:7,study:4,mood:4},s=>s.flags.xLastShow&&s.study>=60,'study'],
@@ -4355,7 +4442,7 @@ const extra = [
 {date:'2027-05-20',id:'xMayLetter',title:'寄给未来的一天',where:'南川大学邮局',body:'邮局今天摆出一摞特殊明信片，只能填收件人，不能填日期。柜员说，「等你想起来的时候，自己来拿。」\n最上面那张画着南川的渡口。',choices:[
 ['问周予安，新年钟响时许下的第三个愿望','他给你看手机里收藏了几个月的进修课程。「我想学一道连我爸都没做过的菜。」你把课程名写到卡片上。',{flag:'chefDream',trust:7,zhou:5,spark:4},s=>s.flags.xThirdWish&&s.flags.dating,'love'],
 ['写给寝室四个人，约好再拍一次合照','你把自己的名字也挤进收件人那一行。可可看完说，「咱们四个，少一个都不许领。」',{mian:4,ke:4,ruo:4,mood:3},null,'friends'],
-['写给等期末考完的自己','你画了一张小小的沙发，旁边是一个没有任何安排的星期天。寄出时，你已经开始期待那一天。',{mood:5,energy:4},null,'enjoy']
+['写给等期末考完的自己','你画了一张小小的沙发，旁边是一个没有任何安排的星期天。寄出时，你已经开始期待那一天。',{mood:5,stress:-2},null,'enjoy']
 ]}
 ];
 
@@ -4369,8 +4456,8 @@ const summer=[
   body:'可可把一本薄薄的台历拍在桌上。六月四号那格已经挤满了字，六月二十一号画着一只张嘴的大鲨鱼。\n「那是期末考。你自己挑个颜色，我这儿还有一支快没墨的绿笔。」',
   choices:[
     ['把晚自习和雨眠写在同一格','雨眠把两人的手机扣在一起。「第一个翻过来的人，负责给另一个人默写单词。」',{flag:'studyPair',mian:3,study:2,discipline:1},null,'study'],
-    ['给自己留几个谁也约不到的晚上','绿笔果然写到一半就没墨了。你拿铅笔补上两个字。「休息。」',{flag:'summerEvenings',energy:9,mood:4},null,'enjoy'],
-    ['把直播放在前面，跟可可先对一遍台本','可可在第六页画了个箭头。「要是我卡壳，你就问我小时候最喜欢吃什么。」',{flag:'rehearsalNotes',live:0.4,ke:3,energy:-3},s=>s.flags.renew,'career']
+    ['给自己留几个谁也约不到的晚上','绿笔果然写到一半就没墨了。你拿铅笔补上两个字。「休息。」',{flag:'summerEvenings',stress:-4,mood:4},null,'enjoy'],
+    ['把直播放在前面，跟可可先对一遍台本','可可在第六页画了个箭头。「要是我卡壳，你就问我小时候最喜欢吃什么。」',{flag:'rehearsalNotes',live:0.4,ke:3,stress:1},s=>s.flags.renew,'career']
   ]
 },
 {
@@ -4387,7 +4474,7 @@ const summer=[
   when:s=>s.flags.renew,
   choices:[
     ['把办好的手续拍给可可，准时进棚','办公室早就留好了回执。你比导演还早到两分钟，第一次在提词器上看见自己的名字。',{flag:'rehearsed',live:0.7,ke:3,discipline:2},s=>!summerRisk(s),'career'],
-    ['去办公室，把主讲位让给可可','老师在两张补交单上都盖了章。「体育还是得自己跑。」手机上，可可的头像旁多了两个字，主讲。',{flags:['counseled','officeHours','keLeads'],study:5,wang:5,ke:2,energy:-5},s=>summerRisk(s),'study'],
+    ['去办公室，把主讲位让给可可','老师在两张补交单上都盖了章。「体育还是得自己跑。」手机上，可可的头像旁多了两个字，主讲。',{flags:['counseled','officeHours','keLeads'],study:5,wang:5,ke:2,stress:2},s=>summerRisk(s),'study'],
     ['先去联排，等下周再找老师','镜头调准时，班群也发出了锁定名单。两门课的平时分都没能申诉，接下来能补的只剩卷面。',{flags:['rehearsed','lateForm'],live:0.8,study:-4,wang:-5},s=>summerRisk(s),'career'],
     ['请可可主讲，自己留下核对复习范围','一行小字写着「听力录音不再重播」。你在笔记旁边画了三颗星。可可发来了自己站在一号机前的照片。',{flags:['officeHours','keLeads'],study:3,ke:2,wang:2},s=>!summerRisk(s),'study'],
     ['缺席联排，请人帮忙录排练视频','回放里有一段十几秒的冷场。你把时间码记下，准备在首播当天补救。那段空白被你剪进了一支练习短片里。',{flag:'keLeads',ke:-3,study:-2,live:0.2},null,'enjoy']
@@ -4400,7 +4487,7 @@ const summer=[
   choices:[
     ['把破了的那只捞起来，照着排练切近景','镜头正好拍见剖开的虾仁。可可接过话头，「好了，切面展示完毕。」那段回放成了店铺置顶。',{flag:'brokenWonton',live:1.2,biz:0.4,fans:12600,cash:1080,ke:3},s=>s.flags.rehearsed && (s.camera>=5||s.social>=74),'career'],
     ['递给可可，问她小时候最爱吃什么','可可笑得差点没拿稳碗。「我爸包的，煮出来全是肉丸汤。」她一个人讲了四分钟，品牌方问能不能单约她一期。',{flags:['keSoloPitch','brokenWonton'],ke:5,live:0.5,fans:6700,cash:620},s=>s.flags.keLeads||s.flags.rehearsalNotes,'friends'],
-    ['承认煮过了头，现场重煮一锅','你老老实实守了三分钟的锅。在线人数掉了一截，留下的人开始在弹幕里报自己的煮法。',{flag:'brokenWonton',live:0.55,fans:1350,cash:220,energy:-5},null,'enjoy'],
+    ['承认煮过了头，现场重煮一锅','你老老实实守了三分钟的锅。在线人数掉了一截，留下的人开始在弹幕里报自己的煮法。',{flag:'brokenWonton',live:0.55,fans:1350,cash:220,stress:2},null,'enjoy'],
     ['按导播的要求换碗，照着台本继续','这场播得很准时。下播后雨眠问，「那只破的能留给我吗？我中午还没吃。」',{live:0.35,cash:380,fans:720,mood:-2},null,'career']
   ]
 },
@@ -4408,21 +4495,21 @@ const summer=[
   date:'2027-06-12',id:'juneTrack',title:'白线另一头',where:'南川大学 · 东操场',
   body:'八百米分组表贴在铁丝网上。若曦的号码布压在水杯底下，她今天比完就得赶省队的选拔车。\n「最后一个弯道往左看，那里有棵长得特别像西兰花的树。过了它就快到了。」',
   choices:[
-    ['跟第一组起跑，守住自己的配速','最后一个弯道你真的看到了那棵树。若曦在成绩单边上画了一颗西兰花，旁边写着「通过」。',{flag:'peClear',sport:3,ruo:5,study:2,energy:-10},s=>s.sport>=56 && s.energy>=30,'fit'],
-    ['请若曦教自己分段跑，留在第二组','若曦用鞋尖在地上划了两道刻度。第二组冲线时她已经上车了，你把合格的成绩拍给她看。',{flag:'peClear',sport:2,ruo:4,energy:-8},s=>s.sport>=37 && (s.ruo>=30||s.discipline>=55),'friends'],
-    ['按平常的节奏跑，接受这次成绩','到终点已经没人喊加油了。老师勾完出勤，在表上写下「基础项完成」。',{flag:'peClear',sport:1,energy:-6},s=>s.sport>=43,'fit'],
-    ['慢慢跑完，领一张暑期补测单','你和最后一位同学互相击了个掌。老师把补测单递过来，提醒你八月二十四日还要回来一次。',{flag:'peRetry',sport:1,energy:-5,mood:-2},s=>s.sport<43,'fit'],
-    ['申请缓测，帮若曦赶上校车','校车关门前，若曦把一张写着训练计划的便签塞进你手里。「八月二十四，别又忘啦。」',{flag:'peRetry',ruo:6,energy:3},null,'friends']
+    ['跟第一组起跑，守住自己的配速','最后一个弯道你真的看到了那棵树。若曦在成绩单边上画了一颗西兰花，旁边写着「通过」。',{flag:'peClear',sport:3,ruo:5,study:2,stress:4},s=>s.sport>=56 && s.stress<80,'fit'],
+    ['请若曦教自己分段跑，留在第二组','若曦用鞋尖在地上划了两道刻度。第二组冲线时她已经上车了，你把合格的成绩拍给她看。',{flag:'peClear',sport:2,ruo:4,stress:3},s=>s.sport>=37 && (s.ruo>=30||s.discipline>=55),'friends'],
+    ['按平常的节奏跑，接受这次成绩','到终点已经没人喊加油了。老师勾完出勤，在表上写下「基础项完成」。',{flag:'peClear',sport:1,stress:2},s=>s.sport>=43,'fit'],
+    ['慢慢跑完，领一张暑期补测单','你和最后一位同学互相击了个掌。老师把补测单递过来，提醒你八月二十四日还要回来一次。',{flag:'peRetry',sport:1,stress:2,mood:-2},s=>s.sport<43,'fit'],
+    ['申请缓测，帮若曦赶上校车','校车关门前，若曦把一张写着训练计划的便签塞进你手里。「八月二十四，别又忘啦。」',{flag:'peRetry',ruo:6,stress:-1},null,'friends']
   ]
 },
 {
   date:'2027-06-18',id:'juneBrand',title:'裙子上的一只口袋',where:'雨桐穿搭研究所 · 板房',
   body:'雨桐的第一批样衣已经排上衣架。她拿起一条裙子，「打样师说，做口袋要多一道工序。可是我拍摄的时候，手都不知道往哪儿放。」\n桌上摊着一份联名邀请，还有一张沾了粉笔灰的摄影报价单。',
   choices:[
-    ['签下联名，第一款就做带口袋的裙子','雨桐在版纸上描出你的手机轮廓。「得够深。以后这条线的样衣，每批都得请你回来试。」',{flags:['brand','pocketDress'],su:4,biz:0.6,style:0.6,model:0.5,energy:-6},s=>s.flags.modelJob || (s.style>=4 && s.su>=55),'career'],
+    ['签下联名，第一款就做带口袋的裙子','雨桐在版纸上描出你的手机轮廓。「得够深。以后这条线的样衣，每批都得请你回来试。」',{flags:['brand','pocketDress'],su:4,biz:0.6,style:0.6,model:0.5,stress:2},s=>s.flags.modelJob || (s.style>=4 && s.su>=55),'career'],
     ['接一次拍摄，把同一条裙子拍出三种穿法','最后一张是在公交车上拍的。雨桐把那张选做封面，给你结了摄影费。',{flag:'summerPhoto',su:2,photo:0.5,cash:680},s=>s.photo>=4,'career'],
     ['帮她找几个身材不同的同学来试版','试到第五个人，大家一致要求把口袋往下移两厘米。雨桐把每个人的名字都写进了鸣谢。',{flag:'testPanel',su:4,social:2,style:0.35},null,'friends'],
-    ['暑假先不接新工作，帮她把样衣收好','雨桐把笔帽扣上。「行，等我忙完，咱俩穿睡衣去楼下吃刨冰。」',{mood:4,energy:4},null,'enjoy']
+    ['暑假先不接新工作，帮她把样衣收好','雨桐把笔帽扣上。「行，等我忙完，咱俩穿睡衣去楼下吃刨冰。」',{mood:4,stress:-2},null,'enjoy']
   ]
 },
 {
@@ -4431,9 +4518,9 @@ const summer=[
   choices:[
     ['带上课堂笔记，逐项核对平时分','一页漏登的课堂练习补了回来。英语险过，你给自己那本卷了边的笔记拍了张纪念照。',{flag:'passed',study:3,wang:3,mood:4},s=>summerReady(s)||(!summerRisk(s)&&s.study>=46),'study'],
     ['和同学对答案，查清听力的地名','原来两站同名，一站在河东，一站在河西。教务系统刷新后，英语一栏亮起了绿色。',{flag:'passed',study:1,social:2},summerReady,'friends'],
-    ['先关手机，等系统自己出分','雨眠发来一张列车时刻表，圈出了正确答案。你笑着点进教务系统，英语过了。',{flag:'passed',energy:6,mood:3},summerReady,'enjoy'],
+    ['先关手机，等系统自己出分','雨眠发来一张列车时刻表，圈出了正确答案。你笑着点进教务系统，英语过了。',{flag:'passed',stress:-2,mood:3},summerReady,'enjoy'],
     ['找老师把错题拷走，登记八月补考','老师拿出往年卷子。「今天先弄明白你丢分最多的地方。」英语补考定在八月二十四日。',{flags:['failed','examNotes'],wang:3,study:3},s=>!summerReady(s),'study'],
-    ['让成绩先落定，回去好好睡一觉','醒来时收到一封补考通知。你把八月二十四日圈好，顺手把闹钟名字改成了「别上错火车」。',{flag:'failed',mood:-2,energy:8},s=>!summerReady(s),'enjoy']
+    ['让成绩先落定，回去好好睡一觉','醒来时收到一封补考通知。你把八月二十四日圈好，顺手把闹钟名字改成了「别上错火车」。',{flag:'failed',mood:-2,stress:-3},s=>!summerReady(s),'enjoy']
   ]
 },
 {
@@ -4459,7 +4546,7 @@ const summer=[
   date:'2027-07-07',id:'julyLane',title:'被剪掉的七秒钟',where:'寝室群 · 语音通话',
   body:'若曦发来省队选拔赛的录像。她在终点慢了七秒，没进名单。赞助商却把她冲线前的画面配上了「赢家」两个字。\n「我想自己剪一版。那七秒，我想留着。」',
   choices:[
-    ['陪她剪完，最后七秒只留喘气声','若曦删除了草稿里的所有标语，按下发布。第一条评论来自跑在她前面的选手，「下次一起练？」',{flag:'sevenSeconds',edit:0.45,ruo:7,energy:-4},null,'friends'],
+    ['陪她剪完，最后七秒只留喘气声','若曦删除了草稿里的所有标语，按下发布。第一条评论来自跑在她前面的选手，「下次一起练？」',{flag:'sevenSeconds',edit:0.45,ruo:7,stress:2},null,'friends'],
     ['问她愿不愿意把原片留给校队做训练分析','教练回了三页批注。若曦挑出最难看的那张截图，设成下一轮训练的手机壁纸。',{flag:'runNotes',sport:3,ruo:4},null,'fit'],
     ['帮她和品牌谈原片授权，署名归她','品牌同意把采访交给若曦自己剪。她开出的第一个条件是，片名只能叫《第九名》。',{flag:'sevenSeconds',biz:0.55,ruo:6,social:2},s=>s.biz>=4 && s.ruo>=34,'career']
   ]
@@ -4478,9 +4565,9 @@ const summer=[
   date:'2027-07-23',id:'julyTicket',title:'雨眠的单程票',where:'南川站 · 候车厅',
   body:'雨眠要去海边参加一个月的纪录片工作坊。行李箱里装着收音杆，拉链怎么也合不上。\n「我想拍末班公交。每天最后一趟，像一场散场电影。」她把一只备用耳机递给你，「家乡这边的声音，你能留一段给我吗？」',
   choices:[
-    ['用上次的门铃，录下小馆收摊后的一站路','雨眠在车上就剪出了第一版。门铃一响，下一秒正好是公交车关门。她在片头加上了两个名字。',{flag:'lastBus',mian:5,edit:0.65,energy:-3},s=>s.flags.bellPhoto,'study'],
+    ['用上次的门铃，录下小馆收摊后的一站路','雨眠在车上就剪出了第一版。门铃一响，下一秒正好是公交车关门。她在片头加上了两个名字。',{flag:'lastBus',mian:5,edit:0.65,stress:1},s=>s.flags.bellPhoto,'study'],
     ['答应录一段窗外的报站声，保留整段环境声','窗外的报站声被楼下的炒菜声盖住一半。雨眠听完说，「真好，这一站有人在等饭吃。」',{flag:'lastBus',mian:4,edit:0.3},null,'friends'],
-    ['不接录音，只帮她把收音杆寄走','她干脆在海边找了搭档。寄件单的备注栏里，你替她写了一句「请轻放，这里面装着整座城」。',{flag:'seaPartner',mian:2,energy:5},null,'enjoy']
+    ['不接录音，只帮她把收音杆寄走','她干脆在海边找了搭档。寄件单的备注栏里，你替她写了一句「请轻放，这里面装着整座城」。',{flag:'seaPartner',mian:2,stress:-2},null,'enjoy']
   ]
 },
 {
@@ -4488,9 +4575,9 @@ const summer=[
   when:s=>s.flags.brand,
   body:'样衣坐下去时口袋会翻边。雨桐已经试了十次，第十一次干脆把手机放在了凳子上。\n「改版要晚一个星期，赶不上这轮上新了。预售的客人还在等。」',
   choices:[
-    ['延期，录一条试穿说明，让客人自己决定退不退','有人退单，也有人寄来一张自己画的版纸。雨桐把那张纸钉到了墙上，第一批成衣晚了一周寄出。',{flag:'pocketDelay',su:5,biz:0.5,energy:-6,style:0.4},null,'career'],
-    ['这批先撤下，把布留给下一季','雨桐在订单页写下停产说明。两个人拆掉一件样衣的口袋，把它缝在工作室的围裙上。',{flag:'pocketStop',mood:-2,su:2,energy:4},null,'enjoy'],
-    ['按新的裁片试一版，把过程拍给预购用户','第十二次，手机终于安安稳稳待在原处。雨桐在你的签名旁写下「联合设计」，转来首笔设计费。',{flag:'pocketDesign',cash:1200,style:0.6,energy:-8,su:6},s=>s.style>=6 && s.biz>=4 && s.energy>=35,'study']
+    ['延期，录一条试穿说明，让客人自己决定退不退','有人退单，也有人寄来一张自己画的版纸。雨桐把那张纸钉到了墙上，第一批成衣晚了一周寄出。',{flag:'pocketDelay',su:5,biz:0.5,stress:2,style:0.4},null,'career'],
+    ['这批先撤下，把布留给下一季','雨桐在订单页写下停产说明。两个人拆掉一件样衣的口袋，把它缝在工作室的围裙上。',{flag:'pocketStop',mood:-2,su:2,stress:-2},null,'enjoy'],
+    ['按新的裁片试一版，把过程拍给预购用户','第十二次，手机终于安安稳稳待在原处。雨桐在你的签名旁写下「联合设计」，转来首笔设计费。',{flag:'pocketDesign',cash:1200,style:0.6,stress:3,su:6},s=>s.style>=6 && s.biz>=4 && s.stress<75,'study']
   ]
 },
 {
@@ -4500,7 +4587,7 @@ const summer=[
     ['趁予安在北岸学做鱼，录一段给他听','发送时忘了掐掉结尾那句「他什么时候回来呀」。周予安回了一段油锅滋啦声，最后也小声补了一句，「快啦。」',{flag:'rainAudio',spark:6,trust:3,mood:4},s=>s.flags.dating && (s.flags.thursdayDate||s.flags.sundayDate||s.flags.soloNights),'love'],
     ['剪一条客厅里的迷你深夜食堂','镜头里没有人，只有茶几、靠垫和摊开的菜单。有人留言说，今天第一次觉得一个人吃晚饭也挺有意思。',{flag:'rainAudio',fans:8200,edit:0.45,taste:0.35},s=>s.flags.channel && s.lazy>=65 && s.greed>=65 && s.photo>=4,'career'],
     ['把雨声发给电台，戴上耳机等自己的名字','半小时后，主持人说「这一段来自南川的知晴」。雨声从耳机里传回来，和窗外错开了半拍。',{flag:'rainAudio',mood:5,aura:2},null,'friends'],
-    ['把手机插上电，窝回沙发再看一集','片尾曲快结束的时候，雨停了。你把剧里那句好笑的台词抄进了备忘录。',{mood:5,energy:7},null,'enjoy']
+    ['把手机插上电，窝回沙发再看一集','片尾曲快结束的时候，雨停了。你把剧里那句好笑的台词抄进了备忘录。',{mood:5,stress:-3},null,'enjoy']
   ]
 },
 {
@@ -4518,9 +4605,9 @@ const summer=[
   date:'2027-08-24',id:'augMakeup',title:'提前开学的那一批人',where:'南川大学 · 补考报到处',when:s=>s.flags.failed || s.flags.peRetry,
   body:'校园里只有两扇门开着，东操场的铁门和明德楼的玻璃门。报到处的桌上有薄荷糖，还有一份秋季重修课表。\n老师把表格翻到你的那一页。',
   choices:[
-    ['带齐资料，按通知完成所有补考','最后一枚章落下时，你把薄荷糖揣进兜里。回宿舍路上，你把秋季重修课表折成了一架飞机。',{flag:'makeupPassed',study:4,sport:2,mood:7,energy:-10},s=>(!s.flags.failed||s.study>=56||s.flags.examNotes)&&(!s.flags.peRetry||s.sport>=43||s.flags.runNotes),'study'],
-    ['参加现有场次，缺的学分留到秋天','老师核对完登记表，划掉了其中一个时段。「秋季还有小班，别和别的选修撞了。」',{flag:'summerRetake',study:2,discipline:2,energy:-5},null,'fit'],
-    ['登记跟下一届重修，给新课表空出时间','你收下课表。新任课老师叫你开学第一周来坐第一排，方便认脸。',{flag:'summerRetake',wang:1,energy:4},null,'enjoy']
+    ['带齐资料，按通知完成所有补考','最后一枚章落下时，你把薄荷糖揣进兜里。回宿舍路上，你把秋季重修课表折成了一架飞机。',{flag:'makeupPassed',study:4,sport:2,mood:7,stress:4},s=>(!s.flags.failed||s.study>=56||s.flags.examNotes)&&(!s.flags.peRetry||s.sport>=43||s.flags.runNotes),'study'],
+    ['参加现有场次，缺的学分留到秋天','老师核对完登记表，划掉了其中一个时段。「秋季还有小班，别和别的选修撞了。」',{flag:'summerRetake',study:2,discipline:2,stress:2},null,'fit'],
+    ['登记跟下一届重修，给新课表空出时间','你收下课表。新任课老师叫你开学第一周来坐第一排，方便认脸。',{flag:'summerRetake',wang:1,stress:-2},null,'enjoy']
   ]
 },
 {
@@ -4543,7 +4630,7 @@ const encounters = [
     when:s=>s.greed>=54 || s.lazy>=58,
     body:'你又错过了饭点。食堂里的灯灭了一半，侧门却有一股葱油香。\n「你们下课晚，我们就把这一锅留到两点。」阿姨指指窗上褪色的小纸条。连可可都没听说过这个窗口。',
     choices:[
-      ['问清开门时间，画一张迟到者地图','你画了三遍才把后门标对。可可第一眼就问，「能把北门那家深夜豆花也画上吗？」',{ke:2,study:1,energy:-3,flag:'eMap'},null,'study'],
+      ['问清开门时间，画一张迟到者地图','你画了三遍才把后门标对。可可第一眼就问，「能把北门那家深夜豆花也画上吗？」',{ke:2,study:1,stress:1,flag:'eMap'},null,'study'],
       ['留下来学怎么把葱炸得这么香','「切好的葱要先晾干。」阿姨塞给你一张写过菜价的纸，背面是厨房的备忘单。',{cook:.6,taste:.4,mood:3,flag:'eOnion'},null,'enjoy'],
       ['征得同意，拍一段收摊前的厨房','镜头里只见三双换班的手。视频发出去，最多人问的居然是侧门究竟在哪儿。',{photo:.4,edit:.3,fans:560,flag:'eMap'},s=>s.photo>=4&&s.social>=68&&s.flags.channel,'career']
     ]
@@ -4553,7 +4640,7 @@ const encounters = [
     when:s=>s.flags.eMap && !s.flags.eMapDone,
     body:'那张饭点地图在群里转了好几圈。清洁班的何姐给你发来一段语音。\n「姑娘，能不能也标一下早上六点就开门的店？我们那会儿刚下班。」',
     choices:[
-      ['起个大早，和何姐走一遍','清晨五点五十，第一屉包子正好出锅。第七个图钉上多了一行小字，「这里能接热水」。',{discipline:2,energy:-6,study:2,flag:'eMapDone'},null,'study'],
+      ['起个大早，和何姐走一遍','清晨五点五十，第一屉包子正好出锅。第七个图钉上多了一行小字，「这里能接热水」。',{discipline:2,stress:2,study:2,flag:'eMapDone'},null,'study'],
       ['把空白地图发给夜班群一起填','何姐添了四家，还删掉一家已经搬走的面馆。你把署名改成了「早起和晚睡的南川人」。',{social:2,mood:2,flag:'eMapDone'},null,'friends'],
       ['约一位编辑做成折页，分一份稿费给何姐','折页夹在迎新手册里。何姐拿到样刊，先圈了个错别字才笑着说好。',{cash:180,wang:3,biz:.3,flag:'eMapDone'},s=>s.wang>=58&&s.study>=70,'career']
     ]
@@ -4584,7 +4671,7 @@ const encounters = [
     choices:[
       ['把两人的固定见面时间改到周二','雨眠发来一张新排班表，周二那格画了两个小人和一把伞。',{mian:4,discipline:1,flag:'eRadio'},null,'friends'],
       ['在听众留言板匿名点播下一期','「想听早晨第一辆到站的公交车。」没过多久，后台给你回了一个小小的车票图案。',{mood:5,flag:'eRadio'},null,'enjoy'],
-      ['跟可可商量，自己接手周三粗剪','你剪到深夜。第二天收工时，雨眠带着一段新采的地铁进站声来接你。',{energy:-9,mian:5,ke:1,edit:.7,flag:'eRadio'},s=>s.flags.channel&&s.edit>=3,'career']
+      ['跟可可商量，自己接手周三粗剪','你剪到深夜。第二天收工时，雨眠带着一段新采的地铁进站声来接你。',{stress:4,mian:5,ke:1,edit:.7,flag:'eRadio'},s=>s.flags.channel&&s.edit>=3,'career']
     ]
   },
   {
@@ -4601,9 +4688,9 @@ const encounters = [
     when:s=>s.ruo>=16 && !s.flags.eCurveSeen,
     body:'若曦把手机塞进你手里，请你拍她过弯。连跑三趟，她一次都没点开成绩。\n「教练说我总是回头看别人。你看得出来吗？」',
     choices:[
-      ['蹲在弯道外侧再拍一趟','慢放时，若曦看到自己在听见脚步的瞬间转了头。她把这几帧单独存了下来。',{ruo:4,photo:.5,energy:-3,flags:['eCurveSeen','eTrackFilm']},null,'friends'],
-      ['和她一起慢跑一圈，聊点别的','若曦终于吐露，她紧张的时候最烦别人喊加油。走到看台底下，两人约定了一种无声的挥手。',{ruo:4,sport:2,energy:-5,flags:['eCurveSeen','eTrackWave']},null,'fit'],
-      ['跟她试一次并排起跑','跑到直道尽头，两个人都没回头。若曦一边喘一边笑，「这次算你赢半步。」',{sport:3,ruo:3,energy:-8,flags:['eCurveSeen','eTrackWave']},s=>s.sport>=73&&s.energy>=40,'fit']
+      ['蹲在弯道外侧再拍一趟','慢放时，若曦看到自己在听见脚步的瞬间转了头。她把这几帧单独存了下来。',{ruo:4,photo:.5,stress:1,flags:['eCurveSeen','eTrackFilm']},null,'friends'],
+      ['和她一起慢跑一圈，聊点别的','若曦终于吐露，她紧张的时候最烦别人喊加油。走到看台底下，两人约定了一种无声的挥手。',{ruo:4,sport:2,stress:2,flags:['eCurveSeen','eTrackWave']},null,'fit'],
+      ['跟她试一次并排起跑','跑到直道尽头，两个人都没回头。若曦一边喘一边笑，「这次算你赢半步。」',{sport:3,ruo:3,stress:3,flags:['eCurveSeen','eTrackWave']},s=>s.sport>=73&&s.stress<70,'fit']
     ]
   },
   {
@@ -4642,7 +4729,7 @@ const encounters = [
     when:s=>s.flags.together && s.flags.dating && (s.flags.eChime||s.flags.eOffNight||s.flags.eSunday||s.flags.eBellTape||s.bond>=78),
     body:'周予安争取到了跟师傅学做宴席的机会。接下来有几次晚班，他赶不上回来做饭。\n「我答应过你的，」他把排班表推过来，「但这次我真的想去。」',
     choices:[
-      ['让他安心上班，自己试试掌勺','第一次炒饭粘了半锅。周予安回到家，看到灶台上的纸条，「锅我来刷，你负责教我翻面。」',{trust:4,bond:-3,cook:.7,energy:-4,flag:'eMyTurn'},null,'love'],
+      ['让他安心上班，自己试试掌勺','第一次炒饭粘了半锅。周予安回到家，看到灶台上的纸条，「锅我来刷，你负责教我翻面。」',{trust:4,bond:-3,cook:.7,stress:2,flag:'eMyTurn'},null,'love'],
       ['把相处时间挪到早晨，晚上各自吃','两人第一次坐在阳台上吃早饭。天亮得慢，反倒能把昨天没说完的话说完。',{spark:4,discipline:2,trust:1,flag:'eEarly'},null,'fit'],
       ['约可可一起试试附近的食堂','可可高兴得秒回，「能不能也把你男朋友外借两天？我妈也想学做宴席。」',{ke:4,bond:-2,taste:.3,mood:3},null,'friends']
     ]
@@ -4664,7 +4751,7 @@ const encounters = [
     choices:[
       ['关掉投影，听他慢慢讲','他把师傅的生日惊喜端去了隔壁包间。说完自己先笑弯了腰，你连茶都没喝成。',{trust:4,spark:2,mood:4},null,'love'],
       ['问他介不介意自己也讲件糗事','两人轮流讲到茶杯见底，最后一致同意谁都不许把对方的故事拿去当视频素材。',{spark:5,bond:1,mood:3},null,'enjoy'],
-      ['坦白今天没力气聊天，先抱一会儿','他把背垫往你这边推了推。屋里安静下来，遥控器被扔到了够不着的扶手上。',{energy:8,trust:2},s=>s.energy<45||s.mood<55,'enjoy']
+      ['坦白今天没力气聊天，先抱一会儿','他把背垫往你这边推了推。屋里安静下来，遥控器被扔到了够不着的扶手上。',{stress:-3,trust:2},s=>s.stress>=65||s.mood<55,'enjoy']
     ]
   },
   {
@@ -4672,9 +4759,9 @@ const encounters = [
     when:s=>s.flags.channel && s.mian>=25,
     body:'最新一期下面，有人留言说字幕正好挡住了厨师捏褶的手。雨眠试了三个位置，可可还在催着发下一条。\n「重剪得再花一晚，谁有空？」',
     choices:[
-      ['接手这一版，让雨眠早点休息','你剪到手机没电，终于把每个捏褶都留全了。那位观众回了一张自己包的饺子。',{energy:-9,mian:4,edit:.6,fans:270,flag:'eDumpling'},null,'career'],
+      ['接手这一版，让雨眠早点休息','你剪到手机没电，终于把每个捏褶都留全了。那位观众回了一张自己包的饺子。',{stress:4,mian:4,edit:.6,fans:270,flag:'eDumpling'},null,'career'],
       ['先置顶一张分解图，跟可可定好新模板','图上的小箭头画得有点歪。可可把它存成了常用贴纸，给这招取名「一图救急」。',{ke:3,mian:1,biz:.3,flag:'eDumpling'},null,'friends'],
-      ['剪出手部特写，做一段无声教程','观众跟着慢动作学会了包月牙饺。雨眠终于可以关电脑去看电影了。',{energy:-4,mian:3,fans:820,edit:.4,flag:'eDumpling'},s=>s.edit>=5&&s.photo>=5,'study']
+      ['剪出手部特写，做一段无声教程','观众跟着慢动作学会了包月牙饺。雨眠终于可以关电脑去看电影了。',{stress:2,mian:3,fans:820,edit:.4,flag:'eDumpling'},s=>s.edit>=5&&s.photo>=5,'study']
     ]
   },
   {
@@ -4682,8 +4769,8 @@ const encounters = [
     when:s=>s.flags.eDumpling && s.flags.channel,
     body:'从上次那张饺子照片开始，私信里攒了三十七张作业。最小的捏成了星星，最大的一只横跨半张餐盘。可可想剪个合集，雨眠提醒她，很多人只发在私信里。',
     choices:[
-      ['逐个询问，只用明确同意公开的照片','最后能用的只有十一张。星星饺子的主人还特意补拍了一张煮熟后的样子。',{energy:-6,social:2,mian:3,fans:670},null,'career'],
-      ['做三十七张手写小奖状，挨个私发','「最像南瓜奖」「最像水母奖」一路写到半夜。你把最后一张「很会捧场奖」发给可可。',{energy:-5,ke:4,mood:5},null,'friends']
+      ['逐个询问，只用明确同意公开的照片','最后能用的只有十一张。星星饺子的主人还特意补拍了一张煮熟后的样子。',{stress:2,social:2,mian:3,fans:670},null,'career'],
+      ['做三十七张手写小奖状，挨个私发','「最像南瓜奖」「最像水母奖」一路写到半夜。你把最后一张「很会捧场奖」发给可可。',{stress:2,ke:4,mood:5},null,'friends']
     ]
   },
   {
@@ -4691,8 +4778,8 @@ const encounters = [
     when:s=>s.flags.channel && s.ke>=60 && s.fans>=8000,
     body:'可可把一个只有三十多个粉丝的账号发来，里面全是她独自探访旧书店的片段。\n「我想自己把它做下去。以后周五不跟你拍了，咱们得挪挪时间。」',
     choices:[
-      ['把拍摄合到同一天，留出周五','第一回连拍两条，你嗓子都快哑了。周五，可可给你寄来一张照片，书店的猫趴在收银台上。',{ke:5,energy:-7,biz:.4,flag:'eBooked'},null,'friends'],
-      ['保留周五，试着独自拍一期','你连问了两遍「可可你觉得呢」，才想起旁边没人。好在一人食那一期有人认真看完了。',{camera:.5,energy:-5,fans:410,flag:'eSoloCut'},null,'career'],
+      ['把拍摄合到同一天，留出周五','第一回连拍两条，你嗓子都快哑了。周五，可可给你寄来一张照片，书店的猫趴在收银台上。',{ke:5,stress:3,biz:.4,flag:'eBooked'},null,'friends'],
+      ['保留周五，试着独自拍一期','你连问了两遍「可可你觉得呢」，才想起旁边没人。好在一人食那一期有人认真看完了。',{camera:.5,stress:2,fans:410,flag:'eSoloCut'},null,'career'],
       ['请雨眠轮流挑选周五的题材','雨眠挑了一个没有对白的早餐摊。可可在群里回了一张举双手赞成的自拍。',{ke:3,mian:4,edit:.3,flag:'eBooked'},s=>s.flags.fair&&s.mian>=65,'study']
     ]
   },
@@ -4702,7 +4789,7 @@ const encounters = [
     body:'可可的小号收到第一封独立邀请。海报却把她写成了「夏知晴的探店搭档」。\n「我已经让他们改了。」可可给你发来一张空白嘉宾证，「你今天想以什么身份来？」',
     choices:[
       ['写「唐可可的朋友」，坐第一排','她第一次独自拿起话筒，开场白磕巴了两次。你把那张嘉宾证举起来，她立刻笑了。',{ke:5,mood:4},null,'friends'],
-      ['写「普通读者」，逛完再去和她碰头','你挑了本书坐在窗边。散场时可可轻轻敲了敲玻璃，身后是印着她全名的海报。',{study:2,ke:2,energy:4},null,'enjoy'],
+      ['写「普通读者」，逛完再去和她碰头','你挑了本书坐在窗边。散场时可可轻轻敲了敲玻璃，身后是印着她全名的海报。',{study:2,ke:2,stress:-2},null,'enjoy'],
       ['写「现场摄影」，让可可自己选发布的照片','可可挑走了最不正经的一张，照片里她举着一本叫《如何保持严肃》的旧书。',{photo:.5,ke:4,aura:1},s=>s.photo>=5,'career']
     ]
   },
@@ -4713,7 +4800,7 @@ const encounters = [
     choices:[
       ['先借几部手机，一起拍个对比','最大那部手机刚塞进去就滑了出来。雨桐看完，决定把新口袋改成斜插式。',{style:.5,su:3,model:.4,flag:'ePocket'},null,'career'],
       ['问顾客最常把什么装进口袋','投票里，手机排第一，钥匙第二。第三名「无处安放的双手」让两个人笑了好久。',{social:2,biz:.4,su:2,flag:'ePocket'},null,'friends'],
-      ['换一块布料，保留深口袋','两人从库房里翻出同色的尾布。雨桐单独留了一本小样，封面写着「夏设计」。',{biz:.6,style:.4,su:4,energy:-4,flag:'ePocket'},s=>s.biz>=4&&s.style>=5,'study']
+      ['换一块布料，保留深口袋','两人从库房里翻出同色的尾布。雨桐单独留了一本小样，封面写着「夏设计」。',{biz:.6,style:.4,su:4,stress:2,flag:'ePocket'},s=>s.biz>=4&&s.style>=5,'study']
     ]
   },
   {
@@ -4722,7 +4809,7 @@ const encounters = [
     body:'雨桐转来一张买家秀。裙子的深口袋里探出一只紫色河马，配文是「终于能带着我的吉祥物去上班了」。\n下一季的商品详情页还有一格空白。',
     choices:[
       ['先请买家授权，做一期口袋故事','买家给河马补写了一份简历，职业是「陪主人度过周一」。雨桐把征稿交给了你。',{su:4,model:.4,biz:.3},null,'career'],
-      ['用粉笔在地上画一串口袋尺寸','你亲手拍下放入不同物品的对照图。客服说，追问能装多大手机的消息少了大半。',{photo:.4,style:.4,su:2,energy:-3},null,'study']
+      ['用粉笔在地上画一串口袋尺寸','你亲手拍下放入不同物品的对照图。客服说，追问能装多大手机的消息少了大半。',{photo:.4,style:.4,su:2,stress:1},null,'study']
     ]
   },
   {
@@ -4739,7 +4826,7 @@ const encounters = [
     when:s=>s.study>=71 && s.wang>=42,
     body:'王老师在旧作业里发现一篇匿名的高分报道。值班表、采访笔记都在，偏偏少了作者姓名。\n「你觉得一篇好稿子能不能只靠内容找到主人？」',
     choices:[
-      ['照着采访地点重新走一遍','修表铺师傅翻出一本账，里面还夹着老记者的名片。你记下店里的挂钟，全都快三分钟。',{energy:-6,wang:3,study:3,flag:'eClock'},null,'study'],
+      ['照着采访地点重新走一遍','修表铺师傅翻出一本账，里面还夹着老记者的名片。你记下店里的挂钟，全都快三分钟。',{stress:2,wang:3,study:3,flag:'eClock'},null,'study'],
       ['从校报的往期排版查起','落款藏在下一页折过去的报缝里。你把两页拼好，给资料库补了一条索引。',{wang:2,study:2,edit:.3},null,'career']
     ]
   },
@@ -4749,7 +4836,7 @@ const encounters = [
     body:'你又经过修表铺，这回特意停下来问了一句。师傅从柜台后面掏出一只完全准点的表。\n「隔壁电影院散场，大家都看我这儿的钟。挂钟快点，赶末班车的人还能从容把外套穿上。」',
     choices:[
       ['替他拍张与挂钟的合影','快门响的时候，整屋的钟刚好一起报时。师傅说等照片洗出来，要送去给老放映员。',{photo:.6,aura:1,mood:3},null,'friends'],
-      ['联系老放映员，核对那段往事','老放映员说他也把片尾字幕放快过一点。两个人隔着电话为这三分钟争了很久。',{study:3,social:2,energy:-4},null,'study']
+      ['联系老放映员，核对那段往事','老放映员说他也把片尾字幕放快过一点。两个人隔着电话为这三分钟争了很久。',{study:3,social:2,stress:2},null,'study']
     ]
   },
   {
@@ -4758,7 +4845,7 @@ const encounters = [
     body:'你懒得出门，从窗帘缝里拍下一块日光。连着翻了好几张，你才发现对面的白墙每天都在同一时间出现一只纸船的影子。',
     choices:[
       ['把不同天的纸船拼成一段小动画','纸船从墙的一端慢慢游到另一端。可可反复看了好几遍，问你到底蹲了几天。',{photo:.5,edit:.6,mood:3},null,'career'],
-      ['去楼下找纸船从哪儿来','风筝店门口挂着只纸船风铃。老板把折法教给你，又让你替自己看了五分钟店。',{social:2,sport:1,energy:-3,mood:4},null,'fit']
+      ['去楼下找纸船从哪儿来','风筝店门口挂着只纸船风铃。老板把折法教给你，又让你替自己看了五分钟店。',{social:2,sport:1,stress:1,mood:4},null,'fit']
     ]
   },
   {
@@ -4774,18 +4861,18 @@ const encounters = [
     id:'eTicket', title:'离站还有十二分钟', where:'末班车站', repeat:true,
     body:'站牌上的预计时间又跳回十二分钟。你看了看地图，沿河走一段，能到两站之外的换乘点。',
     choices:[
-      ['戴上耳机，留在原地等车','一首歌没听完，末班车就进站了。你挑了靠窗的位置，把脑袋轻轻往玻璃上一靠。',{energy:5,mood:2},null,'enjoy'],
-      ['走到下一处换乘点','沿河步道亮起一排小灯。你赶在车来之前到站，还顺路记住了一个拍夜景的角度。',{sport:1,energy:-3,photo:.2},null,'fit'],
-      ['叫一辆车回去 · 24 元','下车时离平常到家的时间还早。你决定把省下的这点时间全用来睡觉。',{cash:-24,energy:9},s=>s.cash>=24,'enjoy']
+      ['戴上耳机，留在原地等车','一首歌没听完，末班车就进站了。你挑了靠窗的位置，把脑袋轻轻往玻璃上一靠。',{stress:-2,mood:2},null,'enjoy'],
+      ['走到下一处换乘点','沿河步道亮起一排小灯。你赶在车来之前到站，还顺路记住了一个拍夜景的角度。',{sport:1,stress:1,photo:.2},null,'fit'],
+      ['叫一辆车回去 · 24 元','下车时离平常到家的时间还早。你决定把省下的这点时间全用来睡觉。',{cash:-24,stress:-4},s=>s.cash>=24,'enjoy']
     ]
   },
   {
     id:'eQuiet', title:'群消息还在跳', where:'聊天列表', repeat:true,
-    when:s=>s.energy<55||s.mood<65||s.discipline<40,
+    when:s=>s.stress>=55||s.mood<65||s.discipline<40,
     body:'群消息从个位数跳到两位数。你刚打好「我在」，又删掉了。手边还有半页没理完的笔记。',
     choices:[
-      ['先静音半小时，把笔记理清楚','桌面终于只剩一张清单。那些没回的消息里，十条有八条是表情包。',{study:2,discipline:1,energy:-3},null,'study'],
-      ['问可可要个三句话总结','可可发来三条语音，前两条都在笑。听完第三条，你也跟着笑了。',{ke:2,mood:4,energy:3},null,'friends']
+      ['先静音半小时，把笔记理清楚','桌面终于只剩一张清单。那些没回的消息里，十条有八条是表情包。',{study:2,discipline:1,stress:1},null,'study'],
+      ['问可可要个三句话总结','可可发来三条语音，前两条都在笑。听完第三条，你也跟着笑了。',{ke:2,mood:4,stress:-1},null,'friends']
     ]
   },
   {
@@ -4793,9 +4880,9 @@ const encounters = [
     when:s=>s.cash<2300||s.discipline>=68,
     body:'图文店想找人帮忙把一批样书按编号上架，工钱日结。你本来打算把这一小时留给自己。',
     choices:[
-      ['帮忙上架，收工领 35 元','店门落锁时，样书已经排得整整齐齐。你揉揉肩膀，确认零钱到账。',{cash:35,energy:-7,discipline:1},null,'career'],
-      ['保留空档，整理最近的开销','最后一笔账对上，脑子里的杂音也小了些。你给自己留出了休息时间。',{biz:.2,energy:5,mood:2},null,'enjoy'],
-      ['接下样书摄影，按件收 90 元','你用白纸挡住书封的反光。店主当场挑完照片，结清了费用。',{cash:90,energy:-8,photo:.3},s=>s.photo>=5&&s.biz>=2,'career']
+      ['帮忙上架，收工领 35 元','店门落锁时，样书已经排得整整齐齐。你揉揉肩膀，确认零钱到账。',{cash:35,stress:3,discipline:1},null,'career'],
+      ['保留空档，整理最近的开销','最后一笔账对上，脑子里的杂音也小了些。你给自己留出了休息时间。',{biz:.2,stress:-2,mood:2},null,'enjoy'],
+      ['接下样书摄影，按件收 90 元','你用白纸挡住书封的反光。店主当场挑完照片，结清了费用。',{cash:90,stress:3,photo:.3},s=>s.photo>=5&&s.biz>=2,'career']
     ]
   },
   {
@@ -4803,7 +4890,7 @@ const encounters = [
     body:'花铺收摊前，彩色玻璃把夕阳切成一片一片。老板说可以拍照，只要别挡着出口。',
     choices:[
       ['拍一组花和影子','花枝晃了一下，影子从玻璃里跑到了白墙上。你把最后那张留了下来。',{photo:.3,aura:1},null,'study'],
-      ['把手机留在口袋里，看太阳落下去','直到最后一块橘色也消失，你才站起来伸了个懒腰。',{energy:4,mood:4},null,'enjoy'],
+      ['把手机留在口袋里，看太阳落下去','直到最后一块橘色也消失，你才站起来伸了个懒腰。',{stress:-2,mood:4},null,'enjoy'],
       ['带一小束花回去 · 16 元','老板替你把花枝剪短。回家找个玻璃杯一插，桌面上立刻多了点颜色。',{cash:-16,style:.2,mood:6},s=>s.cash>=16,'enjoy']
     ]
   },
@@ -4823,7 +4910,7 @@ const encounters = [
     choices:[
       ['选可可剪的花絮','最后八秒里，镜头绕回开头，把拍摄时闹的笑话交代清楚了。',{ke:2,camera:.2,fans:160},null,'career'],
       ['选雨眠留的环境声','碗筷叠好，门帘轻响。画面暗下去以后，你还多坐了几秒。',{mian:2,edit:.2,mood:2},null,'friends'],
-      ['重剪一版，把笑声藏在片尾字幕后面','片尾悄悄多了个彩蛋。有人专门倒回去，把前后两段听了个遍。',{energy:-5,edit:.4,fans:270},s=>s.energy>=25&&s.edit>=5,'study']
+      ['重剪一版，把笑声藏在片尾字幕后面','片尾悄悄多了个彩蛋。有人专门倒回去，把前后两段听了个遍。',{stress:2,edit:.4,fans:270},s=>s.stress<85&&s.edit>=5,'study']
     ]
   },
   {
@@ -4839,9 +4926,9 @@ const encounters = [
     id:'eLine', title:'长队拐了个弯', where:'校门外小吃街', repeat:true,
     body:'同一条巷子口，两家店的队伍挤在了一起。排队的人也分不清自己究竟在等什么。你闻到一股刚烤过的芝麻味。',
     choices:[
-      ['顺着香味找源头','香气来自后巷一家磨芝麻酱的小铺。店主晃了晃铁锅，教你认出刚刚好的火候。',{taste:.4,cook:.2,energy:-2},null,'enjoy'],
+      ['顺着香味找源头','香气来自后巷一家磨芝麻酱的小铺。店主晃了晃铁锅，教你认出刚刚好的火候。',{taste:.4,cook:.2,stress:1},null,'enjoy'],
       ['问问排在最前面的人','有人等烧饼，有人取快递。你顺手让两条队伍分了家，过路的同学也能进巷子了。',{social:2,mood:2},null,'friends'],
-      ['问过店家，拍一条寻味短片','镜头从两条长队的交点穿过去，最后停在盛满芝麻的铁锅上。有人在评论区认出了童年的老铺。',{fans:620,taste:.3,photo:.3,energy:-5},s=>s.flags.channel&&s.greed>=65&&s.photo>=5&&s.social>=70,'career']
+      ['问过店家，拍一条寻味短片','镜头从两条长队的交点穿过去，最后停在盛满芝麻的铁锅上。有人在评论区认出了童年的老铺。',{fans:620,taste:.3,photo:.3,stress:2},s=>s.flags.channel&&s.greed>=65&&s.photo>=5&&s.social>=70,'career']
     ]
   }
 ];
@@ -5051,7 +5138,7 @@ function commonStories(){
    ['ke','报我的名字。'],['me','报完了。他说你那份已经给你装双倍了。'],
    ['me','[照片] 他刚发来的，冰箱第二层。09 号布丁，便签上写着一个「晴」。'],
    ['mian','我看看。怎么你的那份还有名字。']]],
-  ['不用留啦，我先跑一圈，回来吃食堂。','若曦在食堂靠窗的位置给我留了座。',{flag:'breakfastPlan',discipline:.5,sport:1,energy:-3},'fit',{C:2},[
+  ['不用留啦，我先跑一圈，回来吃食堂。','若曦在食堂靠窗的位置给我留了座。',{flag:'breakfastPlan',discipline:.5,sport:1,stress:1},'fit',{C:2},[
    ['ruo','我快跑完了。二食堂等你？'],['me','好，先帮我占个座。'],
    ['ke','那你们也给我留个座。我可以带三明治去吃。']]],
   ['帮我问问，能去拍他们店里的早晨吗？','从开门到第一盘三明治端上桌，刚好三分半钟。',{flags:['met','morningShop'],zhou:4,photo:.4,major:1},'study',{D:2},[
@@ -5132,7 +5219,7 @@ function commonStories(){
    ['','晚上十点十六分。'],
    ['zhou','到寝室了吗？'],
    ['zhou','刚才忘了问，你明天早餐想吃什么？']]],
-  ['下船以后，陪我沿江走一段吧。','从码头走回学校要三千八百步。我们走了四千一百步。',{flags:['met','ferry','riverWalk'],zhou:6,sport:1,energy:-3},'fit',{C:1,A:1},[
+  ['下船以后，陪我沿江走一段吧。','从码头走回学校要三千八百步。我们走了四千一百步。',{flags:['met','ferry','riverWalk'],zhou:6,sport:1,stress:1},'fit',{C:1,A:1},[
    ['zhou','可以。上次我数过，三千八百步就能到。'],
    ['','我们绕过夜跑的人群，沿着江岸走到学校。手机上是四千一百步。'],
    ['me','你上次走的哪条路？'],
@@ -5160,7 +5247,7 @@ function commonStories(){
    ['ruo','东门。跟老板说要刚出锅的咸豆花，加一勺脆萝卜。'],['ruo','跑慢点，这个不用抢。']]],
   ['来呀，最近想让自己上镜时状态好一点。','若曦答应明天教我做肩背放松。',{flag:'keepFit',aura:1,discipline:.3,ruo:2},'career',{B:2},[
    ['ruo','明天带条毛巾，我教你松松肩背。'],['me','有那么明显吗？'],['ruo','嗯。你拍照的时候总不自觉地耸肩。']]],
-  ['明天也叫上我。最后一百米再比一次？','我的手机里多了一个清晨五点五十的闹钟。',{flag:'trainingDate',ruo:10,sport:3,discipline:.8,energy:-8},'fit',{C:2},[
+  ['明天也叫上我。最后一百米再比一次？','我的手机里多了一个清晨五点五十的闹钟。',{flag:'trainingDate',ruo:10,sport:3,discipline:.8,stress:3},'fit',{C:2},[
    ['ruo','五点五十，楼下等。'],['ruo','先说好，明天我会认真跑。'],
    ['me','[截图] 闹钟已设。名字叫赢林若曦。']]],
   ['我想拍一组《清晨六点》，明天能跟着你吗？','若曦给我的取景清单补上了每天来画线的师傅。',{flag:'dawnPic',ruo:4,photo:.4,major:1},'study',{D:2},[
@@ -5252,7 +5339,7 @@ function commonStories(){
    ['','二十分钟后，清妍拎着三只鞋盒出现在看台下，借用单上只空着最后一栏。'],
    ['ruo','我自己来签。明天我也会自己拿去还。'],
    ['','她写得很慢，最后那个「曦」字几乎占满了半张纸。']]],
-  ['去找教练借一双吧。借到了，我陪你跑。','我们一起越过了那条终点线。若曦说，明天她还要再来一次。',{flags:['ruoPromise','shoeCoach'],ruo:12,sport:2,discipline:.5,energy:-6},'fit',{C:2},[
+  ['去找教练借一双吧。借到了，我陪你跑。','我们一起越过了那条终点线。若曦说，明天她还要再来一次。',{flags:['ruoPromise','shoeCoach'],ruo:12,sport:2,discipline:.5,stress:2},'fit',{C:2},[
    ['ruo','见了教练让我自己说。你在门口等我一下。'],
    ['','门开了。她把一双训练鞋抱在怀里，朝我挑了挑眉。'],
    ['ruo','慢一点。今天就把剩下那圈补完。'],
@@ -5438,7 +5525,7 @@ function commonStories(){
    ['su','那今天就一句。知晴，看着我。'],
    ['','我循着声音抬起眼睛。快门响了。'],
    ['','回去的路上，雨桐发来第一张试镜照。照片里我还没来得及笑。我点了保存。']]],
-  ['拎起运动包。「若曦，17 号给我。」','17 号贴在我的背上。发令枪响，我迎着风跑了出去。',{ruo:15,sport:3,discipline:1,mood:5,energy:-8},'fit',{C:30},[
+  ['拎起运动包。「若曦，17 号给我。」','17 号贴在我的背上。发令枪响，我迎着风跑了出去。',{ruo:15,sport:3,discipline:1,mood:5,stress:3},'fit',{C:30},[
    ['ruo','收到。别跑过来，热身留到操场做。'],
    ['','下午四点差五分。若曦早就等在看台下。她把号码布最后一枚别针扣好，退后一步。'],
    ['me','你怎么每次都来这么早。'],
@@ -5535,7 +5622,7 @@ function vnBranches(){
  ],[
   ['把鸭子买下，负责叫大家开饭','第一声吓得整条巷子的猫都跑了。第二声，可可端着碗就来了。',{mood:5,ke:3,zhou:4},'enjoy'],
   ['拿筷架，给他试拍第一张菜单照','他用筷子把一块鱼肉翻来翻去。拍到第十九次才发现，漂亮的那面早就让我吃了。',{photo:.4,cook:.3,zhou:4},'career'],
-  ['先不凑单，问问他今天累不累','他说从早上到现在还没坐下过。我们坐在店门口，两块钱买的车票一直捏在手里，错过了三班车。',{trust:6,energy:4,zhou:3},'friends']
+  ['先不凑单，问问他今天累不累','他说从早上到现在还没坐下过。我们坐在店门口，两块钱买的车票一直捏在手里，错过了三班车。',{trust:6,stress:-2,zhou:3},'friends']
  ]);
  add('A10','11-20',3,'最近的照片','新闻楼 · 校样台','入学照和新照片摊在同一张桌上。做封面的人想在中间加一道箭头。',[
   ['mian',s=>s.flags.monthPic?'你九月挑的那张月度照，我也洗了一份。':'你入学第一天的照片在这儿。边角卷了，我找本书压一压。'],
@@ -5617,7 +5704,7 @@ function vnBranches(){
   ['ke','一口吃的也没有。咱们的早餐地图收不收？']
  ],[
   ['给这张桌子画个小屋顶','雨眠在图例里添了一行「不用点单」。当天就有两家花店发来门前长凳的照片。',{edit:.4,mian:4,social:1},'friends'],
-  ['只收开门的店，逐家核实第一锅时间','十家店，四家的开门时间和出餐时间差了半个钟头。我把笔记本的格子重新画了一遍。',{discipline:2,major:3,energy:-3},'study'],
+  ['只收开门的店，逐家核实第一锅时间','十家店，四家的开门时间和出餐时间差了半个钟头。我把笔记本的格子重新画了一遍。',{discipline:2,major:3,stress:1},'study'],
   ['找老板做一回清早的试营业','老板说可以试十份。可可一转身，兴奋地在保温袋上写下了一个巨大的「十」。',{biz:.5,ke:4},'career']
  ]);
  add('A19','04-15',2,'照片里的箭头','新闻楼 · 楼梯间','一家赞助商想印一千份早餐地图，封底的示意图却有些眼熟。',[
@@ -5640,7 +5727,7 @@ function vnBranches(){
   ['ke','可我刚才在这儿站了十分钟，已经有四个人白跑一趟了。'],
   ['me','咱们先管今天。这四个人，往哪儿去？']
  ],[
-  ['我去街口指路，可可去找替代店','最后一位客人坐下来时，我鞋里都是水。她从包里掏出一双崭新的袜子，硬要我收下。',{social:2,energy:-4,ke:5},'friends'],
+  ['我去街口指路，可可去找替代店','最后一位客人坐下来时，我鞋里都是水。她从包里掏出一双崭新的袜子，硬要我收下。',{social:2,stress:2,ke:5},'friends'],
   ['把出餐消息改成当天确认才亮灯','第一盏灯是卖烧饼的阿姨按亮的。她按了又按，给我打电话，「你看见没有呀？」',{biz:.5,discipline:2},'career'],
   ['补上备用路线和最后核实日期','我跑了一遍备用路线，发现换班时过街要等两轮红灯。原来的五分钟，被我改成了八分钟。',{major:3,sport:1},'study']
  ]);
@@ -5665,7 +5752,7 @@ function vnBranches(){
  ],[
   ['找街坊轮值，每家只排愿意来的那天','第一轮排出了四天。剩下三格，我老老实实写上「休息」。贴出去以后，居然有人拿着笔来认领。',{biz:.5,social:2,ke:5},'career'],
   ['每周只开一个早晨，拍下换班的人','可可挑了周五。「我周五自己也想来吃。你别每次都把我的份卖了。」',{photo:.5,ke:5,mood:2},'friends'],
-  ['把窗口交给食堂，自己只做地图','食堂师傅拿走了排班表。我在群里删掉七个闹钟，剩下一个叫「记得去买早饭」。',{discipline:3,energy:5,major:1},'study']
+  ['把窗口交给食堂，自己只做地图','食堂师傅拿走了排班表。我在群里删掉七个闹钟，剩下一个叫「记得去买早饭」。',{discipline:3,stress:-2,major:1},'study']
  ]);
  add('AEnd','08-27',0,'第十二家','南川大学 · 迎新站','又一辆载着新生的车开进了南川。有人在地图边缘写了个小小的十二。',[
   ['',echo('A22','早餐窗口今天轮到烧饼阿姨。她远远扬起夹子，当是跟我打招呼。','今天周五，窗口只开一天。可可老早就把自己那份藏在了台面底下。','窗口交给食堂后，我头一回也成了排队的人。','早餐窗口已经亮了灯。')],
@@ -5677,7 +5764,7 @@ function vnBranches(){
   ['me','这回我知道要怎么回了。']
  ],[
   ['「营业。来看看我们新画的地图吧。」','第二版地图的封面，画着一盏刚刚亮起的小灯。我在第一张清样上签下了自己的名字。',{flag:'breakfastGuide',major:3,fans:950,biz:.5},'career'],
-  ['「明天我也休息，给我留个座。」','我把机器留在了包里。店门一响，桌子旁边的椅子被人轻轻拉开，面前是一份还冒着热气的早饭。',{flag:'breakfastSeat',zhou:6,mood:6,energy:4},'enjoy'],
+  ['「明天我也休息，给我留个座。」','我把机器留在了包里。店门一响，桌子旁边的椅子被人轻轻拉开，面前是一份还冒着热气的早饭。',{flag:'breakfastSeat',zhou:6,mood:6,stress:-2},'enjoy'],
   ['「等我们一下，还有个新同学。」','可可把笔递过去。新生一边问能不能写家乡的小店，一边把「十二」写得又重又黑。',{flag:'breakfastRelay',ke:7,mian:4,social:2},'friends']
  ]);
 
@@ -5781,8 +5868,8 @@ function vnBranches(){
   ['me','好巧。我也想。'],
   ['','我们仨盯着桌上那一页纸，看着看着，忍不住一起笑出声。']
  ],[
-  ['我去试封面，三个人各交一张','我的稿子被选上时，清妍第一个来道喜。隔了半分钟她又说，「容我酸到明天早上。」',{model:.6,fame:3,energy:-3},'career'],
-  ['争取一张拉开的折页，自己排版','编辑匀了两页内文给我。试印一拉，清妍的鼻尖正好卡在折缝里。今晚还得重排。',{edit:.6,major:3,energy:-4},'study'],
+  ['我去试封面，三个人各交一张','我的稿子被选上时，清妍第一个来道喜。隔了半分钟她又说，「容我酸到明天早上。」',{model:.6,fame:3,stress:1},'career'],
+  ['争取一张拉开的折页，自己排版','编辑匀了两页内文给我。试印一拉，清妍的鼻尖正好卡在折缝里。今晚还得重排。',{edit:.6,major:3,stress:2},'study'],
   ['请两位都来，拍一张橱窗倒影','清妍站在玻璃里面，雨桐站在街上。我举着相机，脸从她们中间那点空隙冒了出来。',{qing:5,su:5,photo:.4},'friends']
  ]);
  add('B10','06-14',5,'我想重来一遍','小礼堂 · 正式演出','距离闭幕还剩四十秒，最后一位演员突然停在了台口。',[
@@ -5856,7 +5943,7 @@ function vnBranches(){
  ],[
   ['分两组练交接，周末再合一次','星期六，阿遥带回了接力棒。她妈妈还给棒套缝了条带子，说下回跑的时候腾出手刷卡。',{discipline:2,sport:1,ruo:3},'fit'],
   ['先问四个人最迟几点得走','宁宁还要赶去勤工岗，原来每天能聚齐的时间只有二十分钟。那天结束时，四个人头一次一起走出校门。',{social:2,trust:3},'friends'],
-  ['我去申请东门旁边那段空跑道','申请被打回来两次。第三次我把车站和路灯都画了上去，老师批了一行字，「八点半熄灯」。',{major:2,discipline:2,energy:-3},'study']
+  ['我去申请东门旁边那段空跑道','申请被打回来两次。第三次我把车站和路灯都画了上去，老师批了一行字，「八点半熄灯」。',{major:2,discipline:2,stress:1},'study']
  ]);
  add('C04','12-21',5,'落地的两声轻响','东操场 · 第三弯道','合练结束了。收拾器材时，我听到了一个有些年头的声音。',[
   ['',echo('C03','今天轮到我和小满练交接，另外两人已经从东门走了。','二十分钟一到，阿遥赶车，宁宁去上班。剩下我和小满收器材。','八点半，东门跑道的灯准时熄了。阿遥早就上了末班车。','阿遥赶上车了，我们在原地收器材。')],
@@ -5904,7 +5991,7 @@ function vnBranches(){
  ],[
   ['我要第三棒，弯道出来把棒交给小满','小满把手伸到背后，五根指头又开了花。她说上次等我递过来，已经是半年前了。',{sport:2,trust:3},'fit'],
   ['跑第一棒，我想再听一次枪响','队里最安静的宁宁想跑第三棒。她打开手机，里面全是自己画的交接路线。',{discipline:2,ruo:4},'study'],
-  ['我也想撞线，和小满公开比一次','小满先到一步。我认输认得痛快，她指着第二棒那段最长的直道，「那这里拜托你了。」',{sport:2,social:2,energy:-3},'friends']
+  ['我也想撞线，和小满公开比一次','小满先到一步。我认输认得痛快，她指着第二棒那段最长的直道，「那这里拜托你了。」',{sport:2,social:2,stress:1},'friends']
  ]);
  add('C08','04-21',5,'换一个口令','东操场 · 交接区','练习赛第二回落棒。看慢放才发现，两个队伍喊了同一个口令。',[
   ['',echo('C07','小满听到邻道喊「接」，提前把手收了回去。','我刚要递给阿遥，邻道喊了声「接」，她一下子窜出两步。','我听见邻道的「接」就伸手，阿遥的棒还隔着一大截。','两根棒几乎同时递了出来。')],
@@ -5925,7 +6012,7 @@ function vnBranches(){
  ],[
   ['留一条随时能停的道，我陪她走一圈','她边走边问我十七号是第十七名吗。我说是集合第一天，有个好朋友专门给我留的。',{social:2,ruo:5,mood:2},'friends'],
   ['把我们最慢的那次计时也贴出来','第一次的成绩后面，小满用红笔补了一句，「含等末班车六分钟」。报名纸上很快多了三个名字。',{discipline:2,major:1},'study'],
-  ['邀请她来报圈，我想再试一次个人最好','我没追上前半圈的自己，最后直道却听到一个清清楚楚的声音，「还有十米！」',{sport:3,energy:-3},'fit']
+  ['邀请她来报圈，我想再试一次个人最好','我没追上前半圈的自己，最后直道却听到一个清清楚楚的声音，「还有十米！」',{sport:3,stress:1},'fit']
  ]);
  const cCall=echo('C08','十七呀','大壮','到站','接');
  const cClean=s=>(s.sport>=75?2:s.sport>=55?1:0)+(s.discipline>=60?1:0)+(s.flags.vnC04b?1:0)+(s.flags.vnC03a?1:0)>=3;
@@ -5951,7 +6038,7 @@ function vnBranches(){
  ],[
   ['把暑假的训练表交给她，问她愿不愿意带队','她看了两遍，把「教练」划掉，改成了「一起跑的人」。第一堂课她教大家怎么认彼此的脚步声。',{ruo:7,discipline:2},'fit'],
   ['问她想不想来当一次最后一棒','她从我手里接过一瓶水，当作接力棒。经过终点时，她把瓶子高高举了起来。',{ruo:7,mood:4},'friends'],
-  ['关掉运动记录，听她讲完这一圈','走到起点时已过了四十分钟。若曦看看表，「这大概是我这辈子最慢的一圈了。」',{ruo:6,energy:5},'enjoy']
+  ['关掉运动记录，听她讲完这一圈','走到起点时已过了四十分钟。若曦看看表，「这大概是我这辈子最慢的一圈了。」',{ruo:6,stress:-2},'enjoy']
  ]);
  add('CEnd','08-28',4,'还有人要跑吗','东操场 · 报名桌','新生在号码布里挑了很久，偏偏抽中了十七号。',[
   ['',echo('C11','若曦放下训练表，跑道上还回响着几个新人练习辨认的脚步声。','若曦喝完水，还是习惯拿空瓶子当接力棒。','若曦把刚走完一圈的用时给我看。她说四十分钟的纪录还在。','若曦从操场朝我走过来。')],
@@ -6116,7 +6203,7 @@ const vnAxes=['A','B','C','D'];
 const vnTitles={A:'一桌人间烟火',B:'镜头里的我',C:'听见发令枪',D:'南川来信'};
 const vnDays={A:'探店试拍',B:'线上试镜',C:'接力试训',D:'老街采访'};
 const vnActions={A:'cafe dinner club bake home cook solo shoot',B:'practice thrift model train assist shop improv retouch',C:'workout swim danceFit stretch walk spa',D:'class review photo press seminar edit transcribe proof'};
-const vnTests={A:[['appetite',43],['taste',1.6],['cook',.4],['social',78]],B:[['aura',83],['camera',1.6],['style',1.6],['fame',22]],C:[['sport',80],['discipline',73],['energy',75],['stress',25]],D:[['study',87],['photo',1.8],['major',14],['edit',1.4]]};
+const vnTests={A:[['appetite',43],['taste',1.6],['cook',.4],['social',78]],B:[['aura',83],['camera',1.6],['style',1.6],['fame',22]],C:[['sport',80],['discipline',73],['mood',75],['stress',25]],D:[['study',87],['photo',1.8],['major',14],['edit',1.4]]};
 function vnInit(s){
  if(!s.vn&&s.id==='sep'&&s.date==='2026-09-01'&&!s.flow&&!s.pending&&!s.decisions?.length&&!s.seen?.firstTable)s.vn={v:1};
  if(!s.vn)return;
@@ -6138,10 +6225,7 @@ function routeDay77(log,keys){
 function vnScore(s){
  const v=s.vn;if(v?.snapshot)return v.snapshot;
  const gained={A:Math.max(s.zhou,s.ke-25),B:Math.max(s.su-51,s.qing||0),C:s.ruo-12,D:Math.max(s.mian-15,s.wang-65)};
- const effective=k=>{
-  if(!isSlow(k))return precise(s[k]);
-  const temp={...s,month:{traitWork:{...s.month?.traitWork}}};settleTraits(temp);return temp[k]
- };
+ const effective=k=>isSlow(k)?forecast79(s,k):precise(s[k]);
  const scores={};
  for(const key of vnAxes){
   let active=0;const keys=vnActions[key].split(' ');
@@ -6172,17 +6256,17 @@ function vnIsTrial(s,i){
 function vnTrialAct(s,log){
  const k=s.vn.tryKey;
  const [action,where,text,effects]={
-  A:['cafe','校门口馄饨摊','可可把话筒塞进我手里。我刚说到第三个字，一颗馄饨滑回了碗里。她说这条最好，别剪。',{taste:.3,ke:3,energy:-6}],
-  B:['practice','空教室','最后一遍，雨桐忽然收走了提词板。屏幕里的我愣了愣，居然还接得上。',{camera:.3,su:3,energy:-6}],
-  C:['workout','田径场','第三棒交到我手里，若曦没松手。等我说了声「接稳了」，她才笑着放开。',{sport:1.5,ruo:3,energy:-10}],
-  D:['photo','南川老街','王老师把话筒递给我。卖藕的阿婆说着说着，给我搬了一把小凳子。',{photo:.3,wang:3,energy:-6}]
+  A:['cafe','校门口馄饨摊','可可把话筒塞进我手里。我刚说到第三个字，一颗馄饨滑回了碗里。她说这条最好，别剪。',{taste:.3,ke:3,stress:2}],
+  B:['practice','空教室','最后一遍，雨桐忽然收走了提词板。屏幕里的我愣了愣，居然还接得上。',{camera:.3,su:3,stress:2}],
+  C:['workout','田径场','第三棒交到我手里，若曦没松手。等我说了声「接稳了」，她才笑着放开。',{sport:1.5,ruo:3,stress:4}],
+  D:['photo','南川老街','王老师把话筒递给我。卖藕的阿婆说着说着，给我搬了一把小凳子。',{photo:.3,wang:3,stress:2}]
  }[k];
  fx(s,effects);s.vn.trial=k;log.actions.push(vnDays[k]);log.notes.push('完成'+vnDays[k]+'，收到明天的正式邀请。');
  return {action,where,text}
 }
 function vnDay(s,log){
  if(!s.vn)return;
- if(s.flags.nightRest&&log.date==='2026-09-12'){s.energy=clamp(s.energy+6);delete s.flags.nightRest}
+ if(s.flags.nightRest&&log.date==='2026-09-12'){fx(s,{stress:-3});delete s.flags.nightRest}
  if(log.date==='2026-09-23')s.vn.snapshot=vnScore(s);
  if(last(log.date)===log.date&&s.vn.album.length&&s.vn.album.length<14&&s.vn.album.at(-1)?.date!==log.date)vnPhoto(s,log.date)
 }
@@ -7015,8 +7099,8 @@ function routeRow78(k,a,top,offers){
  <div class="routeBook78">${icon('book',15)}《${vnTitles[k]}》<b>${a.total} 分</b></div>
  ${!locked?'<p>'+r.tip+' 和'+r.friends.replace('、','或')+'增进关系也有帮助。</p>':''}
  <div class="break78">${[['行动',a.actions,30],['属性',a.stats,20],['关系',a.friends,10],['选择',a.choice,10]].map(([label,n,max])=>`<span>${label}<b>${n}<i>/${max}</i></b></span>`).join('')}</div>
- <h4>属性条件 · 每满足一项加 5 分</h4>
- <div class="tests78">${a.tests.map(([key,n,z,ok])=>`<span class="${ok?'met':''}">${icon(ok?'check':'minus',14)}${statLabels[key]} ${z} ${key==='stress'?'≤':'≥'} ${n}<i>${ok?'达标':'未达标'}</i></span>`).join('')}</div>
+ <h4>属性条件 · 每满足一项加 5 分</h4><p>长期属性按截至当日的积累估算，不计穿搭加成。</p>
+ <div class="tests78">${a.tests.map(([key,n,z,ok])=>key==='energy'?`<span class="${ok?'met':''}">旧版条件<i>${ok?'达标':'未达标'}</i></span>`:`<span class="${ok?'met':''}">${icon(ok?'check':'minus',14)}${statLabels[key]} ${z} ${key==='stress'?'≤':'≥'} ${n}<i>${ok?'达标':'未达标'}</i></span>`).join('')}</div>
  <h4>相关行动</h4><p>${names}</p>${locked?'<h4>相关人物</h4><p>'+r.friends+'</p>':''}
  </div></details>`
 }
@@ -8063,7 +8147,7 @@ function vnChoose(r){
 }
 function vnSelect(i){
  const r=vnSession;if(!r?.choices||r.done||r.state!==s||s.pending!==r.e.id)return;
- const e=r.e,c=e.choices[i],before=sample(s),old=s.qing;
+ const e=r.e,c=e.choices[i],before=beforeAction79(s),old=s.qing;
  const tail=e.answers?.(s,i)||[['',c[1]]];
  const text=resolve(s,i);r.done=true;r.choices=false;
  if(s.vn)delete s.vn.cursor;
@@ -8151,7 +8235,7 @@ function newMonth(s){
 function init(j=true,identity=null){
  const date=j?'2027-06-01':'2026-09-01';
  const s={v:4,...(identity?{identity:{name:heroName({identity}),birthday:heroBirthday({identity})}}:{}),date,seed:319328,id:j?'june':'sep',cash:j?58128:3200,weight:j?63.2:45.2,mean:j?63.2:45.2,
- goal:'neutral',major:j?64:12,stress:j?35:12,trust:j?95:34,spark:j?67:45,bond:j?96:12,energy:j?82:91,fans:j?1037000:0,likes:j?20460000:0,
+ goal:'neutral',major:j?64:12,stress:j?35:12,trust:j?95:34,spark:j?67:45,bond:j?96:12,energy:80,fans:j?1037000:0,likes:j?20460000:0,
  flags:j?Object.fromEntries('met dating together channel signed modelJob newHome fair renew privatePic photoPair foursome warned bellStory ferry halfAlbum summerShoot'.split(' ').map(k=>[k,true])):{},
  loveStart:j?'2026-09-05':null,gear:0,equipment:j?{projector:true}:{},habit:{},logs:[],reports:[],weeks:[],ach:[],seen:{},pending:null,decisions:[],npc:[],discovery:[],annual:null,locked:[],weekStart:null,
  closet:starterClothes(j?63.2:45.2,date),worn:[0],wardrobeVersion:2,
@@ -8173,6 +8257,7 @@ function fx(s,o,note='剧情收支'){
  for(let [k,v] of Object.entries(o||{})){
  if(k==='flag'||k==='flags'){for(let flag of [].concat(v)){if(flag==='dating'&&!s.flags.dating)s.loveStart=s.date;s.flags[flag]=true;}continue}
  if(k==='cash'){money(s,v,note);continue}
+ if(k==='energy')continue
  if(isSlow(k)){accrueTrait(s,k,v);continue}
  if(typeof s[k]==='number'){
   s[k]=clamp(s[k]+v,0,k==='fans'?1e10:k in skills?10:100);
@@ -8204,7 +8289,7 @@ function baseRoutine(s){
  fit:['workout',wk%2?'class':'walk',wk%3?'spa':'solo']
  }[axis].slice();
  // Vary the automatic timetable without changing the player's template or appointments.
- if(!s.noon&&s.stress<60&&s.energy>=45&&s.cash>300&&d%3!==0){
+ if(!s.noon&&s.stress<60&&s.cash>300&&d%3!==0){
   const rotation={
    neutral:['press','garden','practice','retouch','improv','volunteer','assist','bake','danceFit'],
    study:['press','seminar','retouch','photo'],career:['assist','column','tutor','train','practice'],
@@ -8215,8 +8300,8 @@ function baseRoutine(s){
  }
  growthPlan(s,a);
  if(s.flags.warned&&!s.flags.counseled&&s.date<='2027-06-03'&&axis==='study')a[0]='consult';
- if(s.energy<44)a[0]='rest';
- if(s.energy<28)a[2]='home';
+ if(s.stress>=60)a[0]='rest';
+ if(s.stress>=80)a[2]='home';
  if(t.paid&&m.posts<Math.ceil(d*t.posts/30))a[1]='shoot';
  else if(t.models&&m.models<Math.ceil(d*t.models/30))a[1]='model';
  if(t.lives&&m.lives<Math.ceil(d*t.lives/30)&&s.date>='2027-06-07')a[2]='live';
@@ -8286,9 +8371,8 @@ function action(s,p,i,log){
  let requested=k;
  if(!allowed(s,k,i)){k=naturalSlots[i];log.notes.push(acts[requested][0]+'今天不便安排，换成了'+acts[k][0]+'。')}
  if(acts[k][2]>0&&s.cash<acts[k][2]){log.notes.push(acts[k][0]+'预算不足，临时换了安排。');k=naturalSlots[i]}
- if(s.energy<12&&acts[k][3]<0){log.notes.push('没力气去'+acts[k][0]+'，临时休息了一会儿。');k=restPlan(s,i)}
  if(k==='idle75'){log.actions.push('自由行动');fx(s,idleRest77(s));return k}
- if(i<=1&&s.discipline<35&&s.lazy>70&&s.energy<48&&k!=='rest'&&random(s)<.24){log.notes.push('闹钟响了三次，上午的安排落空。');k=restPlan(s,i);s.month.missed++}
+ if(i<=1&&s.discipline<35&&s.lazy>70&&s.stress>=60&&k!=='rest'&&random(s)<.24){log.notes.push('闹钟响了三次，上午的安排落空。');k=restPlan(s,i);s.month.missed++}
  const [name,,cost,,g]=acts[k],m=s.month;
  log.actions.push(p.trip&&p.text&&requested===k?p.text:p.text&&requested===k?p.text+'〔'+name+'〕':name);
  // A one-to-one night conversation has its own result. Daytime visits
@@ -8359,17 +8443,17 @@ function updateBody(s,log){
  let moves=log.keys.filter(k=>['workout','walk','travel','photo','date','swim','danceFit','garden','go75Gym','go75Rivers','go75Arcade'].includes(k)).length;
  const stretched=log.keys.includes('stretch')||log.late75==='stretch';
  if(stretched)moves+=.5;
- if(!moves)log.sportRest77=precise(Math.min(s.sport,.22));
+ if(!moves)log.noSport79=true;
  let sedentary=log.keys.filter(k=>['home','rest','partner'].includes(k)).length;
  let tendency=(s.appetite-50)*.00058+(s.greed-50)*.00026+(log.snacks.length-.55)*.018+sedentary*.007-moves*.019-(s.mean-49)*.00091+(random(s)-.5)*.044;
  s.mean=clamp(s.mean+tendency,38,150);
  s.weight=round(clamp(s.mean+(random(s)-.5)*.4,38,150));
  checkWornSize(s);
- fx(s,{sport:stretched?0:moves?-Math.max(0,(s.sport-70)*.008):-.22,appetite:(s.greed-s.appetite)*.006+log.snacks.length*.032-.025,greed:log.snacks.length*.09-.05,
+ fx(s,{sport:stretched?0:moves?-Math.max(0,(s.sport-70)*.003):-.09*clamp((s.sport-30)/40,.18,1),appetite:(s.greed-s.appetite)*.006+log.snacks.length*.032-.025,greed:log.snacks.length*.09-.05,
  lazy:moves>1?-.22:moves?-.12:-.025,
- study:campusTerm(s.date)?-Math.max(0,(s.study-60)*.009):0,
+ study:campusTerm(s.date)?-Math.max(0,(s.study-60)*.0042):0,
  social:Math.min(0,(72-s.social)*.009)-(log.keys.includes('home')?.06:0),
- mood:(70-s.mood)*.12+(s.energy<20?-5:0),looks:((88+s.style*.38+(s.energy-50)*.03-clamp(Math.abs(s.weight-49)*.42,0,15))-s.looks)*.028});
+ mood:(70-s.mood)*.12,looks:((88+s.style*.38+(50-s.stress)*.02-clamp(Math.abs(s.weight-49)*.42,0,15))-s.looks)*.008});
  if(s.flags.dating)fx(s,{spark:-.21,trust:spentTimeWithZhou78(log)?.14:-.12});
 }
 function settle(s,log){
@@ -8433,14 +8517,14 @@ function finishDay(s){
  chatDay(s,log);socialDay(s,log);
  if(monthEnd)settle(s,log)
  finishPaths(s,log);
- log.after=sample(s);log.delta=s.cash-old.cash+already;log.afterEnergy=s.energy;
+ log.after=sample(s);log.delta=s.cash-old.cash+already;
  s.logs.push(log);s.logs=s.logs.slice(-400);
  if(s.logs.length>35)delete s.logs[s.logs.length-36].changes;
  for(let [name,yes] of Object.entries({'特约作者':s.major>=60,'主笔':s.major>=85,'第一卷胶片':s.photo>=3,'手里有余':s.cash>=10000,'恋爱一百天':s.loveStart&&s.date>=shift(s.loveStart,99),'十万人的餐桌':s.fans>=100000,'百万人认识我':s.fans>=1e6,'还好有你':s.mian>80&&s.ke>80&&s.ruo>60,'店主的邀请':s.flags.brand,'一整本日记':s.annual})){
  if(yes&&!s.ach.some(x=>x[1]===name))s.ach.push([s.date,name]);
  }
  delete s.flow;s.noon=false;s.date=shift(s.date);fx(s,night);vnDay(s,log);
- log.night={energy:precise(s.energy-log.after.energy),stress:precise(s.stress-log.after.stress)};
+ log.night={stress:precise(s.stress-log.after.stress)};
  if(monthEnd){newMonth(s);money(s,2500,'每月生活费');ensureGrowth(s)}
  s.decisions=s.decisions.slice(-500);s.plan=suggest(s);return log
 }
@@ -8491,7 +8575,7 @@ function calendarBirthday(state,date){
  const card=(slot,title,where,body,choices)=>({id,date,slot,title,where,body,choices});
  return card(5,(heroName(state))+'的生日','南川湖 · 钟楼下',
   '湖岸的灯一盏接一盏地亮了。手机里是妈妈发来的老照片，小时候的你踮着脚，对着自己的生日蛋糕许愿。今天的愿望，想留给谁听？',[
-  ['先打给妈妈，问问照片后来的故事','「你吹完蜡烛，转过头来问我怎么还不许愿。」这一次，电话两头的人一起闭上了眼睛。',{mood:6,energy:6},null,'enjoy'],
+  ['先打给妈妈，问问照片后来的故事','「你吹完蜡烛，转过头来问我怎么还不许愿。」这一次，电话两头的人一起闭上了眼睛。',{mood:6,stress:-2},null,'enjoy'],
   ['叫上室友，在湖边拍一张生日照','可可把手机举过头顶。大家挤在小小的取景框里，雨眠按住发送键，「只发给我们四个」。',{ke:3,mian:3,ruo:3,photo:.22},null,'friends'],
   ['把愿望写给下一年的自己','你把纸折好放进相机包。明年的今天，想记得问问自己，拍到了最喜欢的那一张没有。',{discipline:1,photo:.32,mood:4},null,'study'],
   ['牵着予安的手，走到钟声停下','你把愿望小声讲给他听。他把手机里的闹钟调好，备注是「陪'+(heroNick(state))+'看一次日出」。',{zhou:4,bond:4,trust:2,mood:4},x=>x.flags.dating,'love']
@@ -8517,7 +8601,7 @@ function calendarMilestone(state,date){
   '陈雨眠把群名改成了「今晚禁止大合唱」。十秒后，群里多出一条很轻的语音。「不过……你们可以一人送我一个声音吗？」',[
   ['录下寝室钥匙相互碰撞的声音','她把声音调大听了两遍。「这个我认得，听见它我就知道有人回来了。」',{mian:5,mood:2},null,'friends'],
   ['轻声念一段只有她听得到的祝福','你没在群里发。私聊框里跳出四个字，「我存好了」。',{mian:4,social:.45,mood:3},null,'enjoy'],
-  ['把每个人的录音剪成微型广播剧','片尾的最后一声是她的笑。她亲手把文件改名，叫《今晚的门开着》。',{mian:7,edit:.38,energy:-3},x=>x.edit>=2&&x.mian>=25,'career']
+  ['把每个人的录音剪成微型广播剧','片尾的最后一声是她的笑。她亲手把文件改名，叫《今晚的门开着》。',{mian:7,edit:.38,stress:1},x=>x.edit>=2&&x.mian>=25,'career']
  ]);
  if(key==='03-14'){
   if(!f.met)return null;
@@ -8530,17 +8614,17 @@ function calendarMilestone(state,date){
  }
  if(key==='01-14')return card(1,'秋季考试 · 新闻实务','新闻楼 · 201',
   '卷子最后一页夹着两份采访记录。两位当事人说的是同一场雨，停雨的时间却足足差了一小时。监考老师提醒，还剩十五分钟。',[
-  ['给冲突的说法逐条标注来源','你把能核实的内容放在开头，无法判断的部分保留了两个人的原话。交卷铃刚好响起。',{study:2,discipline:1,energy:-3},null,'study'],
+  ['给冲突的说法逐条标注来源','你把能核实的内容放在开头，无法判断的部分保留了两个人的原话。交卷铃刚好响起。',{study:2,discipline:1,stress:1},null,'study'],
   ['先做完基础题，留下待核实的问题','你在页脚列了三件需要补证的事。走出考场，才发觉一直握得很紧的手松了下来。',{study:1,mood:2},null,'enjoy'],
-  ['借用课堂练过的时间线，找出证据链','两个人站在河的两岸。你把地名写进时间线，那场雨终于有了完整的路径。',{study:5,wang:2,energy:-5},x=>calendarExamReady(x,date)&&x.study>=65,'study'],
-  ['从底片里的钟面还原现场','你把试卷附图转了半圈。玻璃上的钟是镜像，指针的位置恰好说明了问题。',{study:4,photo:.24,energy:-4},x=>x.photo>=3,'career']
+  ['借用课堂练过的时间线，找出证据链','两个人站在河的两岸。你把地名写进时间线，那场雨终于有了完整的路径。',{study:5,wang:2,stress:2},x=>calendarExamReady(x,date)&&x.study>=65,'study'],
+  ['从底片里的钟面还原现场','你把试卷附图转了半圈。玻璃上的钟是镜像，指针的位置恰好说明了问题。',{study:4,photo:.24,stress:2},x=>x.photo>=3,'career']
  ]);
  return card(1,'春季考试 · 课程答辩','新闻楼 · 放映室',
   '答辩老师把投影停在一个摇晃的镜头上。「只给你两分钟，你会怎样说服我们把这一段留下？」同组同学把话筒递到你手中。',[
-  ['按采访顺序，从第一份记录讲起','你没有回避镜头里的失误。最后十秒，全班听清了那句被风吹散的回答。',{study:2,live:.15,energy:-3},null,'study'],
+  ['按采访顺序，从第一份记录讲起','你没有回避镜头里的失误。最后十秒，全班听清了那句被风吹散的回答。',{study:2,live:.15,stress:1},null,'study'],
   ['请搭档补充，你负责把结论说清楚','你们交换了一下眼神。最后一句话落下，计时器还剩三秒。',{study:1,social:.5,mood:2},null,'friends'],
-  ['对照整个学期的课堂笔记作答','从第一份分镜到这一次补拍，每一次修改你都记得。老师放下笔，让你把后半段也播完。',{study:5,wang:2,discipline:1,energy:-5},x=>calendarExamReady(x,date)&&x.discipline>=40,'study'],
-  ['现场比较两个剪辑版本','删掉那一秒，镜头更稳，话却断了。你按下暂停，老师点了点头。',{study:4,edit:.25,camera:.15,energy:-4},x=>x.edit>=3||x.camera>=4,'career']
+  ['对照整个学期的课堂笔记作答','从第一份分镜到这一次补拍，每一次修改你都记得。老师放下笔，让你把后半段也播完。',{study:5,wang:2,discipline:1,stress:2},x=>calendarExamReady(x,date)&&x.discipline>=40,'study'],
+  ['现场比较两个剪辑版本','删掉那一秒，镜头更稳，话却断了。你按下暂停，老师点了点头。',{study:4,edit:.25,camera:.15,stress:2},x=>x.edit>=3||x.camera>=4,'career']
  ]);
 }
 function calendarLookup(id,state){
@@ -8571,43 +8655,43 @@ function calendarRange(state,from,to){
 const campusMin=10;
 const campusCatalog=Object.fromEntries([
  // ID, kind, weekly day + period, name, location, focus, full-session effect, story beats
- ['news','required',1,1,'新闻传播学','新闻楼 201','辨析消息来源，练习新闻播报',{major:.45,live:.1,stress:6,energy:-8,wang:.3,study:.37,discipline:.08},
+ ['news','required',1,1,'新闻传播学','新闻楼 201','辨析消息来源，练习新闻播报',{major:.45,live:.1,stress:6,wang:.3,study:.37,discipline:.08},
  '王老师把同一条新闻的三个标题贴到黑板上，大家读出了三件完全不同的事。',
  '你把三份报道的来源连成一条线，起点竟然是同一张裁过的照片。'],
- ['writing','required',2,3,'采访与写作','采编室','采访同学，剪出一分钟人物短片',{major:.42,edit:.1,stress:7,energy:-9,social:.15,study:.25,discipline:.08},
+ ['writing','required',2,3,'采访与写作','采编室','采访同学，剪出一分钟人物短片',{major:.42,edit:.1,stress:7,social:.15,study:.25,discipline:.08},
  '两人交换采访本，雨眠只在你的最后一个问题旁边画了颗星。',
  '那颗星旁边的提问当了新稿的开头。受访人读完说，「这下像我说的话了。」'],
- ['field','required',5,1,'影像基础','新闻楼放映厅','练构图，轮流掌镜与出镜',{major:.36,photo:.08,camera:.06,stress:6,energy:-8,study:.25,discipline:.08},
+ ['field','required',5,1,'影像基础','新闻楼放映厅','练构图，轮流掌镜与出镜',{major:.36,photo:.08,camera:.06,stress:6,study:.25,discipline:.08},
  '只许带一张底片出门。你在校门口等了很久，终于等到两把伞交错。',
  '再去同一个路口，撑伞的人已经换了，等人的姿势却一模一样。'],
- ['photo','elective',3,3,'摄影实践','光影教室','外拍老街，筹备个人摄影展',{major:.3,photo:.14,stress:6,energy:-10,wang:.28,study:.25,discipline:.08},
+ ['photo','elective',3,3,'摄影实践','光影教室','外拍老街，筹备个人摄影展',{major:.3,photo:.14,stress:6,wang:.28,study:.25,discipline:.08},
  '摄影课布置了一组肖像。卖花阿姨说，「别拍我，拍我的手。」',
  '洗出的黑白照片里，指缝间夹着半截花梗。阿姨挑了这张，摆在收款码旁边。'],
- ['psych','elective',2,1,'心理学','明德楼 103','听懂对方的需求，模拟谈判',{major:.26,biz:.1,stress:4,energy:-6,social:.24,trust:.15,study:.25,discipline:.08},
+ ['psych','elective',2,1,'心理学','明德楼 103','听懂对方的需求，模拟谈判',{major:.26,biz:.1,stress:4,social:.24,trust:.15,study:.25,discipline:.08},
  '练习只听不打断。可可足足讲了十分钟，末了说，「你今天好安静。」',
  '换可可当听众。你讲完上次的争执，才发觉自己一直在等一句道歉。'],
- ['nutrition','elective',4,3,'营养学','食科楼 302','设计食堂菜单，做盲品实验',{major:.24,taste:.13,stress:5,energy:-7,discipline:.17,study:.25},
+ ['nutrition','elective',4,3,'营养学','食科楼 302','设计食堂菜单，做盲品实验',{major:.24,taste:.13,stress:5,discipline:.17,study:.25},
  '你领到一份食堂菜单，老师让大家给住校生重新搭配早餐。',
  '收回来的菜单上，有人给你搭配的小米粥画了五颗歪歪扭扭的星。'],
- ['drama','elective',3,3,'表演基础','小剧场','试镜与即兴表演，参加汇演',{major:.28,camera:.15,stress:7,energy:-10,aura:.12,study:.25,discipline:.08},
+ ['drama','elective',3,3,'表演基础','小剧场','试镜与即兴表演，参加汇演',{major:.28,camera:.15,stress:7,aura:.12,study:.25,discipline:.08},
  '试镜只有一句「你怎么才来」。老师让你把同一句话说出三种心情。',
  '汇演那晚，观众还在笑。你等笑声小下去，才轻声说出那句「你怎么才来」。'],
- ['kitchen','elective',4,3,'烹饪实作','共享厨房','火候练习，挑战限时料理',{major:.24,cook:.15,taste:.04,stress:6,energy:-11,study:.25,discipline:.08},
+ ['kitchen','elective',4,3,'烹饪实作','共享厨房','火候练习，挑战限时料理',{major:.24,cook:.15,taste:.04,stress:6,study:.25,discipline:.08},
  '你第一次把鸡蛋翻进锅里，锅盖却滚到门外去了。搭档去捡，两个人笑了好久。',
  '限时赛只剩一分钟，你从容地翻了个面。搭档在一旁稳稳地按住了锅盖。'],
- ['cutting','elective',1,3,'纪录片剪辑','剪辑室 2','和雨眠做一部三分钟短片',{major:.36,edit:.15,stress:9,energy:-11,mian:.4,study:.25,discipline:.08},
+ ['cutting','elective',1,3,'纪录片剪辑','剪辑室 2','和雨眠做一部三分钟短片',{major:.36,edit:.15,stress:9,mian:.4,study:.25,discipline:.08},
  '你和雨眠挑了同一个开场，一个空座位，画外有人喊「过来坐呀」。',
  '短片放到最后，那张空椅子上坐满了挨在一起的人。雨眠暗暗朝你竖起拇指。'],
- ['food','club',3,4,'美食社','活动室 104','试吃新菜，遇见周予安',{taste:.08,cook:.08,stress:-4,energy:-5,zhou:.8,ke:.35,mood:1,social:.12,flag:'met'},
+ ['food','club',3,4,'美食社','活动室 104','试吃新菜，遇见周予安',{taste:.08,cook:.08,stress:-4,zhou:.8,ke:.35,mood:1,social:.12,flag:'met'},
  '周予安推来两杯布丁。「没有标准答案。喜欢哪杯，就在杯底贴颗星。」',
  '你掀开试吃会的红布，菜单上多了一样「星星布丁」。周予安偷偷给你留了一杯。'],
- ['dance','club',2,4,'舞蹈社','排练厅','跟若曦排练双人舞，登台演出',{sport:.65,camera:.05,stress:-6,energy:-13,ruo:.72,aura:.1,mood:1,social:.12},
+ ['dance','club',2,4,'舞蹈社','排练厅','跟若曦排练双人舞，登台演出',{sport:.65,camera:.05,stress:-6,ruo:.72,aura:.1,mood:1,social:.12},
  '排练厅的镜子起了雾。若曦用指尖画了两双脚，教你怎么跟上她的步子。',
  '舞台灯一灭，若曦握住你的手。那支总差半拍的双人舞，今天终于对上了。'],
- ['council','club',4,4,'学生会','学生活动中心','策划校园节，协调摊位和预算',{biz:.13,social:.44,stress:5,energy:-7,wang:.42,discipline:.12},
+ ['council','club',4,4,'学生会','学生活动中心','策划校园节，协调摊位和预算',{biz:.13,social:.44,stress:5,wang:.42,discipline:.12},
  '刚领到工作牌，两家社团就为了门口同一个摊位找上了你。',
  '校园节入口支起两块招牌，白天卖花，晚上放电影。两位社长约好了一起收摊。'],
- ['lens','club',1,3,'摄影社','老钟楼下','冲洗胶卷，给校刊供图',{photo:.1,fame:.35,stress:-2,energy:-7,mian:.52,mood:1,social:.12},
+ ['lens','club',1,3,'摄影社','老钟楼下','冲洗胶卷，给校刊供图',{photo:.1,fame:.35,stress:-2,mian:.52,mood:1,social:.12},
  '入社第一卷胶片由全社轮流拍。你按下快门时，正好有人从钟楼的窗里探出头。',
  '校刊把整卷胶片排成一圈。钟楼窗口的人认出了自己，提着相机来报名了。']
 ].map(([id,kind,day,slot,name,place,desc,effect,first,last])=>[id,{id,kind,day,slot,name,place,desc,effect,first,last,credits:kind==='club'?0:2}]));
@@ -8740,7 +8824,7 @@ function classEffects(state,event,mode='attend'){
  const result={};
  for(const [k,base] of Object.entries(e.effect)){
   if(typeof base!=='number'){result[k]=base;continue}
-  if(k==='energy'||k==='stress'){
+  if(k==='stress'){
    const value=whole?base:Math.round(base*.65);
    result[k]=value+(late&&k==='stress'?2:0);
    continue
@@ -8798,7 +8882,7 @@ function campusGrade(s,t,id){
   row.rating=t.quit.includes(id)?'已退社':!r.total?'未活动':ratio>=.8&&went>=6?'核心成员':ratio>=.6?'积极成员':went?'偶尔参与':'尚未参加';
   return row;
  }
- const bonus=wornBonus(s),study=dressedStat(s,'study',bonus),social=dressedStat(s,'social',bonus);
+ const bonus=wornBonus(s),study=clamp(forecast79(s,'study')+(bonus.study||0)),social=dressedStat(s,'social',bonus);
  const practice={news:s.live*10,writing:s.edit*10,field:s.photo*10,photo:s.photo*10,psych:social,
   nutrition:s.taste*10,drama:s.camera*10,kitchen:s.cook*10,cutting:s.edit*10};
  const specialty=id==='psych'?clamp(s.biz*10+(social-s.social)):practice[id];
@@ -8889,15 +8973,17 @@ function campusResign(id){
 function campusGains(e,details=false){
  const main=Object.keys(e.effect).filter(k=>Object.hasOwn(skills,k));
  const basic=e.kind==='club'?Object.keys(e.effect).slice(0,2):['major',...main.slice(0,details?2:1)];
- const gains=basic.map(k=>'<span>'+(k==='major'?'专业':skills[k]||names[k])+' +'+e.effect[k]+'</span>');
- const {stress,energy}=e.effect;
+ const gains=basic.filter(k=>!isSlow(k)).map(k=>'<span>'+(k==='major'?'新闻采编':skills[k]||names[k])+' +'+e.effect[k]+'</span>');
+ const practice=practice79(e.effect);
+ if(practice)gains.push('<span>'+esc(practice)+' · 月末结算</span>');
+ const {stress}=e.effect;
  return '<span class="caGains">'+gains.join('')+
-  '<span class="'+(stress>0?'caStrain':'caRelief')+'">压力 '+(stress>0?'+':'')+stress+'</span><span class="caCost">精力 '+energy+'</span></span>';
+  '<span class="'+(stress>0?'caStrain':'caRelief')+'">压力 '+(stress>0?'+':'')+stress+'</span></span>';
 }
 function campusWorkload(ids){
  const sum=k=>Math.round(total(ids.map(id=>campusCatalog[id].effect[k]||0))*100)/100;
  const stress=sum('stress');
- return '<div class="caBudget"><small>每周满勤基准</small><strong>专业 +'+sum('major')+'</strong><span class="'+(stress>0?'caStrain':'caRelief')+'">压力 '+(stress>0?'+':'')+stress+'</span><span>精力 '+sum('energy')+'</span></div>';
+ return '<div class="caBudget"><small>每周满勤基准</small><strong>新闻采编 +'+sum('major')+'</strong><span class="'+(stress>0?'caStrain':'caRelief')+'">压力 '+(stress>0?'+':'')+stress+'</span></div>';
 }
 function campusRow(id,progress=false){
  const e=campusCatalog[id],r=progress?campusRecord(s.campus.current,id):null;
@@ -8937,7 +9023,7 @@ function campusReport(h,open){
 function campusTranscript(c){
  return '<div class="caSub"><b>累计取得 '+c.credits+' 学分</b><small>每学期目标 '+campusMin+' 学分</small></div>'+
  (c.history.length?c.history.slice().reverse().map((h,i)=>campusReport(h,i===0)).join(''):'<div class="caNotice">本学期还没有成绩单。秋季在 1 月 15 日结算，春季在 6 月 30 日结算。</div>')+
- '<small>每门课满分 100 分，出勤 48 分、学业 18 分、自律 7 分、专业能力 11 分、对应技能 16 分。60 分及格。出勤折算后不足一半，最高 59 分。迟到、早退按 65% 出勤计算，请假按 25% 计算。只考核选课后实际开过的课。社团单独评价。</small>';
+ '<small>每门课满分 100 分，出勤 48 分、智力 18 分、自律 7 分、新闻采编 11 分、对应技能 16 分。60 分及格。出勤折算后不足一半，最高 59 分。迟到、早退按 65% 出勤计算，请假按 25% 计算。只考核选课后实际开过的课。社团单独评价。</small>';
 }
 function campusRender(keep=false){
  const d=campusDraft,c=s.campus,t=d.term,ids=[...campusRequired,...d.electives,...d.clubs],credits=campusCredits(ids);
@@ -8951,11 +9037,11 @@ function campusRender(keep=false){
  let body='',footer='';
  if(d.view==='courses'){
   body='<div class="caSub"><b>专业必修 · 6 学分</b><button class="text" onclick="campusSuggest()">推荐搭配 '+icon('right',15)+'</button></div>'+
-  '<small>以下为单次满勤基准。专业能力和专项技能的实际提升受精力、压力影响。</small><div class="caRequired">'+campusRequired.map(id=>'<span>'+campusCatalog[id].name+'<small>'+campusWhen(campusCatalog[id])+'</small>'+campusGains(campusCatalog[id])+'</span>').join('')+'</div>'+
+  '<small>以下为单次满勤基准。新闻采编和专项技能的实际提升受压力和心情影响。</small><div class="caRequired">'+campusRequired.map(id=>'<span>'+campusCatalog[id].name+'<small>'+campusWhen(campusCatalog[id])+'</small>'+campusGains(campusCatalog[id])+'</span>').join('')+'</div>'+
   '<div class="caSub"><b>选修课 · 至少两门</b><small>点已选课程可取消</small></div>'+campusCards(campusElectives,d);
  }else if(d.view==='clubs'){
   body='<div class="caSub"><b>'+(reg?'学年社团招新':'延续秋季社团')+'</b><small>已选 '+d.clubs.length+' 个</small></div>'+
-  '<small>'+(reg?'可以多选或不参加。每次活动的成长受精力和压力影响。':'九月统一招新。可以取消已有社团，确认后本学年无法重新加入。')+'</small>'+campusCards(campusClubs,d);
+  '<small>'+(reg?'可以多选或不参加。练习效果受压力和心情影响。':'九月统一招新。可以取消已有社团，确认后本学年无法重新加入。')+'</small>'+campusCards(campusClubs,d);
  }else if(d.view==='week'){
   body=campusGrid(ids)+campusWorkload(ids);
   if(d.edit){
@@ -9006,7 +9092,7 @@ function sceneChoiceOK(s,c){
  const i=c.target,p=s.plan[i];
  return Number.isInteger(i)&&i>=(s.flow?.i||0)&&i<6&&!!p&&!scReserved(s,i)&&
   !!acts[c.action]&&allowed(s,c.action,i)&&
-  (p.fixed?.id||'')===c.fixed&&!(s.energy<12&&acts[c.action][3]<0);
+  (p.fixed?.id||'')===c.fixed;
 }
 function sceneOffer(s,day){
  if(vnIsTrial(s,day.i)||s.plan[day.i]?.trip||day.i===0||day.i===2)return null;
@@ -9025,7 +9111,7 @@ function sceneOffer(s,day){
   return {id:'moment_pressure',slot:i,source,title:'在门口停了半分钟',place:acts[p.id][1],
    body:'本来该去「'+source+'」，你却在楼梯口站了一会儿，连着看了三遍时间。雨眠发来消息，「要不要下来坐坐？」',
    choices:[{label:'去树下坐坐，今天少做一件事',text:'你把手机放进包里，听雨眠说起最近在看的漫画。',axis:'enjoy',target:i,action:'quiet',fixed:'',change:slots[i]+' · 改为静心听歌',effects:{mian:1,mood:2}},
-    {label:'请雨眠帮忙理清头绪',text:'你们在便签上写下最要紧的两件事。再看那张清单，心里安定了些。',axis:'friends',effects:{stress:-7,energy:-3,mian:1}},
+    {label:'请雨眠帮忙理清头绪',text:'你们在便签上写下最要紧的两件事。再看那张清单，心里安定了些。',axis:'friends',effects:{stress:-7,mian:1}},
     {label:'按原计划进行',text:'你把清单折好收进口袋，先把眼前的事情做完。',keep:true}]}
  }
  if(!due&&age<3&&seed%5===0)return null;
@@ -9074,11 +9160,11 @@ function sceneOffer(s,day){
    i<5?change('cook','先去'+(club?'社团活动':'上课')+'，约好晚上一起试','你发了句「汤先留着，晚点我来掌勺」。他回了个系围裙的表情。','love',{bond:.7},'soup',5):null
   ],'你发了张课表截图。予安说下回会提前一天问你。',4);
   if(club)add('backup','临时多出的一把钥匙','「'+source+'」的负责人临时有事，把活动室的钥匙递了过来。「今天能帮我带一次新人吗？」',[
-   side('接过钥匙，让新人自己分组','你把椅子围成圈。刚才还不敢抬头的女生，第一个举手做了示范。','friends',{social:.64,fame:1,energy:-3}),
-   side('请搭档一起带，把流程写在白板上','活动散场后，有人给你拍的白板照片补了一行「下次轮到我」。','career',{biz:.22,discipline:.42,energy:-1})
+   side('接过钥匙，让新人自己分组','你把椅子围成圈。刚才还不敢抬头的女生，第一个举手做了示范。','friends',{social:.64,fame:1,stress:1}),
+   side('请搭档一起带，把流程写在白板上','活动散场后，有人给你拍的白板照片补了一行「下次轮到我」。','career',{biz:.22,discipline:.42,stress:1})
   ],'你帮她找到了另一位熟悉场地的同学，自己照常参加。',5);
   if(!club)add('interview','窗边的旁听席','「'+source+'」开课前，前排同学问能不能临时和你搭档。她手里那页发言稿已经改得看不清了。',[
-   side('合上发言稿，和她演练一遍','轮到她的时候，你在台下冲她点了点头。最后一段，她没有再低头看稿。','friends',{social:.42,study:.42,energy:-2}),
+   side('合上发言稿，和她演练一遍','轮到她的时候，你在台下冲她点了点头。最后一段，她没有再低头看稿。','friends',{social:.42,study:.42,stress:1}),
    side('把最难的问题写给她，先交换答案','她在你的答案上圈了一处小错误。你们同时伸手去拿橡皮。','study',{study:.68,discipline:.35})
   ],'你坐回原来的位置。她笑着向旁边的同学挥了挥手。',3);
   if(f.id==='photo'||f.id==='lens')add('double','今天只许拍一张','可可想把今天的外拍改成一场赌局。两人只能按一次快门，各自交出一个隔着玻璃的故事。',[
@@ -9098,7 +9184,7 @@ function sceneOffer(s,day){
   side('一起送去照相馆','你们把底片交给老板，约好谁都不许提前去看。','friends',{ke:2,mood:2},'ticket'),
   change('edit','留下这张，试着剪一段街角随拍','你打开素材库，把街道的声音拖到镜头前面。','career',{edit:.11})
  ],'你单独标了颗星，留到有空再和可可慢慢挑。',3);
- if((s.energy<39||prev.includes('workout'))&&i>=2)add('legs','下楼还是上楼','刚走到楼梯口，若曦问你要不要去操场吹吹风。楼上的空调正好修好了，你突然很想找张椅子坐下。',[
+ if((s.stress>=65||prev.includes('workout'))&&i>=2)add('legs','下楼还是上楼','刚走到楼梯口，若曦问你要不要去操场吹吹风。楼上的空调正好修好了，你突然很想找张椅子坐下。',[
   change('walk','拉着若曦慢慢走一圈','你跟她说好，今天谁也不许计步。','fit',{ruo:2,mood:1}),
   change(i===5?'home':'rest','先找个舒服的地方歇歇','你把手机调成静音。这一次，若曦回了个抱着枕头的小猫。','enjoy',{mood:2})
  ],'你约她下次再走，扶着楼梯慢慢回到了原来的路线。',4);
@@ -9152,7 +9238,7 @@ function sceneOffer(s,day){
   change('cafe','当面揭晓答案，换一家店坐坐','你把小票折好藏进掌心，约她猜猜今天谁先反悔。','friends',{ke:2,taste:.1}),
   side('先说自己的答案，再问她想吃什么','你们写下了同一道菜。可可说她这次真的没有偷看。','enjoy',{ke:1,mood:2})
  ],'你把菜单收进收藏夹，约好下次轮到你出题。',1);
- if(!regular&&i>=3&&s.energy>=20&&s.social>=66)add('song','连廊尽头的观众','有人在连廊排练毕业短片，缺一个走远又回头的人。导演拿着场记板追了两步，问你愿不愿意试试。',[
+ if(!regular&&i>=3&&s.stress<85&&s.social>=66)add('song','连廊尽头的观众','有人在连廊排练毕业短片，缺一个走远又回头的人。导演拿着场记板追了两步，问你愿不愿意试试。',[
   change('train','先和导演试录两句台词','台词只有一个「好」字。你试着说了三遍，最后一遍突然有了离别的味道。','career',{camera:.18,fame:.4}),
   side('借他们一双手，帮忙打一次板','「第一场，一次，开拍。」话音刚落，原本在聊天的几个人都安静下来。','friends',{social:.3,mood:1})
  ],'你轻声道了谢，绕过收音杆，沿着连廊的另一侧离开。',1);
@@ -9199,11 +9285,11 @@ function sceneResolve(s,day,index,auto=false){
  // Actions themselves bill the player and update attendance when performed.
  const effects={};
  for(const [k,v] of Object.entries(c.effects||{}))
-  if(Number.isFinite(v)&&(Object.hasOwn(names,k)||Object.hasOwn(skills,k)||Object.hasOwn(people,k)||['bond','trust','spark','energy','stress','major'].includes(k)))
+  if(Number.isFinite(v)&&(Object.hasOwn(names,k)||Object.hasOwn(skills,k)||Object.hasOwn(people,k)||['bond','trust','spark','stress','major'].includes(k)))
    effects[k]=k==='stress'?clamp(v,-12,12):clamp(v,-5,5);
  fx(s,effects);
  const id=offer.id.slice(7);
- const m=s.moments??={last:'',seen:{},mail:[]};
+ const m=s.moments??={last:'',seen:{},mail:[]};m.seen??={};m.mail??=[];
  m.last=s.date;m.seen[id]=s.date;
  m.mail=m.mail.filter(item=>item.id!==id);
  if(['soup','ticket','sound'].includes(c.later)&&!m.mail.some(item=>item.id===c.later)&&
@@ -9318,14 +9404,15 @@ function scCounter(c){
 }
 function sceneChanges(changes){
  const entries=(changes||[]).filter(c=>!isSlow(c.key)&&Number.isFinite(c.delta)&&Math.abs(c.delta)>=.005);
- if(!entries.length)return '';
+ const monthly=workLabels79.get(changes);
+ if(!entries.length&&!monthly)return '';
  return `<ul class="scChanges" role="list" aria-label="属性变化">${entries.map((c,n)=>{
   const format=v=>c.key==='cash'?yuan(v):v.toLocaleString('zh-CN',{maximumFractionDigits:2});
-  const label=esc(c.label),both=Number.isFinite(c.from)&&Number.isFinite(c.to);
+  const label=esc(Object.hasOwn(skills,c.key)&&c.from===0&&c.to>0?'获得'+skills[c.key]:c.label),both=Number.isFinite(c.from)&&Number.isFinite(c.to);
   const range=both?esc(format(c.from)+' → '+format(c.to)):'';
   const info=label+' '+esc(deltaText(c))+(both?'，从 '+esc(format(c.from))+' 到 '+esc(format(c.to)):'');
   return `<li class="scDelta sc-${pickerTone(c)}" style="--lag:${Math.min(n,8)*50+70}ms" title="${info}" aria-label="${info}"><span>${label}</span>${scCounter(c)}${both?'<small>'+range+'</small>':''}</li>`
- }).join('')}</ul>`
+ }).join('')}${monthly?'<li class="scDelta sc-trait" style="--lag:70ms;grid-column:1/-1"><span>'+esc(monthly)+'</span><span>月末结算</span></li>':''}</ul>`
 }
 function scenePlay(frame,next,fast){
  const i=frame.i,detail=[frame.meal&&'<div>'+icon('food',16)+'<span>'+esc(frame.meal)+'</span></div>',
@@ -9342,7 +9429,7 @@ function scenePlay(frame,next,fast){
    ${sceneChanges(changes)}
    ${detail?'<div class="scExtras">'+detail+'</div>':''}
    <div class="scFooter">
-   <div class="scStats" aria-label="当前状态"><span>${icon('zap',16)}精力 ${Math.round(frame.energy)}</span>${Number.isFinite(frame.stress)?`<span class="scPressure ${frame.stress>=60?'scHigh':''}">${icon('chart',16)}压力 ${Math.round(frame.stress)}</span>`:''}<span>${icon('wallet',16)}${yuan(frame.cash)}</span></div>
+   <div class="scStats" aria-label="当前状态"><span>${icon('smile79',16)}心情 ${Math.round(frame.mood??s.mood)}</span>${Number.isFinite(frame.stress)?`<span class="scPressure ${frame.stress>=60?'scHigh':''}">${icon('chart',16)}压力 ${Math.round(frame.stress)}</span>`:''}<span>${icon('wallet',16)}${yuan(frame.cash)}</span></div>
    <div class="scActions"><button class="btn" id="scHold" title="暂停查看变化前后的数值">${pauseIcon}暂停</button><button class="btn main" id="scNext">${i===5?(nightCanStay(s)?'睡前时光':'今日结算'):'下一段'}${icon('right',16)}</button>
    <button id="scFast" class="text">${icon('fast',16)}略过演出</button></div>
    </div>
@@ -9437,7 +9524,7 @@ function restPlan(s,i){
  return ['home','rest','friends','pause','walk','dusk','talk','family'].find(k=>allowed(s,k,i))||naturalSlots[i]
 }
 function fallbackPlan(s,i){
- if(s.energy<32||s.stress>=60)return restPlan(s,i);
+ if(s.stress>=60)return restPlan(s,i);
  return naturalSlots[i]
 }
 function potentialAction(s,k,i){
@@ -9537,7 +9624,7 @@ function resolveMoment(s,choiceIndex,auto=false){
 }
 function scheduleFrame(s,f){
  const {i,log}=f,p=s.plan[i],fixed=p.fixed,mode=p.mode||'attend',forced=lockedStory(s,s.date,i);
- const n=log.notes.length,before=sample(s);
+ const n=log.notes.length,before=beforeAction79(s);
  let source=p.repeat?'R':p.infill?'A':f.reserved||p.manual?'M':'A',k,place,plan=p;
  let trial=null,outing=null;
  if(forced)fx(s,forcedEffects(s,i));
@@ -9595,12 +9682,12 @@ function scheduleFrame(s,f){
  const changes=changesSince(before,s);
  recordSlot(log,i,changes);
  if(i===5&&log.night76)log.night76.delta={...log.changes[i]};
- if(before.major<30&&s.major>=30)log.notes.push('专业能力达到 30，解锁专题研讨。');
- if(before.major<60&&s.major>=60)log.notes.push('专业能力达到 60，视频制作达到 3 就能接专栏约稿。');
+ if(before.major<30&&s.major>=30)log.notes.push('新闻采编达到 30，解锁专题研讨。');
+ if(before.major<60&&s.major>=60)log.notes.push('新闻采编达到 60，视频制作达到 3 就能接专栏约稿。');
  if(before.major<85&&s.major>=85)log.notes.push('成为主笔，在专题研讨中还能练习口播。');
  if(before.stress<85&&s.stress>=85)log.notes.push('压力过载 · 兼职报酬下调，休息后再接下一单吧。');
  else if(before.stress<60&&s.stress>=60)log.notes.push('开始紧绷 · 练习效率下降，可以在日程里筛选减压活动。');
- const frame={i,park75:!!(outing&&p.trip?.spot==='park'&&p.trip.with==='dorm'),changes,stress:s.stress,date:s.date,action:log.actions[i],place:place==='住处'?homeLabel(s):place,caption,meal,note:log.notes.slice(n).join(' '),energy:Math.round(s.energy),cash:s.cash};
+ const frame={i,park75:!!(outing&&p.trip?.spot==='park'&&p.trip.with==='dorm'),changes,stress:s.stress,date:s.date,action:log.actions[i],place:place==='住处'?homeLabel(s):place,caption,meal,note:log.notes.slice(n).join(' '),mood:Math.round(s.mood),cash:s.cash};
  f.i++;
  return frame
 }
@@ -9784,7 +9871,7 @@ const inclinationIdeas={
 function inclinationIdea(s){
  const day=utc(s.date)/DAY;
  if(s.growth.auto===false||!s.inclination.active.length||day%5||s.routine||s.planned?.[s.date]||
-    s.noon||s.pending||s.flow||campusNeeds(s)||s.ideaSkipped===s.date||s.cash<260||s.energy<44)return null;
+    s.noon||s.pending||s.flow||campusNeeds(s)||s.ideaSkipped===s.date||s.cash<260||s.stress>=65)return null;
  const list=s.inclination.active,n=Math.floor(day/5),k=list[n%list.length];
  const options=inclinationIdeas[k];
  for(let j=0;j<options.length;j++){
@@ -9803,16 +9890,16 @@ function inclinationIdea(s){
 ;
 // Progress is derived from actions that actually happened. No UI clocks or RNG.
 const traitDefs={
- home:{name:'宅家派',goal:'enjoy',keys:['home','rest','partner','quiet'],desc:'独处或在家看电影时，更容易恢复精力。',voice:'今晚的座位我订好了，沙发靠窗那一头。',bonus:{energy:3}},
+ home:{name:'宅家派',goal:'enjoy',keys:['home','rest','partner','quiet'],desc:'独处或在家看电影时，能额外减轻压力。',voice:'今晚的座位我订好了，沙发靠窗那一头。',bonus:{stress:-1}},
  sweet:{name:'甜食爱好者',goal:'enjoy',keys:['cafe','bake'],desc:'自己选零食时偏爱甜点。吃甜点或探店时，更容易分辨味道的细微差别。',voice:'想找回小时候那块奶油蛋糕的味道。',bonus:{taste:.04,mood:1}},
  food:{name:'寻味客',goal:'enjoy',keys:['club','cafe','dinner','cook','solo','shoot','bake'],desc:'尝新菜或亲自下厨时，厨艺增长更快。',voice:'我把去过的店标在地图上，连起来像一条河。',bonus:{cook:.04,taste:.03}},
  photo:{name:'光影收藏家',goal:'study',keys:['photo','shoot','travel','business','retouch','assist'],desc:'外拍时更擅长捕捉细节，照片和短片都能受益。',voice:'早晨七点半的白墙上，会长出另一棵树。',bonus:{photo:.04,edit:.025}},
  study:{name:'笔记控',goal:'study',keys:['class','review','consult','press','seminar','tutor','column'],desc:'自习或整理笔记时，更容易记住课堂重点。',voice:'这个问号我想自己擦掉。',bonus:{study:.32}},
  love:{name:'两人时光',goal:'love',keys:['date','cook','partner','letter'],desc:'散步、下厨或一起看电影时，两人更有默契。',voice:'有件小事想当面讲给予安听。',bonus:{bond:.32,trust:.15}},
  social:{name:'朋友的集合点',goal:'friends',keys:['friends','cafe','talk','walk','dinner','meeting','volunteer','garden'],desc:'朋友相聚时更放得开，社交能力提升更快。',voice:'有四把椅子就够了，地点随你们挑。',bonus:{social:.19,mood:1}},
- sport:{name:'追风的人',goal:'fit',keys:['walk','workout','travel','swim','danceFit'],desc:'散步、跑步或出游时，运动能力积累更快。',voice:'今天跑到树荫那头，再想要不要继续。',bonus:{sport:.22,energy:2}},
+ sport:{name:'追风的人',goal:'fit',keys:['walk','workout','travel','swim','danceFit'],desc:'散步、跑步或出游时，运动能力积累更快。',voice:'今天跑到树荫那头，再想要不要继续。',bonus:{sport:.22,stress:-1}},
  work:{name:'镜头搭档',goal:'career',keys:['model','edit','shoot','train','live','business','brand','improv','assist','column'],desc:'拍摄、制作和出镜时，镜头表现与剪辑更熟练。',voice:'我想把刚才那段笑场也剪进去。',bonus:{camera:.035,edit:.035}},
- care:{name:'睡前仪式',goal:'fit',keys:['spa','family','solo','practice','thrift'],desc:'做饭、打给家人或敷面膜时，能多攒一点精力。',voice:'洗好杯子，关掉通知，今晚就到这里。',bonus:{energy:3,mood:1}}
+ care:{name:'睡前仪式',goal:'fit',keys:['spa','family','solo','practice','thrift'],desc:'做饭、打给家人或敷面膜时，能多放松一会儿。',voice:'洗好杯子，关掉通知，今晚就到这里。',bonus:{stress:-1,mood:1}}
 };
 for(const [name,keys] of Object.entries({sport:['go75Rivers','go75Gym','go75Arcade','stretch'],home:['night75Early'],study:['night75Prep','go75Read','go75Desk'],care:['night75Care'],work:['night75Cut','go75Collab'],social:['night75Call'],food:['go75Soup','go75Taste'],sweet:['go75Cake','go75Taster']}))traitDefs[name].keys.push(...keys);
 const growthIds=Object.keys(traitDefs);
@@ -9896,7 +9983,7 @@ function growthPlan(s,a){
  if(a.some(k=>keys.includes(k)))return;
  for(let j=0;j<keys.length;j++){
   const k=keys[(Math.floor(d/5)+j)%keys.length];
-  if((acts[k][2]>0&&s.cash<acts[k][2]+100)||(acts[k][3]<0&&s.energy<40))continue;
+  if((acts[k][2]>0&&s.cash<acts[k][2]+100)||(acts[k][5]>0&&s.stress>=60))continue;
   for(let i=0;i<3;i++){
    const slot=(Math.floor(d/4)+i)%3;
    if(allowed(s,k,slot*2+1)){a[slot]=k;return}
@@ -9909,7 +9996,7 @@ const growthScenes=[
  ['social','sweet','四分之一','可可拿着尺子分蛋糕。最后剩下的那颗草莓，四个人互相推了五分钟。',{ke:3,mian:2,ruo:2}],
  ['love','food','交换围裙','知晴把勺子递给予安。「今天你当试吃员，得写评语的那种。」他连同空碗一起递回一张满分卷。',{zhou:3,cook:.35}],
  ['study','sport','跑道上的笔记','一圈背一个知识点，跑完都还记得。知晴在笔记旁边画了一双小跑鞋。',{study:2,sport:2}],
- ['care','home','一晚好梦','最后一集还剩五分钟，知晴已经睡着了。多出的那点时间，她打算留给明早的自己。',{energy:8}],
+ ['care','home','一晚好梦','最后一集还剩五分钟，知晴已经睡着了。多出的那点时间，她打算留给明早的自己。',{stress:-3}],
  ['study','photo','空白页','订在课堂笔记里的几张随拍，串起了老师刚刚讲完的报道。知晴写下了自己的第一行标题。',{study:2,photo:.25}],
  ['work','social','片尾名单','剪到片尾，知晴给帮她举过灯、守过包的朋友都加上了名字。连猫也有个职务，现场监制。',{biz:.3,mian:2}]
 ];
@@ -9929,7 +10016,7 @@ function growthDay(s,log){
  const legacy=g.wish;
  if(legacy?.payout77===true&&legacy.done===true&&legacy.n>=legacy.target){
   delete legacy.payout77;
-  fx(s,{mood:5,energy:4})
+  fx(s,{mood:5,stress:-2})
  }
 }
 
@@ -10049,7 +10136,7 @@ const chatHabitLines=[
   ['photo','mian','最近我连喝汤都在找光线，你有过吗？','有。我一进房间就听这里适不适合录音。',{photo:.1},'发现一间很适合的屋子。窗帘厚，门缝里就是湖光。'],
   ['work','mian','我有段笑场，剪掉还是留着？','如果你看见自己笑也会跟着笑，那就留着。',{edit:.1},'我也留了一次。短片最后两秒，算是我第一次客串。'],
   ['sport','ruo','今天不计时，我们比谁沿路捡到的颜色多。','我先报一个，跑道尽头那把伞，蓝得像在漏水。',{sport:.4},'昨天捡了七种颜色。今天下过雨，一地都是彩虹。'],
-  ['care','ruo','我准备早点关灯了。明天的事明天再想。','收到。先让闹钟也睡一觉。',{energy:2},'早。昨天我跟着提前关机，今早居然比闹钟早醒了两分钟。'],
+  ['care','ruo','我准备早点关灯了。明天的事明天再想。','收到。先让闹钟也睡一觉。',{stress:-1},'早。昨天我跟着提前关机，今早居然比闹钟早醒了两分钟。'],
   ['study','wang','老师，我把笔记里的问号全圈了起来。','挑一个没解决的，专门为它拍一组照片试试。',{study:.5},'拍完了别忙着写结论。换个位置再看一次。'],
   ['social','su','最近和室友常聚，忽然想念高中那张小方桌了。','桌角有个洞，咱俩往里塞过多少张传话纸条啊。',{social:.4},'我翻到那张毕业合照了。你把手搭在桌角上，刚好盖住那个洞。']
 ];
@@ -10443,7 +10530,64 @@ function forumPage(){
 
 ;
 // Local game-only transactions. No wall clock, network or random draws.
+// Track learned skills at the point committed gameplay is rendered. Planner copies,
+// fast-forward substeps and imported saves are never themselves notifications.
+const lastSkills79=new WeakMap();
+const skillKeys79=Object.keys(skills);
+function readSkills79(x){
+ return Object.fromEntries(skillKeys79.map(k=>[k,x[k]]))
+}
+function skillGains79(a,b){
+ if(!a||!b)return [];
+ return skillKeys79.filter(k=>Number.isFinite(a[k])&&Number.isFinite(b[k])&&b[k]>a[k]&&b[k]>0)
+ .map(k=>({key:k,name:skills[k],first:a[k]<=0,to:precise(b[k]),delta:precise(precise(b[k])-precise(a[k]))}))
+ .filter(x=>x.first||x.delta>0).sort((a,b)=>Number(b.first)-Number(a.first))
+}
+function skillRows79(list){
+ return list.map(g=>`<span class="sk79Gain"><span>${g.first?'获得「'+g.name+'」能力':g.name+'熟练度'}</span><b>${g.first?'熟练度 '+(g.to||'＜0.01'):'+'+g.delta}</b></span>`).join('')
+}
+let skillBadge79=null,skillPlayer79=null;
+function showSkills79(x,visible){
+ const prev=lastSkills79.get(x),gains=preview75&&skillPlayer79!==x||vnSample?[]:skillGains79(prev,x);
+ lastSkills79.set(x,readSkills79(x));
+ if(skillPlayer79!==x||!visible){
+  skillBadge79?.remove();skillBadge79=null;skillPlayer79=x
+ }
+ if(!visible||!gains.length||!document.createElement)return;
+ const fresh=gains.filter(g=>g.first),main=fresh.length?fresh:gains.slice(0,2);
+ const more=gains.length-main.length;
+ const notice=document.createElement('div');
+ notice.className='sk79Pop'+(fresh.length?' sk79New':'');
+ notice.setAttribute('role','status');
+ notice.setAttribute('aria-live','polite');
+ notice.innerHTML=icon(fresh.length?'star':'chart',18)+'<div>'+skillRows79(main)+(more?'<small>另有 '+more+' 项熟练度提升</small>':'')+'</div>';
+ skillBadge79?.remove();skillBadge79=notice;
+ // Wait for the current story, class or day report dialog to be mounted. This
+ // non-interactive notification must never dismiss the dialog or take focus.
+ Promise.resolve().then(()=>{
+  if(skillBadge79!==notice||x!==s||onTitle)return;
+  if(typeof notice.showPopover==='function'){
+   notice.setAttribute('popover','manual');document.body.appendChild(notice);
+   try{notice.showPopover()}catch{notice.removeAttribute('popover');(dlg.open?dlg:document.body).appendChild(notice)}
+  }else (dlg.open?dlg:document.body).appendChild(notice);
+  setTimeout(()=>{
+   notice.remove();if(skillBadge79===notice)skillBadge79=null
+  },fresh.length?3600:1900)
+ })
+}
+function skillsPanel79(){
+ const known=skillKeys79.filter(k=>s[k]>0);
+ return `<div class="panel sk79Panel"><div class="row">${title('star','专项能力')}<small>熟练度上限 10</small></div>
+ ${known.length?'<div class="stats">'+known.map(k=>`<div class="stat"><div class="row"><span>${skills[k]}</span><b class="n">${precise(s[k])||'＜0.01'}</b></div><progress aria-label="${skills[k]}熟练度" max="10" value="${s[k]}" style="--fill:${['#7999e5','#a28be6','#9c8ce5','#ec9f61','#719fe5','#e99c6e','#4eb9a8','#7295db','#c785aa','#4eb9a8'][skillKeys79.indexOf(k)]}"></progress></div>`).join('')+'</div>':''}
+ <small class="sk79Help">初次习得后显示，继续练习可提升熟练度。</small></div>`
+}
+function skillReview79(from,log){
+ const rows=skillGains79(s.logs.find(day=>day.date===from)?.before,log.after);
+ if(!rows.length)return '';
+ return `<section class="sk79Recap"><b>${icon('star',16)} 这段时间的专项能力</b>${skillRows79(rows)}</section>`
+}
 function ensureLife(s){
+ lastSkills79.set(s,readSkills79(s));
  vnInit(s);
  ensureWardrobe(s);ensureTraining(s);
  ensureGrowth(s);ensureChat(s);ensureSocial(s);ensureSchedule(s);ensurePaths(s);upgrade75(s);
@@ -10524,6 +10668,7 @@ function mobileDay(s,log){
 
 ;
 const paths={
+ smile79:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 14q4 5 8 0M9 9v1m6-1v1',
  call78:'M6 3h2l2 5-2 2c1 3 3 5 6 6l2-2 5 2v2c0 2-1 3-3 3C10 21 3 14 3 6q0-3 3-3Z',
  phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 5h4M11 19h2',
  album:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M3 17l6-6 5 5 3-3 4 4M17 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
@@ -10977,7 +11122,7 @@ function wardUse(i){
   s.wardMask=s.date;s.stock[i]--;fx(s,{looks:.32,mood:1})
  }else if(i===0){
   if(s.wardWater===s.date)return toast('今天已补过水');
-  s.wardWater=s.date;s.stock[i]--;fx(s,{energy:3})
+  s.wardWater=s.date;s.stock[i]--;fx(s,{stress:-2})
  }else{
   if(s.full>=100)return toast('现在已经吃饱了');
   const n=snack(s,items[i]);if(!n)return;
@@ -11103,7 +11248,7 @@ function bagPage(){
  return `<section class="stack">
  <div class="panel bagTop">
  <div class="row"><h2 class="section">${icon('backpack',21)}随身物品 · ${count} 件</h2><b>${yuan(s.cash)}</b></div>
- <div class="row"><small>饱腹 ${Math.round(s.full)} / 100</small><small>精力 ${Math.round(s.energy)} / 100</small></div>
+ <div class="row"><small>饱腹 ${Math.round(s.full)} / 100</small><small>压力 ${Math.round(s.stress)} / 100</small></div>
  <div class="divider"></div>
  <div class="row wrap"><div class="wrap">${filters.map((x,i)=>`<button class="btn ${bagFilter===i?'main':''}" onclick="bagFilter=${i};wardRefresh()">${x}</button>`).join('')}</div>
  <div class="wrap"><span class="muted">每次购买</span>${qty.map(n=>`<button class="btn ${wardQty===n?'light':''}" aria-pressed="${wardQty===n}" onclick="wardQty=${n};wardRefresh()">${n} 份</button>`).join('')}</div></div>
@@ -11210,10 +11355,16 @@ function jrMoney(n){return (n<0?'−':'')+yuan(Math.abs(n))}
 function jrSummary(o){
  return `<div class="wrap"><span class="pill">余额 ${jrMoney(o.cash)}</span><span class="pill">体重 ${round(o.weight)} kg</span><span class="pill">粉丝 ${fan(o.fans)}</span></div>`
 }
-function jrDelta(a,b){
- let html=changesSince(a,b).filter(c=>!isSlow(c.key)).map(({key:k,label:v,delta:d})=>{
+function jrDelta(a,b,settled=null){
+ const diffs=changesSince(a,b);
+ for(const key of training79){
+  if(!Number.isFinite(a[key])||!Number.isFinite(b[key]))continue;
+  const to=settled?.[key]?.from??b[key],delta=precise(to-a[key]);
+  if(delta)diffs.push({key,label:statLabels[key]+(settled?.[key]?'（升级前）':''),delta})
+ }
+ let html=diffs.map(({key:k,label:v,delta:d})=>{
   let val=x=>k==='cash'?jrMoney(x):k==='fans'?num(x):precise(x);
-  return `<tr><td>${v}</td><td>${val(a[k])}</td><td>${val(b[k])}</td><td class="${d>0?'up':'down'}">${d>0?'+':''}${val(d)}</td></tr>`
+  return `<tr><td>${v}</td><td>${val(a[k])}</td><td>${val(settled?.[k]?.from??b[k])}</td><td class="${d>0?'up':'down'}">${d>0?'+':''}${val(d)}</td></tr>`
  }).join('');
  return html?`<details><summary>属性与关系变化</summary><table class="data"><thead><tr><th>项目</th><th>之前</th><th>之后</th><th>变化</th></tr></thead><tbody>${html}</tbody></table></details>`:'';
 }
@@ -11234,8 +11385,8 @@ function dayHTML(log){
  <table class="data"><tbody>${log.actions.map((v,i)=>`<tr><td style="white-space:nowrap">${slots[log.actions.length===3?2*i+1:i]}</td><td>${esc(v)}${log.meals.map((m,j)=>(log.actions.length===3?j:log.mealAt?.[j]??j*2)===i?`<br><small>${['早','午','晚'][j]}餐 · ${esc(m)}</small>`:'').join('')}</td></tr>`).join('')}${log.snacks.length?`<tr><td>加餐</td><td>${esc(log.snacks.join('、'))}</td></tr>`:''}</tbody></table>
  ${[log.night76,log.late76].filter(Boolean).map(r=>'<section class="n76Memory"><b>'+esc(r.title)+'</b><p>'+esc(r.line)+'</p></section>').join('')}
  ${jrSlotChanges(log)}
- ${log.sportRest77?'<small>今天没有运动，日终运动属性减少 '+log.sportRest77+'。</small>':''}
- ${log.night?'<small>睡醒后　精力 '+esc(deltaText({key:'energy',delta:log.night.energy}))+'　压力 '+esc(deltaText({key:'stress',delta:log.night.stress}))+'（另计）</small>':''}
+ ${log.noSport79?'<small>今天没有运动，月末结算时会计入。</small>':log.sportRest77?'<small>今天没有运动，日终运动属性减少 '+log.sportRest77+'。</small>':''}
+ ${log.night?'<small>睡醒后　压力 '+esc(deltaText({key:'stress',delta:log.night.stress}))+'（另计）</small>':''}
  ${log.notes.map(pastNote78).filter(Boolean).map(x=>`<div>${esc(x)}</div>`).join('')}
  ${log.memo?`<div class="msg">随手记 · ${esc(log.memo)}</div>`:''}
  ${jrDelta({...log.before,cash:log.after.cash-log.delta},log.after)}</div>`
@@ -11276,7 +11427,7 @@ function monthHTML(r){
  <div class="row"><span>收入 ${yuan(income)}</span><span>支出 ${yuan(spend)}</span><strong>净额 ${jrMoney(income-spend)}</strong></div>
  ${lines?`<details><summary>月度明细 · ${r.ledger.length} 笔</summary><div style="max-height:280px;overflow:auto"><table class="data"><tbody>${lines}</tbody></table></div></details>`:''}
  <details><summary>身体记录与饮食</summary><div class="wrap">${r.body.map((v,i)=>`<span class="pill">${esc(bodyLabels[i].split(' ')[0])} ${round(v)} ${i?'cm':'kg'}</span>`).join('')}</div><p>三餐花费 ${yuan(r.meal)} · 加餐 ${+r.extra} 次</p>${mealAid77(r)}</details>
- ${jrMoments(r.date.slice(0,8)+'01',r.date)}${jrDelta(r.start,r.finish)}</div>`
+ ${jrMoments(r.date.slice(0,8)+'01',r.date)}${jrDelta(r.start,r.finish,r.traits)}</div>`
 }
 function annualHTML(){
  let a=s.annual;
@@ -11460,10 +11611,10 @@ function phoneGlyph(name,n=23){
  return `<svg class="phoneGlyph" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="${d}"/></svg>`
 }
 function phoneStatus(){
- const power=clamp(Math.round(s.energy),0,100);
- return `<div class="ipStatus"><time>${phoneTime()}</time><span class="ipIsland" aria-hidden="true"></span><span class="ipRadio" aria-label="精力 ${power}%">
+
+ return `<div class="ipStatus"><time>${phoneTime()}</time><span class="ipIsland" aria-hidden="true"></span><span class="ipRadio" aria-hidden="true">
  <svg viewBox="0 0 44 16" fill="currentColor" aria-hidden="true"><rect x="0" y="10" width="3.7" height="5" rx=".9"/><rect x="5.1" y="7.2" width="3.7" height="7.8" rx=".9"/><rect x="10.2" y="4.4" width="3.7" height="10.6" rx=".9"/><rect x="15.3" y="1.6" width="3.7" height="13.4" rx=".9"/><path d="M24 5Q33.5-3.1 43 5L41 7.2Q33.5 1 26 7.2ZM27.4 8.7Q33.5 3.4 39.6 8.7L37.5 11Q33.5 7.5 29.5 11ZM30.8 12.4Q33.5 9.9 36.2 12.4L33.5 15.5Z"/></svg>
- <i class="ipBattery"><i style="width:${power}%"></i></i></span></div>`
+ <i class="ipBattery"><i style="width:80%"></i></i></span></div>`
 }
 function phoneIcon(id){
  if(id==='clock'){
@@ -11514,7 +11665,7 @@ function phoneSettings(){
  return `<section class="ipSet"><h2>墙纸</h2><div class="ipWallList">${['湖畔日落','白裙留影','流光'].map((name,i)=>`<button aria-pressed="${phoneWall()===i}" onclick="phWall(${i})"><i class="wall${i}"></i>${name}<span>${phoneWall()===i?icon('check',16):''}</span></button>`).join('')}</div>
  <small>轻点图片设为主屏幕墙纸。照片小组件保留你上次选择的纪念照。</small>
  <h2>游戏</h2><div class="ipSetRows"><button onclick="saves()">${icon('save')}管理存档${icon('right')}</button><button onclick="help()">${icon('help')}玩法说明${icon('right')}</button><button onclick="returnTitle()">${icon('home')}回到标题${icon('right')}</button></div>
- <small>状态栏显示游戏时间，电池图标对应${heroNick(s)}的精力。</small></section>`
+ <small>状态栏显示游戏内的时间。</small></section>`
 }
 function phoneClock(){
  const now=s.flow?.i??(s.noon?3:0);
@@ -11769,7 +11920,7 @@ function traitOpen(id){
 function pastNote78(text){
  if(typeof text!=='string')return '';
  if(/^「[^」]+」已经过半，手帐里画了 \d+ 颗星。$/.test(text))return '';
- return text.replace(/^心愿成真「[^」]+」 /,'')
+ return text.replace(/精力[ +−\-0-9.]+[， ]?/g,'').replace(/，?今晚精力少恢复 18，压力多 8。/g,'').replace(/，精力少恢复 \d+ 点/g,'').replace(/专业能力/g,'新闻采编').replace(/学业(?= [0-9+−])/g,'智力').replace(/^心愿成真「[^」]+」 /,'')
 }
 function growthRecord(){
  modal('成长记录',`<div class="stack">${s.growth.history.map(h=>`<div class="grRecord"><small>${yd(h.date)}</small><div>${esc(pastNote78(h.text))}</div></div>`).join('')||'<p>养成新习惯后，可以在这里回顾它带来的变化。</p>'}</div>`)
@@ -12047,7 +12198,7 @@ function askMoment5(){
  if(!o)return;
  sceneAsk(o,i=>{
   if(s.flow!==f||o!==f.offer)return;
-  const before=sample(s),text=resolveMoment(s,i,false);
+  const before=beforeAction79(s),text=resolveMoment(s,i,false);
   if(!text)return toast('现在无法这样安排，请换一项');
   draw();
   modal(o.title,`<div class="stack"><div class="storytext">${esc(text)}</div>${sceneChanges(changesSince(before,s))}
@@ -12100,7 +12251,7 @@ function weekMeta(d,i,p){
  if(!ev&&(i===0||i===2)&&p.infill)return {name:planName(p,i),short:i===0?'早餐':'午休',cls:'rhAuto',info:'自动进行'};
  if(!ev&&p.id==='idle75'){
   const out=out75(d,i)&&!p.manual;
-  return {name:out?'外出 · 选择地点':i===5?'夜间安排':'自由行动',short:out?'外出':i===5?'夜间':'自由',cls:out?'rhOut':i===5?'rhMoon':'free',info:out?'校内或校外 · 选一处':i===5?'在住处选一项活动':'可留空，恢复少量精力'}
+  return {name:out?'外出 · 选择地点':i===5?'夜间安排':'自由行动',short:out?'外出':i===5?'夜间':'自由',cls:out?'rhOut':i===5?'rhMoon':'free',info:out?'校内或校外 · 选一处':i===5?'在住处选一项活动':'可留空，稍微减轻压力'}
  }
  const prepared=p.manual||p.meet||p.text||s.planned?.[d]&&!p.infill&&!p.repeat;
  const location=acts[p.id]?.[1],info=ev?ev.name+' · '+modeName(p):p.repeat?'每日模板':prepared?'亲自安排':location==='住处'?homeLabel(s):location;
@@ -12231,22 +12382,22 @@ function pickerState(d,day=weekPlan(d)){
  return {...ctx,projectedKeys:keys}
 }
 function pickerValues(){
- const power=Math.round(s.energy),strain=Math.round(s.stress);
+ const mood=Math.round(s.mood),strain=Math.round(s.stress);
  return `<div class="pkNow" aria-label="当前状态">
-  <span>${icon('zap',16)}精力 <b>${power}</b><i><i style="width:${clamp(power)}%"></i></i></span>
+  <span>${icon('smile79',16)}心情 <b>${mood}</b><i><i style="width:${clamp(mood)}%"></i></i></span>
   <span class="pkStrain ${s.stress>=60?'isHigh':''}">${icon('chart',16)}压力 <b>${strain}</b><i><i style="width:${clamp(strain)}%"></i></i></span>
   <span>${icon('wallet',16)}<b>${yuan(s.cash)}</b></span>
  </div>`
 }
 function pickerTone({key,delta}){
  if(key==='stress')return delta<0?'relief':'strain';
- if(key==='energy')return delta>0?'relief':'effort';
  if(key==='cash')return delta>0?'pay':'expense';
  if(['lazy','greed','appetite','full'].includes(key))return 'trait';
  return delta<0?'cost':'gain'
 }
 function pickerNumbers(effects){
- return `<span class="pkNumbers">${effects.filter(e=>e.delta&&!isSlow(e.key)).map(e=>`<span class="pk${pickerTone(e)}">${esc(e.label)} <b>${esc(deltaText(e))}</b></span>`).join('')}</span>`
+ const practice=workLabels79.get(effects);
+ return `<span class="pkNumbers">${effects.filter(e=>e.delta&&!isSlow(e.key)).map(e=>`<span class="pk${pickerTone(e)}">${esc(e.label)} <b>${esc(deltaText(e))}</b></span>`).join('')}${practice?'<span class="pktrait">'+esc(practice)+' · 月末结算</span>':''}</span>`
 }
 function pickerSummary(estimate){
  const {effects,hint,locked}=estimate;
@@ -12261,7 +12412,7 @@ function pickerHint(ctx,i,p){
 }
 function pickerLoad(d,day){
  const ctx=pickerState(d,day);
- const totals={energy:{label:'精力',delta:0},stress:{label:'压力',delta:0},cash:{label:'余额',delta:0}};
+ const totals={mood:{label:'心情',delta:0},stress:{label:'压力',delta:0},cash:{label:'余额',delta:0}};
  let count=0;
  day.forEach((p,i)=>{
   if((d===s.date&&slotDone(s,i))||(!p.fixed&&(p.autoFill||p.id==='idle75'||p.infill)))return;
@@ -12278,7 +12429,7 @@ function pickerForecast(ctx,p,i){
  if(!p||p.autoFill||!p.fixed&&(p.id==='idle75'||p.infill))return '';
  const {effects,locked}=planPreview(ctx,p,i);
  if(locked)return `<small class="pkLock">${esc(locked)}</small>`;
- const primary=effects.find(e=>e.key==='major'&&e.delta>0)||effects.find(e=>Object.hasOwn(skills,e.key)&&e.delta>0)||effects.find(e=>e.delta>0&&!['energy','stress'].includes(e.key))||effects.find(e=>e.key==='energy'&&e.delta);
+ const primary=effects.find(e=>e.key==='major'&&e.delta>0)||effects.find(e=>Object.hasOwn(skills,e.key)&&e.delta>0)||effects.find(e=>e.delta>0&&e.key!=='stress');
  const pressure=effects.find(e=>e.key==='stress'&&e.delta);
  return pickerNumbers([primary,pressure].filter(Boolean))
 }
@@ -12309,9 +12460,9 @@ function pickerChoices(d,i,group='',mode='',index=null){
  });
  if(!entries.length)return;
  const groups=Object.entries(groups75).map(([key,name])=>[key,name,entries.filter(e=>e.o[4]===key).length]).filter(g=>g[2]);
- const focusKeys=['major','energy','cash',...Object.keys(skills),...Object.keys(names),...Object.keys(people),'bond','spark','trust'];
- const upside=(e,key)=>e.estimate.effects.find(c=>c.key===key&&c.delta>0)?.delta||0;
- const focus=[...new Set(focusKeys)].filter(k=>!isSlow(k)&&entries.some(e=>upside(e,k)));
+ const focusKeys=['major','cash',...Object.keys(skills),...Object.keys(names),...Object.keys(people),'bond','spark','trust'];
+ const upside=(e,key)=>training79.includes(key)?Math.max(0,slotWork79.get(e.estimate.effects)?.[key]||0):e.estimate.effects.find(c=>c.key===key&&c.delta>0)?.delta||0;
+ const focus=[...new Set(focusKeys)].filter(k=>(training79.includes(k)||!isSlow(k))&&entries.some(e=>upside(e,k)));
  const target=group.startsWith('stat_')&&focus.includes(group.slice(5))?group.slice(5):'';
  const relief=group==='relief'&&entries.some(e=>e.relief);
  if(!target&&!relief&&!groups.some(([id])=>id===group)){
@@ -12324,7 +12475,7 @@ function pickerChoices(d,i,group='',mode='',index=null){
  const perPage=3,pages=Math.ceil(choices.length/perPage);
  const selected=!p.autoFill&&(!p.fixed||p.mode===mode)?choices.findIndex(e=>e.id===p.id):-1;
  const n=clamp(index??Math.floor(selected/perPage),0,Math.max(0,pages-1));
- const targetMenu=`<select aria-label="按属性筛选，预估增幅从高到低" class="pkTarget ${target||relief?'selected':''}" onchange="pickerChoices('${d}',${i},this.value,'${mode}')"><option value="">按属性找</option>${entries.some(e=>e.relief)?`<option value="relief" ${relief?'selected':''}>减压</option>`:''}${focus.map(key=>`<option value="stat_${key}" ${key===target?'selected':''}>${esc(statLabels[key])}</option>`).join('')}</select>`;
+ const targetMenu=`<select aria-label="按属性筛选，预估增幅从高到低" class="pkTarget ${target||relief?'selected':''}" onchange="pickerChoices('${d}',${i},this.value,'${mode}')"><option value="">按属性找</option>${entries.some(e=>e.relief)?`<option value="relief" ${relief?'selected':''}>减压</option>`:''}${focus.map(key=>`<option value="stat_${key}" ${key===target?'selected':''}>${esc(statLabels[key])}${training79.includes(key)?'·月末':''}</option>`).join('')}</select>`;
  const area={study:'book',career:'work',love:'heart',friends:'people',enjoy:'cup',fit:'sun'};
  const callback=(g,page=null)=>`pickerChoices('${d}',${i},'${g}','${mode}',${page})`;
  const button=`pickerCustom('${d}',${i},'${mode}','${group}')`;
@@ -12405,7 +12556,7 @@ function homeExcerpt(text){
 function homeLine5(index,p){
  if(p?.fixed&&!['skip','leave'].includes(p.mode))return p.fixed.desc;
  if(s.stress>=85)return heroNick(s)+'翻开日程，忽然发现自己连喘口气的时间都没留。';
- if(s.energy<25)return '脚步慢了下来。'+heroNick(s)+'把手机收进口袋，找了个有靠背的位置坐下。';
+ if(s.stress>=82)return '脚步慢了下来。'+heroNick(s)+'把手机收进口袋，找了个有靠背的位置坐下。';
  if(s.date===last(s.date))return '日历上只剩最后一格。'+heroNick(s)+'在手帐里给这个月留了一页空白。';
  if(s.noon&&index===3)return '米白色的箱子还没来得及打开，窗外已经传来了招新的声音。';
  if(s.flags.dating&&['cook','partner','date'].includes(p?.id))return heroNick(s)+'点开两个人的聊天框，打了几个字，又换成一个小小的笑脸。';
@@ -12494,7 +12645,7 @@ function todayPage(){
   </div>
   <div class="statusLine">
    <button class="line" onclick="gotoPage(1)" aria-label="${heroName(s)}，查看属性">${heroFace()}<b>${heroName(s)}</b></button>
-   <button class="line" onclick="gotoPage(1)" aria-label="精力 ${Math.round(s.energy)}">${icon('zap',16)}${Math.round(s.energy)}</button>
+   <button class="line" onclick="gotoPage(1)" aria-label="心情 ${Math.round(s.mood)}">${icon('smile79',16)}${Math.round(s.mood)}</button>
    <button class="line hcStress ${stressTone(s.stress)}" onclick="trainingHelp()" aria-label="压力 ${Math.round(s.stress)}，${stressLabel(s.stress)}"><span>压力</span>${Math.round(s.stress)}</button>
    <button class="line hcWallet" onclick="gotoPage(2)" aria-label="余额 ${yuan(s.cash)}">${icon('wallet',16)}${yuan(s.cash)}</button>
    <button onclick="goalDialog()" class="dayGoal" aria-label="查看生活倾向，${goalLabel(s.goal)}">${icon('chart',15)}${goalLabel(s.goal)}</button>
@@ -12515,39 +12666,57 @@ ${!need&&!guide&&!s.pending&&!offer?slots75(s.date):''}
 }
 
 ;
+function statInk79(k){
+ return ({full:'#df9c57',social:'#638fe3',mood:'#51b9a6',stress:s.stress>=85?'#d15b70':s.stress>=60?'#d69337':'#9482df',
+  study:'#779de9',looks:'#d98da9',aura:'#a18ae6',sport:'#50b4a6',discipline:'#9084db',lazy:'#ba90c1',greed:'#e3a167',appetite:'#dda179'})[k]
+}
 function stressAdvice(x){
- return x.stress>=85?'先缓一缓。听歌和早睡都能减压，今晚的兼职报酬会打折。':
-  x.stress>=60?'压力在积累。试试午休，或把晚上的工作换成散步。':
-  x.energy<40?'精力偏低，午间小憩或补觉能帮你恢复。':
-  x.stress>=30?'状态平稳。把练习和放松穿插着排，避免连续赶工。':'状态轻松，适合学点新东西。'
+ if(x.stress>=85)return '压力过高，今晚不能熬夜。听歌或按时入睡能减压。';
+ if(x.stress>=60)return '压力偏高，练习效率下降。试试睡前拉伸。';
+ if(x.mood<35)return '心情影响了练习效率，可以和朋友聊聊。';
+ return x.stress>=30?'压力适中，学习和休息可以交替安排。':'压力低于 30，练习效率有加成。'
+}
+function basics79(){
+ return `<div class="panel trNow trPanel ${stressTone(s.stress)}">
+  <div class="row">${title('chart','基础属性')}<small>随行动变化</small></div>
+  ${bars({full:'饱腹',social:'社交',mood:'心情',stress:'压力'})}
+  <button class="load79" onclick="trainingHelp()"><span>压力${stressLabel(s.stress)}</span><b>练习效率 ${Math.round(effortFactor(s)*100)}%</b>${icon('right',15)}</button>
+  ${s.stress>=60||s.mood<35?'<small>'+stressAdvice(s)+'</small>':''}
+ </div>`
+}
+function forecastDetails79(){
+ const rows=slowKeys.map(k=>{
+  const from=precise(s[k]),to=forecast79(s,k),delta=precise(to-from);
+  return `<tr><td>${names[k]}</td><td>${from}</td><td class="${delta?'trShift':'muted'}">${delta?deltaText({key:k,delta}):'持平'}</td><td>${to}</td></tr>`
+ }).join('');
+ modal('本月积累',`<div class="stack"><div class="msg">按截至今天的行动估算，${md(last(s.date))} 结束后结算。穿搭加成只在穿着时生效，不计入表内。</div>
+ <table class="data"><thead><tr><th>属性</th><th>当前</th><th>预计变化</th><th>月末预估</th></tr></thead><tbody>${rows}</tbody></table>
+ <small>上课和复习积累智力，护理有助于维持颜值，试镜和练习搭配提升气质，运动和拉伸锻炼体能。越接近上限，提升越慢。</small></div>`)
 }
 function trainingPanel(){
- const tone=stressTone(s.stress);
  const next=['tutor','seminar','column'].find(k=>lockHint(s,k));
- const message=next?'下一项 · '+acts[next][0]+'，'+lockHint(s,next):s.major<85?'专业能力达到 85 后，专题研讨还能锻炼直播表达。':'你已经能独立完成一整期专栏。';
- return `<div class="panel trPanel ${tone}">
- <div class="row"><h2 class="section">${icon('book',19)} 专业能力</h2><button class="text" onclick="trainingHelp()">${icon('help',16)} 成长规则</button></div>
+ const message=next?'下一项 · '+acts[next][0]+'，'+lockHint(s,next):s.major<85?'新闻采编达到 85 后，专题研讨还能锻炼直播表达。':'你已经能独立完成一整期专栏。';
+ return `<div class="panel trPanel major79">
+ <div class="row"><h2 class="section">${icon('book',19)} 新闻采编</h2><button class="text" onclick="trainingHelp()">成长规则 ${icon('right',15)}</button></div>
  <div class="trValue"><span>${majorTitle(s.major)}</span><strong>${precise(s.major)} <small>/ 100</small></strong></div>
  <div class="trTrack"><i style="width:${clamp(s.major)}%"></i>${[20,30,60,85].map(n=>`<b style="left:${n}%"></b>`).join('')}</div>
- <small>${esc(message)}</small>
- <div class="trValue"><b>压力　<span>${stressLabel(s.stress)}</span></b><strong>${precise(s.stress)} <small>/ 100</small></strong></div>
- <div class="trTrack trBar"><i style="width:${clamp(s.stress)}%"></i><b style="left:60%"></b><b style="left:85%"></b></div>
- <small>${stressAdvice(s)}</small>
- <div class="row trFactor"><span>当前练习效率</span><b>${Math.round(effortFactor(s)*100)}%</b></div>
+ <small>上课、采访和写稿能提升采编水平，影响课程成绩和稿酬。</small>
+ <small class="next79">${esc(message)}</small>
  </div>`
 }
 function trainingHelp(){
- modal('专业成长与压力',`<div class="stack trHelp">
+ modal('新闻采编与练习效率',`<div class="stack trHelp">
  <div class="msg"><b>压力 ${precise(s.stress)} · ${stressLabel(s.stress)}　练习效率 ${Math.round(effortFactor(s)*100)}%</b><br>${stressAdvice(s)}</div>
  <h3>安排学习和工作</h3>
- <div>必修和选修都会提升专业能力及对应专项技能。学业体现功课掌握情况，专业能力影响学期成绩、课外机会和稿酬。高水平时成长会放慢。</div>
+ <div>课程会提升新闻采编水平，也能练习摄影、视频制作等专项能力。智力在月末结算，采编水平随练习即时提升，影响成绩、兼职机会和稿酬。</div>
  <div class="trUnlock">${Object.entries(prerequisites).map(([k,req])=>{
   const need=lockHint(s,k),met=Object.entries(req).every(([id,n])=>precise(s[id])>=n);
   return `<div><b>${acts[k][0]}</b><small>${Object.entries(req).map(([id,n])=>statLabels[id]+' '+n).join(' · ')}</small><span class="${need?'wait':''}">${need?'未达标':'已达标'}</span>
   ${need&&met?`<small class="trOther">${esc(need)}</small>`:''}</div>`
  }).join('')}</div>
  <h3>穿插着排，给自己喘口气</h3>
- <div>压力低于 30 时练习有加成，60 起会影响练习、工作表现和夜间恢复，85 起兼职报酬也会减少。精力不足 40 或心情低于 35 时学习效率下降。睡眠恢复部分已消耗的精力，越接近满格恢复越少。按时睡觉可缓解 5 点压力。</div>
+ <div>压力低于 30 时，练习效率为 104%。压力达到 60 时降至 82%，达到 85 时降至 62%，兼职报酬也会减少 15%。心情低于 35 时，练习效率再打九折。</div>
+ <div>按时睡觉减 6 点压力。压力达到 60 时，按时睡觉减 9 点，但心情会下降。熬夜会增加 6 点压力。压力达到 85 时，当晚无法再加一次行动。</div>
  <div>清晨和午间比较短，紧张的训练收益会少一些。同一天反复做同一项活动，收益递减。试试上完课再整理笔记，或先拍摄再剪片。</div>
  <button class="btn main" onclick="gotoPage(8)">查看周日程</button></div>`)
 }
@@ -12562,9 +12731,9 @@ function jrSlotChanges(log){
 }
 function jrLearning(a,b){
  if(!a||!b)return '';
- const keys=['major','stress','energy',...Object.keys(skills)];
+ const keys=['major','stress','mood',...Object.keys(skills)];
  const changes=changesSince(a,b).filter(c=>keys.includes(c.key));
- return changes.length?`<div class="trRecap"><b>成长与状态</b>${pickerNumbers(changes)}</div>`:''
+ return changes.length?`<div class="trRecap"><b>成长与状态</b>${pickerNumbers(changes.map(c=>Object.hasOwn(skills,c.key)?{...c,label:c.from===0&&c.to>0?'获得「'+skills[c.key]+'」能力':skills[c.key]+'熟练度'}:c))}</div>`:''
 }
 
 ;
@@ -12631,8 +12800,8 @@ const storageKey='nanchuan.life.v4.',dlg=$('dlg');
  vnBind();
 let inMemory=false,timer,page=0,cal=null,filter='全部',result=null;
 function get(key){if(vnSample||preview75)return null;try{return JSON.parse(localStorage.getItem(storageKey+key)||'null')}catch{return null}}
-function put(key,obj){if(vnSample||preview75)return true;try{if(key==='auto'&&pre78&&preState78==='pending')fallback78();localStorage.setItem(storageKey+key,JSON.stringify(obj));if(key==='auto'&&!get('saved78'))put('saved78',true);return true}catch{return false}}
-function valid(v){return v&&v.v===4&&(!v.identity||(cleanName(v.identity.name)&&validBirthday(v.identity.birthday)))&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&isFinite(utc(v.date))&&Number.isFinite(v.cash)&&['energy','weight','fans',...Object.keys(names),...Object.keys(skills),...Object.keys(people)].every(k=>Number.isFinite(v[k]))&&(v.goal==='neutral'||Object.hasOwn(goals,v.goal))&&Array.isArray(v.plan)&&[3,6].includes(v.plan.length)&&v.plan.every(x=>x&&typeof x.id==='string'&&(x.id==='checkin'||Object.hasOwn(acts,x.id)))&&Array.isArray(v.closet)&&v.closet.every(a=>a&&Number.isInteger(a.i)&&clothes[a.i]&&(cat(a.i)==='鞋子'?a.size==='36':sizes.includes(a.size)||(starterOutfits.includes(a.i)&&a.size==='均码')))&&v.stock.length===items.length&&v.month?.ledger&&v.seen&&v.flags&&Array.isArray(v.decisions)&&(!v.pending||byId(v.pending,v))}
+function put(key,obj){if(vnSample||preview75)return true;try{if(key==='auto'&&pre79&&preState79==='pending')fallback79();localStorage.setItem(storageKey+key,JSON.stringify(obj));if(key==='auto'&&!get('saved79'))put('saved79',true);return true}catch{return false}}
+function valid(v){return v&&v.v===4&&(!v.identity||(cleanName(v.identity.name)&&validBirthday(v.identity.birthday)))&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&isFinite(utc(v.date))&&Number.isFinite(v.cash)&&['weight','fans',...Object.keys(names),...Object.keys(skills),...Object.keys(people)].every(k=>Number.isFinite(v[k]))&&(v.goal==='neutral'||Object.hasOwn(goals,v.goal))&&Array.isArray(v.plan)&&[3,6].includes(v.plan.length)&&v.plan.every(x=>x&&typeof x.id==='string'&&(x.id==='checkin'||Object.hasOwn(acts,x.id)))&&Array.isArray(v.closet)&&v.closet.every(a=>a&&Number.isInteger(a.i)&&clothes[a.i]&&(cat(a.i)==='鞋子'?a.size==='36':sizes.includes(a.size)||(starterOutfits.includes(a.i)&&a.size==='均码')))&&v.stock.length===items.length&&v.month?.ledger&&v.seen&&v.flags&&Array.isArray(v.decisions)&&(!v.pending||byId(v.pending,v))}
 // UI state is transient. Keep the 4.0 namespace and the simulation format.
 // The six underlying slots remain stable for 4.x-7.4 journals, story triggers and old saves.
 const periods75=[1,3,4],groups75={study:'学习',enjoy:'休闲',career:'工作'};
@@ -12648,7 +12817,7 @@ const empty75=i=>({id:naturalSlots[i],infill:true});
 function dayChoice75(ctx,k,i){
  return Object.hasOwn(groups75,acts[k]?.[4])&&!k.startsWith('go75')&&!k.startsWith('night75')&&!['idle75','sunrise','pause','dusk','travel'].includes(k)&&potentialAction(ctx,k,i)&&pathAllows(ctx,k,i)
 }
-Object.assign(acts,{idle75:['自由行动','住处',0,1,'neutral',-1,{},'给自己留一点时间。不会花钱，也不会替你决定生活倾向。']});
+Object.assign(acts,{idle75:['自由行动','住处',0,null,'neutral',-1,{},'给自己留一点时间。不会花钱，也不会替你决定生活倾向。']});
 const idleLines75={
  study:'我打开笔记本，想起老师说的那句话。等写完最后一行，窗台上的光已经挪了半格。',
  enjoy:'我在窗边坐了一会儿，听完了一整张歌单。耳机摘下来的时候，正好有人推门回来。',
@@ -12763,24 +12932,24 @@ function demo75(){
 const outing75=(()=>{
  const times=[1,3,4],room=['ke','mian','ruo'],friends=[...room,'zhou'];
  const extras={
-  go75Soup:['食堂新品投票','学校食堂',0,-2,'enjoy',-3,{taste:.12,mood:2},'试喝窗口的两种新汤，投票选出下周菜单。'],
-  go75Desk:['旁听公开课','教学楼',0,-7,'study',4,{study:.35,major:.12},'坐在最后一排，记下一个自己想研究的问题。'],
-  go75Rivers:['沿湖散步','南川湖',0,4,'fit',-6,{sport:.22,mood:2},'沿湖走到钟楼，给脑子放个假。'],
-  go75Sale:['淘打折文具','校园超市',8,-2,'enjoy',-3,{mood:2,discipline:.08},'挑一本适合装在外套口袋里的速记本。'],
-  go75Fit:['试穿新品','商业街',0,-4,'enjoy',-3,{style:.16,makeup:.05},'试几套不同风格，记住最合适的剪裁。'],
-  go75Cake:['尝当日甜点','甜品街',24,-3,'enjoy',-6,{taste:.17,mood:2,full:12},'一份点心计入今天的加餐。'],
-  go75Taster:['试吃隐藏菜单','甜品街',12,-4,'enjoy',-4,{taste:.21,cook:.06,mood:2,full:10},'常客限定小份试吃，计入今天的加餐。'],
-  go75Collab:['拍甜品店宣传照','甜品街',0,-12,'career',7,{cash:98,photo:.13,biz:.09},'店主会给熟悉这里的摄影师一笔拍摄费。'],
-  go75Read:['窗边读书','咖啡店',16,3,'study',-5,{study:.2,aura:.15},'点一杯咖啡，把想读的那章读完。'],
-  go75Taste:['尝新菜，写意见卡','周家小馆',12,-3,'enjoy',-4,{taste:.14,cook:.08,mood:1,full:9},'评价今天的试菜小碗，计入加餐。'],
-  go75Film:['看一场电影','电影院',36,-2,'enjoy',-9,{mood:4,aura:.1},'买一张票，关掉两个小时的手机。'],
-  go75Clip:['参加映后谈','电影院',24,-6,'study',1,{social:.2,edit:.11,major:.12},'听主创聊剪辑，试着为短片另拟结尾。'],
-  go75Tour:['看布光示范','摄影工作室',0,-7,'study',3,{photo:.12,camera:.07},'站在灯架旁，看看一盏灯能改变什么。'],
-  go75Gym:['体验器械训练','健身房',26,-12,'fit',-6,{sport:.58,discipline:.13},'跟教练练习器械动作和呼吸。'],
-  go75Pier:['坐车去看灯塔','鹿港海边',96,-9,'enjoy',-12,{photo:.1,mood:4},'乘傍晚的班车，在防波堤上看灯塔亮起来。'],
-  go75Notes:['采集市井声音','南川老街',0,-8,'study',3,{major:.19,edit:.08,social:.11},'问过摊主后，录下一段南川话。'],
-  go75Wheel:['乘摩天轮','游乐园',54,-4,'enjoy',-9,{mood:5,photo:.07},'绕一圈，在最高处找学校的钟楼。'],
-  go75Arcade:['挑战闯关赛','游乐园',32,-8,'fit',-4,{mood:2,sport:.33,social:.12},'投篮、套圈和迷宫，一张票三关。']
+  go75Soup:['食堂新品投票','学校食堂',0,null,'enjoy',-3,{taste:.12,mood:2},'试喝窗口的两种新汤，投票选出下周菜单。'],
+  go75Desk:['旁听公开课','教学楼',0,null,'study',4,{study:.35,major:.12},'坐在最后一排，记下一个自己想研究的问题。'],
+  go75Rivers:['沿湖散步','南川湖',0,null,'fit',-6,{sport:.22,mood:2},'沿湖走到钟楼，给脑子放个假。'],
+  go75Sale:['淘打折文具','校园超市',8,null,'enjoy',-3,{mood:2,discipline:.08},'挑一本适合装在外套口袋里的速记本。'],
+  go75Fit:['试穿新品','商业街',0,null,'enjoy',-3,{style:.16,makeup:.05},'试几套不同风格，记住最合适的剪裁。'],
+  go75Cake:['尝当日甜点','甜品街',24,null,'enjoy',-6,{taste:.17,mood:2,full:12},'一份点心计入今天的加餐。'],
+  go75Taster:['试吃隐藏菜单','甜品街',12,null,'enjoy',-4,{taste:.21,cook:.06,mood:2,full:10},'常客限定小份试吃，计入今天的加餐。'],
+  go75Collab:['拍甜品店宣传照','甜品街',0,null,'career',7,{cash:98,photo:.13,biz:.09},'店主会给熟悉这里的摄影师一笔拍摄费。'],
+  go75Read:['窗边读书','咖啡店',16,null,'study',-5,{study:.2,aura:.15},'点一杯咖啡，把想读的那章读完。'],
+  go75Taste:['尝新菜，写意见卡','周家小馆',12,null,'enjoy',-4,{taste:.14,cook:.08,mood:1,full:9},'评价今天的试菜小碗，计入加餐。'],
+  go75Film:['看一场电影','电影院',36,null,'enjoy',-9,{mood:4,aura:.1},'买一张票，关掉两个小时的手机。'],
+  go75Clip:['参加映后谈','电影院',24,null,'study',1,{social:.2,edit:.11,major:.12},'听主创聊剪辑，试着为短片另拟结尾。'],
+  go75Tour:['看布光示范','摄影工作室',0,null,'study',3,{photo:.12,camera:.07},'站在灯架旁，看看一盏灯能改变什么。'],
+  go75Gym:['体验器械训练','健身房',26,null,'fit',-6,{sport:.58,discipline:.13},'跟教练练习器械动作和呼吸。'],
+  go75Pier:['坐车去看灯塔','鹿港海边',96,null,'enjoy',-12,{photo:.1,mood:4},'乘傍晚的班车，在防波堤上看灯塔亮起来。'],
+  go75Notes:['采集市井声音','南川老街',0,null,'study',3,{major:.19,edit:.08,social:.11},'问过摊主后，录下一段南川话。'],
+  go75Wheel:['乘摩天轮','游乐园',54,null,'enjoy',-9,{mood:5,photo:.07},'绕一圈，在最高处找学校的钟楼。'],
+  go75Arcade:['挑战闯关赛','游乐园',32,null,'fit',-4,{mood:2,sport:.33,social:.12},'投篮、套圈和迷宫，一张票三关。']
  };
  const fashions={go75White:2,go75Blue:11,go75Knit:17,go75Dress:0};
  for(const [k,n] of Object.entries(fashions))extras[k]=['购买'+clothes[n],'商业街',clothingCost(n),-4,'enjoy',-3,{style:.11,mood:2},'到店按当天推荐尺码购买，放进衣柜。'];
@@ -12807,7 +12976,7 @@ const outing75=(()=>{
   '湖边有只不怕人的白鹭。她停，它也停。','她举起手机，白鹭正好在木栈道尽头展开了翅膀。');
  add('market',0,'校园超市','bag','补货 · 文具','go75Sale shop',{mood:3},
   '小票背面印着一句「明天也记得吃早餐」。','店员笑着递来一张新的小票。「这张是不是还没收集到？」');
- add('dorm',0,'306 寝室','home','补觉 · 串门','rest friends quiet practice garden',{energy:6},
+ add('dorm',0,'306 寝室','home','补觉 · 串门','rest friends quiet practice garden',{stress:-2},
   '风从纱窗钻进来，晾衣杆上的衣架叮当响。','知晴在衣架之间系了几根旧发绳。终于能安静地听见风了。');
  add('street',1,'商业街','shirt','搭配 · 买衣服','go75Fit thrift go75White go75Blue go75Knit go75Dress',{style:.2},
   '店员在试衣镜上贴了一张小纸条。「请转个圈再决定。」','店员已经记得她喜欢什么颜色，提前把衣架留在了窗边。');
@@ -13117,13 +13286,13 @@ function outingInvite(d,i,k){return outing75.invite(d,i,k)}
 // An evening occupies the existing 20:00 slot. The optional after-hours
 // activity shares that day's inventory, post limit and diary.
 const nightActs75={
- night75Prep:['温习功课','住处',0,-4,'study',2,{study:.21,major:.04},'熟悉教材，等上过第一堂课后就能整理笔记。'],
- night75Cut:['剪辑练习','住处',0,-6,'career',3,{edit:.09,major:.04},'剪一段练习素材，暂不发布。'],
- night75Snack:['吃点夜宵','住处',0,2,'enjoy',-3,{mood:1},'从背包里取一份零食。'],
- night75Porridge:['点一碗热粥','住处',12,3,'enjoy',-3,{full:15,mood:2},'夜宵单独记入账本。'],
- night75Care:['护肤保养','住处',0,5,'fit',-5,{looks:.15,mood:1},'做完简单的睡前护理，再收拾一下梳妆台。'],
- night75Call:['打电话','住处',0,5,'friends',-4,{},'选一位联系人，聊聊今天发生的事。'],
- night75Early:['提前睡觉','住处',0,20,'fit',-9,{mood:1,discipline:.2},'放下手机，今晚不再熬夜。']
+ night75Prep:['温习功课','住处',0,null,'study',2,{study:.21,major:.04},'熟悉教材，等上过第一堂课后就能整理笔记。'],
+ night75Cut:['剪辑练习','住处',0,null,'career',3,{edit:.09,major:.04},'剪一段练习素材，暂不发布。'],
+ night75Snack:['吃点夜宵','住处',0,null,'enjoy',-3,{mood:1},'从背包里取一份零食。'],
+ night75Porridge:['点一碗热粥','住处',12,null,'enjoy',-3,{full:15,mood:2},'夜宵单独记入账本。'],
+ night75Care:['护肤保养','住处',0,null,'fit',-5,{looks:.15,mood:1},'做完简单的睡前护理，再收拾一下梳妆台。'],
+ night75Call:['打电话','住处',0,null,'friends',-4,{},'选一位联系人，聊聊今天发生的事。'],
+ night75Early:['提前睡觉','住处',0,null,'fit',-9,{mood:1,discipline:.2},'放下手机，今晚不再熬夜。']
 };
 Object.assign(acts,nightActs75);
 Object.assign(weekNames,{night75Prep:'温习',night75Cut:'剪辑',night75Snack:'夜宵',night75Porridge:'热粥',night75Care:'护肤',night75Call:'通话',night75Early:'早睡'});
@@ -13148,7 +13317,7 @@ function nightFood75(s){
  return [1,2,4,5,6,7,8,9,10,11].some(i=>s.stock[i]>0)
 }
 function nightCanStay(s,log=s.flow?.log){
- return !!log?.keys?.[5]&&!log.late75&&!['spa','night75Early'].includes(log.keys[5])&&s.energy>=20
+ return !!log?.keys?.[5]&&!log.late75&&!['spa','night75Early'].includes(log.keys[5])&&s.stress<85
 }
 function nightSettle(s,p,log){
  if(p.id==='night75Snack'){
@@ -13177,7 +13346,7 @@ function nightExtra(s,k,log,who78){
   if(!people.length||who78&&!people.includes(who78))return false
  }
  if(!nightLateOK75(s,k,log))return false;
- const before=sample(s);
+ const before=beforeAction79(s);
  // action() appends to actions, while the schedule owns keys and intent.
  // Keep the six ordinary cells aligned and record the extra work in notes.
  const extra={...log,actions:[]};
@@ -13189,7 +13358,7 @@ function nightExtra(s,k,log,who78){
  delete log.preFood76;
  log.late75=actual;
  const effects=changesSince(before,s).map(e=>e.label+' '+deltaText(e));
- log.notes.push('熬夜 · '+(log.late76?.mode78?log.late76.title:acts[actual][0])+(effects.length?'（'+effects.join('，')+'）':'')+'。今晚精力少恢复 18，压力多 8。');
+ log.notes.push('熬夜 · '+(log.late76?.mode78?log.late76.title:acts[actual][0])+(effects.length?'（'+effects.join('，')+'）':'')+'。熬夜后压力增加 6。');
  return true
 }
 // Night actions reuse 7.5 activity ids for saves, attendance and the four routes.
@@ -13338,9 +13507,9 @@ function talkRecent78(x,who){
 }
 function talkOdds78(x,who,mode,late=false){
  const closeness=clamp((x[who]-30)/60,-.5,1),skill=clamp((x.social-75)/25,-1,1);
- const strain=clamp((x.stress-35)/55,0,1),tired=clamp((50-x.energy)/40,0,1);
+ const strain=clamp((x.stress-35)/55,0,1);
  const weary=clamp((50-x.mood)/45,0,1);
- const pressure=Math.round(strain*13+tired*10+weary*6)+(late?9:0)+(mode==='call'?5:0);
+ const pressure=Math.round(strain*17+weary*8)+(late?9:0)+(mode==='call'?5:0);
  const recent=talkRecent78(x,who);
  const bad=clamp(Math.round(15+pressure+recent*3-closeness*7-skill*3),5,55);
  const good=clamp(Math.round(50-pressure+closeness*12+skill*5-recent*5),10,Math.min(72,80-bad));
@@ -13364,9 +13533,9 @@ function talkStory78(x,k,log,before,late,target){
  const scale=1-.15*talkRecent78(x,who);
  const delta=precise(outcome===2?-(.55+.5*random(x)):scale*(outcome===0?1.2+random(x)*.6:.35+random(x)*.3));
  const changes=[
-  {mood:2,stress:-4,energy:2,social:.10},
-  {mood:1,stress:-1,energy:1,social:.04},
-  {mood:-2,stress:3,energy:-2}
+  {mood:2,stress:-4,social:.10},
+  {mood:1,stress:-1,social:.04},
+  {mood:-2,stress:3}
  ][outcome];
  fx(x,{...changes,[who]:delta});
  const invite=outcome===0&&room.includes(who)&&random(x)<.18;
@@ -13391,8 +13560,8 @@ function story76(x,k,log,before,late=false,who78){
  const family=kind76(k); if(family<0)return null;
  const slot=late?'late76':'night76';if(log[slot])return log[slot];
  if(family===0)return talkStory78(x,k,log,before,late,who78);
- const {stress,energy,discipline,lazy,greed,full,mood,ke,mian,ruo}=before;
- const tired=clamp((60-energy)/48,0,1),strain=clamp(stress/75,0,1),focus=discipline/100;
+ const {stress,discipline,lazy,greed,full,mood,ke,mian,ruo}=before;
+ const tired=clamp((stress-40)/75+(50-mood)/160,0,1),strain=clamp(stress/75,0,1),focus=discipline/100;
  const close=(ke+mian+ruo)/300,hungry=1-full/100;
  const distant=!!(x.flags.together||x.flags.newHome);
  const prior=x.lastNight76?.[family];
@@ -13401,10 +13570,10 @@ function story76(x,k,log,before,late=false,who78){
  if(family===1){
   const classToday=log.keys.includes('class'),tried=log.keys.includes('review')||log.keys.includes('night75Prep');
   const focused=focus*(1-.67*tired)*(1-.48*strain);
-  option('tidy',30,'给这一页折个角',['我用一张便签把今晚的内容压缩成三行。明天翻开书，第一眼就能看见。','把两页笔记对齐，才发现自己把同一个日期写错了两次。还好今晚翻了书。','我把最难记的那个词写在书签上，夹在明天第一节课要用的那页。'],{study:.02,major:.01,energy:1});
+  option('tidy',30,'给这一页折个角',['我用一张便签把今晚的内容压缩成三行。明天翻开书，第一眼就能看见。','把两页笔记对齐，才发现自己把同一个日期写错了两次。还好今晚翻了书。','我把最难记的那个词写在书签上，夹在明天第一节课要用的那页。'],{study:.02,major:.01});
   option('click',5+focused*34+(classToday?13:0),'原来是这个意思',[classToday?'老师白天那句「先找谁在说话」，终于和书上的例子对上了。我一口气改完了整段导语。':'把课本里的例子换成校门口那家店，卡了半天的问题忽然就通了。','试着把整段讲给一个没听过课的人，我终于发现自己漏掉了哪一步。'],{study:.13,major:.08,discipline:.09,stress:-3,mood:2},classToday?'白天的课派上了用场':'专心读完了难点');
-  option('doodle',6+strain*15+(1-focus)*20+(tried?9:0),'页边多了一只猫',['再低头时，我在书页边上画完了猫的一家。题目还停在第一行。','楼下打球的声音停了。原来我已经盯着窗外发了十分钟的呆。'],{study:-.055,major:-.025,stress:2,energy:-1},tried?'今天已经复习过了':'注意力跑远了');
-  option('doze',1+tired*40+(late?12:0),'脸上印着半行字',['再睁眼时，笔尖已经在纸上洇出一个黑点。我揉揉脸，决定明天再看这一节。','纸页被压出一道褶子。低头一看，最后一个字拖着好长一条尾巴。'],{energy:8,study:-.08,major:-.04,stress:-2,discipline:-.08},energy<40?'精力偏低，趴着睡了一小会儿':'困意来得太快了');
+  option('doodle',6+strain*15+(1-focus)*20+(tried?9:0),'页边多了一只猫',['再低头时，我在书页边上画完了猫的一家。题目还停在第一行。','楼下打球的声音停了。原来我已经盯着窗外发了十分钟的呆。'],{study:-.055,major:-.025,stress:2},tried?'今天已经复习过了':'注意力跑远了');
+  option('doze',1+tired*40+(late?12:0),'脸上印着半行字',['再睁眼时，笔尖已经在纸上洇出一个黑点。我揉揉脸，决定明天再看这一节。','纸页被压出一道褶子。低头一看，最后一个字拖着好长一条尾巴。'],{study:-.08,major:-.04,stress:-2,discipline:-.08},stress>=60?'压力偏高，趴着睡了一小会儿':'困意来得太快了');
   option('share',!distant?7+close*12:0,'两个人的错题本',['雨眠把本子推过来，「你看这两道题像不像？」我们交换了错题，竟然一人会一道。','雨眠听我讲完，把最后一句圈了起来。「这句放在最前面，读起来是不是更顺？」'],{study:.07,major:.035,mian:.65,stress:-2});
  }else if(family===2){
   food=k==='night75Porridge'?'热粥':log.snacks.at(-1);
@@ -13412,25 +13581,25 @@ function story76(x,k,log,before,late=false,who78){
    option('empty',1,'只剩一杯温水',['翻了翻抽屉，才想起来最后一份零食已经吃掉了。我接了杯温水。'],{mood:-1},'没有消耗零食，也没有扣款')
   }else{
    const snackName=food==='热粥'?'一碗热粥':food;
-   option('bite',32,'给今天收个尾',['窗外最后一班校车拐过路口。我慢慢吃完了'+snackName+'，收好桌上的书。','等一首歌听完，眼前的'+food+'也刚好见了底。今晚的分量正合适。'],{stress:-1,energy:1});
+   option('bite',32,'给今天收个尾',['窗外最后一班校车拐过路口。我慢慢吃完了'+snackName+'，收好桌上的书。','等一首歌听完，眼前的'+food+'也刚好见了底。今晚的分量正合适。'],{stress:-1});
    option('flavour',8+hungry*24,'记住这个味道',['今晚的'+food+'格外合心意。我在手帐上给它画了颗小星星。','第一口就觉得选对了。下次写美食稿，我要把今晚的'+food+'写进去。'],{taste:.06,mood:2,stress:-2},hungry>.5?'正好有点饿':'想到了一个选题');
    option('shareFood',!distant?6+close*22:0,'枕边的小纸包',['「你吃你的，我这个也分你一半。」可可把两块小饼干放在我手边，顺便要走了今晚的歌单。','可可从柜子里摸出一包小饼干，「来，尝尝我老家寄来的。」袋子绕了寝室一圈。'],{full:6,ke:.7,mood:1},'可可分来了小饼干');
    option('delivery',x.mobile?.ordered!==x.date&&x.cash>=16&&x.full<95&&!late?3+greed*.21+hungry*8:0,'夜宵群还亮着',['刚吃完'+food+'，外卖群就弹出一张焦糖布丁的照片。店家还在接单，要再点一份吗？'],{mood:1},'要不要加点，由你决定');
-   option('full',full>48?2+clamp((full-50)/40,0,1)*42+greed*.04:0,'好像有点撑',['晚饭还没消化完，'+food+'又下了肚。我靠在椅背上坐了好一会儿。','刚吃完还想再来一点，过了一会儿才觉得撑。还是把剩下的留给明天吧。'],{energy:-3,mood:-3,stress:4},'今晚吃得有点多');
+   option('full',full>48?2+clamp((full-50)/40,0,1)*42+greed*.04:0,'好像有点撑',['晚饭还没消化完，'+food+'又下了肚。我靠在椅背上坐了好一会儿。','刚吃完还想再来一点，过了一会儿才觉得撑。还是把剩下的留给明天吧。'],{mood:-3,stress:4},'今晚吃得有点多');
   }
  }else{
   const busy=log.keys.some(h=>['workout','swim','danceFit','go75Gym','go75Arcade','go75Rivers'].includes(h));
-  option('ease',30,'松开肩膀',['我跟着窗外路灯亮起的节奏慢慢呼吸，听见肩膀轻轻响了一声。','从脖子慢慢伸展到脚踝，才发现自己坐了一整天，肩膀一直耸着。','把椅子往桌下一推，刚好空出一张瑜伽垫的位置。今天的最后一组，慢慢做完。'],{energy:1,stress:-1});
-  option('flow',5+focus*18+before.sport*.14,'刚好一首歌',['一首歌结束的时候，我居然把上次没完成的动作稳稳做完了。','这次没有急着数完十下。吸气，停一下，再慢慢呼出来。窗上的倒影比上周稳了些。'],{sport:.09,energy:3,stress:-3,mood:1,discipline:.05},'动作比平时更稳了');
-  option('half',3+lazy*.2+tired*24,'垫子变成了床',['做完一边，我告诉自己躺十秒就换另一边。等我摸到手机，已经过去了十分钟。','抬手，放下，再抬手。第三次没能抬起来，索性躺在垫子上看了一会儿天花板。'],{sport:-.08,energy:2,stress:1,lazy:.06},'只做完了半组');
+  option('ease',30,'松开肩膀',['我跟着窗外路灯亮起的节奏慢慢呼吸，听见肩膀轻轻响了一声。','从脖子慢慢伸展到脚踝，才发现自己坐了一整天，肩膀一直耸着。','把椅子往桌下一推，刚好空出一张瑜伽垫的位置。今天的最后一组，慢慢做完。'],{stress:-1});
+  option('flow',5+focus*18+before.sport*.14,'刚好一首歌',['一首歌结束的时候，我居然把上次没完成的动作稳稳做完了。','这次没有急着数完十下。吸气，停一下，再慢慢呼出来。窗上的倒影比上周稳了些。'],{sport:.09,stress:-3,mood:1,discipline:.05},'动作比平时更稳了');
+  option('half',3+lazy*.2+tired*24,'垫子变成了床',['做完一边，我告诉自己躺十秒就换另一边。等我摸到手机，已经过去了十分钟。','抬手，放下，再抬手。第三次没能抬起来，索性躺在垫子上看了一会儿天花板。'],{sport:-.08,stress:1,lazy:.06},'只做完了半组');
   option('together',!distant?4+ruo*.25:0,'两张垫子并在一起',['若曦挪开椅子，在我旁边铺开垫子。「你数前半，我数后半。」最后两下，我们都笑得数不清了。','若曦跟着音乐带我做完一组，最后一起趴在垫子上，谁也不愿意先起来收拾。'],{sport:.05,ruo:.85,mood:2,stress:-2});
-  option('recovery',busy?33:4,'把白天的疲惫放下',[busy?'小腿还有点酸。我把动作放慢，白天运动留下的紧绷感一点点散开了。':'我把动作放得很慢。远处的窗户一扇扇暗下去，白天那些事也终于安静了。'],{stress:-4,energy:4,sport:-.025},busy?'白天运动后，今晚多缓了一会儿':'留了一点安静给自己');
+  option('recovery',busy?33:4,'把白天的疲惫放下',[busy?'小腿还有点酸。我把动作放慢，白天运动留下的紧绷感一点点散开了。':'我把动作放得很慢。远处的窗户一扇扇暗下去，白天那些事也终于安静了。'],{stress:-4,sport:-.025},busy?'白天运动后，今晚多缓了一会儿':'留了一点安静给自己');
  }
  const [id,,title,lines,adjust,hint]=dice76(x,rows,prior);
  const changes={...adjust};
  if(family===1||family===3){
   for(const key of family===1?['study','major']:['sport']){
-   const gain=precise(x[key]-before[key]);
+   const gain=precise(isSlow(key)?slotGain79(x,before,key):x[key]-before[key]);
    if(gain>0)changes[key]=precise(clamp(gain*(.9+random(x)*.2)+(changes[key]||0),.01,2)-gain)
   }
  }
@@ -13439,6 +13608,8 @@ function story76(x,k,log,before,late=false,who78){
  (x.lastNight76??={})[family]=id;
  const line=heroLine(x,pick(x,lines));
  const rec={id,family,title,line,hint,delta:Object.fromEntries(changesSince(before,x).map(c=>[c.key,c.delta]))};
+ const practice=progress79(x,before);
+ if(practice)rec.work79=practice;
  if(family===2&&id!=='empty')rec.food=food;
  if(id==='delivery')rec.offer=0;
  log[slot]=rec;
@@ -13479,7 +13650,7 @@ function nightPick76(el,key){
  const ctx=pickerState(d);
  if(key==='idle75'&&!active)return save75(d,5,{id:key});
  if(!keys76(ctx).includes(key)||!allowed(ctx,key,5))return;
- if(active&&(acts[key][2]>0&&s.cash<acts[key][2]||s.energy<12&&acts[key][3]<0))return;
+ if(active&&(acts[key][2]>0&&s.cash<acts[key][2]))return;
  save75(d,5,{id:key,manual:true,n76:true})
 }
 function nightDo76(k,who78){
@@ -13491,7 +13662,7 @@ function nightDo76(k,who78){
 function nightOrder76(){
  const f=s.flow,rec=f?.log.night76;
  if(!liveNight76()||f.i!==6||rec?.id!=='delivery'||rec.ordered||f.log.late75)return;
- const before=sample(s);
+ const before=beforeAction79(s);
  if(!orderSnack(s,0))return toast('今晚已下过单、余额不足或已经吃饱了');
  rec.ordered=true;
  for(const c of changesSince(before,s)){
@@ -13505,11 +13676,11 @@ function nightOrder76(){
 function nightMenu76(ctx,mode){
  const late=mode==='late',live=mode!=='plan',log=ctx.flow?.log;
  const current=live?null:weekPlan(ctx.date)?.[5];
- const notes=['选择聊天对象',(live?log?.keys:ctx.projectedKeys)?.includes('class')?'课后巩固':'巩固学业',nightFood75(ctx)?'背包零食 × 1':'热粥 · ¥12',ctx.energy<40?'缓解疲劳':'放松身心','选择联系人'];
+ const notes=['选择聊天对象',(live?log?.keys:ctx.projectedKeys)?.includes('class')?'课后巩固':'温习笔记',nightFood75(ctx)?'背包零食 × 1':'热粥 · ¥12',ctx.stress>=60?'缓解压力':'放松身心','选择联系人'];
  const buttons=['friends',...keys76(ctx).slice(1),'night75Call'].map((k,j)=>{
   const chat=j===0||j===4,how=j===0?'in':'call',available=chat?talkPeople78(ctx,how,late):[];
   const picked=current&&(chat?current.id===k:kind76(current.id)===j);
-  const reason=late&&nightCategory75(k)===nightCategory75(log.keys[5])?'今晚已做过':chat&&!available.length?'暂无对象':live&&acts[k][2]>0&&ctx.cash<acts[k][2]?'余额不足':live&&ctx.energy<12&&acts[k][3]<0?'精力不足':!allowed(ctx,k,5)||late&&!nightLateOK75(ctx,k,log)?'暂不可用':'';
+  const reason=late&&nightCategory75(k)===nightCategory75(log.keys[5])?'今晚已做过':chat&&!available.length?'暂无对象':live&&acts[k][2]>0&&ctx.cash<acts[k][2]?'余额不足':!allowed(ctx,k,5)||late&&!nightLateOK75(ctx,k,log)?'暂不可用':'';
   if(late&&reason)return '';
   const click=chat?`openTalk78(this,'${how}',${late})`:late?`nightDo76('${k}')`:`nightPick76(this,'${k}')`;
   const label=j===4?'打电话':j===0?'当面聊天':nightTitles76[j];
@@ -13547,7 +13718,7 @@ function openTalk78(el,mode,late){
    ${phFace(who)}<span><b>${people[who]}</b><small>${icon('heart',12)} ${precise(x[who])}</small></span>
    <span><strong>${100-bad}%</strong><small>${precise(x[who])>=100?'维持满值':'好感上升'}</small></span>${icon('right',15)}</button>`
  }).join('')}</div>
- <div class="t78Info">聊得投缘会多加好感，闲聊少量增加，冷场会降低。${live?'':'预排概率按当前状态估算。'}压力大、太累、熬夜或连续找同一个人，冷场概率会上升。</div>`;
+ <div class="t78Info">聊得投缘会多加好感，闲聊少量增加，冷场会降低。${live?'':'预排概率按当前状态估算。'}压力大、心情低落、熬夜或连续找同一个人，冷场概率会上升。</div>`;
  node.scrollTop=0;deck.querySelector('button')?.focus({preventScroll:true})
 }
 function closeTalk78(el){
@@ -13576,13 +13747,13 @@ function nightResult76(x){
  <div class="n76Tag">${icon('star',14)} ${rec?.mode78?esc(talkLines78[rec.who]?.[rec.mode78]?.[rec.topic78]?.[0]||'夜谈'):log.late76?'夜深了':rec?nightTitles76[rec.family]:'睡前时光'}</div>
  <h2>${esc(rec?.title||'要关灯了吗？')}</h2>
  ${rec?.mode78?talkBubble78(rec):'<p>'+esc(rec?.line||log.actions[5]||'窗外的灯渐渐暗了。')+'</p>'}
- ${rec?nightDeltas76(rec):''}
- ${rec?.hint||rec?.food?`<div class="n76Hint">${esc([rec?.food,rec?.hint].filter(Boolean).join(' · '))}</div>`:''}
+ ${rec?nightDeltas76(rec):''}${rec?.work79?'<div class="n76Hint">'+esc(rec.work79)+' · 月末结算</div>':''}
+ ${rec?.hint||rec?.food?`<div class="n76Hint">${esc([rec?.food,rec?.id==='doze'?'趴着睡了一小会儿':rec?.hint].filter(Boolean).join(' · '))}</div>`:''}
  ${follow}</div>
  <div class="n76Foot">
  <button class="n76Sleep" onclick="end75('')">${icon('n75Moon',18)} 关灯睡觉</button>
  ${extra?`<button class="n76Later" onclick="latePanel76(true)">再做一件事 ${icon('right',14)}</button>`:''}
- </div>${log.late75?'<div class="n76Penalty">今晚熬夜，精力少恢复 18，压力多 8</div>':''}`
+ </div>${log.late75?'<div class="n76Penalty">今晚熬夜，睡醒后压力 +6</div>':''}`
 }
 function latePanel76(open){
  if(!liveNight76()||s.flow.i!==6||open&&!nightCanStay(s))return;
@@ -13590,7 +13761,7 @@ function latePanel76(open){
  if(!stage)return;
  stage.classList.toggle('n76Extra',open);
  const deck=stage.querySelector('.n76Deck');
- deck.innerHTML=open?`<div class="n76Question"><button class="n76Back" onclick="latePanel76(false)">${icon('left',17)} 返回</button><h2>再留一会儿</h2></div><div class="n76Penalty">熬夜会让精力少恢复 18，压力多 8</div>${nightMenu76(s,'late')}`:nightResult76(s);
+ deck.innerHTML=open?`<div class="n76Question"><button class="n76Back" onclick="latePanel76(false)">${icon('left',17)} 返回</button><h2>再留一会儿</h2></div><div class="n76Penalty">熬夜后压力 +6，今晚不再减压</div>${nightMenu76(s,'late')}`:nightResult76(s);
  stage.scrollTop=0;deck.querySelector('button')?.focus({preventScroll:true})
 }
 function nightScreen76(d,live){
@@ -13599,7 +13770,7 @@ function nightScreen76(d,live){
  const hours=result?'23':'20';
  const prior=live?null:weekPlan(d)?.[5];
  const clear=prior&&prior.id!=='idle75'&&!prior.autoFill;
- const question=live?(ctx.energy<30?'今晚，慢一点吧':ctx.stress>=60?'今晚，歇一会儿吧':'今晚，做点什么？'):d===s.date?'今晚，做点什么？':'那晚，做点什么？';
+ const question=live?(ctx.stress>=60?'今晚，歇一会儿吧':'今晚，做点什么？'):d===s.date?'今晚，做点什么？':'那晚，做点什么？';
  const controls=`<div class="n76Nav">
  ${[['phone','手机',7],['shirt','衣柜',3],['calendar','日程',8]].map(([iconKey,word,idx])=>`<button onclick="gotoPage(${idx})" aria-label="${word}">${icon(iconKey,19)}<span>${word}</span></button>`).join('')}
  </div>`;
@@ -13612,7 +13783,7 @@ function nightScreen76(d,live){
  <div class="n76Time"><div><b>${hours}</b><span>:</span>00</div><small>${icon('pin',15)} ${homeLabel(ctx)}</small>
  ${!live?'<em>预排 · 到时结算</em>':''}</div>
  <div class="n76Dock">
- <div class="n76Meters"><span>${icon('zap',16)}精力 <b>${Math.round(ctx.energy)}</b></span><span>${icon('chart',16)}压力 <b>${Math.round(ctx.stress)}</b></span><span>${icon('wallet',16)}<b>${yuan(ctx.cash)}</b></span></div>
+ <div class="n76Meters"><span>${icon('smile79',16)}心情 <b>${Math.round(ctx.mood)}</b></span><span>${icon('chart',16)}压力 <b>${Math.round(ctx.stress)}</b></span><span>${icon('wallet',16)}<b>${yuan(ctx.cash)}</b></span></div>
  <div class="n76Deck">${result?nightResult76(ctx):`<div class="n76Question"><h2>${question}</h2><span>${live?'夜间安排':'预排夜间行动'}</span></div>${foot}${clear?' <button class="n76Cancel" onclick="nightPick76(this,\'idle75\')">取消预排，晚上再选</button>':''}`}</div>
  ${live||s.date===d?controls:''}
  </div></section>`
@@ -13621,7 +13792,7 @@ function nightScreen76(d,live){
 function demo76(){
  s=init(false);
  simulate(s,'2026-09-02',true);
- s.moments={last:s.date};
+ s.moments={seen:{},mail:[],...s.moments,last:s.date};
  for(const i of [1,3,4])if(!s.plan[i].fixed)s.plan[i]={id:i===1?"class":i===3?"photo":"class",manual:true};
  for(let n=0;n<18;n++){
   const r=simulate(s,s.date,false,false,true);
@@ -13662,13 +13833,31 @@ function preRow78(){
  <button class="btn" onclick="exportSave(pre78,'_7.8升级前')">导出</button>
  <button class="btn" onclick="restore(copy(pre78))">读取</button></div></div>`
 }
+function readLegacy78(profile,state){
+ try{
+  if(profile&&valid(profile)){
+   pre78=profile;preState78=state;preRow78()
+  }
+ }catch{}
+}
+let pre79=null,preState79='';
+function preRow79(){
+ const el=document.getElementById('pre79row');
+ if(!el)return;
+ el.hidden=!pre79;
+ if(!pre79)return;
+ const label=['saved','local'].includes(preState79)?'升级前备份':preState79==='pending'?'正在备份':'临时副本，请先导出';
+ el.innerHTML=`<div class="row"><div><b>7.9 ${label}</b><small style="display:block">${esc(heroName(pre79))} · ${esc(yd(pre79.date))}</small></div><div class="line">
+ <button class="btn" onclick="exportSave(pre79,'_7.9升级前')">导出</button>
+ <button class="btn" onclick="restore(copy(pre79))">读取</button></div></div>`
+}
 // If the database is unavailable or an action arrives before its transaction
 // commits, keep a recovery copy with room for subsequent autosaves.
-function fallback78(){
- if(!pre78||preState78==='saved'||preState78==='local')return;
- preState78='memory';
+function fallback79(){
+ if(!pre79||preState79==='saved'||preState79==='local')return;
+ preState79='memory';
  try{
-  const raw=JSON.stringify(pre78),key=storageKey+'beforeUpdate78';
+  const raw=JSON.stringify(pre79),key=storageKey+'beforeUpdate79';
   if(!localStorage.getItem(key)){
    let used=0;
    for(let i=0;i<localStorage.length;i++){
@@ -13678,9 +13867,9 @@ function fallback78(){
    }
    if(used+raw.length<2000000)localStorage.setItem(key,raw)
   }
-  if(localStorage.getItem(key)===raw)preState78='local'
+  if(localStorage.getItem(key)===raw)preState79='local'
  }catch{}
- preRow78()
+ preRow79()
 }
 function readLegacy77(profile,state){
  try{
@@ -13689,14 +13878,15 @@ function readLegacy77(profile,state){
   }
  }catch{}
 }
-function backup78(old){
+function backup79(old){
  if(vnSample||preview75)return;
  readLegacy77(get('beforeBalance77'),'local');
- const retained=get('beforeUpdate78');
+ readLegacy78(get('beforeUpdate78'),'local');
+ const retained=get('beforeUpdate79');
  try{if(retained&&valid(retained))old=retained}catch{}
  const original=old?JSON.stringify(old):null;
- if(original){pre78=JSON.parse(original);preState78='pending'}
- const fallback=fallback78;
+ if(original){pre79=JSON.parse(original);preState79='pending'}
+ const fallback=fallback79;
  try{
   if(!window.indexedDB)return fallback();
   const open=window.indexedDB.open(storageKey+'rollback',1);
@@ -13706,7 +13896,7 @@ function backup78(old){
    const db=open.result;
    try{
     const tx=db.transaction('archives',original?'readwrite':'readonly');
-    const records=tx.objectStore('archives'),query=records.get('before78');
+    const records=tx.objectStore('archives'),query=records.get('before79');
     // Never replace or migrate the earlier archive.
     const legacy=records.get('before77');
     legacy.onsuccess=()=>{
@@ -13714,23 +13904,29 @@ function backup78(old){
       try{readLegacy77(JSON.parse(legacy.result),'saved')}catch{}
      }
     };
+    const last=records.get('before78');
+    last.onsuccess=()=>{
+     if(last.result!==undefined){
+      try{readLegacy78(JSON.parse(last.result),'saved')}catch{}
+     }
+    };
     tx.onabort=fallback;
     query.onsuccess=()=>{
      if(query.result===undefined){
-      if(original)records.add(original,'before78')
+      if(original)records.add(original,'before79')
      }else{
       const prior=JSON.parse(query.result);
       if(!valid(prior))return tx.abort();
-      pre78=prior
+      pre79=prior
      }
     };
     tx.oncomplete=()=>{
-     preState78='saved';
+     preState79='saved';
      try{
-      const key=storageKey+'beforeUpdate78';
-      if(pre78&&localStorage.getItem(key)===JSON.stringify(pre78))localStorage.removeItem(key)
+      const key=storageKey+'beforeUpdate79';
+      if(pre79&&localStorage.getItem(key)===JSON.stringify(pre79))localStorage.removeItem(key)
      }catch{}
-     preRow78()
+     preRow79()
     };
    }catch{fallback()}finally{db.close()}
   }
@@ -13739,7 +13935,7 @@ function backup78(old){
 let autoData=get('auto'),hasProgress=false;
 try{hasProgress=!!valid(autoData)}catch{}
 let s=hasProgress?autoData:init(false),onTitle=true;
-backup78(hasProgress&&!get('saved78')?s:null);
+backup79(hasProgress&&!get('saved79')?s:null);
 if(hasProgress){
  if(s.wardrobeVersion!==2&&!get('beforeWardrobe55'))put('beforeWardrobe55',s);
  ensureLife(s)
@@ -13758,10 +13954,10 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 7.8</small></section>`
+ <small class="version">Ver. 7.9</small></section>`
 }
-function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=7.8');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
-function continueGame(){if(!hasProgress)return starts();if(pre78&&preState78==='pending')fallback78();if(pre78&&preState78==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre78,'_7.8升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
+function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=7.9');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
+function continueGame(){if(!hasProgress)return starts();if(pre79&&preState79==='pending')fallback79();if(pre79&&preState79==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre79,'_7.9升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
 function gotoPage(i){
  if(i===3&&page!==3)wardFrom=onTitle?0:page;
  onTitle=false;
@@ -13804,16 +14000,16 @@ const dkey=d=>+d.slice(5,7)+'.'+d.slice(8);
 function profile(){return `<div class="panel prof">
  <button class="line profileTop" onclick="gotoPage(1)">${heroFace(heroName(s)+'的头像','avatar')}<div style="text-align:left"><h2>${heroName(s)}</h2><small>${s.annual?'自由生活':'南川大学 · 大一'}</small></div></button>
  ${identityDetail()}
- <div class="resources"><button onclick="gotoPage(2)"><small>${icon('wallet',16)}余额</small><strong class="n">${yuan(s.cash)}</strong></button><button onclick="gotoPage(2)"><small>${icon('people',16)}粉丝</small><strong class="n">${fan(s.fans)}</strong></button></div></div>`}
+ <div class="resources res79"><button onclick="gotoPage(2)"><small>${icon('wallet',16)}余额</small><strong class="n">${yuan(s.cash)}</strong></button><button onclick="gotoPage(2)"><small>${icon('people',16)}粉丝</small><strong class="n">${fan(s.fans)}</strong></button><div><small>${icon('star',16)}人气</small><strong class="n">${precise(dressedStat(s,'fame'))}</strong></div></div></div>`}
 function bars(obj,max=100){
  return '<div class="stats">'+Object.entries(obj).map(([k,v],i)=>{
   const value=max===100?dressedStat(s,k):s[k],delta=precise(value-s[k]);
   const up=delta>0?`<span class="wcBoost" title="基础 ${precise(s[k])} · 穿搭 +${delta}">+${delta}</span>`:'';
-  return `<div class="stat"><div class="row"><span>${v}</span><b class="n">${up}${precise(value)}</b></div><progress aria-label="${v}" max="${max}" value="${value}" style="--fill:${isSlow(k)?'#dcaa6b':['#9080eb','#a492ee','#699ce4','#4eb9a8','#7399e0','#5dbca7','#efa25c','#eda36b','#efa362','#9080eb','#e78eae','#6fbeb8'][i%12]}"></progress></div>`
+  return `<div class="stat"><div class="row"><span>${v}</span><b class="n">${up}${precise(value)}</b></div><progress aria-label="${v}" max="${max}" value="${value}" style="--fill:${statInk79(k)||['#9080eb','#a492ee','#699ce4','#4eb9a8','#7399e0','#5dbca7','#efa25c','#eda36b','#efa362','#9080eb','#e78eae','#6fbeb8'][i%12]}"></progress></div>`
  }).join('')+'</div>'
 }
 
-const specialNames={juneRehearsal:'学业说明与直播联排',juneLive:'首场带货直播',juneTrack:'体育期末测试',juneNotebook:'六月第一张便利贴',namePhoto:'第一份摄影作业',firstTable:'寝室合照'};
+const specialNames={juneRehearsal:'出勤说明与直播联排',juneLive:'首场带货直播',juneTrack:'体育期末测试',juneNotebook:'六月第一张便利贴',namePhoto:'第一份摄影作业',firstTable:'寝室合照'};
 function upcoming(){
  return [...fixed.filter(e=>e.date>=s.date&&(!e.when||e.when(s))&&!s.seen[e.id]),...calendarRange(s,s.date,shift(s.date,364)).filter(e=>!s.seen[e.id])].sort((a,b)=>a.date.localeCompare(b.date))
 }
@@ -13861,6 +14057,7 @@ function calendarPage(){
 function todayChoice(){let o=s.decisions.at(-1);if(o)modal('今日抉择',jrChoice(o,true))}
 function lockedSlot(d,i){return lockedStory(s,d,i)}
 function draw(){
+ showSkills79(s,!onTitle);
  const top=$('top'),root=$('root');
  document.body.classList.toggle('atTitle',onTitle);
  document.body.classList.toggle('inCloset',!onTitle&&page===3);
@@ -13887,23 +14084,20 @@ function statsPage(){
  const f=s.flags,prev=s.reports.at(-1)?.body||(s.id==='june'?[63.2,93,80,104,61,37,32]:null);
  let habits=Object.entries(s.habit).filter(([k,n])=>n>=2.5&&acts[k]).sort((a,b)=>b[1]-a[1]).slice(0,6);
  return `<div class="duo"><section class="stack">${profile()}
- <button class="panel wcSummary" onclick="gotoPage(3)"><span>${icon('shirt',21)}</span><span><strong>${esc(wearText(s))}</strong><small>${wardBonusText(wornBonus(s))||'无穿搭加成'} · 已计入属性</small></span>${icon('right',17)}</button>
- <div class="panel trNow"><div class="row">${title('chart','普通属性')}<small>随行动变化</small></div>
- ${bars(Object.fromEntries(Object.entries(names).filter(([key])=>!isSlow(key))))}
- <div class="divider"></div><div class="row"><span>精力</span><b>${Math.round(s.energy)} / 100</b></div>
- <progress max="100" aria-label="精力" value="${s.energy}"></progress></div>
+ <button class="panel wcSummary" onclick="gotoPage(3)"><span>${icon('shirt',21)}</span><span><strong>${esc(wearText(s))}</strong><small>${wardBonusText(wornBonus(s))||'无穿搭加成'}${Object.keys(wornBonus(s)).length?' · 穿着时生效':''}</small></span>${icon('right',17)}</button>
+ ${basics79()}
  <div class="panel trLong">
  <div class="row">${title('calendar','长期属性')}<span class="pill">${md(last(s.date))} 结算</span></div>
  ${bars(Object.fromEntries(slowKeys.map(key=>[key,names[key]])))}
- <div class="trLongNote"><small>日常选择会累积到月末，最后一天结束后统一更新。</small>
- ${s.reports.at(-1)?.traits?`<button class="text" onclick="modal('上月月报',monthHTML(s.reports.at(-1)),true)">查看上月月报 ${icon('right',15)}</button>`:''}</div></div>
+ <div class="trLongNote"><button class="text" onclick="forecastDetails79()">查看本月积累 ${icon('right',15)}</button>
+ ${s.reports.at(-1)?.traits?`<button class="text" onclick="modal('上月月报',monthHTML(s.reports.at(-1)),true)">上月月报 ${icon('right',15)}</button>`:'<small>月底统一更新</small>'}</div></div>
  ${trainingPanel()}
- <div class="panel">${title('star','专项能力')}${bars(skills,10)}</div>
+ ${skillsPanel79()}
  ${growthPanel()}</section>
  <section class="stack"><div class="panel">${title('user','身体记录')}<p class="muted">身高 158.6 cm · 游戏内模拟值</p>
  <table class="data"><tr><th>测量项</th><th>上月末</th><th>今天</th></tr>${body(s).map((n,i)=>`<tr><td>${bodyLabels[i]}</td><td>${prev?prev[i]:'·'}</td><td>${n.toFixed(1)}</td></tr>`).join('')}</table>
  <br><details><summary>历次称重</summary>${[...s.history].reverse().map(([d,w])=>`<div class="row"><small>${esc(d)}</small><b>${w.toFixed(1)} kg</b></div>`).join('')}</details></div>
- <div class="panel stack">${title('book','新闻传播系 · 学业进度')}${timetableEntry()}<span>本月到课 ${s.month.attend} 次 · 失约与缺勤 ${s.month.missed} 次</span><div class="msg">${f.makeupPassed?'已通过补考':f.failed?'等待补考或重修':f.passed?'期末已通过':f.counseled?'已说明出勤情况':f.warned?'学业预警中，注意补交时间':'暂无待处理提醒'}</div></div>
+ <div class="panel stack">${title('book','新闻传播系 · 课程进度')}${timetableEntry()}<span>本月到课 ${s.month.attend} 次 · 失约与缺勤 ${s.month.missed} 次</span><div class="msg">${f.makeupPassed?'已通过补考':f.failed?'等待补考或重修':f.passed?'期末已通过':f.counseled?'已说明出勤情况':f.warned?'教务预警中，注意补交时间':'暂无待处理提醒'}</div></div>
  <div class="panel stack">${title('clock','生活习惯')}<div class="wrap">${habits.map(([k])=>'<span class="pill">'+acts[k][0]+'</span>').join('')||'习惯会随着日常行动慢慢养成。'}</div></div></section></div>`
 }
 function inclinationRow(){
@@ -13969,7 +14163,7 @@ function story(d){
 }
 function storyChoice(i,d){
  if(!s.pending)return;
- const before=sample(s),e=byId(s.pending,s),text=resolve(s,i);draw();
+ const before=beforeAction79(s),e=byId(s.pending,s),text=resolve(s,i);draw();
  modal(e.title,`<div class="storytext">${esc(text)}</div>${sceneChanges(changesSince(before,s))}<div class="actions"><button class="btn main" onclick="goDay()">${s.date===d?'按日程继续':'继续至 '+md(d)}</button><button class="btn" onclick="gotoPage(8)">调整日程</button></div>`)
 }
 function fastDialog(d=last(s.date)){
@@ -13992,7 +14186,7 @@ function summary(from){
  ${win?annualHTML():''}${termNotice(from,d)}
  ${many&&s.growth.history.some(x=>x.date>=from)?`<details><summary>这段时间的成长</summary>${s.growth.history.filter(x=>x.date>=from).map(x=>`<p>${md(x.date)}　${esc(pastNote78(x.text))}</p>`).join('')}</details>`:''}
  ${phCount()?`<button class="text" onclick="closeModal();phOpen('inbox')">${icon('bubble',18)} 微信有 ${phCount()} 条未读消息</button>`:''}${monthly?(win?'<details><summary>八月结算</summary>'+monthHTML(r)+'</details>':monthHTML(r)):''}
- ${many?jrPastMonths(from,d):''}
+ ${many?skillReview79(from,log):''}${many?jrPastMonths(from,d):''}
  ${many?`<div class="msg">本次模拟 ${1+(utc(d)-utc(from))/DAY} 天，完成 ${recent.length} 次抉择。${recent.length?'最近一次 · '+esc(recent.at(-1).pick):''}</div>`:''}
  ${w?.date===d?'<details><summary>本周结算</summary>'+weekHTML(w)+'</details>':''}
  ${monthly||many?'<details><summary>最后一天的记录</summary>'+dayHTML(log)+'</details>':dayHTML(log)}
@@ -14001,7 +14195,7 @@ function summary(from){
 function starts(){
  modal('选择开局',`<div class="stack">
  <button class="tile intro" onclick="admission(false)"><span class="pill">2026 年 9 月 1 日</span><h2>九月新生</h2><p>校门口，有人认出了你。六场相遇、九段微信聊天，和九月二十四日等着你答复的邀请。</p><small>大一报到 · 45.2 kg · ¥3,200</small></button>
- <button class="tile intro" onclick="admission(true)"><span class="pill">2027 年 6 月 1 日</span><h2>六月续篇</h2><p>你和周予安刚搬进新家。期末前的学业预警，恰好撞上百万粉丝账号的首场直播彩排。</p><small>原剧情续档 · 63.2 kg · ¥60,628</small></button>
+ <button class="tile intro" onclick="admission(true)"><span class="pill">2027 年 6 月 1 日</span><h2>六月续篇</h2><p>你和周予安刚搬进新家。期末前的教务预警，恰好撞上百万粉丝账号的首场直播彩排。</p><small>原剧情续档 · 63.2 kg · ¥60,628</small></button>
  ${hasProgress?'<small>开启新游戏前会先确认。手动存档保留。</small>':''}</div>`)
 }
 function newRun(j,identity={name:"夏知晴",birthday:"06-16"}){
@@ -14018,12 +14212,13 @@ function saves(readOnly=false){
  modal(readOnly?'读取存档':'我的存档',`<div class="stack">
  ${hasProgress?`<div class="msg"><div class="row"><div>${inMemory?'本局仅临时保存':'自动存档'}<br><small>${esc(heroName(s))} · ${yd(s.date)} · ${chapterLabel()}</small></div>${readOnly?'<button class="btn" onclick="continueGame()">继续</button>':''}</div></div>`:'<small>还没有自动存档。可以导入已有进度。</small>'}
  ${[1,2,3,'previous'].map(k=>{const key=k==='previous'?k:'slot'+k,a=get(key);return `<div class="row"><div><b>${k==='previous'?'上次备份':'存档 '+k}</b><small style="display:block">${a?esc(heroName(a))+' · '+esc(yd(a.date))+' · '+yuan(a.cash):'空'}</small></div><div class="line">${readOnly||k==='previous'?'':`<button class="btn" onclick="saveSlot(${k})">保存</button>`}<button class="btn" ${a?'':'disabled'} onclick="loadSlot('${key}')">读取</button></div></div>`}).join('')}
+ <div id="pre79row" hidden></div>
  <div id="pre78row" hidden></div>
  <div id="pre77row" hidden></div>
  ${get('beforeWardrobe55')?'<div class="row"><small>衣柜升级前备份</small><button class="btn" onclick="exportSave(get(\'beforeWardrobe55\'))">导出旧档</button></div>':''}
  <div class="divider"></div><div class="wrap">${hasProgress?'<button class="btn" onclick="exportSave()">导出 JSON</button>':''}<button class="btn" onclick="$('importer').click()">导入存档</button></div><small>进度保存在本机浏览器。换设备或切换到离线版时，请先导出，再导入。</small>
  ${readOnly?'':'<button class="btn light" onclick="returnTitle()">返回开始界面</button>'}</div>`);
- preRow78();preRow77()
+ preRow79();preRow78();preRow77()
 }
 
 function saveSlot(i){const save=()=>{if(!put('slot'+i,s)){closeModal();return toast('存档空间不足，请导出存档')}saves()};if(get('slot'+i))ask('覆盖存档 '+i+'？','原先的手动进度会被替换。',save);else save()}
@@ -14044,10 +14239,11 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>入学登记</b>选择开局后填写名字和生日。生日每年触发，遇上考试或其他故事会按顺序进行。旧档可在「属性」补填一次。
  <b>上课日</b>上午、下午、傍晚按课表和社团安排。点自由时段选择学习、休闲或工作。没有安排就按自由行动度过，稍作休息，不花钱、不计分线。起床、三餐和午休自动进行。餐费不够时先用背包里的泡面，没有泡面就改吃 6 元简餐，余额不足 6 元时可领免费校园助餐。
  <b>周末与假期</b>每天 09:00、14:00、17:00 各有一次行动。点地图选校内或校外地点，独自前往或邀请朋友，也可休息。微信里的「约见面」可提前约好同行。预约只占对应一格，不额外消耗次数。错过的时间不顺延。
- <b>夜间安排</b>20:00 回到住处，可以当面聊天、打电话、复习功课、吃点夜宵或睡前拉伸。聊天只会改变所选对象的好感，互动越频繁，收益越小。同晚第二次聊天要换个人和聊天方式。精力、压力、当天课程和人际关系都会影响结果。收下的故事可在手机手帐回看。打开手机和衣柜不消耗次数。23:00 可以关灯，精力充足时也能熬夜再做一件事。熬夜后次日精力少 18、压力多 8。早睡或精力不足时直接休息。
+ <b>夜间安排</b>20:00 回到住处，可以当面聊天、打电话、复习功课、吃点夜宵或睡前拉伸。聊天只会改变所选对象的好感，互动越频繁，收益越小。同晚第二次聊天要换个人和聊天方式。心情、压力、当天课程和人际关系都会影响结果。收下的故事可在手机手帐回看。打开手机和衣柜不消耗次数。23:00 可以关灯，压力低于 85 时还能再做一件事。熬夜后压力增加 6，失去当晚的减压效果。
  <b>预排与解锁</b>「日程」可以提前安排空档，点自由行动撤销单次安排。新活动会随经历逐步解锁。略过演出仍会停在未选的外出和夜间时段，快进模拟只执行已排的日程。
- <b>两类属性</b>普通属性随行动变化，播放时可暂停核对前后值。自律、懒惰、贪食和食量属于长期属性，每月最后一天结束后统一更新。在「手机」的「手帐」里打开月报，可以看到四项变化。
- <b>培养与压力</b>压力达到 60 会降低效率，85 起兼职收入也会减少。自由行动会稍微恢复精力，低于 40 时多恢复一些。按时睡觉缓解 5 点压力，越累恢复的精力越多。睡前拉伸计入当天运动。专业能力越高，可选的研讨和有偿工作越多。
+ <b>基础属性与长期属性</b>饱腹、社交、心情和压力随行动变化。智力、颜值、气质、运动、自律、懒惰、贪食和食量在月末统一结算。点「查看本月积累」看预计变化，手机手帐里可以回顾月报。
+ <b>专项能力与新闻采编</b>第一次练出新能力时，它会出现在属性页。继续练习可提高熟练度，最高 10。上课和采写还能提高新闻采编水平，解锁专题研讨和约稿。
+ <b>培养与压力</b>压力达到 60 会降低练习效率，达到 85 时兼职报酬也会减少。留出自由时间、听歌或睡前拉伸都能减压。按时睡觉减 6 点压力，压力达到 60 时减 9 点。
  <b>选课与社团</b>九月新生会先和 306 室友见面、加微信，再一起选课和安排下午。九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
  <b>从哪里开始</b>开始游戏时可选「九月新生」或「六月续篇」。九月开局会播放漫画片头，也可在标题页点「回看片头」，不影响存档。点击左上角的南川日记或右上角的小屋回到标题，继续游戏会接着上次的进度。
  <b>九月选主线</b>在「今日」点「主线怎么选？」查看四条主线。9 月 22 日晚上可预约一项体验，23 日参加就能保留对应邀请。24 日中午，在剧情里选择一份邀请进入主线。想亲自决定时，快进请选择「剧情暂停」。
@@ -14056,7 +14252,7 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>生活倾向</b>点「今日」状态栏右侧或「属性」里的生活倾向，查看${heroNick(s)}的想法和六项强度。倾向由长期行动和剧情选择形成。多种倾向可以共存，改变习惯后也会慢慢转变。读入旧存档时，会根据已有手帐估算。
  <b>日常习惯</b>经常做的事会逐渐成为习惯，做得少了也会慢慢淡去。在「属性」的「自主成长」里可以查看习惯带来的变化，也可以关闭自主建议。
  <b>手机消息</b>点手机进入消息与宿舍群。回复采用剧情选项，每个会话每天一次，部分对话次日有下文。外卖、网购、发动态和邀约都只影响游戏内的角色和账本。
- <b>记录和备份</b>存档保存在当前浏览器。首次用 7.8 打开旧自动档时会留一份副本，可在「读取存档」中读取或导出。已有的 7.7 升级前备份也会保留。手机里的手帐保留最近 400 天的日记、48 期月报。换设备前导出 JSON。所有故事与数值均为虚构。
+ <b>记录和备份</b>存档保存在当前浏览器。首次用 7.9 打开旧自动档时会留一份副本，可在「读取存档」中读取或导出。之前的升级备份也会保留。手机里的手帐保留最近 400 天的日记、48 期月报。换设备前导出 JSON。所有故事与数值均为虚构。
  <button class="btn main" onclick="closeModal()">知道了</button></div>`)}
 draw();
 
