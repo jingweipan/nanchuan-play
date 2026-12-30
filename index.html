@@ -1953,6 +1953,224 @@ dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:1
 .ngBack{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:0 0 7px;flex-shrink:0}
 .ngBack small{color:#656787;font-size:13px}.ngBack button{white-space:nowrap;padding-block:7px}
 @media(max-width:380px){.ngNote{font-size:13px;padding:9px 10px}.ngSlot{padding:9px 10px;gap:8px}.ngResult>div button{padding:8px 10px;font-size:14px}}
+.rhythmHome .rhMap{position:absolute;inset:0;z-index:-2;background:#cde3f0 url("art/nanchuan75.webp") center center/cover}
+.rhHoliday .dayArt:before{background:linear-gradient(95deg,#fffef3ef 0%,#fffef2b8 20%,#fffaf017 62%,transparent)}
+.rhHoliday.hcTime4 .rhMap{filter:sepia(.2) saturate(1.25)}
+.playView.rhythmHome .hcBody{gap:13px;padding-block:18px}
+.rhythmHome .hcScene{gap:3px;padding-bottom:0}
+.rhythmHome .hcText{font-size:15px;line-height:1.55;-webkit-line-clamp:2}
+.rhythmHome .hcScene strong{font-size:21px}
+.rhythmHome .hcMoment,.rhythmHome .hcMoment>div{gap:7px;min-width:0}
+.rhythmHome .hcMoment{font-size:13px}
+.rhythmHome .hcMoment>div{flex:1}
+.rhythmHome .hcMoment>div>b{min-width:0}
+.rhythmHome .hcMoment .text{padding-block:0}
+.rhythmHome .hcBody>.grStrip{min-height:34px;padding-block:8px}
+.rhythm75{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:9px}
+.rhHead,.rhHead b,.rhNight,.rhRow>button>span,.rhHint,.rhDates>div{display:flex;align-items:center;gap:6px}
+.rhHead,.rhRow>button>span{justify-content:space-between}
+.rhHead b{font-size:14px;color:#454969;font-weight:650}
+.rhHead small{font-size:13px;color:#636988;font-weight:500}
+.rhRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.rhRow>button{min-width:0;display:grid;gap:5px;padding:10px 12px;border-radius:12px;background:#f3f1fe;line-height:1.35;color:#4c4089;text-align:left;transition:background .15s}
+.rhRow>button.open{color:#4f5474;background:#f7f8fc;border:1px dashed #c2c5dd;padding:9px 11px}
+.rhHoliday .rhRow>button.open,.wkCell.rhOut{background:#edf8f6;color:#216b68;border-color:#a2cfc2}
+.rhRow>button.club{background:#fef2e4;color:#95591a}
+.rhRow>button:disabled{opacity:.65;color:#555870;background:#f2f4f9}
+.rhRow>button>span{font-size:13px;font-variant-numeric:tabular-nums}
+.rhRow>button>strong,.rhNight b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;letter-spacing:0;min-width:0}
+.rhRow>button:enabled:hover,.rhNight:hover{background:#e9e5ff;color:#5549ac}
+.rhNight{border-radius:12px;padding:11px 13px;width:100%;font-weight:500;min-height:43px;font-size:14px;text-align:left;color:#494486;background:linear-gradient(100deg,#f1effd,#eef2ff)}
+.rhNight>span{flex:none}
+.rhNight b{font-size:14px;text-align:right;margin-inline:auto 2px}
+.rhNight>.icon{flex:none}
+.rhHint{font-size:13px;line-height:1.4;color:#7e5632}
+.rhHint .opTip{display:inline-flex;align-items:center;gap:5px}
+.rhDates{display:grid;gap:5px}
+.rhDates>div>button{padding:7px;flex:1;font-size:13px}
+.rhDates>span{font-size:13px;color:#616987}
+.wkCell.rhMoon{color:#6656b1;background:#f2effe}
+.wkCell.rhAuto{color:#737891;background:#f7f8fb}
+.wkItem.rhAuto,.wkCell.rhAuto{cursor:default}
+.rhythmHome .hcBody>*{min-width:0}
+.rhythmHome .hcBody .vnStrip{margin-block:0}
+@media(max-width:760px){
+ .playView.rhythmHome .dayArt{min-height:clamp(126px,20dvh,192px);padding-block:16px}
+ .playView.rhythmHome .hcBody{padding:15px;gap:11px}
+ .rhythmHome .hcText{font-size:14px}
+ .rhythmHome .hcScene strong{font-size:19px}
+ .rhythmHome .hcBody .vnStrip>button,.rhythmHome .hcBody>.grStrip{font-size:13px}
+ .rhRow{gap:7px}
+ .rhRow>button{padding:9px;gap:4px}
+ .rhRow>button.open{padding:8px}
+ .rhRow>button>strong{font-size:14px}
+ .rhHead small,.rhRow>button>span{font-size:12px}
+ .rhNight{padding:9px 10px;font-size:13px}
+ .rhNight b{font-size:13px}
+ .rhythm75{gap:7px}
+ .rhythmHome .hcMoment .text{font-size:13px}
+}
+@media(max-width:370px){
+ .playView.rhythmHome .hcBody{padding:12px;gap:9px}
+ .rhRow>button>strong{font-size:13px}
+ .rhRow>button{padding-inline:7px}
+ .rhRow>button.open{padding-inline:6px}
+ .rhNight>span,.rhNight b{font-size:12px}
+ .pkActions .pkTarget{width:80px;max-width:30%}
+}
+@media(max-height:700px){
+ .playView.rhythmHome .dayArt{min-height:118px;padding-block:11px}
+ .playView.rhythmHome .hcBody{gap:9px}
+ .rhythmHome .hcText{-webkit-line-clamp:1}
+}
+.rhAlbum{display:grid;gap:6px;width:100%;text-align:left}
+.rhAlbum img,.rhPortrait{display:block;max-width:100%;width:100%;height:auto;border-radius:12px}
+.scPlayer .scSky:has(.sc75Photo){height:auto;aspect-ratio:16/9}
+.scPlayer .scSky:has(.sc75Photo):after{display:none}
+.scSky:has(.sc75Photo) .scClock{position:absolute;bottom:8px;left:12px;flex-direction:row;gap:8px;align-items:center;display:flex;color:white;text-shadow:0 1px 3px #303041;background:#2020398a;padding:6px 10px;border-radius:10px}
+.scSky:has(.sc75Photo) .scClock b,.scSky:has(.sc75Photo) .scClock span{color:white;font-size:13px;line-height:1.3}
+.sc75Photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Southbank trip sheet. It scrolls as one surface, including on short phones. */
+.dialog:has(.opPanel) .dcontent{padding:15px 18px 17px}
+.opPanel{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr);--opInk:#323454;--opMuted:#69708c;color:var(--opInk);line-height:1.42}
+.opPanel small{font-size:12px;color:var(--opMuted)}
+.opBanner{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:14px;min-height:92px;background:linear-gradient(90deg,#fffaf0fa 0%,#fff9eead 33%,#fffaf008 68%),url('art/nanchuan75.webp') center 49%/cover,#e8ecf4;box-shadow:inset 0 0 0 1px #77758d0c}
+.opBanner b{font-size:16px;color:#55463e;text-shadow:0 1px 2px #fff}
+.opBanner small{display:block;color:#675349;font-weight:550;margin-top:4px}
+.opBanner>span{align-self:flex-start;display:grid;place-items:center;background:#ffffffcf;box-shadow:0 3px 9px #3e436229;border-radius:50%;width:31px;height:31px;color:#495777}
+.opSwitch{justify-self:start;color:var(--v);font-size:13px;font-weight:600}
+.opTabs{display:grid;grid-template-columns:repeat(2,1fr);padding:4px;gap:4px;border-radius:13px;background:#f1f3f9}
+.opTabs button{font-size:15px;font-weight:600;min-height:37px;border-radius:10px;color:#616682}
+.opTabs button[aria-pressed=true]{background:white;color:var(--v);box-shadow:0 2px 5px #57428a14}
+.opTabs small{font-weight:600;padding:1px 5px;background:#e4e8f2;border-radius:6px;font-size:12px}
+.opTabs [aria-pressed=true] small{background:#f0edff;color:inherit}
+.opSheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;position:relative;isolation:isolate;overflow:hidden;padding:12px 12px 16px;border-radius:15px;background:linear-gradient(115deg,#e8f6ee94,#eef4fcdd),url('art/nanchuan75.webp') 18% 56%/cover;--opAccent:#34827a;--opTag:#e3f5f1}
+.opSheet.opZone1{background:linear-gradient(110deg,#fff6e8ab,#f9f2efd9),url('art/nanchuan75.webp') 97% 54%/cover;--opAccent:#a96444;--opTag:#fff0e3}
+.opSheet:before{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:repeating-linear-gradient(#fff 0 6px,transparent 6px 10px);opacity:.85;content:""}
+.opNode{background:#fffffff5;justify-content:flex-start;position:relative;padding:9px;min-height:58px;gap:8px;border:1px solid #ffffffc9;box-shadow:0 2px 6px #62748116;border-radius:13px;text-align:left}
+.opNode:nth-child(2n){top:5px}
+.opNode:hover,.opNode:focus-visible{border-color:var(--opAccent)}
+.opNode>i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--opTag);color:var(--opAccent);flex:none}
+.opNode>span:not(.phFace){min-width:0}
+.opNode b,.opNode small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.opNode b{font-size:15px;color:#313451;letter-spacing:.01em}
+.opNode small{font-size:12px;margin-top:2px}
+.opNode small svg{vertical-align:-1px;margin-right:2px}
+.opNode .phFace{width:25px;height:25px;border-radius:50%;outline:2px solid white;margin-left:auto}
+.opNode.opLit{border-color:#e5b04b}
+.opNode.opLit small{color:#96560d;font-weight:600}
+.opNode.opPicked{border-color:var(--v);box-shadow:0 0 0 1px var(--v)}
+.opNode.opPicked small{color:var(--v);font-weight:600}
+.opFoot,.opBack{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.opFoot button,.opBack button{font-size:14px}
+.opBack .text{padding:6px 0;gap:2px}
+.opPanel .opFoot .btn{padding:7px 14px}
+.opTip,.opMore{display:inline-flex;align-items:center;gap:4px}
+.opMore{font-size:12px;color:#925312;background:#fff5e5;padding:7px 10px;border-radius:9px}
+.opMore .icon{flex-shrink:0}
+.opRow{display:grid;gap:5px;grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.opBuddy{display:flex;flex-direction:column;gap:3px;background:#f7f8fc;padding:8px 0 6px;border:1.5px solid transparent;border-radius:11px;min-width:0;font-size:13px;color:#43496a;line-height:1.24}
+.opBuddy small{font-size:11px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.opBuddy .phFace,.opBuddy>.icon{height:31px;width:31px;border-radius:50%}
+.opBuddy>.icon{padding:6px;background:white;color:var(--v)}
+.opBuddy[aria-pressed=true]{background:#f3f0ff;border-color:#9681ed;color:var(--v)}
+.opBuddy:disabled,.opAct:disabled{opacity:.68}
+.opList{display:grid;gap:9px}
+.opAct{width:100%;background:#fff;justify-content:space-between;text-align:left;min-height:60px;padding:11px 13px;border:1px solid #e3e4f0;border-radius:12px}
+.opAct:not(:disabled):hover{border-color:#aba1ef;background:#fbfaff}
+.opAct>span{min-width:0;display:grid;gap:5px}
+.opAct>.icon{color:#9b9fbb;flex:none}
+.opAct b{font-weight:620}
+.opAct>.pkNumbers,.opAct .pkNumbers{margin:0;justify-content:start}
+.opAct small{color:#686e84}
+.opList details summary{cursor:pointer;padding:8px 0;color:var(--opMuted);font-size:13px}
+.opList details .opAct{margin-bottom:7px}
+.opEmpty{font-size:13px;display:flex;gap:7px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+@media(max-width:530px){
+ .dialog:has(.opPanel) .dcontent{padding:12px 13px 15px}
+ .opPanel{gap:9px}
+ .opBanner{min-height:76px;padding:11px}
+ .opBanner b{font-size:15px}
+ .opSheet{gap:8px 12px;padding:9px 9px 14px}
+ .opNode{min-height:54px;padding:7px;gap:6px;border-radius:11px}
+ .opNode b{font-size:14px}
+ .opNode small{font-size:11px}
+ .opNode>i{width:26px;height:28px;border-radius:8px}
+ .opNode .phFace{position:absolute;right:-3px;top:-3px;width:21px;height:21px}
+ .opDetail .pkNow{padding-block:9px}
+}
+@media(max-width:370px){
+ .dialog:has(.opPanel) .dcontent{padding-inline:10px}
+ .opSheet{padding:7px 6px 12px;gap:7px 10px}
+ .opNode{padding:6px 5px;gap:4px}
+ .opNode b{font-size:13px}
+ .opNode>i{width:22px;height:24px}
+ .opNode>i .icon{width:16px}
+ .opNode .phFace{width:17px;height:17px}
+ .opRow{gap:3px}
+ .opBuddy small{font-size:10px}
+ .opBuddy{font-size:12px}
+ .opAct{padding:10px}
+ .opBack small{font-size:11px}
+}
+@media(max-height:725px){.opBanner{min-height:65px}.opNode{min-height:49px;padding-block:5px}.opPanel{gap:8px}}
+.dialog.n75Dialog{background:#fcfcff}
+.n75Dialog .dcontent{padding:14px 16px 16px}
+.n75Dialog .dhead{padding:12px 17px}
+.n75Home{display:grid;gap:11px;min-width:0}
+.n75Art{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;height:145px;height:clamp(118px,20dvh,176px);background:#302d57 url('art/vn/bg5.webp') center 55%/cover no-repeat;color:white}
+.n75Art::before{content:'';position:absolute;inset:0;background:linear-gradient(95deg,#1c1e45ec 0%,#252753cb 38%,#27214e54 66%,#32305b12 96%),linear-gradient(transparent 62%,#211e485c);z-index:-1}
+.n75Art #vnHeroStage{inset:5px -5% 0 52%;pointer-events:none;overflow:visible;filter:brightness(.95) saturate(.86) drop-shadow(1px 2px 8px #14142b55)}
+.n75Art .wcFigure{top:0;left:50%;height:325%;height:min(325%,290cqw);transform:translateX(-50%);pointer-events:none}
+.n75Art .wcLoader{display:none}
+.n75Copy{position:absolute;inset:0 38% 0 5%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;z-index:1;text-shadow:0 1px 4px #1c1e39b8;pointer-events:none}
+.n75Copy small{display:flex;align-items:center;gap:6px;color:#fff1c6;font-size:13px;font-weight:550}
+.n75Copy span{font-size:13px;color:#f0eefc}
+.n75Copy strong{font-size:clamp(17px,4.9vw,23px);letter-spacing:.015em}
+.n75Access{display:flex;align-items:center;background:#efeffb;border-radius:12px}
+.n75Access button{flex:1;min-height:40px;font-weight:550;font-size:14px;color:#554e8d;gap:6px;position:relative}
+.n75Access button+button::before{content:'';position:absolute;left:0;height:14px;border-left:1px solid #d8d7e9}
+.n75Grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.n75Action{min-width:0;display:flex;justify-content:flex-start;gap:9px;border:1px solid #e7e6f3;border-radius:14px;background:white;text-align:left;padding:10px 11px;min-height:63px}
+.n75Action i{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:11px;color:#6852cd;background:#efebff}
+.n75Action:nth-child(4n+2) i{color:#476fbc;background:#e8f1ff}
+.n75Action:nth-child(4n+3) i{color:#b57336;background:#fff0dc}
+.n75Action:nth-child(4n+4) i{color:#378778;background:#e1f6f0}
+.n75Action span{min-width:0;line-height:1.4}
+.n75Action b,.n75Action small{display:block;overflow-wrap:anywhere}
+.n75Action b{font-size:15px;font-weight:600}
+.n75Action small{font-size:12px;margin-top:2px;color:#6a708d}
+.n75Action>.icon{margin-left:auto;flex-shrink:0}
+.n75Action.n75Selected,.n75Action:active:not(:disabled){color:#5e46c2;border-color:#b8abff;background:#f4f1ff}
+@media(hover:hover){.n75Action:hover:not(:disabled){border-color:#b8abff;box-shadow:0 2px 8px #35238e12}}
+.n75Home details summary,.n75Clear{padding:9px 6px;font-size:14px;color:#6352b4;font-weight:550;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;border-radius:10px;list-style:none;min-height:40px}
+.n75Home details summary::-webkit-details-marker{display:none}
+.n75Home details[open]>summary .icon{transform:rotate(180deg)}
+.n75Home details[open]>summary{margin-bottom:6px}
+.n75Home summary:hover,.n75Home summary:focus-visible{background:#efeffa}
+.n75Home .n75Clear{font-size:13px;color:#75798e;margin-top:-8px}
+.n75After{display:grid;gap:8px}
+.n75After .btn.main{min-height:48px;font-size:16px}
+.n75After>details>small{display:block;padding:10px 12px;margin-bottom:10px;background:#fff2dc;color:#955720;border-radius:10px;font-size:13px}
+@media(max-width:440px){
+ .n75Dialog .dcontent{padding:11px 12px 14px}
+ .n75Home{gap:9px}
+ .n75Art{height:clamp(110px,18dvh,146px)}
+ .n75Grid{gap:7px}
+ .n75Action{padding:9px 7px;gap:7px;min-height:60px;border-radius:12px}
+ .n75Action i{flex-basis:29px;height:29px;border-radius:10px}
+ .n75Action b{font-size:14px}
+ .n75Copy small,.n75Copy span{font-size:12px}
+}
+@media(max-width:355px){
+ .n75Copy{right:36%;gap:6px}
+ .n75Copy small,.n75Copy span{font-size:11px}
+ .n75Copy strong{font-size:16px}
+ .n75Action{gap:5px;padding-inline:6px}
+ .n75Action b{font-size:13px}
+ .n75Action i{flex-basis:24px;height:24px;border-radius:8px}
+ .n75Action small{font-size:11px}
+}
 </style></head>
 <body><header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
 <script>const lakePortrait="art/v6/lake.webp";
@@ -3410,6 +3628,7 @@ function performanceChance(s,k,prior){
  return clamp(.27+(s.energy+s.discipline+s.mood)/600+skill*.008+boost+outfit-tired,.17,.97)
 }
 function freeEffects(s,k,i,previous){
+ if(k==='idle75')return {values:{energy:5,stress:-2},notes:[]};
  const [,,cost,energy,axis,stress,base]=acts[k];
  const values={...base,energy,stress},notes=[];
  const times=previous.filter(key=>key===k).length,short=i===0||i===2;
@@ -3507,7 +3726,7 @@ function restNight(s,log){
   log.notes.push('压力'+stressLabel(s.stress)+'，今晚精力少恢复 '+(high?9:4)+' 点。')
  }
  // Overnight effects are applied once, before the next morning’s schedule.
- return {energy:gain,stress:-5}
+ return log.late75?{energy:Math.min(gain,100-s.energy)-18,stress:Math.max(-5,-s.stress)+8}:{energy:gain,stress:-5}
 }
 
 ;
@@ -3551,7 +3770,7 @@ const activityHours=[
  ['spa','talk','family','partner','edit','live','cook','letter','column','solo','train','quiet','review','improv']
 ];
 const routes={
- retouch:['参加过校园摄影或摄影社活动',(s,n)=>n('photo')],
+ retouch:['参加过校园摄影、摄影实践课或摄影社',(s,n)=>n('photo')||s.campus?.current?.records?.photo?.attend],
  assist:['完成两次后期修图',(s,n)=>n('retouch')>=2],
  business:['做过两次影棚助理',(s,n)=>n('assist')>=2],
  column:['完成三次校报采写',(s,n)=>n('press')>=3],
@@ -6292,8 +6511,8 @@ function guideScene(step){
   ['me',(course?'「'+campusWhen(course)+'，'+course.name+'。」':'')+'存好了。等等，若曦，你连教学楼之间都跑过了？'],
   ['ruo','嗯。要不要带你认认路？起点，寝室门口。终点嘛……你定。'],
   ['me','今天的格子也能改？我还以为只有没课的周末才归我。'],
-  ['mian','一天六格。今天前三格都用来报到了，下午这格你来定。点进去，想学习、见朋友，或是歇一会儿都行。'],
-  ['ruo','先看看精力和压力。昨天我把跑步、练舞排在一块儿，最后上楼全靠扶手。'],
+  ['mian','平时按课表走。空档可以学习、休闲、工作，也可以留白。今天下午你来定。'],
+  ['ruo','晚上八点再挑一件事做。周末一天能出门三次，上午、下午、傍晚各一次。'],
   ['ke','别忘了晚上还要吃饭！我已经把四双筷子都数好了。'],
   ['me','行。那今天下午，我想……']
  ];
@@ -7792,13 +8011,15 @@ function snack(s,hint){
 function action(s,p,i,log){
  let k=p.id;
  if(k==='checkin'){log.actions.push('新生报到');return k}
+ if(k==='idle75'){log.actions.push(i===5?'按时休息':'自由行动');fx(s,{energy:5,stress:-2});return k}
  let requested=k;
  if(!allowed(s,k,i)){k=naturalSlots[i];log.notes.push(acts[requested][0]+'今天不便安排，换成了'+acts[k][0]+'。')}
- if(acts[k][2]>0&&s.cash<acts[k][2]){log.notes.push(acts[k][0]+'预算不足，临时换了安排。');k=allowed(s,'job',i)?'job':naturalSlots[i]}
+ if(acts[k][2]>0&&s.cash<acts[k][2]){log.notes.push(acts[k][0]+'预算不足，临时换了安排。');k=naturalSlots[i]}
  if(s.energy<12&&acts[k][3]<0){log.notes.push('没力气去'+acts[k][0]+'，临时休息了一会儿。');k=restPlan(s,i)}
+ if(k==='idle75'){log.actions.push('自由行动');fx(s,{energy:5,stress:-2});return k}
  if(i<=1&&s.discipline<35&&s.lazy>70&&s.energy<48&&k!=='rest'&&random(s)<.24){log.notes.push('闹钟响了三次，上午的安排落空。');k=restPlan(s,i);s.month.missed++}
  const [name,,cost,,g]=acts[k],m=s.month;
- log.actions.push(p.text&&requested===k?p.text+'〔'+name+'〕':name);
+ log.actions.push(p.trip&&p.text&&requested===k?p.text:p.text&&requested===k?p.text+'〔'+name+'〕':name);
  const {values,notes}=freeEffects(s,k,i,log.keys);
  const chance=performanceChance(s,k,log.keys),good=()=>random(s)<chance;
  if(!['sunrise','pause','dusk'].includes(k)){
@@ -7852,7 +8073,7 @@ function eat(s,k,i,log){
  fx(s,{full:23+v*.19});
 }
 function updateBody(s,log){
- let moves=log.keys.filter(k=>['workout','walk','travel','photo','date','swim','danceFit','garden'].includes(k)).length;
+ let moves=log.keys.filter(k=>['workout','walk','travel','photo','date','swim','danceFit','garden','go75Gym','go75Rivers','go75Arcade'].includes(k)).length;
  let sedentary=log.keys.filter(k=>['home','rest','partner'].includes(k)).length;
  let tendency=(s.appetite-50)*.00058+(s.greed-50)*.00026+(log.snacks.length-.55)*.018+sedentary*.007-moves*.019-(s.mean-49)*.00091+(random(s)-.5)*.044;
  s.mean=clamp(s.mean+tendency,38,150);
@@ -8502,7 +8723,7 @@ function sceneChoiceOK(s,c){
   (p.fixed?.id||'')===c.fixed&&!(s.energy<12&&acts[c.action][3]<0);
 }
 function sceneOffer(s,day){
- if(vnIsTrial(s,day.i))return null;
+ if(vnIsTrial(s,day.i)||s.plan[day.i]?.trip||day.i===0||day.i===2)return null;
  const i=day.i, p=s.plan[i],d=s.date,m=s.moments||{},seen=m.seen||{};
  if(!p||s.noon||d==='2026-09-01'||scReserved(s,i)||s.pending||
     (m.last&&shift(m.last,2)>d)||s.decisions.at(-1)?.date===d)return null;
@@ -8530,7 +8751,7 @@ function sceneOffer(s,day){
  function side(label,text,axis,effects={},later=null){return {label,text,axis,effects,later}}
  function change(action,label,text,axis,effects={},later=null,slot=i){
   const dest=s.plan[slot];
-  if(!dest||dest.id===action||slot<i||!acts[action]||!allowed(s,action,slot)||scReserved(s,slot))return null;
+  if(!dest||dest.trip||slot===0||slot===2||dest.id===action||slot<i||!acts[action]||!allowed(s,action,slot)||scReserved(s,slot))return null;
   if(slot!==i&&dest.fixed)return null;
   if(dest.fixed&&dest.mode&&dest.mode!=='attend')return null;
   const note=dest.fixed?(dest.fixed.kind==='club'?'缺席活动':'缺课'):'';
@@ -8829,14 +9050,14 @@ function scenePlay(frame,next,fast){
  modal(md(frame.date)+' · '+week(frame.date),`<section class="scPlayer scAt${i}" id="scFrame" style="--scDelay:${ms}ms">
    ${scTimeline(i)}
    <button id="scCard" class="scCard" aria-label="查看下一时段">
-    <span class="scSky">${diaryArt(i)}<span class="scClock"><b>${clock[i]}</b><span>${icon('pin',15)}${esc(frame.place)}</span></span></span>
+    <span class="scSky">${frame.park75?'<img class="sc75Photo" src="art/together75.webp" alt="306 的摩天轮合影">':diaryArt(i)}<span class="scClock"><b>${clock[i]}</b><span>${icon('pin',15)}${esc(frame.place)}</span></span></span>
     <span class="scText" aria-live="polite"><strong>${esc(frame.action)}</strong><span>${esc(frame.caption)}</span></span>
    </button>
    ${sceneChanges(changes)}
    ${detail?'<div class="scExtras">'+detail+'</div>':''}
    <div class="scFooter">
    <div class="scStats" aria-label="当前状态"><span>${icon('zap',16)}精力 ${Math.round(frame.energy)}</span>${Number.isFinite(frame.stress)?`<span class="scPressure ${frame.stress>=60?'scHigh':''}">${icon('chart',16)}压力 ${Math.round(frame.stress)}</span>`:''}<span>${icon('wallet',16)}${yuan(frame.cash)}</span></div>
-   <div class="scActions"><button class="btn" id="scHold" title="暂停查看变化前后的数值">${pauseIcon}暂停</button><button class="btn main" id="scNext">${i===5?'今日结算':'下一段'}${icon('right',16)}</button>
+   <div class="scActions"><button class="btn" id="scHold" title="暂停查看变化前后的数值">${pauseIcon}暂停</button><button class="btn main" id="scNext">${i===5?(nightCanStay(s)?'睡前时光':'今日结算'):'下一段'}${icon('right',16)}</button>
    <button id="scFast" class="text">${icon('fast',16)}略过演出</button></div>
    </div>
   </section>`);
@@ -8905,7 +9126,7 @@ function sceneAsk(offer,choose){
 ;
 // The clock is persisted after every completed slot. Neither rendering nor opening a save consumes a turn.
 const schoolModes={attend:'准时参加',late:'迟到',early:'早退',leave:'请假',skip:'缺席'};
-const naturalSlots=['sunrise','class','pause','photo','dusk','home'];
+const naturalSlots=['sunrise','idle75','pause','idle75','idle75','idle75'];
 const arrivalNames=['乘车来南川','新生报到','和室友吃午饭'];
 function examName(d){
  if(d==='2027-01-13')return '英语口试';
@@ -8922,7 +9143,10 @@ function slotDone(s,i){return !!(s.noon&&i<3||s.flow&&i<s.flow.i)}
 function canEditSlot(s,i){if(vnIsTrial(s,i))return false;
  return !s.flow?.offer&&!slotDone(s,i)&&!lockedStory(s,s.date,i)&&!!s.plan[i]
 }
-function allowed(s,k,i){return potentialAction(s,k,i)&&pathAllows(s,k,i)}
+function allowed(s,k,i){
+ if(k==='idle75')return [1,3,4,5].includes(i);
+ return nightAllowed(s,k,i)||potentialAction(s,k,i)&&pathAllows(s,k,i)||out75(s.date,i)&&outingAllowed(s,k,i)
+}
 function restPlan(s,i){
  return ['home','rest','friends','pause','walk','dusk','talk','family'].find(k=>allowed(s,k,i))||naturalSlots[i]
 }
@@ -8965,38 +9189,7 @@ function ensureSchedule(s){
  }
  s.scheduleVersion=5;
 }
-function routine(s){
- if(s.routine)return copy(sixSlots(s.routine)).map(p=>({...p,manual:false,repeat:true}));
- const [am,pm,night]=baseRoutine(s);
- if(s.noon)return ['family','checkin','talk',pm,'walk',night];
- const wk=dow(s.date),t=Math.floor(utc(s.date)/DAY),axis=plannerAxis(s);
- let morning='sunrise',mid='pause',evening='dusk';
- if(t%3===0)morning=({study:'review',fit:'workout',friends:'walk',career:'train',enjoy:'rest',love:'photo'})[axis]||['photo','review','sunrise'][wk%3];
- if(s.energy>40&&t%2)mid=['talk','pause','family','friends','pause','walk','pause'][wk];
- if(t%2===0)evening=({fit:'walk',friends:'friends',study:'review',career:'train',love:s.flags.met?'date':'dusk',enjoy:'dusk'})[axis]||['walk','family','dusk','talk'][wk%4];
- // During term, use low-pressure weekdays for practical work and class follow-up.
- // Evenings and weekends stay open for personal plans and recovery.
- if(axis==='neutral'&&s.energy>=55&&s.stress<42&&wk>=1&&wk<=5&&s.campus?.current?.end>=s.date){
-  const course=[1,3].find(i=>campusAt(s,s.date,i)?.credits);
-  morning=t%2?'train':'photo';
-  mid=course===1?'review':t%2?'class':'pause';
-  evening=course===3?'review':t%3===0?'job':'press'
- }
- if(s.stress>=60){
-  if(!['consult','job'].includes(am)&&s.stress>=85)morning='quiet';
-  mid='pause';evening=s.stress>=85?'quiet':'dusk'
- }
- if(s.energy<32)morning='rest';
- if(s.cash<260&&campusAt(s,s.date,3))evening='job';
- // Auto-fill chooses an unlocked option before scheduling, so the resulting
- // slot remains automatic rather than counting as a cancelled personal plan.
- return [morning,am,mid,pm,evening,night].map((k,i)=>{
-  if(allowed(s,k,i))return k;
-  if(s.energy<32||s.stress>=60)return restPlan(s,i);
-  const same=firstSteps[i].find(id=>acts[id][4]===acts[k]?.[4]);
-  return same||naturalSlots[i]
- })
-}
+function routine(s){return base75(s,s.date)}
 function cleanPlan(p,i){
  const v=p?.fixed?p.spare:p;
  if(!v||v.id==='checkin'||!Object.hasOwn(acts,v.id))return {id:naturalSlots[i],fallback:true};
@@ -9021,30 +9214,12 @@ function applyCampus(s,raw,date=s.date){
   // A cancelled class or club removes attendance, not the replacement the player chose.
   const replacement=p?.fixed&&['leave','skip'].includes(p.mode);
   const rawAction=cleanPlan(replacement?{...p,fixed:null}:p,i);
-  const spare=allowed(ctx,rawAction.id,i)?rawAction:{id:fallbackPlan(ctx,i),fallback:true,...(rawAction.autoFill?{autoFill:true}:{})};
+  const spare=allowed(ctx,rawAction.id,i)?rawAction:{...empty75(i),fallback:true};
   if(!ev)return spare;
   return {id:ev.kind==='club'?'club':'class',mode:'attend',fixed:ev,spare}
  })
 }
-function suggest(s){
- const plan=s.planned?.[s.date];
- const a=plan?copy(plan):routine(s);
- if(plan&&a.some(p=>p.autoFill)){
-  const base=routine(s);
-  for(let i=0;i<6;i++)if(a[i].autoFill){
-   a[i]=typeof base[i]==='string'?{id:base[i],infill:true}:{...base[i],infill:true};
-  }
- }
- // Move time-sensitive work to a free teaching block instead of losing every appointment.
- if(!plan&&!s.routine&&!s.noon){
-  for(const i of [1,3]){
-   if(!['consult','shoot','model','job'].includes(a[i])||!campusAt(s,s.date,i))continue;
-   const open=[3,1,4,2,5].find(j=>j!==i&&!campusAt(s,s.date,j)&&!lockedStory(s,s.date,j)&&allowed(s,a[i],j)&&!['consult','model','shoot','live','job'].includes(a[j]));
-   if(open!=null){a[open]=a[i];a[i]=naturalSlots[i]}
-  }
- }
- return applyCampus(s,a)
-}
+function suggest(s){return dated75(s,s.date)}
 function syncCampusPlan(s){
  const overlay=applyCampus(s,s.plan);
  s.plan=overlay.map((p,i)=>s.flow&&s.flow.i>i?s.plan[i]:p)
@@ -9077,7 +9252,7 @@ function scheduleFrame(s,f){
  const {i,log}=f,p=s.plan[i],fixed=p.fixed,mode=p.mode||'attend',forced=lockedStory(s,s.date,i);
  const n=log.notes.length,before=sample(s);
  let source=p.repeat?'R':p.infill?'A':f.reserved||p.manual?'M':'A',k,place,plan=p;
- let trial=null;
+ let trial=null,outing=null;
  if(forced)fx(s,forcedEffects(s,i));
  if(vnIsTrial(s,i)){
   trial=vnTrialAct(s,log);k=trial.action;place=trial.where;source='X'
@@ -9098,12 +9273,14 @@ function scheduleFrame(s,f){
    log.actions.push(fixed.name+(mode==='attend'?'':' · '+schoolModes[mode]));place=fixed.place;source='X'
   }else{
    k=action(s,p,i,log);
+   if(p.trip&&out75(s.date,i)&&!p.fallback&&k===p.id)outing=outingSettle(s,p,i,log);
+   if(i===5)nightSettle(s,{...p,id:k},log);
    if(fixed){
     const reason=mode==='leave'?'请假':fixed.kind==='club'?'缺席':'逃课';
     log.actions[i]+='（'+fixed.name+' · '+reason+'）';
     plan=cleanPlan({...p,fixed:null},i)
    }
-   if(k!==p.id||p.fallback)source='X'
+   if(k!==p.id||p.fallback||k==='idle75'||p.infill&&(i===0||i===2))source='X'
   }
  }
  log.intent+=source;log.keys.push(k);
@@ -9116,9 +9293,9 @@ function scheduleFrame(s,f){
   (log.mealAt??=[0,2,4])[log.meals.length-1]=i
  }
  if(s.flags.met&&!s.chat.threads.zhou.length)ensureChat(s);
- const caption=heroLine(s,trial?trial.text:forced&&i===1?'收卷铃响过，知晴甩了甩写酸的手腕，跟着同学一起走出考场。':sceneLine(s,f,i,k,plan));
+ const caption=heroLine(s,outing?.caption?outing.caption:k==='idle75'?idleLine75(s,i):trial?trial.text:forced&&i===1?'收卷铃响过，知晴甩了甩写酸的手腕，跟着同学一起走出考场。':sceneLine(s,f,i,k,plan));
  if(!log.highlight||fixed||p.manual)log.highlight=caption;
- place=place||acts[k]?.[1]||'南川大学';
+ place=outing?.place||place||acts[k]?.[1]||'南川大学';
  const changes=changesSince(before,s);
  recordSlot(log,i,changes);
  if(before.major<30&&s.major>=30)log.notes.push('专业能力达到 30，解锁专题研讨。');
@@ -9126,11 +9303,11 @@ function scheduleFrame(s,f){
  if(before.major<85&&s.major>=85)log.notes.push('成为主笔，在专题研讨中还能练习口播。');
  if(before.stress<85&&s.stress>=85)log.notes.push('压力过载 · 兼职报酬下调，休息后再接下一单吧。');
  else if(before.stress<60&&s.stress>=60)log.notes.push('开始紧绷 · 练习效率下降，可以在日程里筛选减压活动。');
- const frame={i,changes,stress:s.stress,date:s.date,action:log.actions[i],place:place==='住处'?homeLabel(s):place,caption,meal,note:log.notes.slice(n).join(' '),energy:Math.round(s.energy),cash:s.cash};
+ const frame={i,park75:!!(outing&&p.trip?.spot==='park'&&p.trip.with==='dorm'),changes,stress:s.stress,date:s.date,action:log.actions[i],place:place==='住处'?homeLabel(s):place,caption,meal,note:log.notes.slice(n).join(' '),energy:Math.round(s.energy),cash:s.cash};
  f.i++;
  return frame
 }
-function stepSchedule(s,auto,animate){
+function stepSchedule(s,auto,animate,interactive=false){
  const day=openScheduleDay(s);
  while(day.i<6){
   // Resolve one-shot calendar events at their actual hour, before the action in that slot.
@@ -9165,9 +9342,12 @@ function stepSchedule(s,auto,animate){
     resolve(s,chooseAuto(s,birthday),true)
    }
   }
+  if(interactive&&!auto&&gate75(s,day)){day.wait75=day.i;return {choose75:day.i}}
+  delete day.wait75;
   const frame=scheduleFrame(s,day);
   if(animate)return {frame}
  }
+ if(interactive&&!auto&&gate75(s,day)){day.wait75=6;return {choose75:6}}
  return {log:finishDay(s)}
 }
 function advance(s){
@@ -9177,7 +9357,7 @@ function advance(s){
  if(campusNeeds(s))campusEnrollDefault(s);
  return stepSchedule(s,true,false).log
 }
-function simulate(s,until,auto,animate=false){
+function simulate(s,until,auto,animate=false,interactive=false){
  if(auto&&guidePhase(s))delete s.vn.guide;
  if(wxWaiting(s)){if(auto)wxShortcut(s,true);else return {tutorial:true,done:0}}
  let done=0;
@@ -9198,7 +9378,7 @@ function simulate(s,until,auto,animate=false){
    if(!auto)return {event:s.pending,done};
    resolve(s,chooseAuto(s,byId(s.pending,s)),true)
   }
-  const result=stepSchedule(s,auto,animate);
+  const result=stepSchedule(s,auto,animate,interactive);
   if(!result.log)return {...result,done};
   done++;
   if(s.date==='2027-09-01')break
@@ -9241,6 +9421,7 @@ function inclinationDay(p,log){
   const weight=({M:.80,R:.54,A:.08,X:0})[source]??.44;
   add(acts[keys[i]]?.[4],weight);
  }
+ if(log.late75)add(acts[log.late75]?.[4],.54);
  for(const choice of Array.isArray(log.events)?log.events:[]){
   if(!choice)continue;
   const axis=choice.axis||byId(choice.id)?.choices.find(c=>c[0]===choice.pick)?.[4];
@@ -9312,7 +9493,7 @@ function inclinationIdea(s){
  for(let j=0;j<options.length;j++){
   const [id,line,who]=options[(Math.floor(n/list.length)+j)%options.length];
   if(s.plan.some(p=>p.id===id)||acts[id][2]>s.cash)continue;
-  const slot=[5,3,1,4,2,0].find(i=>{
+  const slot=(off75(s.date)?[]:[3,1,4]).find(i=>{
    const p=s.plan[i];
    return !p.fixed&&!p.manual&&!p.meet&&!['job','live','shoot','model','consult','meeting'].includes(p.id)
     &&allowed(s,id,i)&&!lockedStory(s,s.date,i);
@@ -9336,6 +9517,7 @@ const traitDefs={
  work:{name:'镜头搭档',goal:'career',keys:['model','edit','shoot','train','live','business','brand','improv','assist','column'],desc:'拍摄、制作和出镜时，镜头表现与剪辑更熟练。',voice:'我想把刚才那段笑场也剪进去。',bonus:{camera:.035,edit:.035}},
  care:{name:'睡前仪式',goal:'fit',keys:['spa','family','solo','practice','thrift'],desc:'做饭、打给家人或敷面膜时，能多攒一点精力。',voice:'洗好杯子，关掉通知，今晚就到这里。',bonus:{energy:3,mood:1}}
 };
+for(const [name,keys] of Object.entries({sport:['go75Rivers','go75Gym','go75Arcade','stretch'],home:['night75Early'],study:['night75Prep','go75Read','go75Desk'],care:['night75Care'],work:['night75Cut','go75Collab'],social:['night75Call'],food:['go75Soup','go75Taste'],sweet:['go75Cake','go75Taster']}))traitDefs[name].keys.push(...keys);
 const growthIds=Object.keys(traitDefs);
 const isGrowthSweet=log=>(log.snacks||[]).some(k=>['巧克力','曲奇','奶茶','小蛋糕','冰淇淋','焦糖布丁','桂花奶茶','草莓小蛋糕'].includes(k));
 function growthRemember(s,text,log){
@@ -9345,7 +9527,7 @@ function growthRemember(s,text,log){
  if(log)log.notes.push(text);
 }
 function growthMeasure(s,log,replay=false){
- const g=s.growth,keys=log.keys||[];
+ const g=s.growth,keys=log.late75?[...log.keys,log.late75]:log.keys||[];
  for(const id of growthIds){
   const t=traitDefs[id],hits=keys.filter(k=>t.keys.includes(k)).length+(id==='sweet'&&isGrowthSweet(log)?1:0);
   const gain=hits?8+Math.min(2,hits-1)*2:-3;
@@ -10052,7 +10234,7 @@ function forumPage(){
 function ensureLife(s){
  vnInit(s);
  ensureWardrobe(s);ensureTraining(s);
- ensureGrowth(s);ensureChat(s);ensureSocial(s);ensureSchedule(s);ensurePaths(s);
+ ensureGrowth(s);ensureChat(s);ensureSocial(s);ensureSchedule(s);ensurePaths(s);upgrade75(s);
  s.mobile??={};
  const m=s.mobile;
  m.orders??=[];m.offers??=[];m.album??=[];m.wall??=1;
@@ -11234,7 +11416,8 @@ function phSpeak(i){
  if(feedback)toast(feedback)
 }
 function phDormDate(){
- if(!availableFor('dinner',5))return toast('今晚有固定安排，改天再约吧');
+ if(off75(s.date))return modal('约 306 一起出门',`<div class="stack"><p>从地图里挑一个地点，选择和 306 室友同行。</p>${slots75(s.date)}</div>`);
+ if(s.flow?.log?.meals.length===3||!availableFor('dinner',5))return toast('今晚有固定安排，改天再约吧');
  ask('约 306 一起吃饭？','将今天的晚上改为和室友聚餐，预计花费 '+yuan(acts.dinner[2])+'。',()=>{pickSlot(5,'dinner');gotoPage(0)})
 }
 function phContacts(){
@@ -11316,14 +11499,15 @@ function phAlbum(){
  return `<div class="stack"><section class="phWhite stack"><div class="row"><h2>开学纪念</h2><small>仅自己可见</small></div>
  ${vnAlbum()}<div class="phPhotos paperAlbum"><button onclick="phPicture(1)"><img src="${lakePortrait}" alt="湖边的白裙子"></button><button aria-label="湖边背影" onclick="phPicture(0)"></button><button onclick="phPicture(2)">${entryPhoto('入学照')}</button></div>
  <small>点照片放大，湖边的两张照片还可以设为手机壁纸。</small></section>
- <section class="phWhite"><h3>拍摄手记</h3>
+ ${s.mobile.park75?`<section class="phWhite"><button class="rhAlbum" onclick="park75()"><img src="art/together75.webp" alt="306 的摩天轮合影"><b>四个人的摩天轮</b><small>${md(s.mobile.park75)} · 306 出游纪念</small></button></section>`:''}<section class="phWhite"><h3>拍摄手记</h3>
  ${s.flags.privatePic?'<p>306 合照 · 只留寝室群</p>':''}
  ${s.flags.photoPair?'<p>《听见名字》 · 仅课堂<br>《慢了半步》 · 私藏</p>':''}
  ${a.map((o,i)=>`<button class="phLine" onclick="phMemory(${i})"><span>${esc(o.label)}<small>${esc(o.caption)}</small></span><small>${md(o.date)}</small></button>`).join('')||'<p>摄影、约会、下厨和外出时会自动记下穿搭与故事。</p>'}</section></div>`
 }
+function park75(){modal('四个人的摩天轮',`<div class="stack"><img class="rhPortrait" alt="四位室友在摩天轮下的合影" src="art/together75.webp"><small>${yd(s.mobile.park75)} · 南川游乐园</small><p>雨眠说，只剩一张底片了。可可刚想问「我闭眼了吗」，快门就响了。</p></div>`,true)}
 function phMemory(i){
  const o=s.mobile.album[i],l=s.logs.find(x=>x.date===o.date);
- modal(o.label,`<div class="stack"><b>${yd(o.date)}</b><p>${esc(o.caption)}</p>${l?dayHTML(l):'<small>这一天的手帐已归档。</small>'}</div>`)
+ modal(o.label,`<div class="stack"><b>${yd(o.date)}</b>${o.key==='trip'&&o.spot==='park'?'<img class="rhPortrait" src="art/together75.webp" alt="306 出游合影">':''}<p>${esc(o.caption)}</p>${l?dayHTML(l):'<small>这一天的手帐已归档。</small>'}</div>`)
 }
 function phPicture(i){
  modal(['湖边背影','湖边的白裙子','入学照'][i],`<div class="stack">${i===2?entryPhoto(heroName(s)+'的入学照','phZoom'):i?`<img class="phZoom" src="${lakePortrait}" alt="${heroName(s)}">`:'<div class="phLandscape" role="img" aria-label="夕阳下的湖边背影"></div>'}
@@ -11542,7 +11726,9 @@ function termNotice(from,d){
 }
 function planName(p,i){
  if(s.vn?.booked&&s.date==='2026-09-23'&&p===s.plan[i]&&s.vn.slot===i)return vnDays[s.vn.tryKey];
- if(!p)return '自由安排';
+ if(!p)return '自由行动';
+ if(!p.fixed&&i===5&&p.id==='idle75')return '夜间安排';
+ if(!p.fixed&&(p.infill||p.id==='sunrise'||p.id==='pause')&&(i===0||i===2))return i===0?'起床与早餐':'午餐与午休';
  if(p.fixed&&!['skip','leave'].includes(p.mode))return p.fixed.name;
  return p.text||acts[p.id]?.[0]||'新生报到'
 }
@@ -11577,16 +11763,17 @@ function slotDialog(i,g='',mode=''){
 function customSlot(i,mode='',g=''){
  return pickerCustom(s.date,i,mode,g)
 }
-function availableFor(k,i){return canEditSlot(s,i)&&!s.plan[i].fixed&&allowed(s,k,i)}
+function availableFor(k,i){return i!==0&&i!==2&&canEditSlot(s,i)&&!s.plan[i].fixed&&allowed(s,k,i)}
 function invite(k){
  if(!wxReady(s,k))return toast('加上室友微信后就可以约见了');
  if(!Object.hasOwn(people,k))return;
+ const trips=invite75(k);
  const a={zhou:s.flags.met?'date':'club',ke:'cafe',mian:'talk',ruo:'walk',su:'model',wang:'class'}[k];
- const indexes=[3,4,5,1,2,0].filter(i=>availableFor(a,i));
+ const indexes=(trips&&off75(s.date)?[]:[3,4,1]).filter(i=>availableFor(a,i));
  const reason=indexes.length?'':lockHint(s,a);
- if(reason)return modal(people[k],`<div class="stack"><b>${esc(acts[a][0])}</b><div>${esc(reason)}</div><button class="btn" onclick="gotoPage(8)">查看日程</button></div>`);
- modal(people[k],`<div class="stack"><b>${acts[a][0]}${acts[a][2]?' · '+yuan(acts[a][2]):''}</b>
- <small>${indexes.length?'选一个空闲时段，替换原来的安排。':'没有合适的空档，可以先在「日程」调整课表或处理临时事件。'}</small>
+ if(reason&&!trips)return modal(people[k],`<div class="stack"><b>${esc(acts[a][0])}</b><div>${esc(reason)}</div><button class="btn" onclick="gotoPage(8)">查看日程</button></div>`);
+ modal(people[k],`<div class="stack">${trips}${indexes.length||!trips?`<b>${acts[a][0]}${acts[a][2]?' · '+yuan(acts[a][2]):''}</b>
+ <small>${indexes.length?'选一个空闲时段，替换原来的安排。':'没有合适的空档，可以先在「日程」调整课表或处理临时事件。'}</small>`:''}
  ${indexes.map(i=>`<button class="btn" onclick="meetToday('${k}','${a}',${i})">${slots[i]} · ${esc(planName(s.plan[i],i))}</button>`).join('')}</div>`)
 }
 function meetToday(k,a,i){
@@ -11597,64 +11784,17 @@ function meetToday(k,a,i){
 }
 function planFuture(d){
  if(d<=s.date||d>weekLimit())return;
- const raw=weekRaw(d),rows=applyCampus(s,raw,d);
- const ctx=pickerState(d);
- function optionsFor(i,state){
-  const p=rows[i],lock=lockedStory(s,d,i);
-  if(lock)return `<option value="${p.id}">${esc(lock)} · 固定剧情</option>`;
-  const attend=p.fixed&&{id:p.fixed.kind==='club'?'club':'class',fixed:p.fixed,mode:'attend'};
-  // A saved choice may predate its prerequisites. Leave it intact when editing
-  // another slot, without offering it as a new selection.
-  const old=raw[i],held=!old.autoFill&&(!old.fixed||['skip','leave'].includes(old.mode))&&!allowed(state,old.id,i);
-  const prior=held?'<option value="current" selected>保留已有预排 · 暂不可用</option>':'';
-  const initial=p.fixed?`<option value="attend">${esc(p.fixed.name+' · 正常参加'+pickerHint(state,i,attend))}</option>${prior||(p.mode&&p.mode!=='attend'?`<option value="current" selected>${modeName(p)} · ${esc(planName(p,i)+pickerHint(state,i,p))}</option>`:'')}`:
-   `<option value="dynamic" ${old.autoFill?'selected':''}>${s.routine?'跟随模板':'智能安排'}</option>${prior}`;
-  return initial+groupedOptions(Object.entries(acts).filter(([k])=>allowed(state,k,i)),([k,o])=>{
-   const selected=p.id===k&&!old.autoFill&&!held&&!p.fixed;
-   const a=pickerAlternative(p,k,p.fixed?'leave':'');
-   return `<option value="${k}" ${selected?'selected':''}>${esc((selected&&p.text?p.text+' · ':'')+o[0]+pickerHint(state,i,a))}</option>`
-  })
- }
- modal('预排 · '+md(d),`<div class="stack pkDay">${pickerValues()}
- <small>数字按当前状态预估。固定课或社团改为其他活动时，会自动为这次请假。</small>
- ${slots.map((v,i)=>`<label>${v}　${clock[i]}${rows[i].fixed?' · '+esc(rows[i].fixed.name):''}<select class="form" id="pre${i}" ${lockedStory(s,d,i)?'disabled':''}>${optionsFor(i,ctx)}</select></label>`).join('')}
- <div id="pkDayTotals" aria-live="polite">${pickerLoad(d,weekPlan(d))}</div>
- <button class="btn main" onclick="future('${d}')">保存安排</button><button class="btn" onclick="future('${d}',true)">恢复自动安排</button></div>`);
- // Reprice later options as the player creates or breaks a sequence. Edits stay in this dialog.
- slots.forEach((_,i)=>$('pre'+i).onchange=()=>{
-  const draft=readDayDraft(d).map((p,j)=>p.autoFill&&s.routine?{...s.routine[j],repeat:true}:p);
-  const day=applyCampus(s,draft,d),state=pickerState(d,day);
-  $('pkDayTotals').innerHTML=pickerLoad(d,day);
-  for(let j=i+1;j<slots.length;j++){
-   const el=$('pre'+j),value=el.value;
-   el.innerHTML=optionsFor(j,state);el.value=value
-  }
- })
+ modal(md(d)+' · '+week(d),`<div class="stack">${slots75(d)}<small>早餐和午休自动进行。点上方时段单独安排，课程和社团优先。</small>
+ ${s.planned?.[d]?`<button class="btn light" onclick="clearDay75('${d}')">清除当天预排</button>`:''}</div>`)
 }
-function readDayDraft(d){
- const old=weekRaw(d),rows=applyCampus(s,old,d),ctx=pickerState(d);
- return rows.map((p,i)=>{
-  const id=$('pre'+i).value;
-  if(lockedStory(s,d,i))return old[i];
-  if(id==='current'||id==='attend'&&p.fixed&&p.mode==='attend'&&!['leave','skip'].includes(old[i].mode))return old[i];
-  if(id==='attend'||id==='dynamic'||!id)return {id:naturalSlots[i],autoFill:true};
-  if(!allowed(ctx,id,i))return old[i];
-  const act=id===p.id&&!p.autoFill&&!p.fixed?{...p,manual:true}:{id,manual:true};
-  return p.fixed?{id,manual:true,mode:'leave',fixed:{id:p.fixed.id},spare:cleanPlan(p,i)}:act
- })
-}
-function future(d,remove=false){
- if(d<=s.date||d>weekLimit())return;
- const draft=remove?null:readDayDraft(d);
- s.planned??={};
- if(!draft||draft.every(p=>p.autoFill))delete s.planned[d];
- else s.planned[d]=draft;
- closeModal();draw();toast(remove?'已恢复自动安排':'日程已保存')
+function clearDay75(d){
+ if(d<=s.date||d>weekLimit()||!s.planned?.[d])return;
+ ask('清除 '+md(d)+' 的预排？','当天的外出预约和夜间安排也会清除，课表和剧情不变。',()=>{delete s.planned[d];closeModal();draw()})
 }
 function routineDraft(){
  return s.plan.map((p,i)=>{
   const a=cleanPlan(p,i);
-  if(!a.meet&&!lockedStory(s,s.date,i)&&!(s.noon&&i<3)&&allowed(s,a.id,i))
+  if(!a.meet&&!a.trip&&!p.trip&&!out75(s.date,i)&&i!==0&&i!==2&&!lockedStory(s,s.date,i)&&!(s.noon&&i<3)&&allowed(s,a.id,i))
    return {id:a.id,...(a.text?{text:a.text}:{})};
   const id=allowed(s,naturalSlots[i],i)?naturalSlots[i]:Object.keys(acts).find(k=>allowed(s,k,i));
   return {id}
@@ -11662,8 +11802,8 @@ function routineDraft(){
 }
 function routineDialog(){
  const rows=routineDraft();
- modal('日程模板',`<div class="stack"><p>按今天的自由活动生成。课表优先，单次约见、请假和未解锁的活动不重复。</p>${rows.map((p,i)=>`<div class="row"><small>${slots[i]}</small><b>${esc(planName(p,i))}</b></div>`).join('')}
- <button class="btn main" onclick="repeatPlan(true)">${s.routine?'用这份安排替换模板':'每天重复空闲安排'}</button><button class="btn" onclick="repeatPlan(false)">恢复智能安排</button><small>在手机日历可以单独预排一天。</small></div>`)
+ modal('日程模板',`<div class="stack"><p>按今天的自由活动生成。白天只套用到上课日，课程优先。外出、单次邀约与请假不重复。</p>${rows.map((p,i)=>`<div class="row"><small>${slots[i]}</small><b>${esc(planName(p,i))}</b></div>`).join('')}
+ <button class="btn main" onclick="repeatPlan(true)">${s.routine?'用这份安排替换模板':'重复这份安排'}</button><button class="btn" onclick="repeatPlan(false)">恢复自由行动</button><small>在手机日历可以单独预排一天。</small></div>`)
 }
 function repeatPlan(t){
  if(t)s.routine=routineDraft();
@@ -11675,18 +11815,20 @@ function repeatPlan(t){
    return slotDone(s,i)||s.flow?.offer||old.manual||old.fixed||booked||(!old.repeat&&(old.meet||old.text))?old:p
   })
  }
- draw();closeModal();toast(t?'已套用模板':'已恢复智能安排')
+ draw();closeModal();toast(t?'已套用模板':'已恢复自由行动')
 }
 function goDay(){
  const d=s.journey?.until>=s.date?s.journey.until:s.date;
  runTo(d,false,d===s.date&&!s.journey?.fast)
 }
-function runTo(d,auto,animate=d===s.date&&!auto){
+function runTo(d,auto,animate=d===s.date&&!auto,fastForward=false){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<s.date||d>shift(s.date,364))return;
  page=0;
  if(s.journey?.start==null||s.journey.until!==d)s.journey={start:s.date,until:d};
  s.journey.fast=!animate;
- const start=s.journey.start,r=simulate(s,d,auto,animate);cal=null;
+ if(fastForward||d>s.date)s.journey.batch75=true;
+ const start=s.journey.start,r=simulate(s,d,auto,animate,!s.journey.batch75);cal=null;
+ if(r.choose75!=null){draw();return open75(r.choose75)}
  if(r.guide){draw();return guideShow()}
  if(r.tutorial){draw();return wxTutorial()}
  if(r.enroll){draw();gate5={state:s,date:s.date,until:d,animate,resume:d>s.date};campusPanel();return}
@@ -11738,8 +11880,7 @@ function weekRaw(d){
 function weekPlan(d){
  if(d<s.date)return null;
  if(d===s.date)return s.plan;
- const raw=weekRaw(d).map((p,i)=>p.autoFill&&s.routine?{...s.routine[i],repeat:true}:p);
- return applyCampus(s,raw,d)
+ return dated75(s,d)
 }
 function weekMeta(d,i,p){
  const now=d===s.date,dayDone=now&&slotDone(s,i);
@@ -11755,7 +11896,11 @@ function weekMeta(d,i,p){
   const shiftMode=p.mode&&p.mode!=='attend';
   return {name:ev.name,short:shiftMode?schoolModes[p.mode]:weekSubjects[ev.id],cls:ev.kind,info:modeName(p)+' · '+ev.place}
  }
- if(p.autoFill&&!now)return {name:'智能安排',short:'＋',cls:'free',info:'当天根据状态安排'};
+ if(!ev&&(i===0||i===2)&&p.infill)return {name:planName(p,i),short:i===0?'早餐':'午休',cls:'rhAuto',info:'自动进行'};
+ if(!ev&&p.id==='idle75'){
+  const out=out75(d,i)&&!p.manual;
+  return {name:out?'外出 · 选择地点':i===5?'夜间安排':'自由行动',short:out?'外出':i===5?'夜间':'自由',cls:out?'rhOut':i===5?'rhMoon':'free',info:out?'校内或校外 · 选一处':i===5?'在住处选一项活动':'可留空，恢复少量精力'}
+ }
  const prepared=p.manual||p.meet||p.text||s.planned?.[d]&&!p.infill&&!p.repeat;
  const location=acts[p.id]?.[1],info=ev?ev.name+' · '+modeName(p):p.repeat?'每日模板':prepared?'亲自安排':location==='住处'?homeLabel(s):location;
  const name=planName(p,i);
@@ -11781,7 +11926,7 @@ function weekBoard(){
  <button class="text" onclick="weekCopy()">${icon('calendar',16)}复制到多天</button></div>
  <div class="wkGrid" aria-label="一周日程"><span class="wkMonday">周</span>${grid}</div>
  <div class="wkLegend"><span>必修</span><span>选修</span><span>社团</span><span>已排</span><span>事件</span></div>
- <small class="wkGuide">${hint?'这学期还没选课，开课后会提示重叠的安排。':'点格子改安排，点日期看详情。空格由'+heroNick(s)+'当天决定。'}</small>
+ <small class="wkGuide">${hint?'这学期还没选课，开课后会提示重叠的安排。':'点格子改安排，点日期看详情。未选的时段保留为自由行动。'}</small>
  </section><aside class="panel wkDetail">
  <div class="row"><h2>${md(d)}<small>${week(d)}</small></h2><button class="text" onclick="openDate('${d}')">${icon('calendar',16)}日历</button></div>
  ${cards.map(event=>`<button class="wkPlot" onclick="openDate('${d}')"><i></i>${clock[storyHour(event)]}　${esc(agendaTitle(event))}${icon('right',16)}</button>`).join('')}
@@ -11797,6 +11942,7 @@ function weekTap(d,i){
  if(d<s.date||d>weekLimit()||!slots[i])return;
  if(page===8&&weekFocus!==d){weekFocus=d;draw()}
  if(lockedStory(s,d,i))return openDate(d);
+ if(i===0||i===2)return toast((i===0?'早餐':'午餐和午休')+'自动进行');
  if(d===s.date){
   if(s.flow?.offer)return askMoment5();
   if(!canEditSlot(s,i))return;
@@ -11858,7 +12004,7 @@ function weekApply(d,targets){
   const now=dest===s.date,base=now?s.plan:weekRaw(dest),ctx=now?s:pickerState(dest);
   let n=0;
   for(const [i,p] of src.entries()){
-   if(p.autoFill||p.fixed||p.meet||p.fallback||lockedStory(s,d,i)||p.id==='checkin'||(d===s.date&&s.noon&&i<3))continue;
+   if(i===0||i===2||p.trip||p.id==='idle75'||p.infill||out75(dest,i)||out75(d,i)||p.autoFill||p.fixed||p.meet||p.fallback||lockedStory(s,d,i)||p.id==='checkin'||(d===s.date&&s.noon&&i<3))continue;
    if((now&&s.planned?.[dest]&&!base[i].infill)||base[i].manual||base[i].meet||base[i].text||base[i].fixed||(!now&&!base[i].autoFill&&!base[i].infill))continue;
    if(campusAt(s,dest,i)||lockedStory(s,dest,i)||!allowed(ctx,p.id,i)||now&&!canEditSlot(s,i))continue;
    base[i]={id:p.id,text:p.text||'',manual:true};n++
@@ -11917,7 +12063,7 @@ function pickerLoad(d,day){
  const totals={energy:{label:'精力',delta:0},stress:{label:'压力',delta:0},cash:{label:'余额',delta:0}};
  let count=0;
  day.forEach((p,i)=>{
-  if((d===s.date&&slotDone(s,i))||(!p.fixed&&p.autoFill))return;
+  if((d===s.date&&slotDone(s,i))||(!p.fixed&&(p.autoFill||p.id==='idle75'||p.infill)))return;
   const estimate=planPreview(ctx,p,i);
   if(estimate.locked)return;
   count++;
@@ -11928,7 +12074,7 @@ function pickerLoad(d,day){
  return `<div class="pkLoad"><div><b>${count} 段预估</b><small>未计自动三餐和剧情选择</small></div>${pickerNumbers(effects)}</div>`
 }
 function pickerForecast(ctx,p,i){
- if(!p||p.autoFill)return '';
+ if(!p||p.autoFill||!p.fixed&&(p.id==='idle75'||p.infill))return '';
  const {effects,locked}=planPreview(ctx,p,i);
  if(locked)return `<small class="pkLock">${esc(locked)}</small>`;
  const primary=effects.find(e=>e.key==='major'&&e.delta>0)||effects.find(e=>Object.hasOwn(skills,e.key)&&e.delta>0)||effects.find(e=>e.delta>0&&!['energy','stress'].includes(e.key))||effects.find(e=>e.key==='energy'&&e.delta);
@@ -11940,7 +12086,7 @@ function pickerAlternative(p,id,mode){
 }
 // The picker and the two form menus share the same categories and gates.
 function groupedOptions(options,render){
- return Object.entries(activityNames).map(([id,name])=>{
+ return Object.entries(groups75).map(([id,name])=>{
   const items=options.filter(([,o])=>o[4]===id);
   return items.length?`<optgroup label="${esc(name)}">${items.map(render).join('')}</optgroup>`:''
  }).join('')
@@ -11953,11 +12099,15 @@ function pickerChoices(d,i,group='',mode='',index=null){
  const day=weekPlan(d),ctx=pickerState(d,day),p=day?.[i],now=d===s.date;
  if(!p||lockedStory(ctx,d,i)||now&&!canEditSlot(s,i))return;
  if(p.fixed&&!['leave','skip'].includes(mode))return pickerAttendance(d,i);
- const entries=Object.entries(acts).filter(([id])=>allowed(ctx,id,i)).map(([id,o])=>{
+ if(i===5)return nightPicker(d);
+ if(i===0||i===2)return toast('这个时段自动进行');
+ if(out75(d,i))return outingPicker(d,i);
+ const entries=Object.entries(acts).filter(([id])=>dayChoice75(ctx,id,i)).map(([id,o])=>{
   const estimate=planPreview(ctx,pickerAlternative(p,id,mode),i);
   return {id,o,estimate,relief:estimate.effects.find(e=>e.key==='stress'&&e.delta<0)?.delta||0}
  });
- const groups=Object.entries(activityNames).map(([key,name])=>[key,name,entries.filter(e=>e.o[4]===key).length]).filter(g=>g[2]);
+ if(!entries.length)return;
+ const groups=Object.entries(groups75).map(([key,name])=>[key,name,entries.filter(e=>e.o[4]===key).length]).filter(g=>g[2]);
  const focusKeys=['major','energy','cash',...Object.keys(skills),...Object.keys(names),...Object.keys(people),'bond','spark','trust'];
  const upside=(e,key)=>e.estimate.effects.find(c=>c.key===key&&c.delta>0)?.delta||0;
  const focus=[...new Set(focusKeys)].filter(k=>!isSlow(k)&&entries.some(e=>upside(e,k)));
@@ -11978,7 +12128,7 @@ function pickerChoices(d,i,group='',mode='',index=null){
  const callback=(g,page=null)=>`pickerChoices('${d}',${i},'${g}','${mode}',${page})`;
  const button=`pickerCustom('${d}',${i},'${mode}','${group}')`;
  const title=md(d)+' · '+slots[i]+' '+clock[i]+(mode?' · '+(mode==='skip'&&p.fixed?.kind!=='club'?'逃课':schoolModes[mode]):'');
- const alt=!now?`<button class="text" onclick="saveWeekCell('${d}',${i},null)">${p.fixed?'正常出勤':s.routine?'跟随模板':'智能安排'}</button>`:mode?`<button class="text" onclick="fixedSlotDialog(${i})">出勤选择</button>`:'';
+ const alt=`<button class="text" onclick="clear75('${d}',${i},'${mode}')">${icon('reload',14)}自由行动</button>`;
  modal(title,`<section class="pkPicker">
   ${guidePicker(d,i)}${pickerValues()}
   <div class="pkHeader">
@@ -12025,7 +12175,7 @@ function pickerAttendance(d,i){
 function pickerCustom(d,i,mode='',group=''){
  const p=weekPlan(d)?.[i],ctx=pickerState(d),now=d===s.date;
  if(!p||lockedStory(ctx,d,i)||now&&!canEditSlot(s,i))return;
- const opts=Object.entries(acts).filter(([id])=>allowed(ctx,id,i));
+ const opts=Object.entries(acts).filter(([id])=>dayChoice75(ctx,id,i));
  const field=now?'customName':'weekText',rule=now?'customAct':'weekAct';
  const preferred=opts.filter(([,o])=>o[4]===group);
  const pool=preferred.length?preferred:opts;
@@ -12036,7 +12186,7 @@ function pickerCustom(d,i,mode='',group=''){
  modal('自定义行动',`<div class="stack pkCustom">
   <div class="row"><b>${md(d)} · ${slots[i]} ${clock[i]}</b><button class="text" onclick="pickerChoices('${d}',${i},'${group}','${mode}')">返回选择</button></div>
   ${pickerValues()}
-  <label for="${field}">写下想做的事</label><input id="${field}" class="form" maxlength="44" value="${esc(p.text||'')}" placeholder="比如和可可去拍冰淇淋测评">
+  <label for="${field}">写下想做的事</label><input id="${field}" class="form" maxlength="44" value="${esc(p.text||'')}" placeholder="比如去图书馆写采访提纲">
   <label for="${rule}">选择结算规则</label>
   <select class="form" id="${rule}">${groupedOptions(opts,([id,a])=>`<option ${first===id?'selected':''} value="${id}">${esc(a[0]+pickerHint(ctx,i,pickerAlternative(p,id,mode)))}</option>`)}</select>
   <div id="pkForecast" class="pkForecast" aria-live="polite">${forecast(first)}</div>
@@ -12124,18 +12274,19 @@ function todayPage(){
  }else{
   tag='今日 · '+slots[index];copy=homeLine5(index,p);symbol=index>3?'star':'sun';
  }
+ if(!need&&!guide&&!offer&&!s.pending&&f?.wait75!=null&&gate75(s,f))button=f.i===6?'睡前时光':f.i===5?'安排今晚':'去选地点';
  const story=`<span class="hcTag">${icon(symbol,16)}${esc(tag)}${open?icon('right',16):''}</span>
    <strong>${esc(heading)}</strong><span class="hcText">${esc(homeExcerpt(copy))}</span>`;
- const stamp=finished?'23:50':clock[index];
+ const stamp=finished?'23:00':clock[index];
  const storyHere=e&&(s.pending||storyHour(e)===index);
  const step=finished||need?homeLabel(s):offer?.place||storyHere&&e.where||here;
  const next=heading===name&&index<5&&!need;
  const barTag=finished?'今日完成':next?'接下来':slots[index];
  const barTitle=finished?'6 / 6':next?(lockedStory(s,s.date,index+1)||planName(s.plan[index+1],index+1)):need?(s.noon?'新生报到':'确认课表'):heading===name?'最后一个时段':name;
- return `<section class="playView hcHome hcTime${index}" aria-label="今日">
+ return `<section class="playView hcHome hcTime${index} rhythmHome ${off75(s.date)&&index<5?'rhHoliday':''}" aria-label="今日">
   <div class="dayArt">
-   ${diaryArt(index)}
-   <div class="dateIntro"><small>${chapterLabel()} · ${esc(ch[0])}</small>
+   ${off75(s.date)&&index<5?'<span class="rhMap" aria-hidden="true"></span>':diaryArt(index)}
+   <div class="dateIntro"><small>${preview75?'试玩 · 不写入存档':chapterLabel()+' · '+esc(ch[0])}</small>
    <h1><button onclick="gotoPage(6)" aria-label="${yd(s.date)}，查看日历">${md(s.date)} <span>${week(s.date)}</span>${icon('right',16)}</button></h1>
    <div class="line hcTime"><time>${stamp}</time><i></i>${icon('pin',15)}<span>${esc(step)}</span></div>
    </div>
@@ -12149,7 +12300,7 @@ function todayPage(){
   </div>
   <div class="dayBody hcBody">
    ${open?`<button class="hcScene" onclick="${open}">${story}</button>`:`<div class="hcScene">${story}</div>`}
-${vnStrip()}${wishStrip()}
+${!need&&!guide&&!s.pending&&!offer?slots75(s.date):''}
    <div class="hcMoment">
     <div><span class="hcDot"></span><span>${barTag}</span>
     <b>${esc(barTitle)}</b></div>
@@ -12157,6 +12308,7 @@ ${vnStrip()}${wishStrip()}
    </div>
    <div class="actions"><button class="btn main" onclick="${primary}">${icon('play',18)}${button}</button>
    <button class="btn light" onclick="fastDialog()">${icon('fast',18)}快进模拟</button></div>
+    ${vnStrip()}${wishStrip()}
   </div>
  </section>`
 }
@@ -12277,10 +12429,623 @@ const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>'"]/g,
 const storageKey='nanchuan.life.v4.',dlg=$('dlg');
  vnBind();
 let inMemory=false,timer,page=0,cal=null,filter='全部',result=null;
-function get(key){if(vnSample)return null;try{return JSON.parse(localStorage.getItem(storageKey+key)||'null')}catch{return null}}
-function put(key,obj){if(vnSample)return true;try{localStorage.setItem(storageKey+key,JSON.stringify(obj));return true}catch{return false}}
+function get(key){if(vnSample||preview75)return null;try{return JSON.parse(localStorage.getItem(storageKey+key)||'null')}catch{return null}}
+function put(key,obj){if(vnSample||preview75)return true;try{localStorage.setItem(storageKey+key,JSON.stringify(obj));return true}catch{return false}}
 function valid(v){return v&&v.v===4&&(!v.identity||(cleanName(v.identity.name)&&validBirthday(v.identity.birthday)))&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&isFinite(utc(v.date))&&Number.isFinite(v.cash)&&['energy','weight','fans',...Object.keys(names),...Object.keys(skills),...Object.keys(people)].every(k=>Number.isFinite(v[k]))&&(v.goal==='neutral'||Object.hasOwn(goals,v.goal))&&Array.isArray(v.plan)&&[3,6].includes(v.plan.length)&&v.plan.every(x=>x&&typeof x.id==='string'&&(x.id==='checkin'||Object.hasOwn(acts,x.id)))&&Array.isArray(v.closet)&&v.closet.every(a=>a&&Number.isInteger(a.i)&&clothes[a.i]&&(cat(a.i)==='鞋子'?a.size==='36':sizes.includes(a.size)||(starterOutfits.includes(a.i)&&a.size==='均码')))&&v.stock.length===items.length&&v.month?.ledger&&v.seen&&v.flags&&Array.isArray(v.decisions)&&(!v.pending||byId(v.pending,v))}
 // UI state is transient. Keep the 4.0 namespace and the simulation format.
+// The six underlying slots remain stable for 4.x-7.4 journals, story triggers and old saves.
+const periods75=[1,3,4],groups75={study:'学习',enjoy:'休闲',career:'工作'};
+const preview75=typeof location!=='undefined'&&/(?:^|[?&])weekend=1(?:&|$)/.test(location.search||'')&&!vnSample;
+function off75(date){
+ const md=date.slice(5);
+ return dow(date)%6===0||!campusTerm(date)||md==='01-01'||md>='10-01'&&md<='10-07'||md>='05-01'&&md<='05-03'
+}
+const out75=(date,i)=>periods75.includes(i)&&off75(date);
+const plain75=p=>p?.id==='idle75'&&!p.manual;
+const empty75=i=>({id:naturalSlots[i],infill:true});
+function dayChoice75(ctx,k,i){
+ return Object.hasOwn(groups75,acts[k]?.[4])&&!k.startsWith('go75')&&!k.startsWith('night75')&&!['idle75','sunrise','pause','dusk','travel'].includes(k)&&potentialAction(ctx,k,i)&&pathAllows(ctx,k,i)
+}
+Object.assign(acts,{idle75:['自由行动','住处',0,5,'neutral',-2,{},'给自己留一点时间。不会花钱，也不会替你决定生活倾向。']});
+const idleLines75={
+ study:'我打开笔记本，想起老师说的那句话。等写完最后一行，窗台上的光已经挪了半格。',
+ enjoy:'我在窗边坐了一会儿，听完了一整张歌单。耳机摘下来的时候，正好有人推门回来。',
+ career:'我在便签背面画了几幅分镜。收起笔的时候，纸上还空着一格，留给下次。',
+ love:'我戴上耳机，把昨天没听完的情歌从头放了一遍。',
+ friends:'走廊上有人讲笑话。我只听到了最后一句，还是跟着笑了好久。',
+ fit:'我沿着树荫慢慢走了一圈，回来的时候觉得肩膀松快了些。'
+};
+function idleLine75(x,i){
+ if(i===5)return '我放下手机，把明早要穿的衣服叠在床头，关了灯。';
+ const lines=['我把晾好的衣服收进来，捧着一杯水发了会儿呆。','我坐在长椅上看树影一点点挪过鞋尖。','把耳机缠好又拆开，刚好等到窗外那只猫打了个哈欠。','我在手帐里夹了一片落叶，合上本子。这一页就留白吧。'];
+ const n=scHash(x.date+'idle'+i);
+ return n%3===0&&x.growth?.auto!==false&&idleLines75[x.goal]||lines[n%lines.length]
+}
+// Only player-created plans survive from an older auto-filled timetable.
+// A suspended day (including unresolved story offers) must resume exactly where it was.
+function upgrade75(x){
+ if(x.calendar75)return;
+ x.calendar75=1;
+ if(x.plan?.length!==6||x.flow||x.pending)return;
+ const planned=x.planned?.[x.date];
+ x.plan=x.plan.map((p,i)=>{
+  if(x.noon&&i<3||p.fixed||p.manual||p.repeat||p.meet||p.text||p.trip||lockedStory(x,x.date,i)||vnIsTrial(x,i)||planned?.[i]&&!planned[i].autoFill&&!p.infill)return p;
+  return empty75(i)
+ })
+}
+function base75(x,date){
+ return naturalSlots.map((id,i)=>{
+  const p=x.routine?.[i];
+  if(!p||p.trip||p.meet||p.id==='idle75'||i===0||i===2||out75(date,i))return empty75(i);
+  return {...p,manual:false,repeat:true}
+ })
+}
+function dated75(x,date){
+ const plan=x.planned?.[date],base=base75(x,date);
+ const a=base.map((p,i)=>!plan?.[i]||plan[i].autoFill?p:copy(plan[i]));
+ return applyCampus(x,a,date)
+}
+function save75(d,i,p){
+ if(d<s.date||d>weekLimit()||!p||![1,3,4,5].includes(i)||lockedStory(s,d,i))return;
+ if(i!==5&&!off75(d)||!allowed(pickerState(d),p.id,i))return toast('这个时段无法安排，请重新选择');
+ if(d!==s.date)return saveWeekCell(d,i,p);
+ if(!canEditSlot(s,i)||s.plan[i]?.fixed)return;
+ const live=page===0&&s.flow?.i===i&&s.flow.wait75===i;
+ s.plan[i]=p;
+ closeModal();draw();
+ if(live&&!plain75(p))return goDay();
+ toast(plain75(p)?'已清空，到时再选':slots[i]+'已安排 · '+planName(p,i))
+}
+function end75(k){
+ const f=s.flow;
+ if(!f||f.i!==6||f.end75||s.pending||f.offer)return;
+ if(k){
+  if(!Object.hasOwn(acts,k)||!nightCanStay(s,f.log))return;
+  if(nightExtra(s,k,f.log)===false||!f.log.late75)return
+ }
+ f.end75=true;delete f.wait75;closeModal();goDay()
+}
+function gate75(x,f){
+ const i=f.i,p=x.plan[i];
+ if(i===6)return !f.end75&&nightCanStay(x,f.log);
+ if(lockedStory(x,x.date,i)||vnIsTrial(x,i)||p?.fixed||!plain75(p))return false;
+ return i===5||out75(x.date,i)
+}
+function open75(i){
+ if(i===6)return nightPicker(s.date,true);
+ if(i===5)return nightPicker(s.date);
+ return outingPicker(s.date,i)
+}
+function clear75(d,i,mode){
+ // An explicit free period overrides a recurring template for just this date.
+ if(d===s.date)return pickSlot(i,'idle75','',mode);
+ return weekPick(d,i,'idle75',mode)
+}
+function slots75(d){
+ const p=weekPlan(d),off=off75(d),now=d===s.date;
+ const time=now?(s.flow?.i??(s.noon?3:0)):0;
+ const left=periods75.filter(i=>time<=i&&!lockedStory(s,d,i));
+ const available=left.filter(i=>!p[i].fixed&&plain75(p[i])&&weekMeta(d,i,p[i]).cls!=='event');
+ const next=available[0];
+ const preview=off&&next&&plain75(p[next])?outingPreview(d,next):'';
+ const rows=periods75.map(i=>{
+  const m=weekMeta(d,i,p[i]),past=m.cls==='past',open=!past&&!p[i].fixed&&!lockedStory(s,d,i)&&plain75(p[i])&&m.cls!=='event';
+  const label=off&&open?'选择地点':m.name;
+  const compact=p[i].trip?label.split(' · ')[0]:label;
+  return `<button type="button" class="${open?'open':m.cls}" onclick="weekTap('${d}',${i})" ${past?'disabled':''} aria-label="${clock[i]} ${esc(label)}" title="${esc(label)}"><span>${clock[i]}${icon(past?'check':open?(off?'pin':'plus'):'right',14)}</span><strong>${esc(compact)}</strong></button>`
+ }).join('');
+ const night=p[5],after=time>=6;
+ const nightLabel=after?(s.flow?.end75?'已结束':'准备入睡'):weekMeta(d,5,night).name;
+ return `<section class="rhythm75">
+ <div class="rhHead"><b>${off?icon('pin',16)+'南川地图':icon('calendar',16)+'日间安排'}</b><small>${off?esc(outingWeather(d))+' · 待安排 '+available.length+' / 3 次':(now?'今日':md(d))+' · '+left.filter(i=>!p[i].fixed&&p[i].id==='idle75').length+' 段自由时间'}</small></div>
+ <div class="rhRow">${rows}</div>
+ ${preview?`<div class="rhHint">${preview}</div>`:''}
+ <button class="rhNight" type="button" onclick="${after?'goDay()':`weekTap('${d}',5)`}">${icon('star',16)}<span>${after?'23:00':'20:00'} · ${homeLabel(s)}</span><b>${esc(nightLabel)}</b>${icon('right',15)}</button></section>`
+}
+function invite75(k){
+ if(!['zhou','ke','ruo','mian'].includes(k)||k==='zhou'&&!s.flags.met||!wxReady(s,k))return '';
+ const days=Array.from({length:9},(_,j)=>shift(s.date,j)).filter(d=>off75(d)&&periods75.some(i=>(d!==s.date||canEditSlot(s,i))&&!lockedStory(s,d,i))).slice(0,3);
+ return days.length?`<b>约${esc(people[k])}外出</b><small>选一个时间看对方的安排。选好地点和活动后才预约。</small>`+days.map(d=>`<div class="rhDates"><span>${md(d)} · ${week(d)}</span><div>${periods75.map(i=>{
+  const p=weekPlan(d)[i],held=!plain75(p);
+  return `<button class="btn light" onclick="outingInvite('${d}',${i},'${k}')" ${d===s.date&&!canEditSlot(s,i)||lockedStory(s,d,i)?'disabled':''}>${slots[i]}${held?' · 已排':''}</button>`
+ }).join('')}</div></div>`).join(''):''
+}
+function demo75(){
+ // Isolated session for a shareable weekend preview, outside the standard continue slots.
+ s=init(false);simulate(s,'2026-09-04',true);
+ page=0;onTitle=false;draw()
+}
+;
+// A trip is an ordinary scheduled action with a place and an optional guest.
+// Opening the map or reading a forecast never consumes RNG, time or money.
+const outing75=(()=>{
+ const times=[1,3,4],room=['ke','mian','ruo'],friends=[...room,'zhou'];
+ const extras={
+  go75Soup:['食堂新品投票','学校食堂',0,-2,'enjoy',-3,{taste:.12,mood:2},'试喝窗口的两种新汤，投票选出下周菜单。'],
+  go75Desk:['旁听公开课','教学楼',0,-7,'study',4,{study:.35,major:.12},'坐在最后一排，记下一个自己想研究的问题。'],
+  go75Rivers:['沿湖散步','南川湖',0,4,'fit',-6,{sport:.22,mood:2},'沿湖走到钟楼，给脑子放个假。'],
+  go75Sale:['淘打折文具','校园超市',8,-2,'enjoy',-3,{mood:2,discipline:.08},'挑一本适合装在外套口袋里的速记本。'],
+  go75Fit:['试穿新品','商业街',0,-4,'enjoy',-3,{style:.16,makeup:.05},'试几套不同风格，记住最合适的剪裁。'],
+  go75Cake:['尝当日甜点','甜品街',24,-3,'enjoy',-6,{taste:.17,mood:2,full:12},'一份点心计入今天的加餐。'],
+  go75Taster:['试吃隐藏菜单','甜品街',12,-4,'enjoy',-4,{taste:.21,cook:.06,mood:2,full:10},'常客限定小份试吃，计入今天的加餐。'],
+  go75Collab:['拍甜品店宣传照','甜品街',0,-12,'career',7,{cash:98,photo:.13,biz:.09},'店主会给熟悉这里的摄影师一笔拍摄费。'],
+  go75Read:['窗边读书','咖啡店',16,3,'study',-5,{study:.2,aura:.15},'点一杯咖啡，把想读的那章读完。'],
+  go75Taste:['尝新菜，写意见卡','周家小馆',12,-3,'enjoy',-4,{taste:.14,cook:.08,mood:1,full:9},'评价今天的试菜小碗，计入加餐。'],
+  go75Film:['看一场电影','电影院',36,-2,'enjoy',-9,{mood:4,aura:.1},'买一张票，关掉两个小时的手机。'],
+  go75Clip:['参加映后谈','电影院',24,-6,'study',1,{social:.2,edit:.11,major:.12},'听主创聊剪辑，试着为短片另拟结尾。'],
+  go75Tour:['看布光示范','摄影工作室',0,-7,'study',3,{photo:.12,camera:.07},'站在灯架旁，看看一盏灯能改变什么。'],
+  go75Gym:['体验器械训练','健身房',26,-12,'fit',-6,{sport:.58,discipline:.13},'跟教练练习器械动作和呼吸。'],
+  go75Pier:['坐车去看灯塔','鹿港海边',96,-9,'enjoy',-12,{photo:.1,mood:4},'乘傍晚的班车，在防波堤上看灯塔亮起来。'],
+  go75Notes:['采集市井声音','南川老街',0,-8,'study',3,{major:.19,edit:.08,social:.11},'问过摊主后，录下一段南川话。'],
+  go75Wheel:['乘摩天轮','游乐园',54,-4,'enjoy',-9,{mood:5,photo:.07},'绕一圈，在最高处找学校的钟楼。'],
+  go75Arcade:['挑战闯关赛','游乐园',32,-8,'fit',-4,{mood:2,sport:.33,social:.12},'投篮、套圈和迷宫，一张票三关。']
+ };
+ const fashions={go75White:2,go75Blue:11,go75Knit:17,go75Dress:0};
+ for(const [k,n] of Object.entries(fashions))extras[k]=['购买'+clothes[n],'商业街',clothingCost(n),-4,'enjoy',-3,{style:.11,mood:2},'到店按当天推荐尺码购买，放进衣柜。'];
+ Object.assign(acts,extras);
+ vnActions.A+=' go75Soup go75Cake go75Taster go75Taste';
+ vnActions.B+=' go75Fit go75White go75Blue go75Knit go75Dress go75Tour';
+ vnActions.C+=' go75Rivers go75Gym go75Arcade';
+ vnActions.D+=' go75Notes go75Desk go75Collab go75Clip';
+ const spots={};
+ function add(key,area,name,symbol,tag,actions,bonus,first,third){
+  spots[key]={area,name,symbol,tag,actions:actions.split(' '),bonus,first,third};
+ }
+ add('books',0,'图书馆','book','自习 · 志愿','class volunteer talk',{study:.45},
+  '靠窗第三张桌子有一道月牙形的划痕。她顺着划痕摆好了书签。','月牙桌旁多了张小纸条。「想找上次那本书的话，在二楼东角。」');
+ add('field',0,'运动场','target','散步 · 慢跑','stretch workout walk',{sport:.5},
+  '跑道旁的白板上写着「最后一圈了」，下面有十几个不同笔迹的「再来」。','她擦掉昨天的回复，拿起笔，第一次写下「再来」。');
+ add('canteen',0,'学校食堂','food','试吃 · 选菜','go75Soup solo',{taste:.14},
+  '阿姨给她两只小碗，嘱咐她一定要先尝左边的。','公告栏里贴出了投票结果，左边那锅汤赢了三票。');
+ add('classroom',0,'教学楼','backpack','旁听 · 实训','go75Desk review press seminar',{major:.25},
+  '空教室的黑板上还写着半句「如果这是你的第一篇报道……」。','粉笔字后面接上了她自己的问题。下课时，有人把它抄进了笔记。');
+ add('club',0,'社团活动楼','people','试吃 · 排练','club danceFit improv',{social:.45},
+  '招新摊上摞着一堆传单，有人把它们叠成了纸船。','那艘歪歪的小船，现在挂在活动室门口，成了临时门牌。');
+ add('lake',0,'南川湖','compass','摄影 · 漫步','go75Rivers photo date',{photo:.13},
+  '湖边有只不怕人的白鹭。她停，它也停。','她举起手机，白鹭正好在木栈道尽头展开了翅膀。');
+ add('market',0,'校园超市','bag','补货 · 文具','go75Sale shop',{mood:3},
+  '小票背面印着一句「明天也记得吃早餐」。','店员笑着递来一张新的小票。「这张是不是还没收集到？」');
+ add('dorm',0,'306 寝室','home','补觉 · 串门','rest friends quiet practice garden',{energy:6},
+  '风从纱窗钻进来，晾衣杆上的衣架叮当响。','知晴在衣架之间系了几根旧发绳。终于能安静地听见风了。');
+ add('street',1,'商业街','shirt','搭配 · 买衣服','go75Fit thrift go75White go75Blue go75Knit go75Dress',{style:.2},
+  '店员在试衣镜上贴了一张小纸条。「请转个圈再决定。」','店员已经记得她喜欢什么颜色，提前把衣架留在了窗边。');
+ add('cake',1,'甜品街','cup','甜点 · 探店','go75Cake cafe shoot go75Taster go75Collab',{taste:.18},
+  '店主在新品旁放了一本留言簿。知晴在页脚画了一颗草莓。','店主认出了那颗草莓，把手写菜单翻到背面。「这页只给熟客看。」');
+ add('coffee',1,'咖啡店','work','读书 · 兼职','go75Read job',{biz:.12},
+  '门上有一枚小铜铃，咖啡机喷气时，谁也听不清它响没响。','进门时，她试着把门推慢一点。柜台里有人跟着铃声抬头笑了。');
+ add('kitchen',1,'周家小馆','food','试菜 · 下厨','go75Taste cook',{cook:.2},
+  '黑板菜单最后一行写着「今日心情」，标价是一个笑脸。','黑板菜单的最后一行换成了她上次写在意见卡上的一句话。');
+ add('cinema',1,'电影院','film','观影 · 映后谈','go75Film go75Clip',{aura:.36},
+  '检票员在票根上剪出了一颗小小的星星。','检票员又剪了两颗星。「我记得，今天是第三张。」');
+ add('studio',1,'摄影工作室','album','试拍 · 助理','go75Tour assist model business',{camera:.17},
+  '摄影棚的地板上贴满了彩色胶带。每种颜色都标着不同的站位。','试灯的时候，她没等提醒就找到了那条淡蓝色的线。');
+ add('gym',1,'健身房','zap','训练 · 游泳','go75Gym swim danceFit',{sport:.46},
+  '前台给她一枚钥匙，挂绳上印着「慢慢来」。','上次调不好高度的座椅，这次一下子就卡在了熟悉的位置。');
+ add('beach',1,'鹿港海边','sun','海风 · 灯塔','travel go75Pier',{mood:4},
+  '车门一开，空气里都是咸味。她在海堤上捡了一块淡蓝色的玻璃。','海边小店把她攒下的三块海玻璃穿成了一串风铃。');
+ add('oldtown',1,'南川老街','note','采访 · 采风','go75Notes press shoot',{major:.26},
+  '卖藕的阿婆把秤放在台阶上，腾出手给她比画从前的河道。','阿婆摊开一张旧照片。如今的巷子口，过去真的停过一条船。');
+ add('park',1,'游乐园','star','摩天轮 · 闯关','go75Wheel go75Arcade',{mood:4},
+  '检票口画着一只倒着走的小熊，脚印一路爬上了墙。','她终于顺着脚印找到了藏在屋檐下的旧园徽。');
+ const keys=Object.keys(spots),all=new Set(Object.values(spots).flatMap(o=>o.actions));
+ const mandatory={cafe:'ke',date:'zhou',cook:'zhou',walk:'ruo',garden:'ruo',talk:'mian',friends:'dorm'};
+ const solo=new Set(['rest','job','model','assist','business','go75Collab']);
+ const outfits={books:'study',classroom:'study',studio:'looks',street:'looks',park:'social',cake:'social',cinema:'aura',oldtown:'aura'};
+ const anchors={
+  ke:['dorm market canteen','cake street park','coffee cinema canteen'],
+  mian:['books classroom coffee','oldtown studio lake','books cinema dorm'],
+  ruo:['field gym lake','gym club beach','lake field market'],
+  zhou:['kitchen market oldtown','club kitchen street','kitchen lake cinema']
+ };
+ const byName=k=>k==='dorm'?'306 全员':people[k]?.slice(1)||'独自去';
+ const party=k=>k==='dorm'?room:friends.includes(k)?[k]:[];
+ const known=(x,k)=>k==='zhou'?!!x.flags.met:room.includes(k)&&wxReady(x,k);
+ const guests=x=>friends.filter(k=>known(x,k));
+ const bookedAt=(x,d,i,k)=>{
+  const trip=(x.date===d?x.plan:x.planned?.[d])?.[i]?.trip;
+  return trip&&Object.hasOwn(spots,trip.spot)&&party(trip.with).includes(k)?trip.spot:''
+ };
+ const dayHash=(d,salt)=>scHash(d+'|'+salt);
+ function weather(d){
+  const n=dayHash(d,'sky')%10;
+  return n<4?'晴天':n<7?'多云':n<9?'小雨':[12,1,2].includes(+d.slice(5,7))?'小雪':'有风'
+ }
+ const wet=d=>['小雨','小雪'].includes(weather(d));
+ function where(x,d,i,k){
+  const time=times.indexOf(i);if(time<0||!known(x,k))return '';
+  const appointment=bookedAt(x,d,i,k);if(appointment)return appointment;
+  const options=anchors[k][time].split(' ');
+  let dest=options[dayHash(d,k+i)%options.length];
+  if(wet(d)&&['field','lake','oldtown','beach','park'].includes(dest))dest={ke:'cake',mian:'books',ruo:'gym',zhou:'kitchen'}[k];
+  if(k==='zhou'&&i===4&&dow(d)===0&&x.flags.sundayDinner)dest='kitchen';
+  if(k==='ruo'&&x.ruo>=40&&i===1&&!wet(d))dest='field';
+  return dest
+ }
+ function busy(x,d,i,k){
+  if(!known(x,k))return '还没认识';
+  if(bookedAt(x,d,i,k))return '';
+  if(k==='zhou'&&where(x,d,i,k)==='kitchen'&&i===4&&!(dow(d)===0&&x.flags.sundayDinner))return '店里忙';
+  const grade=Math.floor((x[k]||0)/25);
+  return dayHash(d,k+'busy'+i)%16<Math.max(1,3-grade)?{ke:'录节目',mian:'在剪片',ruo:'集训中',zhou:'在备菜'}[k]:''
+ }
+ function reserved(x,d,i,k,spot){
+  return party(k).map(n=>{
+   const why=busy(x,d,i,n);
+   if(why&&spot&&where(x,d,i,n)===spot&&k!=='dorm')return '';
+   return why?byName(n)+' · '+why:''
+  }).find(Boolean)||''
+ }
+ function visiting(x,d,i,spot){
+  return guests(x).filter(k=>where(x,d,i,k)===spot)
+ }
+ function special(x,d,i){
+  if(i===1&&dow(d)===0&&x.flags.marketDoc)return ['oldtown','早市跟拍',{major:.18,photo:.09},'阿婆把菜筐挪了半步，让出一个拍早市的好角度。'];
+  if(i===4&&dow(d)===0&&x.flags.sundayDinner&&x.flags.met)return ['kitchen','周日晚饭',{zhou:1,trust:.35},'两个人挽起袖子，在灶台边分完了这个星期的趣事。'];
+  const choices=i===1?[
+   ['books','旧书交换',{study:.3},'扉页上是一幅铅笔画，她拿自己的书签换了回来。'],
+   ['oldtown','早市开张',{social:.32},'摊主把开市第一声吆喝教给了她。'],
+   ['field','接力练习',{sport:.36},'她替缺席的同学跑了第三棒，接力棒在掌心里还是热的。']]:
+   i===3?[
+    ['club','社团开放日',{social:.35},'她被拉去当新招牌的第一个观众，还帮忙把它扶正。'],
+    ['street','穿搭展',{style:.12},'橱窗里的穿搭展把同一件外套穿出了四种样子。'],
+    ['cake','限时试味',{taste:.12},'柜台前摆着一排小勺。她一尝就猜到了柚子皮。']]:
+   [['lake','落日放映',{mood:3},'最后一缕晚霞沉下去，湖对岸亮起了一块小小的银幕。'],
+    ['cinema','胶片专场',{edit:.12},'片尾的齿孔滑进画面，放映室里传来清脆的一声响。'],
+    ['canteen','新菜评选',{taste:.12},'她把今天的票投给了一道险些被撤掉的家常菜。']];
+  if(wet(d))return choices[i===1?0:i===3?2:1];
+  return choices[dayHash(d,'event'+i)%choices.length]
+ }
+ function allowedTrip(x,id,i){
+  if(!times.includes(i)||!off75(x.date)||!all.has(id))return false;
+  if(['date','cook'].includes(id)&&!x.flags.met)return false;
+  if(id==='go75Taster'&&(x.trips75?.cake||0)<3)return false;
+  if(id==='go75Collab'&&((x.trips75?.cake||0)<5||x.photo<2))return false;
+  if(id==='go75Pier'&&lockHint(x,'travel'))return false;
+  return !lockHint(x,id)
+ }
+ function slotLock(x,id,i){
+  if(['cook','solo','garden','go75Pier'].includes(id)&&i!==4)return '限傍晚';
+  if(['travel','model','business','assist'].includes(id)&&i===4)return '限上午或下午';
+  if(['go75Collab','go75Taster'].includes(id)){
+   const n=id==='go75Collab'?5:3;
+   if((x.trips75?.cake||0)<n)return '甜品街到访 '+(x.trips75?.cake||0)+' / '+n+' 次';
+   if(n===5&&x.photo<2)return '摄影达到 2'
+  }
+  if(id==='go75Pier')return lockHint(x,'travel');
+  if(Object.hasOwn(fashions,id)&&x.closet.some(a=>a.i===fashions[id]&&fitInfo(x,a).ok))return '已有合适尺码';
+  if(['date','cook'].includes(id)&&!x.flags.met)return '先认识周予安';
+  return lockHint(x,id)
+ }
+ function benefit(x,spot){
+  const k=outfits[spot];
+  return k&&wornBonus(x)[k]?statLabels[k]:''
+ }
+ function settle(x,p,i,log){
+  const trip=p?.trip,place=trip?.spot;
+  if(!Object.hasOwn(spots,place)||!spots[place].actions.includes(p.id))return {};
+  const a=spots[place],d=x.date,ev=special(x,d,i),guest=trip.with||'',crew=party(guest),present=visiting(x,d,i,place);
+  const records=x.trips75??={};
+  const count=records[place]=(Number.isInteger(records[place])?records[place]:0)+1;
+  let caption=count===1?a.first:count===3?a.third:'';
+  if(count===3){
+   fx(x,a.bonus);log.notes.push(a.name+' · 第三次到访。');log.notes.push(a.third)
+  }
+  if(place==='cake'&&count===5)log.notes.push('甜品街 · 店主邀请你为店里拍照，摄影达到 2 后可以接单。');
+  if(ev[0]===place){
+   fx(x,ev[2]);log.notes.push(a.name+' · '+ev[1]+'。');log.notes.push(ev[3]);if(!caption)caption=ev[3]
+  }
+  if(Object.hasOwn(fashions,p.id)){
+   const n=fashions[p.id],size=suggestedSize(x,n);
+   if(x.closet.some(c=>c.i===n&&fitInfo(x,c).ok)){
+    money(x,clothingCost(n),'已有合身款式 · 原价退回');log.notes.push('这件'+clothes[n]+'已经有合适尺码，店员把钱退回了。')
+   }else{
+    x.closet.push(wardrobeItem(n,size,d));log.notes.push(clothes[n]+' · '+size+' 码已放入衣柜。')
+   }
+  }
+  if(['go75Cake','go75Taste','go75Taster'].includes(p.id)){
+   log.snacks.push(({go75Cake:'当日甜点',go75Taste:'试菜小碗',go75Taster:'隐藏甜点'})[p.id]);x.month.extra++;x.month.meal+=acts[p.id][2]
+  }
+  // A visit booked before noon can cover lunch. A spontaneous visit after
+  // lunch is afternoon tea. The shared action has already paid the shop.
+  if(p.id==='cafe'&&i===3&&log.meals?.length===2){
+   log.snacks.push('和可可的下午茶');x.month.extra++;fx(x,{full:12})
+  }
+  if(benefit(x,place)){fx(x,{mood:1});log.notes.push(a.name+' · 穿搭合适，心情 +1。')}
+  for(const k of crew){
+   if(!known(x,k)||mandatory[p.id]===guest)continue;
+   fx(x,{[k]:guest==='dorm'?.55:1,...(k==='zhou'?{trust:.23}:{} )})
+  }
+  const together=crew.length?({
+   ke:place==='cake'?'可可把两只小勺排在一起。「第一口你先挑，最后一口归我。」':'可可悄悄把今天的路线改了个名，叫「下次还来」。',
+   mian:['oldtown','lake','studio'].includes(place)?'雨眠把相机递给她。「你拍景，我替你把今天录下来。」':'雨眠转过录音笔，耳机里传来她们走路时一前一后的脚步声。',
+   ruo:place==='field'?'若曦倒着走了两步。「今天不掐表，咱俩边走边聊。」':'若曦看了一眼手表，按灭了屏幕。「今天不用赶时间。」',
+   zhou:x.flags.dating?'予安偷偷比了比两个人的步幅。走到路口时，已经踩着一样的节奏。':'予安翻开菜单背面的空白页，记下她随口提到的一句话。',
+   dorm:'合照里四个人全都笑糊了。最后，大家一致决定留下这张。'
+  })[guest]:'';
+  if(guest==='dorm'&&['park','street','beach'].includes(place)){
+   fx(x,{photo:.08,mood:1});log.notes.push('306 出游合影 · '+a.name+'，这次四个人都在照片里。')
+   x.mobile.album.unshift({date:d,label:'306 出游合影 · '+a.name,caption:together+'　'+wearText(x),key:'trip',spot:place});
+   if(place==='park'){log.park75=true;x.mobile.park75??=d;log.notes.push('摩天轮下的合影已存入手机相册。')}
+   x.mobile.album.length=Math.min(24,x.mobile.album.length)
+  }
+  // A brief follow-up belongs to this completed outing, never to the map preview.
+  if(guest&&together&&x.chat&&(!x.mobile.lastMeet?.[guest]||d>=shift(x.mobile.lastMeet[guest],7))){
+   const line={dorm:'刚把合影存进相册了。可可，你笑得眼睛都找不到了！',ke:'刚把'+a.name+'记在我的清单里了，下次还一起去！',mian:'从'+a.name+'回来的时候，我又听了一遍那段录音。我们俩走路的节奏居然差半拍。',ruo:'下次去'+a.name+'还叫上我啊。今天跟你一起，手表都少看了好几次。',zhou:'刚刚翻到今天的小票。我在背面写了「'+a.name+'」，怕以后忘了。'}[guest];
+   chatPush(x,guest,line,guest==='dorm'?'mian':guest,d);
+   (x.mobile.lastMeet??={})[guest]=d
+  }
+  if(!crew.length&&!solo.has(p.id)&&present.length&&p.id!=='club'){
+   const k=present[0];fx(x,{[k]:.35});
+   const encounter='碰见了'+people[k]+'，说好下次再一起来。';log.notes.push(a.name+' · '+encounter);if(!caption)caption=encounter
+  }
+  if(!caption)caption=together||scLines[p.id]?.[(dayHash(d,place)+count)%scLines[p.id].length]||
+   (wet(d)?'檐下的雨水排成一串，知晴给这趟出门留了一张雨天的照片。':i===4?'路灯刚刚亮起来，知晴给今天的行程画了一颗小星星。':'她在手帐上写下日期，把今天想记住的那一刻圈了起来。');
+  else if(together&&count!==3)log.notes.push(together);
+  return {caption,place:a.name}
+ }
+ function prepared(d,i){
+  return (d===s.date?s.plan:s.planned?.[d])?.[i]
+ }
+ function enabled(d,i){
+  return times.includes(i)&&d>=s.date&&off75(d);
+ }
+ function preview(d,i){
+  if(!enabled(d,i))return '';
+  const [key,name]=special(s,d,i),who=visiting(s,d,i,key)[0];
+  return `<span class="opTip">${icon('star',14)}${spots[key].name} · ${name}${who?' · '+byName(who)+'也在':''}</span>`
+ }
+ function head(d,i,k,subtitle=''){
+  const n=times.indexOf(i)+1;
+  return `<div class="opBanner"><div><b>${slots[i]} ${clock[i]}　·　${weather(d)}</b><small>${subtitle||('第 '+n+' 次外出 · '+(k?'和'+byName(k)+'同行':'共 3 次'))}</small></div>
+   <span>${icon('compass',20)}</span>
+   </div>`
+ }
+ function map(d,i,area=0,k=''){
+  if(!enabled(d,i))return;
+  if(![...friends,'dorm'].includes(k))k='';
+  const ev=special(s,d,i),booked=prepared(d,i);
+  const keysHere=keys.filter(key=>spots[key].area===area);
+  const link=key=>`outing75.show('${d}',${i},'${key}','${k}')`;
+  const cards=keysHere.map(key=>{
+   const a=spots[key],near=visiting(s,d,i,key),counts=s.trips75?.[key]||0;
+   const next=key===ev[0],picked=booked?.trip?.spot===key;
+   const hint=picked?'已安排':next?ev[1]:near.length?near.map(byName).join('、')+'在这':counts===2?'再来一次有惊喜':a.tag;
+   return `<button class="opNode${next?' opLit':''}${picked?' opPicked':''}" data-spot="${key}" onclick="${link(key)}"><i>${icon(a.symbol,18)}</i>
+    <span><b>${a.name}</b><small>${next?icon('star',12):''}${hint}</small></span>${near.length?phFace(near[0]):''}</button>`
+  }).join('');
+  const tabs=[['校内',8],['校外',10]].map(([label,n],j)=>
+   `<button aria-pressed="${area===j}" onclick="outing75.map('${d}',${i},${j},'${k}')">${label} <small>${n}</small></button>`).join('');
+  const invitation=k?`<button class="opSwitch" onclick="outing75.map('${d}',${i},${area})">${icon('people',15)} 已邀请${byName(k)} · 改为单人 ${icon('x',14)}</button>`:'';
+  const current=booked?.manual||booked?.trip||booked?.meet;
+  modal('南川地图 · '+md(d),`<section class="opPanel">
+   ${head(d,i,k)}${invitation}
+   <div class="opTabs">${tabs}</div>
+   <div class="opSheet opZone${area}">${cards}</div>
+   <div class="opFoot"><button class="btn light" onclick="save75('${d}',${i},{id:'idle75',manual:true})">这一段休息</button>
+   ${current?`<button class="text" onclick="save75('${d}',${i},{id:'idle75'})">清除安排</button>`:`<small>选地点后可以邀请同行</small>`}</div>
+  </section>`)
+ }
+ function open(d,i){
+  const trip=prepared(d,i)?.trip;
+  map(d,i,spots[trip?.spot]?.area||0,trip?.with)
+ }
+ function invite(d,i,k){
+  if(k!=='dorm'&&!friends.includes(k))return;
+  if(!enabled(d,i))return;
+  const why=reserved(s,d,i,k);
+  if(why){
+   const at=where(s,d,i,k);
+   return modal(byName(k)+'有安排',`<div class="stack"><b>${why}</b>
+    <span>${at?'这会儿可以在'+spots[at].name+'碰面，或者另约时间。':'换个时间再约吧。'}</span>
+    ${at?`<button class="btn main" onclick="outing75.show('${d}',${i},'${at}','${k}')">在${spots[at].name}见</button>`:''}
+    <button class="btn light" onclick="outingPicker('${d}',${i})">看看别的地方</button></div>`)
+  }
+  map(d,i,spots[where(s,d,i,k)]?.area||0,k)
+ }
+ function options(x,i,spot,k){
+  const a=spots[spot];
+  return a.actions.map(id=>{
+   const withWho=mandatory[id]||k;
+   if(k&&mandatory[id]&&mandatory[id]!==k)return null;
+   if(k&&solo.has(id))return null;
+   const why=slotLock(x,id,i)||reserved(s,x.date,i,withWho,spot);
+   const available=!why&&allowedTrip(x,id,i);
+   const [name,,price]=acts[id];
+   const lock=why||(!available?'暂未开放':'')||(x.date===s.date&&price>0&&price>x.cash?'余额不足':'');
+   return {id,withWho,name,lock}
+  }).filter(Boolean)
+ }
+ function show(d,i,spot,k=''){
+  if(!enabled(d,i)||!Object.hasOwn(spots,spot))return;
+  if(![...friends,'dorm'].includes(k))k='';
+  if(k&&reserved(s,d,i,k,spot))return invite(d,i,k);
+  const ctx=pickerState(d),a=spots[spot],ev=special(s,d,i),n=s.trips75?.[spot]||0;
+  const link=key=>`outing75.show('${d}',${i},'${spot}','${key}')`;
+  const companions=['',...guests(s),...(room.every(who=>known(s,who))?['dorm']:[])].map(who=>{
+   const why=reserved(s,d,i,who,spot),here=where(s,d,i,who)===spot;
+   const label=why?why.split(' · ').at(-1):here?'在这儿':who?'可邀约':'不邀约';
+   const mark=who==='dorm'?icon('people',19):who?phFace(who):icon('user',19);
+   return `<button class="opBuddy" ${why?'disabled':''} aria-pressed="${who===k}" onclick="${link(who)}">
+   ${mark}<b>${who==='dorm'?'全寝':who?byName(who):'单人'}</b><small>${label}</small></button>`
+  }).join('');
+  const list=options(ctx,i,spot,k),ready=list.filter(o=>!o.lock),locked=list.filter(o=>o.lock);
+  const boost=benefit(s,spot);
+  const hint=[ev[0]===spot?'限时 · '+ev[1]:'',boost?'穿搭合适 · 心情 +1':'',n===2?'这次到访有新发现':'',spot==='cake'&&n<3?'到访 3 次解锁隐藏菜单':''].filter(Boolean);
+  const render=o=>{
+   const {id,withWho,name,lock}=o;
+   const assigned=!k&&withWho&&!name.includes(byName(withWho))?' · 约'+byName(withWho):'';
+   const fx=planPreview(ctx,{id},i);
+   const text=Object.hasOwn(fashions,id)?'按到店时合身尺码购买':id==='cafe'&&i===3&&ctx.flow?.log?.meals?.length===2?'午餐已吃，这次探店计入下午茶。':fx.hint;
+   return `<button class="opAct" ${lock?'disabled':''} data-action="${id}" onclick="outing75.select('${d}',${i},'${spot}','${k}','${id}')">
+    <span><b>${name}${assigned}</b>${lock?`<small>${esc(lock)}</small>`:
+    `${pickerNumbers(fx.effects)}<small>${esc(text)}</small>`}</span>${lock?'':icon('right',17)}</button>`
+  };
+  const old=prepared(d,i),prior=old?.manual||old?.trip||old?.meet;
+  modal(a.name+' · '+md(d),`<section class="opPanel opDetail">
+  <div class="opBack"><button class="text" onclick="outing75.map('${d}',${i},${a.area},'${k}')">${icon('left',15)} 返回地图</button><small>${clock[i]} · ${weather(d)} · 已到访 ${n} 次</small></div>
+  ${pickerValues()}
+  ${hint.length?`<div class="opMore">${icon('star',15)}${hint.join('　')}</div>`:''}
+  <div class="opRow">${companions}</div>
+  <small>${k?'与'+byName(k)+'同行，增进感情':'可点头像邀请同行'} · ${prior?'选择后替换「'+esc(planName(old,i))+'」':'点一项占用'+slots[i]+'这一次'}</small>
+  <div class="opList">${ready.map(render).join('')||`<div class="opEmpty">${k?'这时段没有合适的同行活动。':'这里的活动还没开放。'}<button class="text" onclick="${k?link(''):`outing75.map('${d}',${i},${a.area})`}">${k?'查看单人活动':'换个地点'}</button></div>`}
+  ${locked.length?`<details ${ready.length?'':'open'}><summary>暂不可选 · ${locked.length}</summary>${locked.map(render).join('')}</details>`:''}</div>
+  </section>`)
+ }
+ function select(d,i,spot,k,id){
+  if(!enabled(d,i)||!Object.hasOwn(spots,spot)||!['',...friends,'dorm'].includes(k))return;
+  const a=spots[spot],target=options(pickerState(d),i,spot,k).find(o=>o.id===id);
+  if(!target||target.lock)return;
+  const guest=target.withWho,action=target.name.replace(a.name,'');
+  const name=a.name+' · '+action+(guest&&!mandatory[id]?' · '+byName(guest):'');
+  const old=prepared(d,i),prior=old?.trip?.with||old?.meet;
+  const save=()=>save75(d,i,{id,manual:true,text:name,trip:{spot,with:guest}});
+  if(prior&&prior!==guest)return ask('更改外出约定？',md(d)+' '+clock[i]+' 已经约了'+byName(prior)+'。确认后将替换为「'+name+'」。',save);
+  save()
+ }
+ return {weather,settle,allowedTrip,show,open,map,preview,invite,select,spots}
+})();
+function outingPicker(d,i){return outing75.open(d,i)}
+function outingWeather(d){return outing75.weather(d)}
+function outingAllowed(x,k,i){return outing75.allowedTrip(x,k,i)}
+function outingSettle(x,p,i,log){return outing75.settle(x,p,i,log)}
+function outingPreview(d,i){return outing75.preview(d,i)}
+function outingInvite(d,i,k){return outing75.invite(d,i,k)}
+;
+// An evening occupies the existing 20:00 slot. The optional after-hours
+// activity shares that day's inventory, post limit and diary.
+const nightActs75={
+ night75Prep:['温习功课','住处',0,-4,'study',2,{study:.21,major:.04},'熟悉教材，等上过第一堂课后就能整理笔记。'],
+ night75Cut:['剪辑练习','住处',0,-6,'career',3,{edit:.09,major:.04},'剪一段练习素材，暂不发布。'],
+ night75Snack:['吃点夜宵','住处',0,2,'enjoy',-3,{mood:1},'从背包里取一份零食。'],
+ night75Porridge:['点一碗热粥','住处',12,3,'enjoy',-3,{full:15,mood:2},'夜宵单独记入账本。'],
+ night75Care:['护肤保养','住处',0,5,'fit',-5,{looks:.15,mood:1},'做完简单的睡前护理，再收拾一下梳妆台。'],
+ night75Call:['和室友通话','住处',0,5,'friends',-4,{ke:.9,mian:.9,ruo:.9,mood:1,social:.18},'给 306 的老朋友们打个视频电话。'],
+ night75Early:['提前睡觉','住处',0,20,'fit',-9,{mood:1,discipline:.2},'放下手机，今晚不再熬夜。']
+};
+Object.assign(acts,nightActs75);
+Object.assign(weekNames,{night75Prep:'温习',night75Cut:'剪辑',night75Snack:'夜宵',night75Porridge:'热粥',night75Care:'护肤',night75Call:'通话',night75Early:'早睡'});
+Object.assign(scLines,{
+ night75Prep:['台灯底下，她把明天想问的两个问题写进书页的空白处。','看了半天才发现，老师说的那篇文章就印在书的扉页上。'],
+ night75Cut:['知晴把走廊上的脚步声剪进了片头。再看一遍，空镜头里好像也有了人。','删掉开头的三秒钟，她忽然懂了老师说的「从中间开始」。'],
+ night75Snack:['窗外最后一班校车开过去了。门边的纸袋跟着风轻轻响了一声。','知晴把台灯调暗一格，靠在椅背上，听风吹过晾衣架。'],
+ night75Porridge:['粥碗热乎乎的，知晴把手心贴在纸碗外面暖了一会儿。','勺子划过碗底，最后一粒花生终于被捞了上来。'],
+ night75Care:['把袖子卷到手肘，她在有点起雾的镜子上画了张笑脸。','一支快用完的乳液，倒过来放了半天，刚好够今晚用。'],
+ night75Call:['通话刚接通，可可就让大家评理。她和若曦已经为最后一块饼干争了十分钟。','雨眠把摄像头对着窗外。原来从两个阳台，都能看到同一盏红灯。'],
+ night75Early:['闹钟定好，手机倒扣在桌面上。今天的事，就到这里吧。','台灯按灭后，知晴听了一会儿窗外的树叶声，慢慢睡着了。']
+});
+Object.assign(paths,{
+ n75Moon:'M20.9 14a9.2 9.2 0 1 1-11-11 8 8 0 0 0 11 11ZM17 3v5m-2.5-2.5h5',
+ n75Leaf:'M3 21C6 15 10 11 16 8M6 17C2 6 12 6 21 3C20 10 20 22 6 17Z',
+ n75Run:'M13 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0ZM4 13l4-4 4 1 4 4 4-1M12 10l-3 6 5 1 2 5M9 16l-3 4H2'
+});
+function nightAllowed(s,k,i){
+ return i===5&&Object.hasOwn(nightActs75,k)
+}
+function nightFood75(s){
+ return [1,2,4,5,6,7,8,9,10,11].some(i=>s.stock[i]>0)
+}
+function nightCanStay(s,log=s.flow?.log){
+ return !!log?.keys?.[5]&&!log.late75&&!['spa','night75Early'].includes(log.keys[5])&&s.energy>=20
+}
+function nightSettle(s,p,log){
+ if(p.id==='night75Snack'){
+  const food=snack(s);
+  if(food){
+   log.snacks.push(food);log.notes.push('夜宵 · 从背包取出一份'+food+'。')
+  }else log.notes.push('零食已经吃完了，今晚倒了一杯温水。')
+ }else if(p.id==='night75Porridge'){
+  log.snacks.push('热粥');s.month.extra++;s.month.meal+=acts[p.id][2]
+ }
+}
+// Late activities stay indoors, cannot duplicate the main choice, and
+// cannot trigger an extra outing, meal or appearance at an event.
+function nightCategory75(k){
+ return ({review:'notes',night75Prep:'notes',edit:'cut',night75Cut:'cut',night75Snack:'snack',night75Porridge:'snack',friends:'chat',night75Call:'chat',talk:'chat'})[k]||k
+}
+function nightLateOK75(s,k,log){
+ return nightCanStay(s,log)&&
+  ['night75Prep','review','night75Cut','edit','home','night75Care','night75Snack','night75Porridge','stretch','journalLove','quiet','letter','proof','transcribe'].includes(k)&&
+  nightCategory75(k)!==nightCategory75(log.keys[5])&&allowed(s,k,5)&&
+  (k!=='night75Snack'||nightFood75(s))&&(!acts[k][2]||s.cash>=acts[k][2])
+}
+function nightExtra(s,k,log){
+ if(!nightLateOK75(s,k,log))return false;
+ const before=sample(s);
+ // action() appends to actions, while the schedule owns keys and intent.
+ // Keep the six ordinary cells aligned and record the extra work in notes.
+ const extra={...log,actions:[]};
+ const actual=action(s,{id:k,manual:true},5,extra);
+ if(extra.posted)log.posted=true;
+ nightSettle(s,{id:actual},log);
+ log.late75=actual;
+ const effects=changesSince(before,s).map(e=>e.label+' '+deltaText(e));
+ log.notes.push('熬夜 · '+acts[actual][0]+(effects.length?'（'+effects.join('，')+'）':'')+'。今晚精力少恢复 18，压力多 8。');
+ return true
+}
+function nightMenu75(ctx,late,now){
+ const ready=k=>allowed(ctx,k,5);
+ const menu=[
+  [ready('review')?'review':'night75Prep','book','复习功课'],
+  [ready('edit')?'edit':'night75Cut','film',ready('edit')?'剪辑和发片':'剪辑练习'],
+  [nightFood75(ctx)?'night75Snack':'night75Porridge','food','吃点夜宵'],
+  [ctx.flags.together||ctx.flags.newHome?'night75Call':'friends','bubble',ctx.flags.together||ctx.flags.newHome?'和室友通话':'和室友聊天'],
+  ['home','play','追剧娱乐'],['night75Care','n75Leaf','护肤保养'],
+  ['stretch','n75Run','睡前拉伸'],['night75Early','n75Moon','提前睡觉']
+ ];
+ const extra=[['live','film'],['spa','star'],['family','phone'],['journalLove','note'],['quiet','album'],['train','msg'],['partner','heart'],['letter','send'],['cook','food'],['solo','food'],['proof','edit'],['transcribe','note'],['column','book'],['improv','people'],['talk','bubble'],['dinner','people']].filter(([k])=>ready(k));
+ const render=([k,ic,title])=>{
+  if(late&&!nightLateOK75(ctx,k,ctx.flow?.log))return '';
+  const [name,,cost,energy]=acts[k],busy=now&&ctx.flow?.i===5;
+  const insufficient=now&&cost>0&&ctx.cash<cost;
+  const tired=busy&&ctx.energy<12&&energy<0;
+  const checked=!late&&weekPlan(ctx.date)?.[5]?.id===k;
+  const prev=late?ctx.flow.log.keys:ctx.projectedKeys.slice(0,5);
+  const values=freeEffects(ctx,k,5,prev).values;
+  const delta=id=>values[id]?statLabels[id]+' '+deltaText({key:id,delta:values[id]}):'';
+  const perk=({review:'study',night75Prep:'study',edit:'edit',night75Cut:'edit',night75Care:'looks',stretch:'sport',home:'mood',proof:'cash',transcribe:'cash',column:'cash'})[k];
+  const hint=insufficient?'余额不足':tired?'精力不足':k==='night75Snack'?'背包零食 × 1':k==='night75Porridge'?'热粥 · '+yuan(cost):k==='friends'||k==='night75Call'?'室友好感提升':cost?yuan(cost)+' · '+delta('energy'):delta(perk)||delta('energy')||delta('stress');
+  return '<button type="button" class="n75Action'+(checked?' n75Selected':'')+'" '+(insufficient||tired?'disabled':'')+
+    ' onclick="nightPick75(this,\''+k+'\')" title="'+esc(acts[k][7])+'"><i>'+icon(ic,18)+'</i><span><b>'+esc(title||name)+'</b><small>'+esc(hint)+'</small></span>'+(checked?icon('check',14):'')+'</button>'
+ };
+ const extraHTML=extra.filter(([k])=>!ctx.flow?.log?.meals||ctx.flow.log.meals.length<3||!['dinner','cook','solo'].includes(k)).map(render).join('');
+ return '<div class="n75Grid">'+menu.map(render).join('')+'</div>'+
+  (extraHTML?'<details class="n75More"><summary>更多安排 '+icon('down',16)+'</summary><div class="n75Grid">'+extraHTML+'</div></details>':'')
+}
+function nightPick75(button,k){
+ const box=button.closest('.n75Home');
+ if(!box||!box.isConnected||!dlg.open||s.date!==box.dataset.from)return;
+ const d=box.dataset.day;
+ if(box.dataset.mode==='late'){
+  if(d!==s.date||!nightCanStay(s))return;
+  if(!k||nightLateOK75(s,k,s.flow.log))return end75(k);
+  return toast('今晚无法安排这项活动')
+ }
+ const ctx=pickerState(d);
+ if(!allowed(ctx,k,5))return toast('今晚无法安排这项活动');
+ return save75(d,5,k==='idle75'?{id:k}:{id:k,manual:true})
+}
+function nightPicker(d,late=false){
+ if(d<s.date||late&&(d!==s.date||!nightCanStay(s)))return;
+ if(!late&&(lockedStory(s,d,5)||d===s.date&&!canEditSlot(s,5)))return;
+ const now=s.date===d,ctx=pickerState(d);
+ const location=homeLabel(ctx),name=late?'睡前时光':'夜间安排';
+ const words=late?'要不要再坐一会儿？':ctx.energy<30?'今天想早点睡。':ctx.stress>=60?'给自己放个小假吧。':'今晚，做点什么？';
+ const info=late?'刚才 · '+(acts[s.flow.log.keys[5]]?.[0]||'夜间活动'):now?'精力 '+Math.round(s.energy)+'　压力 '+Math.round(s.stress):'预排 · 按当天状态结算';
+ const menu=nightMenu75(ctx,late,now);
+ const access=now&&!late?'<div class="n75Access"><button onclick="gotoPage(7)">'+icon('phone',16)+'手机</button><button onclick="gotoPage(3)">'+icon('shirt',16)+'衣柜</button><button onclick="gotoPage(8)">'+icon('calendar',16)+'日程</button></div>':'';
+ const clear=!late&&weekPlan(d)?.[5]?.id!=='idle75'&&!weekPlan(d)?.[5]?.autoFill?'<button class="n75Clear" onclick="nightPick75(this,\'idle75\')">取消安排，留到晚上再选</button>':'';
+ const latePanel='<div class="n75After"><button class="btn main" onclick="nightPick75(this,\'\')">'+icon('n75Moon',19)+'关灯睡觉</button><details><summary>熬夜 · 再做一件事 '+icon('down',16)+'</summary><small>只能加做一次。今晚精力少恢复 18，次日压力多 8。</small>'+menu+'</details></div>';
+ modal(md(d)+' · '+name,'<section class="n75Home" data-mode="'+(late?'late':'main')+'" data-day="'+d+'" data-from="'+s.date+'">'+
+  '<div class="n75Art"><div class="n75Copy"><small>'+icon('n75Moon',15)+' '+(late?'23:00':'20:00')+' · '+esc(location)+'</small><strong>'+words+'</strong><span>'+esc(info)+'</span></div>'+vnHero(null,0)+'</div>'+
+  (late?latePanel:access+menu+clear)+'</section>');
+ dlg.classList.add('n75Dialog');
+ wardrobeMirror.sync();
+ if(!dlg.n75Bound){
+  dlg.n75Bound=true;
+  dlg.addEventListener('close',()=>{if(!dlg.open&&dlg.classList.contains('n75Dialog'))wardrobeMirror.sync()})
+ }
+}
+;
 let autoData=get('auto'),hasProgress=false;
 try{hasProgress=!!valid(autoData)}catch{}
 let s=hasProgress?autoData:init(false),onTitle=true;
@@ -12302,9 +13067,9 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 7.4</small></section>`
+ <small class="version">Ver. 7.5</small></section>`
 }
-function returnTitle(){closeModal();onTitle=true;draw();window.scrollTo(0,0)}
+function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=7.5');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
 function gotoPage(i){
  if(i===3&&page!==3)wardFrom=onTitle?0:page;
@@ -12330,7 +13095,7 @@ function navBtn(i){
 function navBar(){return `<div class="shell"><button class="brand" aria-label="返回标题" title="返回标题" onclick="returnTitle()">${logo}南川日记</button>
  <nav class="nav" aria-label="游戏导航">${navOrder.map(navBtn).join('')}
 </nav>
- <div class="line tools"><button class="square headerHelp" aria-label="玩法说明" title="玩法说明" onclick="help()">${icon('help',21)}</button><button class="btn" onclick="saves()">${icon('save',17)}存档</button>
+ <div class="line tools"><button class="square headerHelp" aria-label="玩法说明" title="玩法说明" onclick="help()">${icon('help',21)}</button><button class="btn" onclick="${preview75?'returnTitle()':'saves()'}">${preview75?'退出试玩':icon('save',17)+'存档'}</button>
  <button class="square" aria-label="回到开始界面" title="回到开始界面" onclick="returnTitle()">${icon('home',20)}</button></div></div>`}
 
 
@@ -12397,7 +13162,7 @@ function calendarPage(){
  let list=[...schedule,...events].sort((a,b)=>a.date.localeCompare(b.date));
  return `<div class="duo calPage"><div class="stack">
  <div class="panel calendar">${renderCal()}<div class="divider"></div><div class="row"><small>选未来日期排日程，选过去日期看手帐。</small>${isThisMonth?'':'<button class="text" onclick="cal=null;draw()">回到本月</button>'}</div></div>
- <div class="panel stack">${timetableEntry()}${wishStrip()}${inclinationRow()}<button class="row" onclick="routineDialog()">${title('reload','日程模板')}<span class="line">${s.routine?'每日重复':'智能安排'} ${icon('edit',16)}</span></button></div></div>
+ <div class="panel stack">${timetableEntry()}${wishStrip()}${inclinationRow()}<button class="row" onclick="routineDialog()">${title('reload','日程模板')}<span class="line">${s.routine?'每日重复':'自由行动'} ${icon('edit',16)}</span></button></div></div>
  <section class="panel"><div class="row">${title('clock',+month.slice(5)+' 月安排')}<button class="text" onclick="allDates()">全部日程</button></div>
  ${list.map(agendaRow).join('')||'<p class="muted">这个月没有待办安排。</p>'}
  </section></div>`
@@ -12513,14 +13278,14 @@ function fastDialog(d=last(s.date)){
  let end=s.date<'2027-09-01'?'2027-08-31':shift(s.date,364);
  modal('快进模拟',`<div class="stack"><div class="wrap">${[['七天',shift(s.date,6)],['月底',last(s.date)],['三十天',shift(s.date,29)],['暑假结束','2027-08-31']].filter(x=>x[1]<=end&&x[1]>=s.date).map(([v,k])=>`<button class="btn" onclick="$('toDate').value='${k}'">${v}</button>`).join('')}</div><small>模拟至以下日期结束</small>
  <input type="date" class="form" id="toDate" min="${s.date}" max="${end}" value="${d>end?end:d}">
- <div class="msg">生活倾向 · ${goalLabel(s.goal)}<br>${s.routine?'重复保存的日程模板':'结合精力、合约和自主建议安排'}，逐日记录三餐、收支和关系。日历预排优先。</div>
+ <div class="msg">生活倾向 · ${goalLabel(s.goal)}<br>${s.routine?'重复保存的日程模板':'未安排的时间保留为自由行动'}，逐日记录三餐、收支和关系。日历预排优先。快进时跳过外出与夜间菜单，不会自行熬夜。</div>
  <button class="tile on" onclick="doFast(false)"><b>剧情暂停</b><small>遇到选课、生日、考试、主线或临时抉择时停下，决定之后继续。</small></button>
  <button class="tile" onclick="doFast(true)"><b>全托管</b><small>含合约与恋爱等重大抉择，${heroNick(s)}会自己决定。新学期会自动选课及社团，决定会记入手帐。</small></button><small>快进前自动备份，可在「存档」恢复。</small></div>`)
 }
 function doFast(auto){
  let e=$('toDate');if(!e.reportValidity()||!e.value)return;
- if(!put('previous',s))return ask('未能备份','存储空间不足，仍要快进吗？',()=>runTo(e.value,auto,false));
- runTo(e.value,auto,false)
+ if(!put('previous',s))return ask('未能备份','存储空间不足，仍要快进吗？',()=>runTo(e.value,auto,false,true));
+ runTo(e.value,auto,false,true)
 }
 function summary(from){
  let log=s.logs.at(-1),d=log.date,r=s.reports.at(-1),w=s.weeks.at(-1),many=from!==d,win=d==='2027-08-31',monthly=r?.date===d;
@@ -12551,6 +13316,7 @@ function newRun(j,identity={name:"夏知晴",birthday:"06-16"}){
  start()})
 }
 function saves(readOnly=false){
+ if(preview75)return toast('周末试玩不读写正式存档');
  modal(readOnly?'读取存档':'我的存档',`<div class="stack">
  ${hasProgress?`<div class="msg"><div class="row"><div>${inMemory?'本局仅临时保存':'自动存档'}<br><small>${esc(heroName(s))} · ${yd(s.date)} · ${chapterLabel()}</small></div>${readOnly?'<button class="btn" onclick="continueGame()">继续</button>':''}</div></div>`:'<small>还没有自动存档。可以导入已有进度。</small>'}
  ${[1,2,3,'previous'].map(k=>{const key=k==='previous'?k:'slot'+k,a=get(key);return `<div class="row"><div><b>${k==='previous'?'上次备份':'存档 '+k}</b><small style="display:block">${a?esc(heroName(a))+' · '+esc(yd(a.date))+' · '+yuan(a.cash):'空'}</small></div><div class="line">${readOnly||k==='previous'?'':`<button class="btn" onclick="saveSlot(${k})">保存</button>`}<button class="btn" ${a?'':'disabled'} onclick="loadSlot('${key}')">读取</button></div></div>`}).join('')}
@@ -12575,8 +13341,10 @@ $('importer').onchange=async e=>{
 };
 function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>入学登记</b>选择开局后填写名字和生日。生日每年触发，遇上考试或其他故事会按顺序进行。旧档可在「属性」补填一次。
- <b>一天六个时段</b>从清晨到晚上，${heroNick(s)}会先排好一天。在「日程」点任意一天的自由时段可以换行动，也能复制到多天。早餐、午餐、晚餐仍自动结算。普通片段自动播放，随时能略过演出。临时邀约可能改变后续日程，关闭后可从原时段继续。
- <b>解锁行动</b>九月开局时，每个自由时段都能选学习、休闲、工作、朋友、运动和恋爱，每类有两到三项。点分类切换，数字代表当前可选数量。实际参加活动后能解锁新安排。
+ <b>上课日</b>上午、下午、傍晚按课表和社团安排。点自由时段选择学习、休闲或工作。没有安排就按自由行动度过，稍作休息，不花钱、不计分线。起床、三餐和午休自动进行。
+ <b>周末与假期</b>每天 09:00、14:00、17:00 各有一次行动。点地图选校内或校外地点，独自前往或邀请朋友，也可休息。微信里的「约见面」可提前约好同行。预约只占对应一格，不额外消耗次数。错过的时间不顺延。
+ <b>夜间安排</b>20:00 可以选一次活动，手机与衣柜不消耗次数。23:00 可以关灯，精力充足时也能熬夜再做一件事。熬夜后次日精力少 18、压力多 8。早睡或精力不足时直接休息。
+ <b>预排与解锁</b>「日程」可以提前安排空档，点自由行动撤销单次安排。新活动会随经历逐步解锁。略过演出仍会停在未选的外出和夜间时段，快进模拟只执行已排的日程。
  <b>两类属性</b>普通属性随行动变化，播放时可暂停核对前后值。自律、懒惰、贪食和食量属于长期属性，每月最后一天结束后统一更新。在「手机」的「手帐」里打开月报，可以看到四项变化。
  <b>培养与压力</b>压力达到 60 会降低效率，85 起兼职收入也会减少。每夜缓解 5 点压力，运动和听歌也能放松。专业能力越高，可选的研讨和有偿工作越多。
  <b>选课与社团</b>九月新生会先和 306 室友见面、加微信，再一起选课和安排下午。九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
@@ -12584,7 +13352,7 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>日历与快进</b>在「手机」打开「日历」，点未来日期可预排日程，选择过去日期可翻看日记。快进可选择全托管，或每逢选择暂停。学年在 2027 年 8 月 31 日结算，之后可自由生活，沿用日常活动和偶遇。
  <b>生活与经营</b>「属性」看身体、技能和习惯。手机底栏左侧是微信，在「发现」里打开朋友圈。点「设置」更换墙纸。主屏左上角的「今日」可以收起手机。点「今日」的日期能打开日历，点余额能查看经营账本。通讯录里可以看好感、恋爱状态和约见面。进入「衣柜」后，点右侧分类打开选衣菜单。在「我的」或「选购」里点衣物试穿，手机上可左右滑动。点左下角眼睛可隐藏菜单看全身，再点一次恢复。点「穿上」保存搭配并收起菜单。今日插画随时段和体型阶段变化，头像也会随体型更新。实际穿搭可在衣柜查看。标题、片头和开学照保留故事发生时的造型。穿搭加成随换装切换，属性页显示加成后的数值。点左下角体重数字可预览 38～150 kg 的体型变化，不会改变存档。衣柜显示每件衣物的尺码和松紧度。超码会自动换下，衣物仍保留，可点「选购」买合适的尺码。「背包」使用物品和补货。账号发布和模特交付按月结算，请到「手机」的「经营」查看工作量。兼职能临时补贴开支。余额可因房租和基本伙食变为负数。
  <b>生活倾向</b>点「今日」状态栏右侧或「属性」里的生活倾向，查看${heroNick(s)}的想法和六项强度。倾向由长期行动和剧情选择形成。多种倾向可以共存，改变习惯后也会慢慢转变。读入旧存档时，会根据已有手帐估算。
- <b>${heroNick(s)}的心愿</b>每天的实际行动会养成或淡化习惯。点「今日」的心愿可更换、暂停或查看进度。自动安排会参考习惯，日历预排和手动安排优先。可以在属性页关闭自主建议。
+ <b>${heroNick(s)}的心愿</b>每天的实际行动会养成或淡化习惯。点「今日」的心愿可更换、暂停或查看进度。心愿和习惯会影响行动建议，是否加入日程由你决定。可以在属性页关闭自主建议。
  <b>手机消息</b>点手机进入消息与宿舍群。回复采用剧情选项，每个会话每天一次，部分对话次日有下文。外卖、网购、发动态和邀约都只影响游戏内的角色和账本。
  <b>记录和备份</b>存档保存在当前浏览器。手机里的手帐保留最近 400 天的日记、48 期月报。换设备前导出 JSON。所有故事与数值均为虚构。
  <button class="btn main" onclick="closeModal()">知道了</button></div>`)}
@@ -12599,6 +13367,6 @@ function viewIntroLink(){
 }
 window.addEventListener('hashchange',viewIntroLink);
 viewIntroLink();
-if(vnSample){guideInit(s);vnSampleScene(0)}
+if(vnSample){guideInit(s);vnSampleScene(0)}else if(preview75)demo75()
 
 </script></body></html>
