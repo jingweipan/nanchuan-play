@@ -2114,62 +2114,176 @@ dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:1
  .opBack small{font-size:11px}
 }
 @media(max-height:725px){.opBanner{min-height:65px}.opNode{min-height:49px;padding-block:5px}.opPanel{gap:8px}}
-.dialog.n75Dialog{background:#fcfcff}
-.n75Dialog .dcontent{padding:14px 16px 16px}
-.n75Dialog .dhead{padding:12px 17px}
-.n75Home{display:grid;gap:11px;min-width:0}
-.n75Art{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;height:145px;height:clamp(118px,20dvh,176px);background:#302d57 url('art/vn/bg5.webp') center 55%/cover no-repeat;color:white}
-.n75Art::before{content:'';position:absolute;inset:0;background:linear-gradient(95deg,#1c1e45ec 0%,#252753cb 38%,#27214e54 66%,#32305b12 96%),linear-gradient(transparent 62%,#211e485c);z-index:-1}
-.n75Art #vnHeroStage{inset:5px -5% 0 52%;pointer-events:none;overflow:visible;filter:brightness(.95) saturate(.86) drop-shadow(1px 2px 8px #14142b55)}
-.n75Art .wcFigure{top:0;left:50%;height:325%;height:min(325%,290cqw);transform:translateX(-50%);pointer-events:none}
-.n75Art .wcLoader{display:none}
-.n75Copy{position:absolute;inset:0 38% 0 5%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;z-index:1;text-shadow:0 1px 4px #1c1e39b8;pointer-events:none}
-.n75Copy small{display:flex;align-items:center;gap:6px;color:#fff1c6;font-size:13px;font-weight:550}
-.n75Copy span{font-size:13px;color:#f0eefc}
-.n75Copy strong{font-size:clamp(17px,4.9vw,23px);letter-spacing:.015em}
-.n75Access{display:flex;align-items:center;background:#efeffb;border-radius:12px}
-.n75Access button{flex:1;min-height:40px;font-weight:550;font-size:14px;color:#554e8d;gap:6px;position:relative}
-.n75Access button+button::before{content:'';position:absolute;left:0;height:14px;border-left:1px solid #d8d7e9}
-.n75Grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.n75Action{min-width:0;display:flex;justify-content:flex-start;gap:9px;border:1px solid #e7e6f3;border-radius:14px;background:white;text-align:left;padding:10px 11px;min-height:63px}
-.n75Action i{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:11px;color:#6852cd;background:#efebff}
-.n75Action:nth-child(4n+2) i{color:#476fbc;background:#e8f1ff}
-.n75Action:nth-child(4n+3) i{color:#b57336;background:#fff0dc}
-.n75Action:nth-child(4n+4) i{color:#378778;background:#e1f6f0}
-.n75Action span{min-width:0;line-height:1.4}
-.n75Action b,.n75Action small{display:block;overflow-wrap:anywhere}
-.n75Action b{font-size:15px;font-weight:600}
-.n75Action small{font-size:12px;margin-top:2px;color:#6a708d}
-.n75Action>.icon{margin-left:auto;flex-shrink:0}
-.n75Action.n75Selected,.n75Action:active:not(:disabled){color:#5e46c2;border-color:#b8abff;background:#f4f1ff}
-@media(hover:hover){.n75Action:hover:not(:disabled){border-color:#b8abff;box-shadow:0 2px 8px #35238e12}}
-.n75Home details summary,.n75Clear{padding:9px 6px;font-size:14px;color:#6352b4;font-weight:550;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;border-radius:10px;list-style:none;min-height:40px}
-.n75Home details summary::-webkit-details-marker{display:none}
-.n75Home details[open]>summary .icon{transform:rotate(180deg)}
-.n75Home details[open]>summary{margin-bottom:6px}
-.n75Home summary:hover,.n75Home summary:focus-visible{background:#efeffa}
-.n75Home .n75Clear{font-size:13px;color:#75798e;margin-top:-8px}
-.n75After{display:grid;gap:8px}
-.n75After .btn.main{min-height:48px;font-size:16px}
-.n75After>details>small{display:block;padding:10px 12px;margin-bottom:10px;background:#fff2dc;color:#955720;border-radius:10px;font-size:13px}
-@media(max-width:440px){
- .n75Dialog .dcontent{padding:11px 12px 14px}
- .n75Home{gap:9px}
- .n75Art{height:clamp(110px,18dvh,146px)}
- .n75Grid{gap:7px}
- .n75Action{padding:9px 7px;gap:7px;min-height:60px;border-radius:12px}
- .n75Action i{flex-basis:29px;height:29px;border-radius:10px}
- .n75Action b{font-size:14px}
- .n75Copy small,.n75Copy span{font-size:12px}
+body.inNight76,body:has(.n76Dialog[open]){overflow:hidden;overscroll-behavior:none}
+body.inNight76:not(.atTitle){background:#10162e}
+body.inNight76 #root{width:100%;max-width:none;margin:0;padding:0;position:fixed;inset:0;height:100vh;height:100dvh}
+body.inNight76 #top,.dialog.n76Dialog>.dhead{display:none}
+body.inNight76 #toast{bottom:auto;top:15%;z-index:80}
+dialog.dialog.n76Dialog{width:100%;max-width:none;max-height:none;height:100vh;height:100dvh;inset:0;border:0;padding:0;border-radius:0;margin:0;overflow:hidden;background:#121932}
+dialog.dialog.n76Dialog>.dcontent{padding:0;width:100%;height:100%;overflow:hidden;max-height:none}
+.n76Stage{--ink:#fffaf5;--gold:#ffdc98;--lav:#d1d7fb;--pad:clamp(15px,4.65vw,26px);--safe:max(var(--pad),env(safe-area-inset-left));--foot:max(10px,env(safe-area-inset-bottom));--top:max(16px,env(safe-area-inset-top));position:relative;isolation:isolate;display:flex;flex-direction:column;width:100%;height:100%;color:var(--ink);line-height:1.45;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:#1e2854 url('art/night76.webp') center 46%/cover no-repeat;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif}
+.n76Stage button{font:inherit;color:inherit;margin:0;letter-spacing:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.n76Stage button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.n76Stage button:disabled{opacity:.62;cursor:default}
+.n76Stage button:active:enabled{transform:scale(.98)}
+.n76Stage h2,.n76Stage p,.n76Stage b,.n76Stage em,.n76Stage strong,.n76Stage small{margin:0;color:inherit;font-style:normal}
+.n76Sky,.n76Pic,.n76Stage:after,.n76Stage:before{position:absolute;inset:0;pointer-events:none}
+.n76Stage:before{content:'';background:linear-gradient(#0c123974,transparent 32%),linear-gradient(92deg,#11163245,transparent 65%);z-index:-4}
+.n76Stage:after{content:'';background:linear-gradient(0deg,#0d132c 1%,#101934ee 15%,#0e183a87 35%,transparent 59%);z-index:-1}
+.n76Sky{z-index:-3;overflow:hidden}
+.n76Sky:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 37% 25% at 19% 49%,#ffca642f,transparent);animation:nGlow 5.6s ease-in-out alternate infinite}
+.n76Sky i{position:absolute;left:var(--x);top:var(--y);background:#fff6c2;width:3px;height:3px;box-shadow:0 0 5px #ffe4ac,0 0 10px #ffe3a885;border-radius:50%;animation:nSpark 5.3s ease-in-out var(--t) infinite;opacity:.7}
+.n76Sky i:nth-child(3n){width:2px;height:2px;animation-duration:7.2s}
+.n76Sky i:nth-child(4n):after{content:'✦';position:absolute;top:-7px;left:-5px;font-size:12px;line-height:16px;text-shadow:0 0 7px #fffacb}
+@keyframes nGlow{from{opacity:.46}to{opacity:1}}
+@keyframes nSpark{0%,100${opacity:.1;transform:translateY(4px)}45${opacity:.92}74${opacity:.45;transform:translateY(-5px)}}
+.n76Pic{overflow:hidden;z-index:-2;pointer-events:none}
+.n76Pic #vnHeroStage{inset:0;overflow:visible;pointer-events:none;filter:brightness(.96) saturate(.88) drop-shadow(2px 5px 10px #1014324a)}
+.n76Pic #vnHeroStage .wcFigure{height:143%;height:min(151dvh,289vw);top:max(11%,calc(var(--top) + 41px));left:64%;transform:translateX(-50%);pointer-events:none}
+.n76Pic .wcLoader{display:none}
+.n76Top,.n76Time,.n76Dock{position:relative;flex:none;width:100%;padding-inline:var(--safe) max(var(--pad),env(safe-area-inset-right))}
+.n76Top,.n76Day,.n76Meters,.n76Meters span,.n76Nav,.n76Foot,.n76Question,.n76Tag,.n76Time small{display:flex;align-items:center}
+.n76Top{padding-top:var(--top);height:auto;justify-content:space-between;text-shadow:0 1px 4px #132041}
+.n76Day{gap:8px;font-size:15px;font-weight:500}
+.n76Day .icon{stroke:#ffe3a5;fill:#ffe1a336;filter:drop-shadow(0 0 6px #f3c87455)}
+.n76Day b{font-weight:600;font-size:16px}
+.n76Day span{font-size:14px;color:#eef0ff}
+.n76Day em{font-size:11px;color:var(--gold);border:1px solid #fadb995e;border-radius:6px;padding:1px 5px}
+.n76Stage .n76Tool{min-height:37px;min-width:39px;border-radius:22px;background:#151f4469;border:1px solid #fafaff45;padding:0 12px;font-size:13px;gap:6px;backdrop-filter:blur(8px)}
+.n76Plan .n76Tool{padding-inline:8px}
+.n76Time{pointer-events:none;padding-top:clamp(15px,4.2dvh,48px);text-shadow:0 2px 14px #080f32aa,0 1px 3px #080f3240}
+.n76Time div{font:400 clamp(38px,11.1vw,58px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:.005em;font-variant-numeric:lining-nums}
+.n76Time div b{font-weight:inherit}
+.n76Time div span{display:inline-block;font-size:.78em;vertical-align:.11em;padding-inline:.035em}
+.n76Time small{gap:4px;font-size:13px;color:#fff3df;margin-top:6px;letter-spacing:.04em}
+.n76Time em{display:inline-block;font-size:12px;color:#ffdeaa;margin-top:8px}
+.n76Dock{margin-top:auto;padding-top:clamp(48px,10dvh,110px);padding-bottom:var(--foot);display:grid;gap:10px;isolation:isolate}
+.n76Dock:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,#0c143088 23%,#0b1230da 55%,#0c142f 99%);pointer-events:none}
+.n76Meters{gap:19px;padding:0 4px;color:#f0f2ff;font-size:13px;text-shadow:0 1px 5px #040516;line-height:23px;font-variant-numeric:tabular-nums}
+.n76Meters span{gap:5px}
+.n76Meters .icon{color:#c3c3ff}
+.n76Meters span:nth-child(2) .icon{color:#89e7dd}
+.n76Meters span:last-child{margin-left:auto}
+.n76Meters span:last-child .icon{color:#ffd49b}
+.n76Meters span b{font-size:15px;font-weight:600}
+.n76Deck{width:100%;display:grid;gap:13px}
+.n76Question{justify-content:space-between;gap:5px;padding-left:3px;text-shadow:0 2px 8px #050a26}
+.n76Question h2,.n76Result h2{font:600 clamp(20px,5.5vw,26px)/1.4 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.04em;color:#fff9ec}
+.n76Question>span{font-size:12px;color:#f7dfa8;letter-spacing:.08em}
+.n76Choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.n76Stage .n76Act{position:relative;min-width:0;display:flex;justify-content:flex-start;gap:7px;min-height:clamp(64px,9.6dvh,85px);text-align:left;border-radius:17px;border:1px solid #dedcff4d;background:linear-gradient(125deg,#5e63967a,#30396191),#18204090;backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 #f7eeff0d,0 4px 10px #02061f24;padding:8px 8px 8px 10px}
+.n76Act i{display:block;flex:0 0 clamp(37px,11.8vw,52px);aspect-ratio:1;background:url('art/actions76.webp') 0 0/200% 200% no-repeat;filter:drop-shadow(0 2px 4px #05092455)}
+.n76Act.n76A1 i{background-position:100% 0}
+.n76Act.n76A2 i{background-position:0 100%}
+.n76Act.n76A3 i{background-position:100% 100%}
+.n76Act b,.n76Act small{white-space:nowrap;display:block;line-height:1.42}
+.n76Act b{font-size:clamp(14px,4vw,17px);font-weight:600;letter-spacing:.02em}
+.n76Act small{font-size:12px;color:#d6d9f2;margin-top:3px}
+.n76Act>.icon{position:absolute;top:6px;right:6px;color:var(--gold)}
+.n76Stage .n76Act[aria-pressed=true],.n76Stage .n76Act:active:enabled{border-color:#fadd9d;background:linear-gradient(130deg,#706286ce,#423a62ee)}
+.n76Nav{min-height:44px;justify-content:center;margin:0 2px;gap:0}
+.n76Nav button{min-height:44px;flex:1;font-size:14px;color:#e5e6fa;font-weight:500;position:relative}
+.n76Nav button+button:before{content:'';position:absolute;left:0;height:13px;border-left:1px solid #c8cdea42}
+.n76Stage .n76Cancel,.n76Stage .n76Back{min-height:34px;font-size:14px;gap:3px;color:var(--lav)}
+.n76Plan .n76Dock{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.n76Result{padding:15px 17px 16px;background:linear-gradient(115deg,#20274fcf,#171f42e3);border-radius:18px;border:1px solid #d8d9ff48;backdrop-filter:blur(16px);text-align:left;animation:nOpen .33s ease-out}
+@keyframes nOpen{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.n76Tag{gap:5px;color:var(--gold);font-size:12px;letter-spacing:.1em}
+.n76Result h2{margin-top:5px;font-size:21px}
+.n76Result p{font-size:15px;line-height:1.7;margin-top:5px;color:#f3f3ff;letter-spacing:.02em}
+.n76Delta{margin-top:11px;display:flex;gap:5px 14px;flex-wrap:wrap;font-size:13px;color:#e8ebff;font-variant-numeric:tabular-nums}
+.n76Delta .up,.n76Delta .down{color:#f3f5ff}
+.n76Delta b{font-weight:550}
+.n76Stage button:hover:not(:disabled){color:var(--ink)}
+.n76Stage .n76Sleep:hover:not(:disabled){color:#372f4a}
+.n76Extra .n76Act:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
+.n76Extra .n76Act:last-child:nth-child(odd) span{display:flex;align-items:center;gap:12px}
+.n76Extra .n76Act:last-child:nth-child(odd) small{margin:0}
+.n76Delta .up b{color:#91ead5}
+.n76Delta .down b{color:#ffbcab}
+.n76Hint,.n76Penalty{color:#e4d3b3;font-size:12px;line-height:1.5}
+.n76Hint{margin-top:6px}
+.n76Stage .n76Link{font-size:14px;gap:5px;padding:6px 0;color:#ffdda5;min-height:36px;margin-top:5px}
+.n76Foot{gap:10px}
+.n76Foot button{flex:1;min-height:48px;border-radius:15px;font-size:15px;font-weight:550}
+.n76Foot .n76Sleep{color:#372f4a;background:linear-gradient(120deg,#ffe6b9,#f5d39b)}
+.n76Foot .n76Later{background:#54588770;border:1px solid #d2d8ff4d;color:#f3f3ff}
+.n76Memory{border-left:2px solid #8777cc;padding:7px 12px}
+.n76Memory p{font-size:14px;color:#5a5970;margin:4px 0 0}
+@media (hover:hover){.n76Stage button:hover:enabled{background-color:#5c62976b}.n76Stage .n76Act:hover:enabled{border-color:#ffdda6;box-shadow:0 3px 16px #7272b55c}.n76Stage .n76Sleep:hover{filter:brightness(1.05)}}
+@media(max-width:365px){
+ .n76Stage{--pad:12px}
+ .n76Stage .n76Act{gap:4px;padding:6px}
+ .n76Act b{font-size:14px}
+ .n76Act small{font-size:11px}
+ .n76Act i{flex-basis:36px}
+ .n76Choices{gap:7px}
+ .n76Meters{gap:12px}
 }
-@media(max-width:355px){
- .n75Copy{right:36%;gap:6px}
- .n75Copy small,.n75Copy span{font-size:11px}
- .n75Copy strong{font-size:16px}
- .n75Action{gap:5px;padding-inline:6px}
- .n75Action b{font-size:13px}
- .n75Action i{flex-basis:24px;height:24px;border-radius:8px}
- .n75Action small{font-size:11px}
+@media(max-height:690px){
+ .n76Stage{--top:max(10px,env(safe-area-inset-top));--foot:max(4px,env(safe-area-inset-bottom))}
+ .n76Time{padding-top:10px}
+ .n76Time div{font-size:37px}
+ .n76Dock{gap:6px;padding-top:42px}
+ .n76Deck{gap:8px}
+ .n76Choices{gap:7px}
+ .n76Result{padding:11px 13px}
+ .n76Result p{font-size:14px;line-height:1.5}
+ .n76Delta{margin-top:7px;gap:4px 10px;font-size:12px}
+ .n76Nav,.n76Nav button,.n76Foot button{min-height:41px}
+ .n76Tag{font-size:11px}
+ .n76Result h2{font-size:18px}
+}
+@media(min-width:740px),(orientation:landscape) and (min-width:560px){
+ .n76Stage{--pad:clamp(26px,6vw,120px);--top:max(4dvh,env(safe-area-inset-top));--foot:max(4dvh,env(safe-area-inset-bottom));background-position:50% 43%;background-size:cover}
+ .n76Stage:before{background:linear-gradient(90deg,#060f30c9, #11204f4d 55%,transparent 90%),linear-gradient(#04093262,transparent 30%)}
+ .n76Stage:after{background:linear-gradient(0deg,#090f2cb8,transparent 36%)}
+ .n76Pic #vnHeroStage .wcFigure{height:min(164dvh,121vw);left:73%;top:7%}
+ .n76Dock{padding-top:25px;width:calc(min(44vw,512px) + var(--safe));padding-right:0}
+ .n76Dock:before{display:none}
+ .n76Time{padding-top:min(5dvh,65px)}
+ .n76Time div{font-size:clamp(42px,8dvh,88px)}
+ .n76Meters{margin-bottom:5px}
+ .n76Deck{gap:17px}
+ .n76Stage .n76Act{padding-inline:12px;gap:9px}
+ .n76Act b{font-size:clamp(14px,1.8vw,17px)}
+ .n76Act i{flex-basis:clamp(38px,5.4vw,58px)}
+ .n76Act small{font-size:13px}
+ .n76Nav{margin-top:5px;background:#1217307a;border-radius:18px;backdrop-filter:blur(14px)}
+ .n76Stage .n76Act{background:linear-gradient(138deg,#585980c9,#232e5cca),#141f44bd}
+}
+@media(min-width:560px) and (max-width:929px) and (orientation:landscape){
+ .n76Dock{width:calc(min(55vw,412px) + var(--safe))}
+ .n76Pic #vnHeroStage .wcFigure{left:79%}
+ .n76Act b{font-size:14px}
+ .n76Stage .n76Act{gap:5px;padding-inline:7px}
+}
+@media (max-height:535px) and (orientation:landscape){
+ .n76Stage{--pad:16px;--top:8px;--foot:6px}
+ .n76Time{padding-top:2px}
+ .n76Time div{font-size:29px}
+ .n76Time small{position:absolute;left:110px;top:4px}
+ .n76Time em{display:none}
+ .n76Dock,.n76Deck,.n76Choices{padding-top:0;gap:5px}
+ .n76Meters,.n76Nav{margin:0}
+ .n76Question h2{font-size:17px}
+ .n76Stage .n76Act{min-height:52px;padding-block:3px}
+ .n76Nav,.n76Nav button{min-height:36px}
+ .n76End .n76Result{padding:8px 12px}
+ .n76End .n76Time,.n76End .n76Meters{display:none}
+}
+@media(prefers-reduced-motion:reduce){.n76Stage *,.n76Stage *:after{animation:none!important}}
+
+.n76End .n76Sky{background:linear-gradient(#080f3473,#0b164238);transition:background .6s}
+.n76End .n76Sky:after{opacity:.32}
+.n76End .n76Pic{filter:brightness(.94)}
+.n76Stage{scrollbar-width:none}
+.n76Stage::-webkit-scrollbar{display:none}
+@media(max-width:380px) and (max-height:640px){
+ .n76End .n76Dock{padding-top:22px}
+ .n76End .n76Pic #vnHeroStage .wcFigure{top:10%;height:129%}
+ .n76End .n76Result{padding:10px 12px}
+ .n76End .n76Link{padding:4px 0;margin-top:1px}
 }
 </style></head>
 <body><header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
@@ -3250,7 +3364,7 @@ async function updateShape(kg,ids){
 
 function sync(){
  if(typeof HTMLCanvasElement==='undefined')return;
- const next=document.querySelector?.('dialog[open] #vnHeroStage')||document.getElementById('closetStage');
+ const next=document.querySelector?.('dialog[open] #vnHeroStage')||document.querySelector?.('#root .n76Stage #vnHeroStage')||document.getElementById('closetStage');
  if(!next||next.classList.contains("vnPainted")){detach();return}
  if(stage!==next){
   detach();stage=next;visible=true;
@@ -3766,7 +3880,7 @@ const activityHours=[
  ['press','seminar','review','cafe','quiet','swim','practice','model','assist','job','tutor','travel','consult','volunteer','shoot','shop'],
  ['cafe','solo','shop','review','quiet','consult','date','retouch'],
  ['edit','home','meeting','quiet','press','shoot','retouch','model','job','business','brand','bake','improv','travel','assist','seminar','consult','review','talk'],
- ['workout','shop','danceFit','garden','date','cook','job','meeting','volunteer','thrift','quiet','tutor','shoot'],
+ ['workout','shop','danceFit','garden','date','cook','job','meeting','volunteer','thrift','quiet','tutor','shoot','train','live'],
  ['spa','talk','family','partner','edit','live','cook','letter','column','solo','train','quiet','review','improv']
 ];
 const routes={
@@ -9165,7 +9279,8 @@ function potentialAction(s,k,i){
  if(k==='partner'&&!s.flags.dating||k==='live'&&!s.flags.channel||k==='brand'&&!s.flags.brand||k==='meeting'&&!s.flags.channel)return false;
  if(i===0)return ['family','workout','review','rest','walk','train','solo','photo'].includes(k);
  if(i===2)return ['review','rest','talk','walk','friends','family','cafe','date','solo','train','shop','class','photo','home'].includes(k);
- if(k==='live'||k==='spa')return i===5;
+ if(k==='live')return i===4||i===5;
+ if(k==='spa')return i===5;
  if(['cook','dinner','partner'].includes(k))return i>=4;
  if(['model','travel','business','brand'].includes(k))return i===1||i===3;
  if(['meeting','club'].includes(k))return i!==5;
@@ -9272,9 +9387,18 @@ function scheduleFrame(s,f){
    k=fixed.kind==='club'?({food:'club',dance:'workout',lens:'photo',council:'friends'})[fixed.id]||'friends':'class';
    log.actions.push(fixed.name+(mode==='attend'?'':' · '+schoolModes[mode]));place=fixed.place;source='X'
   }else{
-   k=action(s,p,i,log);
+   k=action(s,i===5?nightAction76(s,p):p,i,log);
    if(p.trip&&out75(s.date,i)&&!p.fallback&&k===p.id)outing=outingSettle(s,p,i,log);
-   if(i===5)nightSettle(s,{...p,id:k},log);
+   if(i===5){
+    const consumed=log.snacks.length;
+    nightSettle(s,{...p,id:k},log);
+    if(kind76(k)>=0&&kind76(p.id)>=0&&!p.meet&&!p.fixed){
+     log.preFood76=consumed;
+     story76(s,k,log,before);
+     delete log.preFood76;
+     place=homeLabel(s)
+    }
+   }
    if(fixed){
     const reason=mode==='leave'?'请假':fixed.kind==='club'?'缺席':'逃课';
     log.actions[i]+='（'+fixed.name+' · '+reason+'）';
@@ -9293,11 +9417,12 @@ function scheduleFrame(s,f){
   (log.mealAt??=[0,2,4])[log.meals.length-1]=i
  }
  if(s.flags.met&&!s.chat.threads.zhou.length)ensureChat(s);
- const caption=heroLine(s,outing?.caption?outing.caption:k==='idle75'?idleLine75(s,i):trial?trial.text:forced&&i===1?'收卷铃响过，知晴甩了甩写酸的手腕，跟着同学一起走出考场。':sceneLine(s,f,i,k,plan));
+ const caption=heroLine(s,i===5&&log.night76?log.night76.line:outing?.caption?outing.caption:k==='idle75'?idleLine75(s,i):trial?trial.text:forced&&i===1?'收卷铃响过，知晴甩了甩写酸的手腕，跟着同学一起走出考场。':sceneLine(s,f,i,k,plan));
  if(!log.highlight||fixed||p.manual)log.highlight=caption;
  place=outing?.place||place||acts[k]?.[1]||'南川大学';
  const changes=changesSince(before,s);
  recordSlot(log,i,changes);
+ if(i===5&&log.night76)log.night76.delta={...log.changes[i]};
  if(before.major<30&&s.major>=30)log.notes.push('专业能力达到 30，解锁专题研讨。');
  if(before.major<60&&s.major>=60)log.notes.push('专业能力达到 60，视频制作达到 3 就能接专栏约稿。');
  if(before.major<85&&s.major>=85)log.notes.push('成为主笔，在专题研讨中还能练习口播。');
@@ -10960,8 +11085,8 @@ function businessPage(){
  ${j.lives?bizProgress('带货直播',m.lives,j.lives,'场'):''}
  ${j.models?bizProgress('模特拍摄',m.models,j.models,'组'):`<small class="muted">独立试拍 ${m.models} 组 · 按次结清</small>`}
  ${pipeline?`<div class="row"><strong>按当前进度待结</strong><strong style="color:#7057ce">${yuan(creator+model)}</strong></div>`:''}
- ${j.paid?`<small class="muted">本月你的份额为 ${split}%，按交付比例结算，最高 ${yuan(j.base)}。${j.lives?'视频与直播各占一半。':''}${j.models?'模特另计，每组 ¥1,500，每月最多 4 组。':''}</small>`:j.models?'<small class="muted">模特每组 ¥1,500，每月最多 4 组，额外试拍另结。</small>':''}
- ${s.date<'2027-06-01'&&f.renew?'<small class="muted">续约从 6 月起生效，届时新增直播任务。</small>':''}
+ ${j.paid?`<small class="muted">本月你的份额为 ${split}%，按交付比例结算，最高 ${yuan(j.base)}。${j.lives?'视频与直播各占一半。工作日傍晚可在「工作」中安排直播。':''}${j.models?'模特另计，每组 ¥1,500，每月最多 4 组。':''}</small>`:j.models?'<small class="muted">模特每组 ¥1,500，每月最多 4 组，额外试拍另结。</small>':''}
+ ${s.date<'2027-06-01'&&f.renew?'<small class="muted">续约从 6 月起生效，届时可在工作日傍晚的「工作」里安排直播。</small>':''}
  ${s.streak===1&&j.paid?'<small style="color:#ad522c">上月交付不足。若本月完成度仍低于 65%，公司会暂停合作。</small>':''}
  </section>
  <section class="panel stack">
@@ -11014,6 +11139,7 @@ function dayHTML(log){
  ${jrSummary(log.after)}${jrLearning(log.before,log.after)}
  ${log.events.map(x=>jrChoice(x)).join('')}
  <table class="data"><tbody>${log.actions.map((v,i)=>`<tr><td style="white-space:nowrap">${slots[log.actions.length===3?2*i+1:i]}</td><td>${esc(v)}${log.meals.map((m,j)=>(log.actions.length===3?j:log.mealAt?.[j]??j*2)===i?`<br><small>${['早','午','晚'][j]}餐 · ${esc(m)}</small>`:'').join('')}</td></tr>`).join('')}${log.snacks.length?`<tr><td>加餐</td><td>${esc(log.snacks.join('、'))}</td></tr>`:''}</tbody></table>
+ ${[log.night76,log.late76].filter(Boolean).map(r=>'<section class="n76Memory"><b>'+esc(r.title)+'</b><p>'+esc(r.line)+'</p></section>').join('')}
  ${jrSlotChanges(log)}
  ${log.night?'<small>睡醒后　精力 '+esc(deltaText({key:'energy',delta:log.night.energy}))+'　压力 '+esc(deltaText({key:'stress',delta:log.night.stress}))+'（另计）</small>':''}
  ${log.notes.map(x=>`<div>${esc(x)}</div>`).join('')}
@@ -11728,6 +11854,7 @@ function planName(p,i){
  if(s.vn?.booked&&s.date==='2026-09-23'&&p===s.plan[i]&&s.vn.slot===i)return vnDays[s.vn.tryKey];
  if(!p)return '自由行动';
  if(!p.fixed&&i===5&&p.id==='idle75')return '夜间安排';
+ if(i===5&&!p.fixed&&!p.text&&kind76(p.id)>=0)return nightTitles76[kind76(p.id)];
  if(!p.fixed&&(p.infill||p.id==='sunrise'||p.id==='pause')&&(i===0||i===2))return i===0?'起床与早餐':'午餐与午休';
  if(p.fixed&&!['skip','leave'].includes(p.mode))return p.fixed.name;
  return p.text||acts[p.id]?.[0]||'新生报到'
@@ -11828,6 +11955,9 @@ function runTo(d,auto,animate=d===s.date&&!auto,fastForward=false){
  s.journey.fast=!animate;
  if(fastForward||d>s.date)s.journey.batch75=true;
  const start=s.journey.start,r=simulate(s,d,auto,animate,!s.journey.batch75);cal=null;
+ if(r.choose75===5||r.choose75===6||r.frame?.i===5&&s.flow?.log.night76&&!s.journey.batch75){
+  closeModal();s.flow.wait75=s.flow.i;draw();window.scrollTo(0,0);return
+ }
  if(r.choose75!=null){draw();return open75(r.choose75)}
  if(r.guide){draw();return guideShow()}
  if(r.tutorial){draw();return wxTutorial()}
@@ -12435,7 +12565,8 @@ function valid(v){return v&&v.v===4&&(!v.identity||(cleanName(v.identity.name)&&
 // UI state is transient. Keep the 4.0 namespace and the simulation format.
 // The six underlying slots remain stable for 4.x-7.4 journals, story triggers and old saves.
 const periods75=[1,3,4],groups75={study:'学习',enjoy:'休闲',career:'工作'};
-const preview75=typeof location!=='undefined'&&/(?:^|[?&])weekend=1(?:&|$)/.test(location.search||'')&&!vnSample;
+const preview76=typeof location!=='undefined'&&/(?:^|[?&])night=1(?:&|$)/.test(location.search||'')&&!vnSample;
+const preview75=preview76||typeof location!=='undefined'&&/(?:^|[?&])weekend=1(?:&|$)/.test(location.search||'')&&!vnSample;
 function off75(date){
  const md=date.slice(5);
  return dow(date)%6===0||!campusTerm(date)||md==='01-01'||md>='10-01'&&md<='10-07'||md>='05-01'&&md<='05-03'
@@ -12507,7 +12638,7 @@ function end75(k){
 }
 function gate75(x,f){
  const i=f.i,p=x.plan[i];
- if(i===6)return !f.end75&&nightCanStay(x,f.log);
+ if(i===6)return !f.end75&&(!!f.log.night76||nightCanStay(x,f.log));
  if(lockedStory(x,x.date,i)||vnIsTrial(x,i)||p?.fixed||!plain75(p))return false;
  return i===5||out75(x.date,i)
 }
@@ -12964,7 +13095,7 @@ function nightCategory75(k){
 }
 function nightLateOK75(s,k,log){
  return nightCanStay(s,log)&&
-  ['night75Prep','review','night75Cut','edit','home','night75Care','night75Snack','night75Porridge','stretch','journalLove','quiet','letter','proof','transcribe'].includes(k)&&
+  ['friends','night75Call','night75Prep','review','night75Cut','edit','home','night75Care','night75Snack','night75Porridge','stretch','journalLove','quiet','letter','proof','transcribe'].includes(k)&&
   nightCategory75(k)!==nightCategory75(log.keys[5])&&allowed(s,k,5)&&
   (k!=='night75Snack'||nightFood75(s))&&(!acts[k][2]||s.cash>=acts[k][2])
 }
@@ -12976,74 +13107,260 @@ function nightExtra(s,k,log){
  const extra={...log,actions:[]};
  const actual=action(s,{id:k,manual:true},5,extra);
  if(extra.posted)log.posted=true;
+ log.preFood76=log.snacks.length;
  nightSettle(s,{id:actual},log);
+ story76(s,actual,log,before,true);
+ delete log.preFood76;
  log.late75=actual;
  const effects=changesSince(before,s).map(e=>e.label+' '+deltaText(e));
  log.notes.push('熬夜 · '+acts[actual][0]+(effects.length?'（'+effects.join('，')+'）':'')+'。今晚精力少恢复 18，压力多 8。');
  return true
 }
-function nightMenu75(ctx,late,now){
- const ready=k=>allowed(ctx,k,5);
- const menu=[
-  [ready('review')?'review':'night75Prep','book','复习功课'],
-  [ready('edit')?'edit':'night75Cut','film',ready('edit')?'剪辑和发片':'剪辑练习'],
-  [nightFood75(ctx)?'night75Snack':'night75Porridge','food','吃点夜宵'],
-  [ctx.flags.together||ctx.flags.newHome?'night75Call':'friends','bubble',ctx.flags.together||ctx.flags.newHome?'和室友通话':'和室友聊天'],
-  ['home','play','追剧娱乐'],['night75Care','n75Leaf','护肤保养'],
-  ['stretch','n75Run','睡前拉伸'],['night75Early','n75Moon','提前睡觉']
- ];
- const extra=[['live','film'],['spa','star'],['family','phone'],['journalLove','note'],['quiet','album'],['train','msg'],['partner','heart'],['letter','send'],['cook','food'],['solo','food'],['proof','edit'],['transcribe','note'],['column','book'],['improv','people'],['talk','bubble'],['dinner','people']].filter(([k])=>ready(k));
- const render=([k,ic,title])=>{
-  if(late&&!nightLateOK75(ctx,k,ctx.flow?.log))return '';
-  const [name,,cost,energy]=acts[k],busy=now&&ctx.flow?.i===5;
-  const insufficient=now&&cost>0&&ctx.cash<cost;
-  const tired=busy&&ctx.energy<12&&energy<0;
-  const checked=!late&&weekPlan(ctx.date)?.[5]?.id===k;
-  const prev=late?ctx.flow.log.keys:ctx.projectedKeys.slice(0,5);
-  const values=freeEffects(ctx,k,5,prev).values;
-  const delta=id=>values[id]?statLabels[id]+' '+deltaText({key:id,delta:values[id]}):'';
-  const perk=({review:'study',night75Prep:'study',edit:'edit',night75Cut:'edit',night75Care:'looks',stretch:'sport',home:'mood',proof:'cash',transcribe:'cash',column:'cash'})[k];
-  const hint=insufficient?'余额不足':tired?'精力不足':k==='night75Snack'?'背包零食 × 1':k==='night75Porridge'?'热粥 · '+yuan(cost):k==='friends'||k==='night75Call'?'室友好感提升':cost?yuan(cost)+' · '+delta('energy'):delta(perk)||delta('energy')||delta('stress');
-  return '<button type="button" class="n75Action'+(checked?' n75Selected':'')+'" '+(insufficient||tired?'disabled':'')+
-    ' onclick="nightPick75(this,\''+k+'\')" title="'+esc(acts[k][7])+'"><i>'+icon(ic,18)+'</i><span><b>'+esc(title||name)+'</b><small>'+esc(hint)+'</small></span>'+(checked?icon('check',14):'')+'</button>'
- };
- const extraHTML=extra.filter(([k])=>!ctx.flow?.log?.meals||ctx.flow.log.meals.length<3||!['dinner','cook','solo'].includes(k)).map(render).join('');
- return '<div class="n75Grid">'+menu.map(render).join('')+'</div>'+
-  (extraHTML?'<details class="n75More"><summary>更多安排 '+icon('down',16)+'</summary><div class="n75Grid">'+extraHTML+'</div></details>':'')
+// Night actions reuse 7.5 activity ids for saves, attendance and the four routes.
+const nightKinds76={friends:0,night75Call:0,review:1,night75Prep:1,night75Snack:2,night75Porridge:2,stretch:3};
+const nightTitles76=['和室友聊天','复习功课','吃点夜宵','睡前拉伸'];
+const kind76=k=>Object.hasOwn(nightKinds76,k)?nightKinds76[k]:-1;
+function keys76(x){
+ return [x.flags.together||x.flags.newHome?'night75Call':'friends',allowed(x,'review',5)?'review':'night75Prep',nightFood75(x)?'night75Snack':'night75Porridge','stretch']
 }
-function nightPick75(button,k){
- const box=button.closest('.n75Home');
- if(!box||!box.isConnected||!dlg.open||s.date!==box.dataset.from)return;
- const d=box.dataset.day;
- if(box.dataset.mode==='late'){
-  if(d!==s.date||!nightCanStay(s))return;
-  if(!k||nightLateOK75(s,k,s.flow.log))return end75(k);
-  return toast('今晚无法安排这项活动')
+function nightAction76(x,p){
+ const group=kind76(p.id);
+ if(group<0||p.fixed||p.meet||p.text&&!p.n76)return p;
+ // Recheck inventory at 20:00. A prepaid plan never silently turns a free snack into a purchase.
+ const key=keys76(x)[group];
+ if(group===2&&key==='night75Porridge'&&p.id==='night75Snack')return {...p,id:'night75Snack'};
+ if(group===2&&p.id==='night75Porridge')return p;
+ return {...p,id:key}
+}
+function dice76(x,rows,previous){
+ let pool=rows.filter(row=>row[1]>0);
+ if(pool.length>1&&previous)pool=pool.filter(row=>row[0]!==previous);
+ let v=random(x)*total(pool.map(row=>row[1]));
+ for(const r of pool)if((v-=r[1])<=0)return r;
+ return pool.at(-1)
+}
+// Story odds use the state before the action. No preview or render consumes random numbers.
+function story76(x,k,log,before,late=false){
+ const family=kind76(k); if(family<0)return null;
+ const slot=late?'late76':'night76';if(log[slot])return log[slot];
+ const {stress,energy,discipline,lazy,greed,full,mood,ke,mian,ruo}=before;
+ const tired=clamp((60-energy)/48,0,1),strain=clamp(stress/75,0,1),focus=discipline/100;
+ const close=(ke+mian+ruo)/300,hungry=1-full/100;
+ const distant=!!(x.flags.together||x.flags.newHome);
+ const prior=x.lastNight76?.[family];
+ let rows=[],who='',food='';
+ const option=(id,w,title,lines,change,note='')=>rows.push([id,w,title,lines,change,note]);
+ if(family===0){
+  const a=['ke','mian','ruo'];
+  who=pick(x,a);
+  const name=people[who].slice(1);
+  const friends={
+   ke:['「我有个秘密。开学那天我把你认成了学姐，差点问你宿舍怎么走。」','可可模仿起食堂阿姨的语气。第三声「同学，卡！」出来，谁也没憋住。'],
+   mian:['「有些话，白天一开口就想改成玩笑。你能再听我说一会儿吗？」','雨眠把一段录音放了两遍。第二遍我才听出来，合唱里最响的居然是楼下那只猫。'],
+   ruo:['「我妈每次问我习不习惯，我都说挺好。其实有那么几天，我很想回家。」','若曦说只讲一件事。等她说到「最后一点」的时候，可可已经数到第六点了。']
+  };
+  option('chatter',31,'笑声传得很远',[friends[who][1], '「如果明早集体睡过头，谁去叫醒第一个人？」若曦认真想了半天，最后定了四个闹钟。','可可给每个人的手机闹铃都配了一句台词。轮到我的时候，连雨眠都笑出了声。'],{mood:1,stress:-1,[who]:.35});
+  option('confide',5+close*37+(mood<45?8:0),'有句话，只想跟你说',[friends[who][0]+' 我把手机调成静音，听'+name+'慢慢讲完。',name+'难得开口说起家里的事。我们都没急着给建议，偶尔应一声，让她知道有人在听。'],{[who]:1.45,stress:-3,social:.07,mood:1},close>.55?'熟悉了，话也深了些':'说出了平时藏着的心事');
+  option('invite',chatAllowed(x,who)?6+close*24:0,'周末，留点时间给我', ['「这周要不要一起出去走走？」'+name+'把两个小脚印发到了微信上，等我来挑地方。','聊天快结束时，'+name+'突然说：「下次我们单独出去玩吧，时间你定。」'],{[who]:.7,mood:2,social:.04},'收到'+name+'的微信邀约');
+  option('misread',1+strain*18+tired*9+(mood<40?4:0),'说快了半句',['「我没说你不认真。」我停了一下，把刚才那句重新说了一遍。'+name+'点点头，气氛还是有点僵。','我以为她在开玩笑，笑了一声才发现'+name+'很认真。临睡前，我又私下说了声抱歉。'],{[who]:-1.65,stress:6,mood:-3,energy:-3,social:-.08},stress>=60?'压力有点大，没顾上语气':'有一点小误会');
+  option('quiet',8+tired*24,'晚安说了三遍',[distant?'通话里传来一个哈欠，接着又一个。谁都不想先挂，直到可可把手机掉在枕头上。':'我们把声音压得很低。灯还没熄，隔壁床的呼吸已经均匀了。','可可刚问完「大家都困吗」，就自己打了个哈欠。我们默契地把明天再讲的事留了下来。'],{energy:3,stress:-2,social:-.05});
+ }else if(family===1){
+  const classToday=log.keys.includes('class'),tried=log.keys.includes('review')||log.keys.includes('night75Prep');
+  const focused=focus*(1-.67*tired)*(1-.48*strain);
+  option('tidy',30,'给这一页折个角',['我用一张便签把今晚的内容压缩成三行。明天翻开书，第一眼就能看见。','把两页笔记对齐，才发现自己把同一个日期写错了两次。还好今晚翻了书。','我把最难记的那个词写在书签上，夹在明天第一节课要用的那页。'],{study:.02,major:.01,energy:1});
+  option('click',5+focused*34+(classToday?13:0),'原来是这个意思',[classToday?'老师白天那句「先找谁在说话」，终于和书上的例子对上了。我一口气改完了整段导语。':'把课本里的例子换成校门口那家店，卡了半天的问题忽然就通了。','试着把整段讲给一个没听过课的人，我终于发现自己漏掉了哪一步。'],{study:.13,major:.08,discipline:.09,stress:-3,mood:2},classToday?'白天的课派上了用场':'专心读完了难点');
+  option('doodle',6+strain*15+(1-focus)*20+(tried?9:0),'页边多了一只猫',['再低头时，我在书页边上画完了猫的一家。题目还停在第一行。','楼下打球的声音停了。原来我已经盯着窗外发了十分钟的呆。'],{study:-.055,major:-.025,stress:2,energy:-1},tried?'今天已经复习过了':'注意力跑远了');
+  option('doze',1+tired*40+(late?12:0),'脸上印着半行字',['再睁眼时，笔尖已经在纸上洇出一个黑点。我揉揉脸，决定明天再看这一节。','纸页被压出一道褶子。低头一看，最后一个字拖着好长一条尾巴。'],{energy:8,study:-.08,major:-.04,stress:-2,discipline:-.08},energy<40?'精力偏低，趴着睡了一小会儿':'困意来得太快了');
+  option('share',!distant?7+close*12:0,'两个人的错题本',['雨眠把本子推过来，「你看这两道题像不像？」我们交换了错题，竟然一人会一道。','雨眠听我讲完，把最后一句圈了起来。「这句放在最前面，读起来是不是更顺？」'],{study:.07,major:.035,mian:.65,stress:-2});
+ }else if(family===2){
+  food=k==='night75Porridge'?'热粥':log.snacks.at(-1);
+  if(!food||k==='night75Snack'&&log.snacks.length===(log.preFood76||0)){
+   option('empty',1,'只剩一杯温水',['翻了翻抽屉，才想起来最后一份零食已经吃掉了。我接了杯温水。'],{mood:-1},'没有消耗零食，也没有扣款')
+  }else{
+   const snackName=food==='热粥'?'一碗热粥':food;
+   option('bite',32,'给今天收个尾',['窗外最后一班校车拐过路口。我慢慢吃完了'+snackName+'，收好桌上的书。','等一首歌听完，眼前的'+food+'也刚好见了底。今晚的分量正合适。'],{stress:-1,energy:1});
+   option('flavour',8+hungry*24,'记住这个味道',['今晚的'+food+'格外合心意。我在手帐上给它画了颗小星星。','第一口就觉得选对了。下次写美食稿，我要把今晚的'+food+'写进去。'],{taste:.06,mood:2,stress:-2},hungry>.5?'正好有点饿':'想到了一个选题');
+   option('shareFood',!distant?6+close*22:0,'枕边的小纸包',['「你吃你的，我这个也分你一半。」可可把两块小饼干放在我手边，顺便要走了今晚的歌单。','可可从柜子里摸出一包小饼干，「来，尝尝我老家寄来的。」袋子绕了寝室一圈。'],{full:6,ke:.7,mood:1},'可可分来了小饼干');
+   option('delivery',x.mobile?.ordered!==x.date&&x.cash>=16&&x.full<95&&!late?3+greed*.21+hungry*8:0,'夜宵群还亮着',['刚吃完'+food+'，外卖群就弹出一张焦糖布丁的照片。店家还在接单，要再点一份吗？'],{mood:1},'要不要加点，由你决定');
+   option('full',full>48?2+clamp((full-50)/40,0,1)*42+greed*.04:0,'好像有点撑',['晚饭还没消化完，'+food+'又下了肚。我靠在椅背上坐了好一会儿。','刚吃完还想再来一点，过了一会儿才觉得撑。还是把剩下的留给明天吧。'],{energy:-3,mood:-3,stress:4},'今晚吃得有点多');
+  }
+ }else{
+  const busy=log.keys.some(h=>['workout','swim','danceFit','go75Gym','go75Arcade','go75Rivers'].includes(h));
+  option('ease',30,'松开肩膀',['我跟着窗外路灯亮起的节奏慢慢呼吸，听见肩膀轻轻响了一声。','从脖子慢慢伸展到脚踝，才发现自己坐了一整天，肩膀一直耸着。','把椅子往桌下一推，刚好空出一张瑜伽垫的位置。今天的最后一组，慢慢做完。'],{energy:1,stress:-1});
+  option('flow',5+focus*18+before.sport*.14,'刚好一首歌',['一首歌结束的时候，我居然把上次没完成的动作稳稳做完了。','这次没有急着数完十下。吸气，停一下，再慢慢呼出来。窗上的倒影比上周稳了些。'],{sport:.09,energy:3,stress:-3,mood:1,discipline:.05},'动作比平时更稳了');
+  option('half',3+lazy*.2+tired*24,'垫子变成了床',['做完一边，我告诉自己躺十秒就换另一边。等我摸到手机，已经过去了十分钟。','抬手，放下，再抬手。第三次没能抬起来，索性躺在垫子上看了一会儿天花板。'],{sport:-.08,energy:2,stress:1,lazy:.06},'只做完了半组');
+  option('together',!distant?4+ruo*.25:0,'两张垫子并在一起',['若曦挪开椅子，在我旁边铺开垫子。「你数前半，我数后半。」最后两下，我们都笑得数不清了。','若曦跟着音乐带我做完一组，最后一起趴在垫子上，谁也不愿意先起来收拾。'],{sport:.05,ruo:.85,mood:2,stress:-2});
+  option('recovery',busy?33:4,'把白天的疲惫放下',[busy?'小腿还有点酸。我把动作放慢，白天运动留下的紧绷感一点点散开了。':'我把动作放得很慢。远处的窗户一扇扇暗下去，白天那些事也终于安静了。'],{stress:-4,energy:4,sport:-.025},busy?'白天运动后，今晚多缓了一会儿':'留了一点安静给自己');
  }
- const ctx=pickerState(d);
- if(!allowed(ctx,k,5))return toast('今晚无法安排这项活动');
- return save75(d,5,k==='idle75'?{id:k}:{id:k,manual:true})
+ const [id,,title,lines,adjust,hint]=dice76(x,rows,prior);
+ const changes={...adjust};
+ if(family===1||family===3){
+  for(const key of family===1?['study','major']:['sport']){
+   const gain=precise(x[key]-before[key]);
+   if(gain>0)changes[key]=precise(clamp(gain*(.9+random(x)*.2)+(changes[key]||0),.01,2)-gain)
+  }
+ }else if(family===0){
+  changes[who]=precise((changes[who]||0)+(random(x)-.5)*.42)
+ }
+ if(id==='shareFood'){log.snacks.push('可可的小饼干');x.month.extra++}
+ if(id==='invite')chatPush(x,who,'周末的空档留一个给我好不好？点「约见面」，我们一起挑个地方。',who,x.date);
+ fx(x,changes);
+ (x.lastNight76??={})[family]=id;
+ const line=heroLine(x,pick(x,lines));
+ const rec={id,family,title,line,hint,delta:Object.fromEntries(changesSince(before,x).map(c=>[c.key,c.delta]))};
+ if(id==='invite')rec.who=who;
+ if(family===2&&id!=='empty')rec.food=food;
+ if(id==='delivery')rec.offer=0;
+ log[slot]=rec;
+ if(!late)log.actions[5]=nightTitles76[family];
+ return rec
+}
+;
+// Both the planner and the actual game share the stage. Only a waiting game
+// may settle an action. Browsing the planner must stay read-only.
+function liveNight76(x=s){
+ const f=x.flow;
+ if(!f||x.pending||f.offer||f.end75||x.journey?.batch75)return false;
+ return f.i===5&&f.wait75===5||f.i===6&&(f.wait75===6||!!f.log.night76)
 }
 function nightPicker(d,late=false){
- if(d<s.date||late&&(d!==s.date||!nightCanStay(s)))return;
- if(!late&&(lockedStory(s,d,5)||d===s.date&&!canEditSlot(s,5)))return;
- const now=s.date===d,ctx=pickerState(d);
- const location=homeLabel(ctx),name=late?'睡前时光':'夜间安排';
- const words=late?'要不要再坐一会儿？':ctx.energy<30?'今天想早点睡。':ctx.stress>=60?'给自己放个小假吧。':'今晚，做点什么？';
- const info=late?'刚才 · '+(acts[s.flow.log.keys[5]]?.[0]||'夜间活动'):now?'精力 '+Math.round(s.energy)+'　压力 '+Math.round(s.stress):'预排 · 按当天状态结算';
- const menu=nightMenu75(ctx,late,now);
- const access=now&&!late?'<div class="n75Access"><button onclick="gotoPage(7)">'+icon('phone',16)+'手机</button><button onclick="gotoPage(3)">'+icon('shirt',16)+'衣柜</button><button onclick="gotoPage(8)">'+icon('calendar',16)+'日程</button></div>':'';
- const clear=!late&&weekPlan(d)?.[5]?.id!=='idle75'&&!weekPlan(d)?.[5]?.autoFill?'<button class="n75Clear" onclick="nightPick75(this,\'idle75\')">取消安排，留到晚上再选</button>':'';
- const latePanel='<div class="n75After"><button class="btn main" onclick="nightPick75(this,\'\')">'+icon('n75Moon',19)+'关灯睡觉</button><details><summary>熬夜 · 再做一件事 '+icon('down',16)+'</summary><small>只能加做一次。今晚精力少恢复 18，次日压力多 8。</small>'+menu+'</details></div>';
- modal(md(d)+' · '+name,'<section class="n75Home" data-mode="'+(late?'late':'main')+'" data-day="'+d+'" data-from="'+s.date+'">'+
-  '<div class="n75Art"><div class="n75Copy"><small>'+icon('n75Moon',15)+' '+(late?'23:00':'20:00')+' · '+esc(location)+'</small><strong>'+words+'</strong><span>'+esc(info)+'</span></div>'+vnHero(null,0)+'</div>'+
-  (late?latePanel:access+menu+clear)+'</section>');
- dlg.classList.add('n75Dialog');
+ if(d<s.date||d>weekLimit())return;
+ if(d===s.date&&liveNight76()){closeModal();page=0;draw();return}
+ if(late||lockedStory(s,d,5)||d===s.date&&!canEditSlot(s,5))return;
+ modal(md(d)+' · 夜间安排',nightScreen76(d,false));
+ dlg.classList.add('n76Dialog');
+ dlg.setAttribute('aria-label','夜间安排');
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#101733');
  wardrobeMirror.sync();
- if(!dlg.n75Bound){
-  dlg.n75Bound=true;
-  dlg.addEventListener('close',()=>{if(!dlg.open&&dlg.classList.contains('n75Dialog'))wardrobeMirror.sync()})
+ if(!dlg.n76Bound){
+  dlg.n76Bound=true;
+  dlg.addEventListener('close',()=>{if(!dlg.open){
+   if(!document.body.classList.contains('inNight76'))document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#f5f6fc');
+   wardrobeMirror.sync()
+  }})
  }
+}
+function nightPick76(el,key){
+ const node=el.closest('.n76Stage');
+ if(!node||!node.isConnected||s.date!==node.dataset.origin)return;
+ const d=node.dataset.day,active=node.dataset.mode==='play';
+ if(active&&(!liveNight76()||s.flow.i!==5||page!==0||d!==s.date))return;
+ if(!active&&(!dlg.open||d===s.date&&liveNight76()))return;
+ const ctx=pickerState(d);
+ if(key==='idle75'&&!active)return save75(d,5,{id:key});
+ if(!keys76(ctx).includes(key)||!allowed(ctx,key,5))return;
+ if(active&&(s.cash<acts[key][2]||s.energy<12&&acts[key][3]<0))return;
+ save75(d,5,{id:key,manual:true,n76:true})
+}
+function nightDo76(k){
+ const f=s.flow;
+ if(!liveNight76()||f.i!==6||!nightCanStay(s,f.log)||!keys76(s).includes(k)||!nightLateOK75(s,k,f.log))return;
+ if(nightExtra(s,k,f.log)===false||!f.log.late75)return;
+ f.wait75=6;draw()
+}
+function nightOrder76(){
+ const f=s.flow,rec=f?.log.night76;
+ if(!liveNight76()||f.i!==6||rec?.id!=='delivery'||rec.ordered||f.log.late75)return;
+ const before=sample(s);
+ if(!orderSnack(s,0))return toast('今晚已下过单、余额不足或已经吃饱了');
+ rec.ordered=true;
+ for(const c of changesSince(before,s)){
+  rec.delta[c.key]=precise((rec.delta[c.key]||0)+c.delta);
+  const m=f.log.changes?.[5];if(m)m[c.key]=precise((m[c.key]||0)+c.delta)
+ }
+ rec.hint='焦糖布丁送到了 · 已记入外卖订单';
+ rec.line='揭开小陶盅的盖子，焦糖在灯光下闪了一下。勺尖一碰，脆壳就裂成了小岛。';
+ draw()
+}
+function nightMenu76(ctx,mode){
+ const late=mode==='late',live=mode!=='plan',log=ctx.flow?.log;
+ const current=live?null:weekPlan(ctx.date)?.[5];
+ const notes=[ctx.flags.together||ctx.flags.newHome?'视频通话':ctx.stress>=60?'聊聊心事':'增进感情',
+ (live?log?.keys:ctx.projectedKeys)?.includes('class')?'课后巩固':'巩固学业',
+ nightFood75(ctx)?'背包零食 × 1':'热粥 · ¥12',
+ ctx.energy<40?'缓解疲劳':'放松身心'];
+ return `<div class="n76Choices">${keys76(ctx).map((k,j)=>{
+   const picked=current&&kind76(current.id)===j;
+   const reason=late&&nightCategory75(k)===nightCategory75(log.keys[5])?'今晚已做过':live&&ctx.cash<acts[k][2]?'余额不足':live&&ctx.energy<12&&acts[k][3]<0?'精力不足':!allowed(ctx,k,5)||late&&!nightLateOK75(ctx,k,log)?'暂不可用':'';
+   if(late&&reason)return '';
+   return `<button class="n76Act n76A${j}" type="button" ${reason?'disabled':''} ${picked?'aria-pressed="true"':''} onclick="${late?'nightDo76(':'nightPick76(this,'}'${k}')">
+    <i aria-hidden="true"></i><span><b>${nightTitles76[j]}</b><small>${reason||notes[j]}</small></span>${picked?icon('check',15):''}</button>`
+ }).join('')}</div>`
+}
+function nightDeltas76(rec){
+ return `<div class="n76Delta">${Object.entries(rec.delta||{}).filter(([key,n])=>n&&Object.hasOwn(statLabels,key)).map(([key,n])=>`<span class="${(key==='stress'?n>0:n<0)?'down':'up'}">${statLabels[key]} <b>${esc(deltaText({key,delta:n}))}</b></span>`).join('')}</div>`
+}
+function nightResult76(x){
+ const f=x.flow,log=f.log,rec=log.late76||log.night76;
+ const extra=nightCanStay(x,log);
+ let follow='';
+ if(rec?.who&&['ruo','mian','ke'].includes(rec.who))follow=`<button class="n76Link" onclick="invite('${rec.who}')">${icon('calendar',15)}约${people[rec.who].slice(1)}出门 ${icon('right',14)}</button>`;
+ if(rec?.id==='delivery'&&!rec.ordered&&x.mobile?.ordered!==x.date&&x.cash>=16&&x.full<100)follow='<button class="n76Link" onclick="nightOrder76()">加点焦糖布丁 · ¥16 '+icon('right',14)+'</button>';
+ return `<div class="n76Result" aria-live="polite">
+ <div class="n76Tag">${icon('star',14)} ${log.late76?'夜深了':rec?nightTitles76[rec.family]:'睡前时光'}</div>
+ <h2>${esc(rec?.title||'要关灯了吗？')}</h2>
+ <p>${esc(rec?.line||log.actions[5]||'窗外的灯渐渐暗了。')}</p>
+ ${rec?nightDeltas76(rec):''}
+ ${rec?.hint||rec?.food?`<div class="n76Hint">${esc([rec?.food,rec?.hint].filter(Boolean).join(' · '))}</div>`:''}
+ ${follow}</div>
+ <div class="n76Foot">
+ <button class="n76Sleep" onclick="end75('')">${icon('n75Moon',18)} 关灯睡觉</button>
+ ${extra?`<button class="n76Later" onclick="latePanel76(true)">再做一件事 ${icon('right',14)}</button>`:''}
+ </div>${log.late75?'<div class="n76Penalty">今晚熬夜，精力少恢复 18，压力多 8</div>':''}`
+}
+function latePanel76(open){
+ if(!liveNight76()||s.flow.i!==6||open&&!nightCanStay(s))return;
+ const stage=document.querySelector('#root .n76Stage');
+ if(!stage)return;
+ stage.classList.toggle('n76Extra',open);
+ const deck=stage.querySelector('.n76Deck');
+ deck.innerHTML=open?`<div class="n76Question"><button class="n76Back" onclick="latePanel76(false)">${icon('left',17)} 返回</button><h2>再留一会儿</h2></div><div class="n76Penalty">熬夜会让精力少恢复 18，压力多 8</div>${nightMenu76(s,'late')}`:nightResult76(s);
+ stage.scrollTop=0;deck.querySelector('button')?.focus({preventScroll:true})
+}
+function nightScreen76(d,live){
+ const ctx=live?s:pickerState(d);
+ const result=live&&s.flow.i===6;
+ const hours=result?'23':'20';
+ const prior=live?null:weekPlan(d)?.[5];
+ const clear=prior&&prior.id!=='idle75'&&!prior.autoFill;
+ const question=live?(ctx.energy<30?'今晚，慢一点吧':ctx.stress>=60?'今晚，歇一会儿吧':'今晚，做点什么？'):d===s.date?'今晚，做点什么？':'那晚，做点什么？';
+ const controls=`<div class="n76Nav">
+ ${[['phone','手机',7],['shirt','衣柜',3],['calendar','日程',8]].map(([iconKey,word,idx])=>`<button onclick="gotoPage(${idx})" aria-label="${word}">${icon(iconKey,19)}<span>${word}</span></button>`).join('')}
+ </div>`;
+ const foot=result?'':nightMenu76(ctx,live?'play':'plan');
+ const sky=Array.from({length:14},(_,i)=>`<i style="--x:${9+(i*37)%82}%;--y:${6+(i*17)%43}%;--t:${-.82*i}s"></i>`).join('');
+ return `<section class="n76Stage ${live?'':'n76Plan'} ${result?'n76End':''}" data-day="${d}" data-origin="${s.date}" data-mode="${live?'play':'plan'}" aria-label="夜间安排">
+ <div class="n76Sky" aria-hidden="true">${sky}</div>
+ <div class="n76Pic" aria-hidden="true">${vnHero(null,0)}</div>
+ <div class="n76Top"><div class="n76Day">${icon('n75Moon',19)} <b>${md(d)}</b><span>${week(d)}</span>${preview75?'<em>试玩</em>':''}</div>
+ ${live?`<button class="n76Tool" onclick="${preview75?'returnTitle()':'saves()'}">${icon(preview75?'x':'save',17)}${preview75?'退出试玩':'存档'}</button>`:`<button class="n76Tool" aria-label="关闭" onclick="closeModal()">${icon('x',21)}</button>`}</div>
+ <div class="n76Time"><div><b>${hours}</b><span>:</span>00</div><small>${icon('pin',15)} ${homeLabel(ctx)}</small>
+ ${!live?'<em>预排 · 到时结算</em>':''}</div>
+ <div class="n76Dock">
+ <div class="n76Meters"><span>${icon('zap',16)}精力 <b>${Math.round(ctx.energy)}</b></span><span>${icon('chart',16)}压力 <b>${Math.round(ctx.stress)}</b></span><span>${icon('wallet',16)}<b>${yuan(ctx.cash)}</b></span></div>
+ <div class="n76Deck">${result?nightResult76(ctx):`<div class="n76Question"><h2>${question}</h2><span>${live?'夜间安排':'预排夜间行动'}</span></div>${foot}${clear?' <button class="n76Cancel" onclick="nightPick76(this,\'idle75\')">取消预排，晚上再选</button>':''}`}</div>
+ ${live||s.date===d?controls:''}
+ </div></section>`
+}
+// A playable, isolated preview. Advance the normal simulation to Thursday night.
+function demo76(){
+ s=init(false);
+ simulate(s,'2026-09-02',true);
+ s.moments={last:s.date};
+ for(const i of [1,3,4])if(!s.plan[i].fixed)s.plan[i]={id:i===1?"class":i===3?"photo":"class",manual:true};
+ for(let n=0;n<18;n++){
+  const r=simulate(s,s.date,false,false,true);
+  if(r.choose75===5)break;
+  if(r.event)resolve(s,chooseAuto(s,byId(s.pending,s)),true);
+  else if(r.offer)resolveMoment(s,sceneAuto(s,s.flow),true);
+  else if(r.enroll){campusEnrollDefault(s);syncCampusPlan(s)}
+  else if(r.choose75!=null)break
+ }
+ if(s.flow?.wait75===5){
+  s.journey={start:s.date,until:s.date,fast:false};
+  s.seed=(s.seed+Math.floor(Math.random()*4294967296))>>>0
+ }
+ onTitle=false;page=0;draw()
 }
 ;
 let autoData=get('auto'),hasProgress=false;
@@ -13067,9 +13384,9 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 7.5</small></section>`
+ <small class="version">Ver. 7.6</small></section>`
 }
-function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=7.5');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
+function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=7.6');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
 function gotoPage(i){
  if(i===3&&page!==3)wardFrom=onTitle?0:page;
@@ -13102,7 +13419,7 @@ function navBar(){return `<div class="shell"><button class="brand" aria-label="�
 function toast(t){clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(()=>$('toast').textContent='',3000)}
 function modal(title,html,wide=false){
  vnDispose();
- dlg.className='dialog'+(wide?' wide':'');
+ dlg.removeAttribute('aria-label');dlg.className='dialog'+(wide?' wide':'');
  dlg.innerHTML=`<div class="dhead row"><h2>${esc(title)}</h2><button class="square" aria-label="${vnSample?'退出试玩':'关闭'}" onclick="closeModal()">${icon('x')}</button></div><div class="dcontent">${html}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
 function closeModal(){vnDispose();dlg.close()}
@@ -13173,13 +13490,20 @@ function draw(){
  const top=$('top'),root=$('root');
  document.body.classList.toggle('atTitle',onTitle);
  document.body.classList.toggle('inCloset',!onTitle&&page===3);
+ const inNight=!onTitle&&page===0&&liveNight76();
+ document.body.classList.toggle('inNight76',inNight);
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',inNight?'#101733':'#f5f6fc');
  const inPhone=!onTitle&&page===7&&!phExpanded;
  document.body.classList.toggle('inPhone',inPhone);
- top.hidden=onTitle||page===3||inPhone;
+ top.hidden=onTitle||page===3||inPhone||inNight;
  if(onTitle||page!==3)wardLeave();
  if(onTitle){top.innerHTML='';root.innerHTML=menuPage();wardrobeMirror.sync();return}
  hasProgress=true;
  inMemory=!put('auto',s);
+ if(inNight){
+  top.innerHTML='';root.innerHTML=nightScreen76(s.date,true);
+  wardrobeMirror.sync();return
+ }
  top.innerHTML=navBar();
  const [,,view,heading]=pages[page];
  root.innerHTML=(inMemory&&!inPhone?'<button class="msg full" onclick="saves()">浏览器存储不可用，记得导出进度</button>':'')+(page===7||page===8||page===3?view():page?`<div class="subpage"><div class="row"><h1>${heading}</h1><button class="btn" onclick="gotoPage(0)">${icon('sun',16)}返回今日</button></div>${view()}</div>`:view());
@@ -13343,7 +13667,7 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>入学登记</b>选择开局后填写名字和生日。生日每年触发，遇上考试或其他故事会按顺序进行。旧档可在「属性」补填一次。
  <b>上课日</b>上午、下午、傍晚按课表和社团安排。点自由时段选择学习、休闲或工作。没有安排就按自由行动度过，稍作休息，不花钱、不计分线。起床、三餐和午休自动进行。
  <b>周末与假期</b>每天 09:00、14:00、17:00 各有一次行动。点地图选校内或校外地点，独自前往或邀请朋友，也可休息。微信里的「约见面」可提前约好同行。预约只占对应一格，不额外消耗次数。错过的时间不顺延。
- <b>夜间安排</b>20:00 可以选一次活动，手机与衣柜不消耗次数。23:00 可以关灯，精力充足时也能熬夜再做一件事。熬夜后次日精力少 18、压力多 8。早睡或精力不足时直接休息。
+ <b>夜间安排</b>20:00 回到住处，选和室友聊天、复习功课、吃点夜宵或睡前拉伸。精力、压力、当天课程和人际关系都会影响结果。收下的故事可在手机手帐回看。打开手机和衣柜不消耗次数。23:00 可以关灯，精力充足时也能熬夜再做一件事。熬夜后次日精力少 18、压力多 8。早睡或精力不足时直接休息。
  <b>预排与解锁</b>「日程」可以提前安排空档，点自由行动撤销单次安排。新活动会随经历逐步解锁。略过演出仍会停在未选的外出和夜间时段，快进模拟只执行已排的日程。
  <b>两类属性</b>普通属性随行动变化，播放时可暂停核对前后值。自律、懒惰、贪食和食量属于长期属性，每月最后一天结束后统一更新。在「手机」的「手帐」里打开月报，可以看到四项变化。
  <b>培养与压力</b>压力达到 60 会降低效率，85 起兼职收入也会减少。每夜缓解 5 点压力，运动和听歌也能放松。专业能力越高，可选的研讨和有偿工作越多。
@@ -13367,6 +13691,6 @@ function viewIntroLink(){
 }
 window.addEventListener('hashchange',viewIntroLink);
 viewIntroLink();
-if(vnSample){guideInit(s);vnSampleScene(0)}else if(preview75)demo75()
+if(vnSample){guideInit(s);vnSampleScene(0)}else if(preview76)demo76();else if(preview75)demo75()
 
 </script></body></html>
