@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f6fc"><title>校花的人生模拟器 · 南川日记</title>
+<html data-nc-edition="8.1.1" lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f6fc"><title>校花的人生模拟器 · 南川日记</title>
 <!-- Keep this document small and network-updated. Change filenames when replacing game assets. -->
 <link rel="preload" as="script" href="game-5868be14f7ae.js" fetchpriority="high">
 <link rel="preload" as="style" href="screen-433a9372d1d6.css">
@@ -49,10 +49,9 @@ html,body{margin:0;background:#f5f6fc}
  (async()=>{
   const cold=!navigator.serviceWorker.controller;
   await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
-  if(!cold)return;
   const reg=await navigator.serviceWorker.ready;
   if(document.readyState!=='complete')await new Promise(resolve=>addEventListener('load',resolve,{once:true}));
-  reg.active?.postMessage({type:'seed',urls:performance.getEntriesByType('resource').map(r=>r.name).slice(0,32)})
+  if(!boot.isConnected)reg.active?.postMessage({type:'seed',urls:cold?performance.getEntriesByType('resource').map(r=>r.name).slice(0,32):[]})
  })().catch(()=>{})
 })();
 </script>

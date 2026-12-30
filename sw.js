@@ -33,9 +33,62 @@ async function cached(url){
   return [cache,await cache.match(url)]
  }catch{return []}
 }
+// Normal visits check the server first. After a slow or failed navigation,
+// use the last playable shell only if both of its exact bundles are on disk.
+const SHELL='nanchuan-play:entry:1';
+const ENTRY=new URL('index.html',ROOT).href;
+function isHome(u){
+ return u.origin===ROOT.origin&&(u.pathname===ROOT.pathname||u.href.split(/[?#]/)[0]===ENTRY)
+  &&[...u.searchParams.keys()].every(key=>key==='v')
+}
+async function describe(response){
+ if(!valid(response,'text/html'))return;
+ const text=await response.clone().text();
+ if(text.length>40000)return;
+ const version=text.match(/data-nc-edition="([\d.]+)"/)?.[1];
+ const code=text.match(/id="ncGame"[^>]*src="(game-[a-f0-9]+\.js)"/)?.[1];
+ const style=text.match(/id="ncStyle"[^>]*href="(screen-[a-f0-9]+\.css)"/)?.[1];
+ if(version&&code&&style)return {version,files:[code,style]}
+}
+async function remember(response){
+ if(!response||!await describe(response))return;
+ const cache=await caches.open(SHELL);
+ await cache.put(ENTRY,response)
+}
+async function lastGood(u){
+ const saved=await (await caches.open(SHELL)).match(ENTRY);
+ const info=await describe(saved);
+ if(!info||u.searchParams.has('v')&&u.searchParams.get('v')!==info.version)return;
+ const cache=await caches.open(CACHE);
+ const files=await Promise.all(info.files.map(file=>cache.match(new URL(file,ROOT).href)));
+ if(files.every(Boolean))return saved
+}
+function navigate(event,u){
+ const network=fetch(event.request,{cache:'no-cache'}).catch(()=>null);
+ // Keep checking for a new release even when the local copy won the race.
+ const fresh=network.then(r=>{
+  if(r?.ok)event.waitUntil(remember(r.clone()).catch(()=>{}));
+  return r
+ });
+ event.waitUntil(fresh.then(()=>{}));
+ return (async()=>{
+  let timer;
+  const limit=new Promise(resolve=>{timer=setTimeout(()=>resolve(null),2500)});
+  const result=await Promise.race([limit,fresh]);
+  clearTimeout(timer);
+  if(result&&result.status<500)return result;
+  return await lastGood(u).catch(()=>null)||await fresh||Response.error()
+ })()
+}
+
 self.addEventListener('fetch',event=>{
  const r=event.request;
- if(r.method!=='GET'||r.mode==='navigate'||r.headers.has('range'))return;
+ if(r.method!=='GET'||r.headers.has('range'))return;
+ if(r.mode==='navigate'){
+  const u=new URL(r.url);
+  if(isHome(u))event.respondWith(navigate(event,u));
+  return
+ }
  const type=kind(r.url);
  if(!type)return;
  event.respondWith((async()=>{
@@ -52,6 +105,15 @@ self.addEventListener('fetch',event=>{
 self.addEventListener('message',event=>{
  const data=event.data;
  if(data?.type!=='seed'||!Array.isArray(data.urls))return;
+ if(event.source?.url){
+  const u=new URL(event.source.url);
+  if(isHome(u))event.waitUntil((async()=>{
+   if(await (await caches.open(SHELL)).match(ENTRY))return;
+   u.hash='';
+   const response=await fetch(u.href,{mode:'same-origin',cache:'only-if-cached'});
+   await remember(response)
+  })().catch(()=>{}))
+ }
  event.waitUntil(Promise.allSettled([...new Set(data.urls.slice(0,32))].map(async url=>{
   const type=kind(url);
   if(!type)return;
