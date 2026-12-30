@@ -2486,6 +2486,30 @@ dialog.dialog.n76Dialog>.dcontent{padding:0;width:100%;height:100%;overflow:hidd
 @media(min-width:650px){.wrap.journal80{grid-template-columns:repeat(7,minmax(0,1fr))}.wrap.journal80 .btn:last-child{grid-column:auto}}
 @media(max-width:340px){.visitGrid80>div{padding:6px 3px}.visit80 table{font-size:13px}.visit80 th small{display:block;margin-left:0}}
 .vnScreen.scene8 .vnVeil{background:linear-gradient(180deg,#16272f88 0%,transparent 25%,transparent 42%,#10233544 59%,#0f2039eb 87%,#0f2039 100%)}
+.meter81{display:flex;align-items:center;width:100%;gap:8px;padding:12px 10px;border-radius:12px;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.meter81.kcal81{background:#fff5e9;color:#904616;margin:6px 0 10px}
+.meter81.bmr81{background:#eaf6f3;color:#20695f;margin-top:14px}
+.meter81 strong{font-size:15px}
+.meter81 b{margin-left:auto;font-size:16px;font-weight:650;white-space:nowrap}
+.meter81 small{font-size:12px;color:inherit;font-weight:450}
+.meter81 span{font-size:12px}
+.book81,.book81 section,.month81{display:grid;gap:10px;line-height:1.6;font-size:14px;color:#3a3b55}
+.book81 section{background:#f6f6fb;border-radius:15px;padding:15px;gap:7px}
+.book81 section:first-child{background:#fff6eb;color:#804019}
+.book81 section:nth-child(2){background:#eef8f5;color:#226458}
+.book81 h3,.book81 p{margin:0;font-size:15px}
+.book81 small,.month81 small,.day81 small{font-size:13px;color:#5e6078;line-height:1.65}
+.line81{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.line81 span{overflow-wrap:anywhere;min-width:0}
+.line81 b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid81{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center}
+.grid81>div{background:#fff;border:1px solid #e8e8f2;border-radius:12px;padding:8px 2px}
+.grid81 b{display:block;font-size:17px;line-height:1.6;color:#49416f}
+.month81{gap:5px;margin-top:12px;padding-top:10px;border-top:1px solid var(--hair)}
+.day81 .grid81{margin:12px 0 6px}
+@media(max-width:355px){.meter81{gap:4px;padding-inline:7px}.meter81 b{font-size:14px}.book81 section{padding:12px}}
+.foods81{border-top:1px solid var(--hair);padding-top:8px;margin-top:9px;color:#5e6078;line-height:1.85;font-size:13px}
+
 </style></head>
 <body><header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
 <script>const lakePortrait="art/v6/lake.webp";
@@ -4066,7 +4090,9 @@ function restNight(s,log){
   fx(s,{mood:high?-5:-2});
   log.notes.push('压力'+stressLabel(s.stress)+'，今晚心情下降 '+(high?5:2)+' 点。')
  }
- return {stress:log.late75?6:tense?-9:s.stress>=30?-6:-2}
+ // The first 15 points of the old breakfast deduction now happen overnight.
+ const digestion=15+Math.max(0,s.full-58)*.5;
+ return {full:-digestion,stress:log.late75?6:tense?(log.keys?.[5]==='idle75'?-11:-9):s.stress>=30?-6:-2}
 }
 
 // Ordinary values change in the slot. Long-term attributes collect evidence until month close.
@@ -8380,7 +8406,7 @@ function random(s){s.seed=(Math.imul(1664525,s.seed)+1013904223)>>>0;return s.se
 const pick=(s,a)=>a[Math.floor(random(s)*a.length)];
 const sample=s=>Object.fromEntries(statKeys.map(k=>[k,precise(s[k])]));
 function newMonth(s){
- s.month={start:sample(s),goal:s.goal,ledger:[],count:{},posts:0,lives:0,models:0,days:0,missed:0,orders:0,views:0,meal:0,extra:0,attend:0,studio:!!s.equipment.studio};
+ s.month={start:sample(s),trend81:s.mean,goal:s.goal,ledger:[],count:{},posts:0,lives:0,models:0,days:0,missed:0,orders:0,views:0,meal:0,extra:0,attend:0,studio:!!s.equipment.studio};
 }
 function init(j=true,identity=null){
  const date=j?'2027-06-01':'2026-09-01';
@@ -8536,31 +8562,114 @@ function portion80(name){
  const size=servingSize80(name);
  return size<.8?'小份':size<1.2?'常量':'大份'
 }
-const movement80={workout:1,walk:.29,travel:.26,photo:.22,date:.17,swim:1.2,danceFit:.91,garden:.27,go75Gym:1,go75Rivers:.39,go75Arcade:.69};
+// Fictional menu values for this game. A meal and a snack can share a name
+// but have different serving sizes. Day reports keep the actual totals.
+const menu81={
+ '鸡蛋饼、豆浆':450,'厚蛋烧三明治、热牛奶':490,'酸奶、水果麦片':370,葱油花卷和红豆粥:430,
+ '煎蛋吐司、牛奶':460,小馄饨和茶叶蛋:410,'鲜肉包、咸豆花':460,
+ 番茄牛腩饭:660,鲜虾馄饨:520,糖醋里脊套餐:770,青菜鸡丝面:530,日式鸡排饭:780,酸汤米线:590,蜜汁叉烧饭:710,鱼香茄子盖饭:680,
+ 蘑菇鸡肉面:590,土豆炖牛肉:660,清蒸鱼和蔬菜:500,鸡丝凉面:540,豉油鸡腿饭:730,番茄鸡蛋面:520,荷包蛋焖饭:650,
+ 红烧肉配米饭:790,酱香排骨和玉米汤:710,芦笋煎三文鱼:610,奶油蘑菇意面:770,盐焗鸡与冬瓜汤:620,蜜汁叉烧配时蔬:710,香菇炖鸡:620,照烧鸡排饭:740,
+ '三明治、牛奶':440,牛肉面与小菜:650,四人小火锅:880,甜品自助:980,炭烤鱼套餐:850,奶茶和牛肉三明治:720,抹茶卷和意面:840,库存泡面:460
+};
+const extra81={
+ 巧克力:210,薯片:280,曲奇:240,可乐:140,奶茶:310,小蛋糕:340,冰淇淋:190,泡面:460,混合坚果:230,水果:100,
+ 焦糖布丁:210,桂花奶茶:290,海苔炸鸡:490,鲜虾馄饨:390,草莓小蛋糕:380,酸奶水果杯:160,
+ 热粥:180,当日甜点:300,隐藏甜点:160,试菜小碗:170,和可可的下午茶:350,可可的小饼干:90,
+ 甜品店小蛋糕:340,分食小蛋糕:170,果茶:130,半份甜品:170,炸鸡和奶茶:770,两块炸鸡:240
+};
+function snackKcal81(name){return Object.hasOwn(extra81,name)?extra81[name]:220}
+function size81(log,i){
+ const n=log.mealPortions80?.[i],dish=log.meals[i];
+ return Number.isFinite(n)?n:dish.endsWith('小份')?33:dish.endsWith('大份')?84:52
+}
+function mealKcal81(log,i){
+ const name=log.meals[i].replace(/^予安做的/,'').split(' · ')[0];
+ const kcal=Object.hasOwn(menu81,name)?menu81[name]:[430,640,590][i]||600;
+ const delta=size81(log,i)-52;
+ return Math.round(kcal*clamp(1+delta*.0048-Math.max(0,delta-8)*.002,.75,1.3))
+}
+function intake81(log={},pending=[]){
+ const rows=(log.meals||[]).map((name,i)=>[name,mealKcal81(log,i)]);
+ for(const name of [...(log.snacks||[]),...(pending||[])])rows.push([name,snackKcal81(name)]);
+ for(const k of log.keys||[]){
+  if(k==='go75Soup')rows.push(['试喝新汤',45]);
+  if(k==='go75Read')rows.push(['窗边咖啡',60])
+ }
+ if(log.energy81?.kcal)rows.forEach((row,i)=>row[1]=log.energy81.kcal[i]??row[1]);
+ return {rows,intake:rows.reduce((a,r)=>a+r[1],0)}
+}
+// Month-opening trend and sport are frozen until the next month. Old saves
+// can start mid-month with the original opening snapshot, without a rewrite.
+function baseKcal81(x){
+ if(Number.isFinite(x.month?.energy81?.base))return x.month.energy81.base;
+ const day=x.date.slice(0,8)+'01',y=+day.slice(0,4);
+ const years=y-2026+(day.slice(5)>=calendarBirthdayMD(x,y)?1:0)-(heroBirthday(x)<='09-01'?1:0);
+ const start=x.month?.start||{};
+ const w=x.month?.trend81??start.weight??x.weight;
+ return Math.round(clamp(765+9.5*w+.85*((start.sport??x.sport)-50)-4*years,950,2400))
+}
+const activities81={
+ home:4,rest:3,partner:6,idle75:16,sunrise:10,pause:4,review:12,class:25,job:54,shop:50,press:51,shoot:46,
+ workout:250,walk:90,travel:92,photo:77,date:58,swim:305,danceFit:225,garden:76,go75Gym:255,
+ go75Rivers:112,go75Arcade:156,dusk:65,stretch:38
+};
+function activity81(log,w){
+ // Repeating intense sessions in one day reduces the pace of later ones.
+ let heavy=0,exertion=log.late75==='stretch'?38:log.late75?10:0;
+ for(const k of log.keys){
+  const cost=Object.hasOwn(activities81,k)?activities81[k]:24;
+  exertion+=cost>=200?cost/(1+.8*heavy++):cost
+ }
+ return Math.round((218+exertion)*clamp(.55+w*.01,.9,1.85))
+}
+function settleEnergy81(s,log){
+ const prior=Number.isFinite(s.mean)&&Math.abs(s.mean-s.weight)<1?s.mean:s.weight;
+ const base=baseKcal81(s),activity=activity81(log,prior);
+ const {intake,rows}=intake81(log),tef=Math.round(intake*.1),net=intake-base-activity-tef;
+ log.energy81={intake,base,activity,tef,net,kcal:rows.map(r=>r[1])};
+ const m=s.month.energy81??={days:0,base,intake:0,activity:0,tef:0,net:0};
+ const before=hunger81(m.net,m.days);
+ m.days++;m.intake+=intake;m.activity+=activity;m.tef+=tef;m.net+=net;
+ accrueTrait(s,'appetite',hunger81(m.net,m.days)-before);
+ // Only the calorie balance changes the trend. Both RNG draws are transient
+ // scale noise, preserving the event stream without a random walk in weight.
+ s.mean=clamp(prior+.14*Math.tanh(net/1078),38,150);
+ s.weight=round(clamp(s.mean+(random(s)-.5)*.12+(random(s)-.5)*.24,38,150))
+}
+// The recent balance influences portions at the next meals. The calories
+// always come from the food actually served, never a hidden weight offset.
+function appetiteShift81(x){
+ const days=x.logs.slice(-7).filter(l=>l.energy81);
+ if(!days.length)return 0;
+ const avg=days.reduce((a,l)=>a+l.energy81.net,0)/days.length;
+ const heavy=days.reduce((a,l)=>a+Math.max(0,l.energy81.activity-450),0)/days.length;
+ // Near the lower end of the avatar range she asks for a larger serving.
+ // Its actual energy appears in the diary like any other meal.
+ const extra=Math.max(0,43-(x.mean??x.weight))*9;
+ return clamp(-avg*(avg<0?.145:.052)+heavy*.048+extra,-10,66)
+}
+// Only sustained shortfalls affect long-term appetite. The difference between
+// two running totals lets the monthly forecast and actual settlement agree.
+function hunger81(net,days){
+ return clamp((-net-20*days)*.0012,0,.12*days)
+}
+const movement80={dusk:.25,workout:1,walk:.29,travel:.26,photo:.22,date:.17,swim:1.2,danceFit:.91,garden:.27,go75Gym:1,go75Rivers:.39,go75Arcade:.69};
 function dailyFood80(s,log,stretched){
  let amount=0,small=0,large=0;
  for(const [i,dish] of (log.meals||[]).entries()){
   // Check-in and saves partway through the old day have no precise portion.
-  const size=log.mealPortions80?.[i]??(dish.endsWith('小份')?33:dish.endsWith('大份')?84:52);
+  const size=size81(log,i);
   const menu=/甜品自助|四人小火锅|糖醋里脊|鸡排饭|奶油蘑菇意面|蜜汁叉烧|炭烤鱼/.test(dish)?4:
    /清蒸鱼|凉面|酸奶、水果麦片|鸡丝面|番茄鸡蛋面/.test(dish)?-4:0;
   amount+=clamp(size+menu-52,-30,55)/3;
   if(dish.endsWith('小份'))small++;
   if(dish.endsWith('大份'))large++
  }
+ settleEnergy81(s,log);
  delete log.mealPortions80;
  const extras=log.snacks.reduce((a,name)=>a+servingSize80(name),0);
  const motion=log.keys.reduce((a,k)=>a+(movement80[k]||0),stretched?.16:0);
- const sitting=log.keys.filter(k=>k==='home'||k==='rest'||k==='partner').length;
- const prior=Number.isFinite(s.mean)&&Math.abs(s.mean-s.weight)<1?s.mean:s.weight;
- // At regular meals the net change is close to zero. Light movement, stretching
- // and sports carry distinct weights. Bound unusually large daily combinations.
- const movement=.009*Math.min(2.1,motion);
- const habit=.00054*amount+.015*extras+.002*sitting-movement;
- const drift=.00098*(45.2-prior)+Math.max(0,44-prior)*.005;
- const trend=.11*Math.tanh((habit+drift)/.11);
- s.mean=clamp(prior+trend+(random(s)-.5)*.016,38,150);
- s.weight=round(clamp(s.mean+(random(s)-.5)*.32,38,150));
  // The new fields are optional when a 7.x save resumes during the month.
  const m=s.month.food80??={days:0,snacks:0,meals:0,moving:0,small:0,large:0};
  m.days++;m.meals+=log.meals.length;m.snacks+=log.snacks.length;
@@ -8647,8 +8756,8 @@ function action(s,p,i,log){
 }
 function eat(s,k,i,log){
  if(k==='checkin'){log.meals.push(i===0?'三明治、牛奶':'牛肉面与小菜');return}
- s.full=clamp(s.full-(i===0?49:32)-(k==='workout'?12:0));
- let v=s.appetite+(60-s.full)*.24+(s.greed-s.discipline)*.1+random(s)*12-6;
+ s.full=clamp(s.full-(i===0?(s.logs.at(-1)?.energy81?34:49):32));
+ let v=s.appetite+appetiteShift81(s)+(60-s.full)*.24+(s.greed-s.discipline)*.1+random(s)*12-6;
  let covers=['dinner','cafe','solo','cook'].includes(k),inHouse=k==='cook'||(s.flags.together&&i!==1&&random(s)<.72);
  let text=k==='dinner'?pick(s,['四人小火锅','甜品自助','炭烤鱼套餐']):k==='cafe'?pick(s,['奶茶和牛肉三明治','抹茶卷和意面']):pick(s,meals[inHouse&&i===2?3:i]);
  let bill=covers?0:i===0?7:inHouse?13:v>80?20:15;
@@ -8667,7 +8776,7 @@ function eat(s,k,i,log){
  fx(s,{full:23+v*.19});
 }
 function updateBody(s,log){
- let moves=log.keys.filter(k=>['workout','walk','travel','photo','date','swim','danceFit','garden','go75Gym','go75Rivers','go75Arcade'].includes(k)).length;
+ let moves=log.keys.filter(k=>Object.hasOwn(movement80,k)).length;
  const stretched=log.keys.includes('stretch')||log.late75==='stretch';
  if(stretched)moves+=.5;
  if(!moves)log.noSport79=true;
@@ -9978,12 +10087,13 @@ function scheduleFrame(s,f){
   }
  }
  log.intent+=source;log.keys.push(k);
+ if(movement80[k])s.full=clamp(s.full-Math.round(movement80[k]*9));
  let meal='';
  // On a late dinner date, the dinner bill and menu belong to that date, once.
  const lunch=log.meals.length===1&&(i===1&&k==='cafe'||i===2&&(s.plan[3].id!=='cafe'||['solo','cafe'].includes(k))||i===3);
  const dinner=log.meals.length===2&&(i===4&&(['dinner','cook','solo'].includes(k)||!['dinner','cook','solo'].includes(s.plan[5].id))||i===5);
  if(i===0||lunch||dinner){
-  eat(s,k,log.meals.length,log);meal=log.meals.at(-1);
+  eat(s,k,log.meals.length,log);meal=log.meals.at(-1)+' · '+mealKcal81(log,log.meals.length-1)+' 千卡';
   (log.mealAt??=[0,2,4])[log.meals.length-1]=i
  }
  if(s.flags.met&&!s.chat.threads.zhou.length)ensureChat(s);
@@ -11698,7 +11808,7 @@ function bagPage(){
  </div>
  <div class="bagGrid">${list.map(i=>{
  const used=i===3?s.wardMask===s.date:i===0?s.wardWater===s.date:false,full=i!==0&&i!==3&&s.full>=100,price=prices[i]*wardQty;
- return `<div class="panel item"><div class="line"><span class="itemIcon c${category(i)}">${icon(['','','food','cup','star'][category(i)],24)}</span><div><b>${items[i]} × ${s.stock[i]}</b><small>${yuan(prices[i])} / 份</small>${pantry80[i]?'<small>饱腹 +'+pantry80[i]+' · '+portion80(items[i])+'</small>':''}</div></div>
+ return `<div class="panel item"><div class="line"><span class="itemIcon c${category(i)}">${icon(['','','food','cup','star'][category(i)],24)}</span><div><b>${items[i]} × ${s.stock[i]}</b><small>${yuan(prices[i])} / 份</small>${pantry80[i]?'<small>饱腹 +'+pantry80[i]+' · '+portion80(items[i])+' · '+snackKcal81(items[i])+' 千卡</small>':''}</div></div>
  <div class="wrap"><button class="btn" ${!s.stock[i]||used||full?'disabled':''} onclick="wardUse(${i})">${!s.stock[i]?'已用完':used?'今日已用':full?'已饱腹':'使用 1 份'}</button>
  <button class="btn light" ${s.cash<price?'disabled':''} onclick="wardBuy(${i})">补 ${wardQty} 份 · ${yuan(price)}</button></div></div>`
  }).join('')||'<div class="panel">背包空了。点「全部」选购补给。</div>'}</div></section>`
@@ -11838,7 +11948,7 @@ function dayHTML(log,omitVisit=false){
  ${omitVisit?'':visitSummary80(log.date,log.date)}${log.events.map(x=>jrChoice(x)).join('')}
  <table class="data"><tbody>${log.actions.map((v,i)=>`<tr><td style="white-space:nowrap">${slots[log.actions.length===3?2*i+1:i]}</td><td>${esc(v)}${log.meals.map((m,j)=>(log.actions.length===3?j:log.mealAt?.[j]??j*2)===i?`<br><small>${['早','午','晚'][j]}餐 · ${esc(m)}</small>`:'').join('')}</td></tr>`).join('')}${log.snacks.length?`<tr><td>加餐</td><td>${esc(log.snacks.join('、'))}</td></tr>`:''}</tbody></table>
  ${[log.night76,log.late76].filter(Boolean).map(r=>'<section class="n76Memory"><b>'+esc(r.title)+'</b><p>'+esc(r.line)+'</p></section>').join('')}
- ${foodDay80(log)}
+ ${foodDay80(log)}${energyDay81(log)}
  ${jrSlotChanges(log)}
  ${log.noSport79?'<small>今天没有运动，月末结算时会计入。</small>':log.sportRest77?'<small>今天没有运动，日终运动属性减少 '+log.sportRest77+'。</small>':''}
  ${log.night?'<small>睡醒后　压力 '+esc(deltaText({key:'stress',delta:log.night.stress}))+'（另计）</small>':''}
@@ -11881,7 +11991,7 @@ function monthHTML(r){
  ${r.out.map(x=>`<div>${esc(x)}</div>`).join('')}
  <div class="row"><span>收入 ${yuan(income)}</span><span>支出 ${yuan(spend)}</span><strong>净额 ${jrMoney(income-spend)}</strong></div>
  ${lines?`<details><summary>月度明细 · ${r.ledger.length} 笔</summary><div style="max-height:280px;overflow:auto"><table class="data"><tbody>${lines}</tbody></table></div></details>`:''}
- <details><summary>身体记录与饮食</summary><div class="wrap">${r.body.map((v,i)=>`<span class="pill">${esc(bodyLabels[i].split(' ')[0])} ${round(v)} ${i?'cm':'kg'}</span>`).join('')}</div><p>饮食支出 ${yuan(r.meal)}${r.food80?'':' · 加餐 '+(+r.extra)+' 次'}</p>${mealAid77(r)}${foodMonth80(r)}</details>
+ <details><summary>身体记录与饮食</summary><div class="wrap">${r.body.map((v,i)=>`<span class="pill">${esc(bodyLabels[i].split(' ')[0])} ${round(v)} ${i?'cm':'kg'}</span>`).join('')}</div><p>饮食支出 ${yuan(r.meal)}${r.food80?'':' · 加餐 '+(+r.extra)+' 次'}</p>${mealAid77(r)}${foodMonth80(r)}${energyMonth81(r.energy81)}</details>
  ${jrMoments(r.date.slice(0,8)+'01',r.date)}${jrDelta(r.start,r.finish,r.traits)}</div>`
 }
 function annualHTML(){
@@ -12261,7 +12371,7 @@ function phDelivery(){
  <div class="row"><h2>送到${homeLabel(s).split(' ')[0]}</h2><b>${jrMoney(s.cash)}</b></div>
  <small>每日一单加餐 · 含配送费 · 饱腹 ${Math.round(s.full)} / 100</small>
  ${m.ordered===s.date?`<div class="msg">今天的${esc(m.orders[0].name)}已送达，今晚会记入手帐。</div>`:s.full>=100?'<div class="msg">已经吃饱了，明天再来。</div>':''}
- ${takeouts.map(([shop,name,line,cost],i)=>`<div class="phLine"><div><b>${name}</b><small>${shop}</small><small>饱腹 +${takeouts[i][4]} · ${portion80(name)}</small></div>
+ ${takeouts.map(([shop,name,line,cost],i)=>`<div class="phLine"><div><b>${name}</b><small>${shop}</small><small>饱腹 +${takeouts[i][4]} · ${portion80(name)} · ${snackKcal81(name)} 千卡</small></div>
  <button class="btn light" aria-label="下单${name} ${yuan(cost)}" onclick="phOrder(${i})" ${s.full>=100||m.ordered===s.date||s.cash<cost?'disabled':''}>${yuan(cost)}</button></div>`).join('')}
  </section>${m.orders.length?`<section class="phWhite"><h3>最近的订单</h3>${m.orders.map(o=>`<div class="phLine"><span>${md(o.date)}　${esc(o.name)}</span><b>${yuan(o.cost)}</b></div>`).join('')}</section>`:''}</div>`
 }
@@ -13127,21 +13237,57 @@ function stressAdvice(x){
  if(x.mood<35)return '心情影响了练习效率，可以和朋友聊聊。';
  return x.stress>=30?'压力适中，学习和休息可以交替安排。':'压力低于 30，练习效率有加成。'
 }
+function energyRow81(long){
+ const value=long?baseKcal81(s):intake81(s.flow?.log,s.wardSnacks).intake;
+ const label=long?'代谢':'热量',sub=long?'基础代谢':'今日摄入';
+ return '<button class="meter81 '+(long?'bmr81':'kcal81')+'" onclick="openEnergy81()"><strong>'+label+'</strong><span>'+sub+'</span><b>'+num(value)+' <small>千卡'+(long?'/日':'')+'</small></b>'+icon('right',15)+'</button>'
+}
+const signed81=n=>(n>0?'+':'')+num(n);
+function breakdown81(e){
+ return '<div class="grid81">'+[['摄入',num(e.intake)],['总消耗',num(e.base+e.activity+e.tef)],['差额',signed81(e.net)]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>'+
+ '<small>基础代谢 '+num(e.base)+' ＋ 活动 '+num(e.activity)+' ＋ 消化 '+num(e.tef)+' 千卡</small>'
+}
+function foodRows81(rows){
+ return rows.map(([n,v])=>'<div class="line81"><span>'+esc(n)+'</span><b>'+num(v)+'</b></div>').join('')
+}
+function energyDay81(log){
+ const e=log.energy81;
+ return e?'<details class="day81"><summary>热量收支 · '+signed81(e.net)+' 千卡</summary>'+breakdown81(e)+'<div class="foods81">'+foodRows81(intake81(log).rows)+'</div></details>':''
+}
+function energyMonth81(m){
+ if(!m?.days)return '';
+ return '<div class="month81"><b>热量记录 · '+num(m.days)+' 天</b><small>日均摄入 '+num(m.intake/m.days)+' 千卡，消耗 '+num((m.intake-m.net)/m.days)+' 千卡。<br>基础代谢 '+num(m.base)+' 千卡/日，累计差额 '+signed81(m.net)+' 千卡。</small></div>'
+}
+function openEnergy81(){
+ const {rows,intake}=intake81(s.flow?.log,s.wardSnacks),b=baseKcal81(s);
+ const recent=s.logs.slice(-7).filter(l=>l.energy81),prev=recent.at(-1);
+ const avg=recent.length?Math.round(recent.reduce((a,l)=>a+l.energy81.net,0)/recent.length):0;
+ const meals=rows.length?foodRows81(rows):'<small>今天还没有进食记录。正餐和加餐会自动记在这里。</small>';
+ const lastDay=prev?'<section><h3>'+md(prev.date)+' · 上次结算</h3>'+breakdown81(prev.energy81)+'</section>':'';
+ const week=recent.length>1?'<p>近 '+recent.length+' 天日均差额 <b>'+signed81(avg)+' 千卡</b>。每天的明细可以在手帐里查看。</p>':'';
+ modal('热量与代谢','<div class="book81"><section><div class="line81"><h3>今日摄入</h3><b>'+num(intake)+' 千卡</b></div>'+meals+'</section>'+
+ '<section><div class="line81"><h3>基础代谢</h3><b>'+num(b)+' 千卡/日</b></div><small>每月初按体重趋势、运动属性和年龄更新。日常活动、锻炼和消化另计。</small></section>'+
+ lastDay+'<section>'+week+'<small>摄入高于消耗，体重趋势就会上升，反之会下降。单日称重有轻微波动。持续消耗较多或体重偏低时，她会多吃一些。</small><small>数值仅用于游戏模拟。</small></section></div>')
+}
+
 function basics79(){
  return `<div class="panel trNow trPanel ${stressTone(s.stress)}">
   <div class="row">${title('chart','基础属性')}<small>随行动变化</small></div>
   ${bars({full:'饱腹',social:'社交',mood:'心情',stress:'压力'})}
+  ${energyRow81(false)}
   <button class="load79" onclick="trainingHelp()"><span>压力${stressLabel(s.stress)}</span><b>练习效率 ${Math.round(effortFactor(s)*100)}%</b>${icon('right',15)}</button>
   ${s.stress>=60||s.mood<35?'<small>'+stressAdvice(s)+'</small>':''}
  </div>`
 }
 function forecastDetails79(){
+ const nextBase=baseKcal81({...s,date:endMonth(s.date),month:{trend81:s.mean,start:{sport:forecast79(s,'sport')}}});
  const rows=slowKeys.map(k=>{
   const from=precise(s[k]),to=forecast79(s,k),delta=precise(to-from);
   return `<tr><td>${names[k]}</td><td>${from}</td><td class="${delta?'trShift':'muted'}">${delta?deltaText({key:k,delta}):'持平'}</td><td>${to}</td></tr>`
  }).join('');
  modal('本月积累',`<div class="stack"><div class="msg">按截至今天的行动估算，${md(last(s.date))} 结束后结算。穿搭加成只在穿着时生效，不计入表内。</div>
  <table class="data"><thead><tr><th>属性</th><th>当前</th><th>预计变化</th><th>月末预估</th></tr></thead><tbody>${rows}</tbody></table>
+ <div class="msg">代谢 · 当前 ${num(baseKcal81(s))} 千卡/日，按当前体重趋势和运动积累，预计下月为 ${num(nextBase)} 千卡/日。</div>
  <small>上课和复习积累智力，护理有助于维持颜值，试镜和练习搭配提升气质，运动和拉伸锻炼体能。越接近上限，提升越慢。</small></div>`)
 }
 function trainingPanel(){
@@ -13167,7 +13313,7 @@ function trainingHelp(){
  }).join('')}</div>
  <h3>穿插着排，给自己喘口气</h3>
  <div>压力低于 30 时，练习效率为 104%。压力达到 60 时降至 82%，达到 85 时降至 62%，兼职报酬也会减少 15%。心情低于 35 时，练习效率再打九折。</div>
- <div>按时睡觉会减压。压力低于 30 减 2 点，达到 30 减 6 点，达到 60 减 9 点。睡前压力达到 60 时心情也会下降。学期工作日早晨准备功课增加 4 点压力，期末复习期间增加 7 点。熬夜会增加 6 点压力。压力达到 85 时，当晚无法再加一次行动。</div>
+ <div>按时睡觉会减压。压力低于 30 减 2 点，达到 30 减 6 点，达到 60 减 9 点，夜间留空休息再减 2 点。睡前压力达到 60 时心情也会下降。学期工作日早晨准备功课增加 4 点压力，期末复习期间增加 7 点。熬夜会增加 6 点压力。压力达到 85 时，当晚无法再加一次行动。</div>
  <div>清晨和午间比较短，紧张的训练收益会少一些。同一天反复做同一项活动，收益递减。试试上完课再整理笔记，或先拍摄再剪片。</div>
  <button class="btn main" onclick="gotoPage(8)">查看周日程</button></div>`)
 }
@@ -14434,9 +14580,9 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 8.0.3</small></section>`
+ <small class="version">Ver. 8.1</small></section>`
 }
-function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=8.0.3');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
+function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=8.1');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();if(pre80&&preState80==='pending')fallback80();if(pre80&&preState80==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre80,'_8.0升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
 function gotoPage(i){
  if(i===3&&page!==3)wardFrom=onTitle?0:page;
@@ -14569,6 +14715,7 @@ function statsPage(){
  <div class="panel trLong">
  <div class="row">${title('calendar','长期属性')}<span class="pill">${md(last(s.date))} 结算</span></div>
  ${bars(Object.fromEntries(slowKeys.map(key=>[key,names[key]])))}
+ ${energyRow81(true)}
  <div class="trLongNote"><button class="text" onclick="forecastDetails79()">查看本月积累 ${icon('right',15)}</button>
  ${s.reports.at(-1)?.traits?`<button class="text" onclick="modal('上月月报',monthHTML(s.reports.at(-1)),true)">上月月报 ${icon('right',15)}</button>`:'<small>月底统一更新</small>'}</div></div>
  ${trainingPanel()}
@@ -14711,15 +14858,15 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>周末与假期</b>每天 09:00、14:00、17:00 各有一次行动。点地图选校内或校外地点，独自前往或邀请朋友，也可休息。微信里的「约见面」可提前约好同行。预约只占对应一格，不额外消耗次数。错过的时间不顺延。
  <b>夜间安排</b>20:00 回到住处，可以当面聊天、打电话、复习功课、吃点夜宵或睡前拉伸。聊天只会改变所选对象的好感，互动越频繁，收益越小。同晚第二次聊天要换个人和聊天方式。心情、压力、当天课程和人际关系都会影响结果。收下的故事可在手机手帐回看。打开手机和衣柜不消耗次数。23:00 可以关灯，压力低于 85 时还能再做一件事。熬夜后压力增加 6，失去当晚的减压效果。
  <b>预排与解锁</b>「日程」可以提前安排空档，点自由行动撤销单次安排。新活动会随经历逐步解锁。略过演出仍会停在未选的外出和夜间时段，快进模拟只执行已排的日程。
- <b>基础属性与长期属性</b>饱腹、社交、心情和压力随行动变化。智力、颜值、气质、运动、自律、懒惰、贪食和食量在月末统一结算。点「查看本月积累」看预计变化，手机手帐里可以回顾月报。
+ <b>基础属性与长期属性</b>饱腹、社交、心情、压力和今日摄入的热量随行动变化。代谢在每月初更新。智力、颜值、气质、运动、自律、懒惰、贪食和食量在月末统一结算。点「查看本月积累」看预计变化，手机手帐里可以回顾月报。
  <b>专项能力与新闻</b>第一次练出新能力时，它会出现在属性页。继续练习可提高熟练度，上限为 10。达到 3、5、7、9 时依次升为熟练、专长、专业、顶尖。上课和采写还能提升「新闻」，解锁专题研讨和约稿。
- <b>培养与压力</b>压力达到 60 会降低练习效率，达到 85 时兼职报酬也会减少。留出自由时间、听歌或睡前拉伸都能减压。按时睡觉会减压。压力低于 30 减 2 点，达到 30 减 6 点，达到 60 减 9 点。上课日清晨准备功课会增加 4 点压力，期末复习期间增加 7 点。
+ <b>培养与压力</b>压力达到 60 会降低练习效率，达到 85 时兼职报酬也会减少。留出自由时间、听歌或睡前拉伸都能减压。按时睡觉会减压。压力低于 30 减 2 点，达到 30 减 6 点，达到 60 减 9 点，夜间留空休息再减 2 点。上课日清晨准备功课会增加 4 点压力，期末复习期间增加 7 点。
  <b>选课与社团</b>九月新生会先和 306 室友见面、加微信，再一起选课和安排下午。九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。准时到课计 100%，迟到或早退计 65%，请假计 25%。单科折算出勤不足一半无法及格，英语或体测补考不抵课表学分。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
  <b>从哪里开始</b>开始游戏时可选「九月新生」或「六月续篇」。九月开局会播放漫画片头，也可在标题页点「回看片头」，不影响存档。点击左上角的南川日记或右上角的小屋回到标题，继续游戏会接着上次的进度。
  <b>九月选主线</b>在「今日」点「主线怎么选？」查看四条主线。9 月 22 日晚上可预约一项体验，23 日参加就能保留对应邀请。24 日中午，在剧情里选择一份邀请进入主线。想亲自决定时，快进请选择「剧情暂停」。
  <b>日历与快进</b>在「手机」打开「日历」，点未来日期可预排日程，选择过去日期可翻看日记。快进可选择全托管，或每逢选择暂停。学年在 2027 年 8 月 31 日结算，之后可自由生活，沿用日常活动和偶遇。
  <b>校医院体检</b>新生 9 月 8 日中午建档，错过入学体检的旧档和六月续篇从下一天开始。以后每六个月复查，不占行动。打开手机手帐的「体检」或「属性」里的健康档案，查看每次的身体健康诊断表。
- <b>饮食与生活费</b>三餐份量随饱腹与食量调整，食物种类、份量和活动共同影响体重。每月 1 日发放 ¥1,450 生活费。手机钱包可查看预留餐费和待付账单。全托管会先估算租房预算，手动搬家请留意月租。
+ <b>饮食与生活费</b>饱腹、食量和近期热量收支影响每餐份量。点「属性」里的热量或代谢，查看当天饮食与上次结算。同一天连续高强度锻炼，后几次的消耗会减少。每天按摄入与消耗的差额更新体重趋势，基础代谢每月更新。每月 1 日发放 ¥1,450 生活费。手机钱包可查看预留餐费和待付账单。全托管会先估算租房预算，手动搬家请留意月租。
  <b>生活与经营</b>「属性」看身体、技能和习惯。手机底栏左侧是微信，在「发现」里打开朋友圈。点「设置」更换墙纸。主屏左上角的「今日」可以收起手机。点「今日」的日期能打开日历，点余额能查看经营账本。通讯录里可以看好感、恋爱状态和约见面。进入「衣柜」后，点右侧分类打开选衣菜单。在「我的」或「选购」里点衣物试穿，手机上可左右滑动。点左下角眼睛可隐藏菜单看全身，再点一次恢复。点「穿上」保存搭配并收起菜单。今日插画随时段和体型阶段变化，头像也会随体型更新。实际穿搭可在衣柜查看。标题、片头和开学照保留故事发生时的造型。穿搭加成随换装切换，属性页显示加成后的数值。点左下角体重数字可预览 38～150 kg 的体型变化，不会改变存档。衣柜显示每件衣物的尺码和松紧度。超码会自动换下，衣物仍保留，可点「选购」买合适的尺码。「背包」使用物品和补货。账号发布和模特交付按月结算，请到「手机」的「经营」查看工作量。兼职能临时补贴开支。三餐有校园助餐兜底，房租等固定支出仍可能产生欠款。
  <b>生活倾向</b>点「今日」状态栏右侧或「属性」里的生活倾向，查看${heroNick(s)}的心声。倾向由长期行动和剧情选择形成。多种倾向可以共存，改变习惯后也会慢慢转变。读入旧存档时，会根据已有手帐估算。
  <b>日常习惯</b>经常做的事会逐渐成为习惯，做得少了也会慢慢淡去。在「属性」的「自主成长」里点已养成的习惯，可以查看她的想法和习惯带来的变化。
