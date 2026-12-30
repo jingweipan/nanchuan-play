@@ -162,37 +162,18 @@ body:not(.atTitle){background:radial-gradient(ellipse at 50% 0,#edf0ff,transpare
 .incLetter .line,.incLetter small{color:#70649e;font-size:13px}
 .incLetter strong{display:block;color:#443882;font-size:21px;margin:5px 0 3px}
 .incLetter>small{display:block;margin-top:6px}
-.incHead{margin-top:4px}
-.incHead small,.incInfo small{font-size:13px}
-.incList{display:grid;gap:1px;font-variant-numeric:tabular-nums}
-.incItem{display:flex;align-items:center;gap:10px;padding:7px 8px;font-size:14px;color:#545e79;border-radius:10px}
-.incItem .line{align-items:center;gap:7px;font-size:14px;white-space:nowrap}
-.incItem progress{margin:0;flex:1;min-width:20px;width:auto;height:6px;--fill:#acb9db}
-.incItem b{width:40px;text-align:right;font-weight:600}
-.incItem.primary{background:#f5f2ff;color:#6046be}
-.incItem.primary .line{color:inherit;font-weight:650}
-.incItem.primary progress{--fill:#876cea}
-.incItem.also progress{--fill:#9988e9}
-.incDelta{width:30px;text-align:right;font-size:13px;color:#747991}
-.incDelta.gain{color:#24816d}
+.incInfo small{font-size:13px}
 .incTrace{padding:8px 11px;background:#f7f8fc;color:#525b79;border-radius:10px}
 .incInfo{font-size:14px;color:#6052b5}
 .incInfo small{display:block;margin:8px 0;line-height:1.75}
 .incInfo summary{cursor:pointer}
 .incIdea{background:#f1f8f6;color:#286f68}
 .incIdea:hover:not(:disabled){background:#eaf5f1}
-@media(max-width:420px){.incItem{gap:6px;padding:7px 5px}.incLetter{padding:12px 14px}.incItem b{width:36px}.incItem .line{gap:5px}.incView>small{font-size:13px;line-height:1.6}}
-
-/* Habits */
-.grTraits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grOne{display:flex;gap:5px;padding:12px;background:#f7f8fd;flex-direction:column;border-radius:14px;color:#515776;align-items:stretch;font-size:14px}
-.grOne span{display:flex;align-items:center;gap:5px;text-align:left}
-.grOne span+span{justify-content:space-between;color:#636781;font-size:13px}
-.grOne .icon{color:#767fa8}
-.grOne.formed{background:#f1edff;color:#5c44b9}.grOne.formed .icon,.grOne.formed span+span{color:#6453bf}
-.grOne progress{height:5px;--fill:#a2abd1}.grOne.formed progress{--fill:#8c73ea}
-.grOne:hover{box-shadow:inset 0 0 0 1px #9180da}
-
+@media(max-width:420px){.incLetter{padding:12px 14px}.incView>small{font-size:13px;line-height:1.6}}
+.grTraits{display:flex;gap:8px;flex-wrap:wrap}
+.grOne{display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:8px 13px;background:#f2efff;color:#5946ad;font-size:14px;font-weight:600;border-radius:20px}
+.grOne .icon{flex:none}
+.grOne:hover{background:#e9e3fd}
 .grRecord{padding-left:12px;border-left:3px solid #d5ceff;line-height:1.75}
 /* Phone desktop */
 .phWrap{width:min(100%,570px);margin:0 auto}
@@ -256,9 +237,8 @@ body:not(.atTitle){background:radial-gradient(ellipse at 50% 0,#edf0ff,transpare
  .phContent{padding:10px}.phWhite{padding:15px}.phBar{min-height:51px;grid-template-columns:74px minmax(0,1fr) 74px}
  .phContact{gap:8px}.phContact .btn{padding:7px 10px}.phContact>button:first-child{gap:8px}
  .phMsg>div{max-width:82%}.phRow{gap:9px}.phChatLog{max-height:39dvh}
- .grOne{padding:10px 8px;font-size:14px}.grOne span{gap:3px}
 }
-@media(max-width:395px){.grOne .icon{display:none}.phQty .btn{padding:7px 10px}}
+@media(max-width:395px){.phQty .btn{padding:7px 10px}}
 
 .phPlanner{width:min(100%,1000px)}
 .phPlanner.ph-journal{max-width:720px}
@@ -12282,26 +12262,20 @@ const grSymbols={home:'home',sweet:'cup',food:'food',photo:'album',study:'book',
 
 function growthPanel(){
  const g=s.growth;
- const ids=growthIds.slice().sort((x,y)=>Number(!!g.active[y])-Number(!!g.active[x])||g.levels[y]-g.levels[x]);
+ const ids=growthIds.filter(id=>g.active[id]);
  return `<section class="panel stack grPanel">
  <div class="row">${title('star','自主成长')}<button class="btn light" onclick="growthRecord()">成长记录</button></div>
  ${inclinationRow()}
- <div class="grTraits">${ids.map(id=>{
- const t=traitDefs[id],on=g.active[id];
- return `<button class="grOne ${on?'formed':''}" onclick="traitOpen('${id}')"><span>${icon(grSymbols[id],16)}<b>${t.name}</b></span><span>${on?'已养成':g.levels[id]?'养成中':'未养成'}<strong>${Math.round(g.levels[id])}</strong></span><progress value="${g.levels[id]}" max="100" aria-label="${t.name}"></progress></button>`}).join('')}</div>
- <small>点习惯看${heroNick(s)}的想法。反复做一件事会让习惯加深，换种生活也会慢慢淡忘。</small>
+ ${ids.length?`<div class="grTraits" role="group" aria-label="日常习惯">${ids.map(id=>`<button class="grOne" onclick="traitOpen('${id}')">${icon(grSymbols[id],16)}${traitDefs[id].name}</button>`).join('')}</div>`:''}
  <div class="row"><span>自主建议</span><button class="btn ${g.auto?'light':''}" role="switch" aria-checked="${!!g.auto}" onclick="toggleInstinct()">${g.auto?'已开启':'已关闭'}</button></div>
- <small>开启后，${heroNick(s)}会根据倾向和习惯提出想法，安排空闲时间并做托管选择。关闭后仍记录成长，手动日程始终优先。</small>
+ <small>${heroNick(s)}会按习惯安排空闲时间，托管时也会参考自己的喜好。手动安排优先，关闭后仍记录习惯。</small>
  </section>`
 }
 function toggleInstinct(){s.growth.auto=!s.growth.auto;draw();toast(s.growth.auto?heroNick(s)+'会参考自己的习惯':'已关闭自主建议，保留今天的安排')}
 function traitOpen(id){
- const g=s.growth,t=traitDefs[id];
- modal(t.name,`<div class="stack"><div class="msg">「${t.voice}」</div>
- <div class="row"><b>${g.active[id]?'已养成':'习惯程度'}</b><b>${Math.round(g.levels[id])} / 100</b></div>
- <progress max="100" value="${g.levels[id]}" aria-label="习惯程度"></progress>
- <p>${t.desc}</p><div class="wrap">${t.keys.map(k=>`<span class="pill">${acts[k][0]}</span>`).join('')}${id==='sweet'?'<span class="pill">甜品加餐</span>':''}</div>
- <small>按实际完成的行动积累。达到 60 养成，低于 30 才会淡出。</small></div>`)
+ if(!s.growth.active[id])return;
+ const t=traitDefs[id];
+ modal(t.name,`<div class="stack"><div class="msg">「${t.voice}」</div><p>${t.desc}</p></div>`)
 }
 function pastNote78(text){
  if(typeof text!=='string')return '';
@@ -14367,9 +14341,9 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 8.0</small></section>`
+ <small class="version">Ver. 8.0.1</small></section>`
 }
-function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=8.0');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
+function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=8.0.1');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();if(pre80&&preState80==='pending')fallback80();if(pre80&&preState80==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre80,'_8.0升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
 function gotoPage(i){
  if(i===3&&page!==3)wardFrom=onTitle?0:page;
@@ -14519,33 +14493,21 @@ function inclinationRow(){
 }
 function goalDialog(){
  const p=s.inclination,order=inclinationOrder(p);
- const symbols={enjoy:'cup',love:'heart',study:'book',career:'film',friends:'people',fit:'zap'};
  const top=p.primary,others=p.active.filter(k=>k!==top);
- const past=p.week.length===8?p.week[0]:null;
  const recent=s.logs.slice(-14),counts={};
  for(const log of recent)for(const key of log.keys||[]){
   if(Object.hasOwn(acts,key)&&acts[key][4]===(top==='neutral'?order[0]:top))counts[key]=(counts[key]||0)+1;
  }
  const examples=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,2);
- const trace=examples.length?'近 '+recent.length+' 天，'+examples.map(k=>acts[k][0]+' '+counts[k]+' 次').join('、')+'。':'';
+ const trace=examples.length?'最近常做的事　'+examples.map(k=>acts[k][0]).join('、'):'';
  const voice=top==='love'&&!s.flags.met?'有点好奇，下回去美食社会遇见谁呢？':inclinationThought[top];
  modal('生活倾向',`<div class="stack incView">
  <div class="incLetter"><div class="row"><span class="line">${icon('star',16)} ${heroNick(s)}的心声</span><small>${md(s.date)}</small></div>
  <strong>${goalLabel(top)}</strong><div>「${voice}」</div>
  ${others.length?`<small>也在意　${others.map(k=>goals[k]).join(' · ')}</small>`:''}</div>
- <div class="row incHead"><b>六项倾向</b><small>${past?'强度　/　近 7 天变化':'强度各自独立'}</small></div>
- <div class="incList">${order.map(k=>{
-  const level=Math.round(p.levels[k]),change=past?level-past[axes.indexOf(k)]:0;
-  const label=k===top?'主要倾向':p.active.includes(k)?'已形成':'积累中';
-  return `<div class="incItem ${k===top?'primary':p.active.includes(k)?'also':''}">
-   <span class="line">${icon(symbols[k],16)}${goals[k]}</span>
-   <progress aria-label="${goals[k]}，${label}" max="100" value="${level}"></progress>
-   <b>${level}%</b>${past?`<span class="incDelta ${change>0?'gain':''}">${change>0?'+':''}${change}</span>`:''}</div>`
- }).join('')}</div>
  ${trace?`<small class="incTrace">${esc(trace)}</small>`:''}
- <small>倾向随实际行动和剧情选择慢慢形成，可以同时拥有多种。亲自安排的影响最大，托管的影响很小。</small>
  <details class="incInfo"><summary>倾向怎么变化？</summary>
- <small>至少经历 7 天，强度达到 30% 后形成，低于 18% 才会淡去。另一项已形成的倾向领先 8 个百分点后，才会取代当前主要倾向。<br>日历预排和亲自安排同等计入。重复模板影响较小。符合主要倾向的行动额外增加 2 点心情，其他已形成的倾向增加 1 点。倾向也会影响智能日程和托管抉择。</small></details>
+ <small>日常行动和剧情选择会慢慢改变生活倾向。你亲自安排的日程影响更大，周模板和托管的影响较小。多种倾向可以共存。做喜欢的事会让${heroNick(s)}心情更好，也会影响她的自主建议。</small></details>
  </div>`)
 }
 function ideaCard(){
@@ -14666,8 +14628,8 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>校医院体检</b>新生 9 月 8 日中午建档，错过入学体检的旧档和六月续篇从下一天开始。以后每六个月复查，不占行动。打开手机手帐的「体检」或「属性」里的健康档案，查看每次的身体健康诊断表。
  <b>饮食与生活费</b>三餐份量随饱腹与食量调整，食物种类、份量和活动共同影响体重。每月 1 日发放 ¥1,450 生活费。手机钱包可查看预留餐费和待付账单。全托管会先估算租房预算，手动搬家请留意月租。
  <b>生活与经营</b>「属性」看身体、技能和习惯。手机底栏左侧是微信，在「发现」里打开朋友圈。点「设置」更换墙纸。主屏左上角的「今日」可以收起手机。点「今日」的日期能打开日历，点余额能查看经营账本。通讯录里可以看好感、恋爱状态和约见面。进入「衣柜」后，点右侧分类打开选衣菜单。在「我的」或「选购」里点衣物试穿，手机上可左右滑动。点左下角眼睛可隐藏菜单看全身，再点一次恢复。点「穿上」保存搭配并收起菜单。今日插画随时段和体型阶段变化，头像也会随体型更新。实际穿搭可在衣柜查看。标题、片头和开学照保留故事发生时的造型。穿搭加成随换装切换，属性页显示加成后的数值。点左下角体重数字可预览 38～150 kg 的体型变化，不会改变存档。衣柜显示每件衣物的尺码和松紧度。超码会自动换下，衣物仍保留，可点「选购」买合适的尺码。「背包」使用物品和补货。账号发布和模特交付按月结算，请到「手机」的「经营」查看工作量。兼职能临时补贴开支。三餐有校园助餐兜底，房租等固定支出仍可能产生欠款。
- <b>生活倾向</b>点「今日」状态栏右侧或「属性」里的生活倾向，查看${heroNick(s)}的想法和六项强度。倾向由长期行动和剧情选择形成。多种倾向可以共存，改变习惯后也会慢慢转变。读入旧存档时，会根据已有手帐估算。
- <b>日常习惯</b>经常做的事会逐渐成为习惯，做得少了也会慢慢淡去。在「属性」的「自主成长」里可以查看习惯带来的变化，也可以关闭自主建议。
+ <b>生活倾向</b>点「今日」状态栏右侧或「属性」里的生活倾向，查看${heroNick(s)}的心声。倾向由长期行动和剧情选择形成。多种倾向可以共存，改变习惯后也会慢慢转变。读入旧存档时，会根据已有手帐估算。
+ <b>日常习惯</b>经常做的事会逐渐成为习惯，做得少了也会慢慢淡去。在「属性」的「自主成长」里点已养成的习惯，可以查看她的想法和习惯带来的变化。
  <b>手机消息</b>点手机进入消息与宿舍群。回复采用剧情选项，每个会话每天一次，部分对话次日有下文。外卖、网购、发动态和邀约都只影响游戏内的角色和账本。
  <b>记录和备份</b>存档保存在当前浏览器。首次用 8.0 打开旧自动档时会留一份副本，可在「读取存档」中读取或导出。之前的升级备份也会保留。手机里的手帐保留最近 400 天的日记、48 期月报。换设备前导出 JSON。所有故事与数值均为虚构。
  <button class="btn main" onclick="closeModal()">知道了</button></div>`)}
