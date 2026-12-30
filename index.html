@@ -1931,6 +1931,28 @@ dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:1
  #vnCast #vnHeroStage.vnPainted .wcFigure{height:calc(min(99%,164cqw) * var(--actor-fit,1))} 
  #vnCast #vnHeroStage.vnPainted[data-pose="joy"] .wcFigure{left:42%}
 }
+
+#vnOther canvas.vnRoomActor{
+ transform:none;height:104%;
+ -webkit-mask-image:linear-gradient(#000 74%,transparent 97%);
+ mask-image:linear-gradient(#000 74%,transparent 97%)
+}
+@media(max-width:720px){
+ #vnOther canvas.vnRoomActor{height:min(98%,151vw)}
+}
+.ngNote{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:13px;background:#f3f1fd;color:#434267;font-size:14px;line-height:1.55}
+.ngNote>div{min-width:0}.ngNote b{display:block;font-size:13px;color:#6652ba;margin:0 0 1px}
+.ngPortrait{display:block;border-radius:50%;width:41px;height:41px;flex:0 0 41px;background:#ffe7ca center 5%/175% auto no-repeat}
+.ngPlan{display:grid;gap:13px;--pkMuted:#61698c;--pkInk:#303856;--pkAccent:#614fc5}
+.ngSlots{display:grid;gap:5px}.ngPlan small{display:block;color:#676b87;font-size:13px}
+.ngSlot{display:grid;grid-template-columns:52px minmax(0,1fr) 18px;align-items:center;gap:12px;padding:10px 14px;border-radius:13px;border:1px solid transparent;text-align:left}
+.ngSlot b{display:block;font-weight:600;overflow-wrap:anywhere}
+.ngSlot.active{border-color:#8b78dc;color:#504193;background:#f7f6ff;box-shadow:0 2px 10px #7766c81c}
+.ngSlot.active:hover,.ngSlot.active:focus-visible{background:#efecff}.ngSlot.active small{color:#644ebd}
+.ngSlot .pkNumbers{font-size:13px}.ngSlot time{font-size:16px;font-weight:550}
+.ngBack{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:0 0 7px;flex-shrink:0}
+.ngBack small{color:#656787;font-size:13px}.ngBack button{white-space:nowrap;padding-block:7px}
+@media(max-width:380px){.ngNote{font-size:13px;padding:9px 10px}.ngSlot{padding:9px 10px;gap:8px}.ngResult>div button{padding:8px 10px;font-size:14px}}
 </style></head>
 <body><header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
 <script>const lakePortrait="art/v6/lake.webp";
@@ -4453,7 +4475,7 @@ function commonStories(){
  chapter(1,3,'firstTable','四个人的第一张合照','女生宿舍 306','倒计时还剩三秒，行李箱自己跑了。',s=>[
   ['','门牌上写着 306。我推开门，一只粉拖鞋迎面飞来。'],
   ['ke','当心！'],
-  ['','拖鞋啪嗒一声落在行李箱上。一个穿着黄毛衣背心的女孩从床边探出头，两个小丸子跟着晃了晃。'],
+  ['','拖鞋啪嗒一声落在行李箱上。一个穿着黄毛衣背心的女孩从床边探出头，短卷发上的小黄花跟着晃了晃。'],
   ['ke','对不起对不起。我叫唐可可。我在研究一个不用弯腰就能把拖鞋穿上的办法。'],
   ['mian','试了七次了。'],
   ['ruo','八次。上次飞进我床底下，你没看见。'],
@@ -6239,6 +6261,125 @@ const wxGreetings={
  mian:'陈雨眠，靠窗那张床。照片可以直接发我原图吗？',
  ruo:'林若曦。你箱子那个轮子，我有把小螺丝刀，晚点试试。'
 };
+// Optional onboarding belongs only to a new September game. Never infer it
+// for a previous save whose owner has already chosen their course order.
+function guideInit(x){
+ if(x.id==='sep'&&x.date==='2026-09-01'&&x.vn?.wx?.phase==='before'&&campusNeeds(x))
+  x.vn.guide={step:'meeting'}
+}
+function guidePhase(x){
+ const g=x.vn?.guide;
+ if(!g||x.date!=='2026-09-01'||x.id!=='sep'||typeof g!=='object')return '';
+ if(x.vn.wx?.phase!=='done')return 'meeting';
+ if(campusNeeds(x))return g.step==='enroll'?'enroll':'courses';
+ return ['plan','ready'].includes(g.step)?g.step:'daily'
+}
+function guideScene(step){
+ const first=step==='courses';
+ const current=s.campus?.current?.ids||[];
+ const choice=current.find(k=>campusElectives.includes(k));
+ const course=campusCatalog[choice];
+ const lines=first?[
+  ['ke','咦，学校给我发菜单了？知晴，快看！有煎鸡蛋，还能自己调火候。'],
+  ['me','「烹饪实作」……可可，你点开的好像是选课通知。'],
+  ['mian','往上翻。三门必修已经排好了，六学分。再挑两门喜欢的选修，就够十学分了。'],
+  ['me','摄影实践，表演基础。一个在镜头后面，一个在镜头前面。都想试试。'],
+  ['ruo','都在周三下午。小剧场到光影教室，跑得再快也得八分钟。我掐过表。'],
+  ['ke','那把周三傍晚留给美食社嘛。报名表最后一栏，特长，我填了「吃得出葱」。'],
+  ['mian','你填的是「吃得出葱，不吃葱」。社团不算学分，也可以不报。'],
+  ['me','雨眠，椅子分你一半。咱俩把课表放一起看看，哪天能空出来去拍照？']
+ ]:[
+  ['me',(course?'「'+campusWhen(course)+'，'+course.name+'。」':'')+'存好了。等等，若曦，你连教学楼之间都跑过了？'],
+  ['ruo','嗯。要不要带你认认路？起点，寝室门口。终点嘛……你定。'],
+  ['me','今天的格子也能改？我还以为只有没课的周末才归我。'],
+  ['mian','一天六格。今天前三格都用来报到了，下午这格你来定。点进去，想学习、见朋友，或是歇一会儿都行。'],
+  ['ruo','先看看精力和压力。昨天我把跑步、练舞排在一块儿，最后上楼全靠扶手。'],
+  ['ke','别忘了晚上还要吃饭！我已经把四双筷子都数好了。'],
+  ['me','行。那今天下午，我想……']
+ ];
+ return {guide:true,id:first?'guideCourses':'guideDaily',date:s.date,slot:3,where:'女生宿舍 306',
+  title:first?'两堂课，一个我':'两点，从寝室出发',lines:()=>lines}
+}
+function guideShow(){
+ const phase=guidePhase(s);
+ if(phase==='courses'||phase==='daily')return vnPlay(guideScene(phase),s.date);
+ if(phase==='enroll'){gate5=null;return campusPanel()}
+ if(phase==='plan'||phase==='ready')return guidePlan(phase==='ready')
+}
+function guideResult(r,el){
+ const courses=r.e.id==='guideCourses';
+ el.innerHTML=`<div class="vnResult ngResult"><h3>${courses?'排出第一张课表':'安排第一个下午'}</h3>
+ <p>${courses?'选修至少两门，社团任选。最后在「预览」确认课表。':'点开下午的格子，选一项活动。数字是预估变化，执行日程后才会结算。'}</p>
+ <div><button onclick="vnContinue()">${courses?'打开选课与社团':'打开今日日程'}${icon('right',16)}</button>
+ <button onclick="guideSkip()">跳过教学</button></div></div>`
+}
+function guideNext(){
+ const g=s.vn.guide,p=guidePhase(s);
+ if(!['courses','daily'].includes(p))return;
+ vnDispose();delete g.at;g.step=p==='courses'?'enroll':'plan';draw();guideShow()
+}
+function guideSkip(){
+ const p=guidePhase(s);
+ if(p==='courses'){s.vn.guide.skip=true;return guideNext()}
+ if(['daily','plan','ready'].includes(p))guideFinish()
+}
+function guideFinish(){
+ if(!['daily','plan','ready'].includes(guidePhase(s)))return;
+ vnDispose();delete s.vn.guide;draw();
+ if(vnSample)return vnSampleScene(2);
+ goDay()
+}
+function guideEnrolled(){
+ const g=s.vn.guide;
+ gate5=null;syncCampusPlan(s);
+ delete g.draft;g.step='daily';delete g.at;
+ if(g.skip)return guideFinish();
+ draw();guideShow()
+}
+function guideRestore(d){
+ if(guidePhase(s)!=='enroll')return;
+ const saved=s.vn.guide.draft;if(!saved)return;
+ const ids=[...campusRequired];
+ for(const [field,valid] of [['electives',campusElectives],['clubs',campusClubs]]){
+  for(const id of campusClean(saved[field],valid))if(!ids.some(k=>campusClash(k,id))){d[field].push(id);ids.push(id)}
+ }
+ if(['courses','clubs','week','history'].includes(saved.view))d.view=saved.view
+}
+function guideNote(who,title,body){
+ return `<div class="ngNote"><span class="ngPortrait" aria-hidden="true" style="background-image:url(art/cast74/${who}${({mian:1,ke:4,ruo:5})[who]}.webp)"></span><div><b>${people[who]} · ${esc(title)}</b><span>${esc(body)}</span></div></div>`
+}
+function guideCampusHint(d,credits){
+ if(!d.edit||guidePhase(s)!=='enroll')return '';
+ const g=s.vn.guide;
+ g.draft={view:d.view,electives:[...d.electives],clubs:[...d.clubs]};put('auto',s);
+ if(g.skip||d.view==='history')return '';
+ if(d.view==='courses'){
+  const count=Math.max(0,(campusMin-credits)/2);
+  return guideNote('mian','选课 1 / 3',count?'还差 '+count+' 门选修。往下挑，或点「推荐搭配」试排。':'学分够了，点「选择社团」看看招新。')
+ }
+ if(d.view==='clubs')return guideNote('ke','选课 2 / 3','没想好也没关系，直接点「预览课表」就行。');
+ return guideNote('ruo','选课 3 / 3',credits>=campusMin?'确认一下每周的空档，想调整可以点上面的「选课」或「社团」。':'还差 '+((campusMin-credits)/2)+' 门选修，回到「选课」补上吧。')
+}
+function guidePlan(ready){
+ const title=ready?'今天下午，安排好了':'我的第一个下午';
+ const p=s.plan[3],name=planName(p,3);
+ const ctx=pickerState(s.date,s.plan);
+ const details=ready?guideNote('ruo','日常 2 / 2','「'+name+'」，记下了。明天想换安排，就去「日程」点对应的格子。'):
+  guideNote('mian','日常 1 / 2','点亮着的下午那格，选一项想做的事。其他时段可以先按原计划。');
+ const rows=[3,4,5].map(i=>{
+  const selected=i===3,act=s.plan[i];
+  const content=`<time>${clock[i]}</time><span><small>${slots[i]}${selected?(ready?' · 已安排':' · 点这里选择'):''}</small><b>${esc(planName(act,i))}</b>${selected?pickerForecast(ctx,act,i):''}</span>`;
+  return selected?`<button class="ngSlot active" onclick="slotDialog(3)">${content}${icon('right',18)}</button>`:`<div class="ngSlot">${content}</div>`
+ }).join('');
+ modal(title,`<section class="ngPlan">${details}${pickerValues()}<div class="ngSlots">${rows}</div>
+ <small>日程推进时会自动安排三餐。临时邀约和剧情选择会让时间暂停。</small>
+ ${ready?`<button class="btn main" onclick="guideFinish()">${vnSample?'去看晚上的群消息':'按日程继续'} ${icon('right',16)}</button>`:'<button class="btn light" onclick="guideSkip()">保留原安排，跳过教学</button>'}</section>`)
+}
+function guidePicker(d,i){
+ if(d!==s.date||i!==3||!['plan','ready'].includes(guidePhase(s)))return '';
+ return '<div class="ngBack"><button class="text" onclick="guideShow()">‹ 返回日程</button><small>选一项活动，点卡片排入下午</small></div>'
+}
+
 function wxReady(x,k){
  const t=x.vn?.wx;
  if(!t||t.phase==='done')return true;
@@ -6306,7 +6447,7 @@ function wxStep(action,key){
  if(action==='open')wxOpenGroup(s);
  if(action==='send')wxRespond(s,key);
  if((action==='finish'&&t.phase==='sent')||action==='skip'){
-  wxShortcut(s);draw();if(vnSample)return vnSampleScene(2);return goDay()
+  wxShortcut(s);draw();if(guidePhase(s))return guideShow();if(vnSample)return vnSampleScene(2);return goDay()
  }
  draw();wxTutorial()
 }
@@ -6317,7 +6458,7 @@ function wxTutorial(){
  const names={friends:'新的朋友',join:'新的朋友',inbox:'微信',reply:'306 全员到齐 (4)',sent:'306 全员到齐 (4)'};
  const join=p==='join',friends=join||p==='friends',sent=p==='sent';
  const badge=(n,head,text)=>`<div class="wxLesson"><small>微信初体验　${n} / 3</small><b>${head}</b><p>${text}</p></div>`;
- const more=vnSample?'去看晚上的群消息':'继续今天';
+ const more=guidePhase(s)?'和室友一起选课':vnSample?'去看晚上的群消息':'继续今天';
  let content;
  if(friends){
   content=`<div class="wxFriendBody">${badge(1,join?'三个室友都加好啦':'先加上三位新室友',join?'可可创建了「306 全员到齐」，邀请你加入群聊。':'可可把手机递过来。三条好友申请一前一后跳了出来。')}
@@ -6363,6 +6504,7 @@ function vnBG(e){
  (/阳台|天台|夜晚|跨年/.test(t)?5:/田径|操场|跑道|赛场|接力|体育|训练|校队/.test(t)?3:/渡|站|江|海|老街|码头|河|旅|桥|列车/.test(t)?2:/工作室|样衣|试衣|摄影棚|研究所|直播|穿搭|试镜|影棚|拍摄|商场/.test(t)?6:/店|小馆|市场|餐|厨房|馄饨|咖啡|美食|食堂/.test(t)?4:/寝室|宿舍|公寓|客厅|家|306|花园/.test(t)?(storyHour(e)===5?5:1):/教室|楼|厅|图书馆|办|编辑|公司|室|校刊/.test(t)?7:0)
 }
 function vnLabel(e){
+ if(e.guide)return e.id==='guideCourses'?'新生教学 · 选课':'新生教学 · 日常';
  if(!e.num)return s.vn?.route?vnTitles[s.vn.route]:'南川日记';
  let list=vnShared.filter(k=>!!k.chat===!!e.chat);
  return (e.chat?'微信':'共通线')+'  '+String(list.findIndex(x=>x.id===e.id)+1).padStart(2,'0')+' / 0'+list.length
@@ -6428,7 +6570,7 @@ function vnHero(a,view=1){
 }
 function vnDispose(){
  const r=vnSession;if(!r)return;
- vnSession=null;r.performance?.release();clearTimeout(r.timer);clearTimeout(r.next);cancelAnimationFrame(r.raf);
+ vnSession=null;r.performance?.release();r.room?.release();clearTimeout(r.timer);clearTimeout(r.next);cancelAnimationFrame(r.raf);
  if(!r.replay&&!r.done&&s===r.state&&s.pending===r.e.id&&s.vn){
   s.vn.cursor={id:r.e.id,at:r.at};put('auto',s)
  }
@@ -6493,6 +6635,7 @@ function storyGesture(e,at,who,text){
  }
  // Six September scenes, the four routes and returning players' scenes.
  const beats={
+  guideCourses:{1:soft,3:think,7:resolve},guideDaily:{0:soft,2:surprise,6:think},
   common01:{0:soft,2:think,6:surprise,11:joy,15:think},
   firstTable:{0:surprise,8:joy,11:surprise},
   ferryDate:{0:soft,1:surprise,5:soft,7:joy,9:shy,11:think,16:surprise,18:shy},
@@ -6565,14 +6708,14 @@ const portrait73=(()=>{
    const img=new Image(),timer=setTimeout(()=>no(Error('portrait timeout')),10000);
    img.onload=()=>{clearTimeout(timer);yes(img)};
    img.onerror=()=>{clearTimeout(timer);no(Error('portrait unavailable'))};
-   img.src='art/cast73/'+n+'.webp'
+   img.src=(typeof n==='string'?'art/cast74/':'art/cast73/')+n+'.webp'
   });
   cache.set(n,task);task.catch(()=>{if(cache.get(n)===task)cache.delete(n)});
-  if(cache.size>9)cache.delete(cache.keys().next().value);
+  if(cache.size>12)cache.delete(cache.keys().next().value);
   return task
  }
  function makeup(model,index,img,rest){
-  const [cx,x1,y1,x2,y2,mx,my,lips,kind]=marks[index];
+  const [cx,x1,y1,x2,y2,mx,my,lips,kind]=model.register||marks[index];
   const start=M-cx,canvas=sheet(),g=canvas.getContext('2d',{willReadFrequently:true});
   if(rest)storyLayers(g,img,index,start,rest,model);
   else g.drawImage(img,start,0);
@@ -6602,7 +6745,8 @@ const portrait73=(()=>{
  function face(a,frame,closed,focus,voice){
   const {ex,ey,slope,raw,index,mx,my,lips,kind}=a;
   for(let n=0;n<2;n++){
-   const cx=ex[n],cy=ey[n],half=[22,21,20,24,23,21][index],curve=[10,7,7,12,9,4][index];
+   const cx=ex[n],cy=ey[n],half=a.half??[22,21,20,24,23,21][index],curve=a.curve??[10,7,7,12,9,4][index];
+   if(!curve)continue;
    const blink=closed*(index===5?.93:1);
    for(let y=cy-24;y<=cy+24;y++)for(let x=cx-31;x<=cx+31;x++){
     const j=y*W+x,u=x-cx,v=y-cy-u*slope,e=1-u*u/(half*half);
@@ -6623,7 +6767,7 @@ const portrait73=(()=>{
   for(let y=my-28;y<=my+28;y++)for(let x=mx-54;x<=mx+54;x++){
    const j=y*W+x,dx=x-mx,dist=dx/width,area=1-dist*dist;
    if(area<0||voice<=0){frame[j]=raw[j];continue}
-   const shape=(kind===1?6:index===0||index===5?4:0);
+   const shape=(kind===1?6:a.room?kind===3?4:0:index===0||index===5?4:0);
    const v=y-my-dx*slope-shape*(.53-dist*dist);
    const gap=voice*area*(kind===1?4:kind===2?5:6);
    const shift=gap*S(19,8,Math.abs(v))*S(-3,4,v);
@@ -6646,8 +6790,9 @@ const portrait73=(()=>{
    const x=h*W/nx,y=v*H/ny,i=points.length;
    const c=x-origin,d=Math.abs(c);
    const skull=(1-S(neck-43,neck+91,y))*(1-S(162,264,d));
-   const fore=a.index===2?S(300,430,y)*S(0,116,-c):0;
-   const hand=a.index===1?S(80,151,c)*S(213,305,y)*(1-S(426,610,y)):0;
+   const fore=!a.room&&a.index===2?S(300,430,y)*S(0,116,-c):0;
+   const hand=a.room?(a.hx?1-S(32,148,Math.hypot(x-a.hx,y-a.hy)):0):
+    a.index===1?S(80,151,c)*S(213,305,y)*(1-S(426,610,y)):0;
    const head=skull*(1-.66*fore)*(1-hand*.8);
    const depth=Math.sqrt(cut(1-(c/185)**2))*head*69;
    const cheek=S(ex-43,ex+78,y)*(1-S(a.my+71,a.my+175,y))*(1-S(95,203,d));
@@ -6670,12 +6815,16 @@ const portrait73=(()=>{
    const attack=S(0,.29,age),step=attack*(1-S(.31,.91,age));
    const anticipation=S(0,.14,age)*(1-S(.14,.36,age));
    const accent=step-anticipation*.37;
-   const nod=[7,-3,5,-14,10,12][a.index]*accent;
+   const energy=a.room==='ke'?1.28:a.room==='mian'?.68:1;
+   const gesture=a.room?({ke:[4,-9,-13,11,-6,7],mian:[4,-3,12,8,-5,5],ruo:[3,-4,-12,-9,6,7]})[a.room][a.index]:0;
+   const nod=a.room?gesture*accent*energy:[7,-3,5,-14,10,12][a.index]*accent;
    const roll=.014*sin(t*1.13)+.012*focus+[.012,-.04,.036,-.028,-.012,.047][a.index]*accent;
    const yaw=.027*sin(.94*t)+.032*focus,cy=Math.cos(yaw),sy=sin(yaw);
    const ct=Math.cos(roll),st=sin(roll),wind=3.2*sin(t*1.66-1)+1.2*sin(3.12*t-.4);
-   const wave=sin(Math.min(age,1.54)*11.7)*.094*S(0,.13,age)*(1-S(.87,1.52,age))+.012*sin(t*2.2);
-   const swivel=sin(t*1.16)*3.6;
+   const wave=a.room?0:sin(Math.min(age,1.54)*11.7)*.094*S(0,.13,age)*(1-S(.87,1.52,age))+.012*sin(t*2.2);
+   const swivel=sin(t*1.16)*3.6*energy;
+   const handLift=a.room?({ke:[0,8,15,4,13,6],mian:[0,6,4,5,11,0],ruo:[0,5,9,19,0,12]})[a.room][a.index]:0;
+   const point=handLift*(accent+.14*sin(2.2*t-.6));
    let k=0;
    for(const q of points){
     const {X,Y,head,hair,depth,c,hand,mouth,lift,torso}=q;
@@ -6684,7 +6833,7 @@ const portrait73=(()=>{
     const dy=(forward*st+(Y-neck)*(ct-1))*head;
     const xx=X+dx+wind*hair+(1-torso*.69)*swivel+(X-M)*.008*lift*p-hand*(Y-475)*wave;
     const yy=Y+dy+(nod-4.1*p)*head+lift*(-4.7*p+nod*.25)+hair*sin(1.72*t-.34)*2.4+
-     hand*((X-M-174)*wave-5.5*accent)+talk*(mouth*1.5+q.chin*2.45);
+     hand*(a.room?-point:(X-M-174)*wave-5.5*accent)+talk*(mouth*1.5+q.chin*2.45);
     vertices[k]=xx;vertices[k+1]=yy;k+=4
    }
    return vertices
@@ -6890,7 +7039,7 @@ function graphics(c,idx){
  // The game mirror handles context loss locally, without reloading a save.
  return {upload(base,w,h){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(base.buffer,0,w*h*4))},
  draw(pos,data,w,h){
-   const y=172,n=214;
+   const y=116,n=335;
    gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,w,n,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(data.buffer,y*w*4,w*n*4));
    gl.bufferData(gl.ARRAY_BUFFER,pos,gl.DYNAMIC_DRAW);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);
  }};
@@ -7026,12 +7175,239 @@ function activate(r,stage){
  stage.classList.add('vnPainted');
  return {play,pause,release(){pause();raw=live=rig=null;if(cv){cv.width=cv.height=1;cv.remove()}display=null}}
 }
-return {activate}
+
+// Roommates share the visual novel's camera and mesh renderer. Their
+// portraits are independent of the wardrobe and of the heroine's weight.
+const roomNames={
+ ke:['微笑倾听','雀跃','吓了一跳','挠头道歉','有个主意','认真保证'],
+ mian:['静静听着','推眼镜','笑出声','有点迟疑','举起相机','认真解释'],
+ ruo:['从容微笑','看表打趣','伸手去接','握拳打气','抱臂正色','竖起拇指']
+};
+const roomMarks={"ke":[[257,214,337,197,318,282,38,3,21,8,291],[230,208,312,193,287,284,40,1,20,7,260,303,417],[262,209,345,205,314,299,20,2,22,11,293,470,385],[254,234,337,214,319,300,36,1,20,7,292,164,320],[235,206,314,192,291,281,36,1,20,7,273,177,362],[251,223,331,205,313,294,30,0,21,9,289,319,532]],"mian":[[284,179,352,164,335,239,29,3,18,7,301],[276,189,346,175,321,248,29,3,18,7,291,423,223],[288,181,363,165,331,244,30,4,18,0,297,384,275],[286,210,360,194,334,274,25,0,18,6,300,312,462],[266,184,341,168,316,248,35,1,18,8,290,336,486],[253,188,327,177,300,259,28,0,18,8,291]],"ruo":[[287,216,357,210,330,283,33,3,18,7,306],[257,232,329,221,304,295,32,1,18,6,281,333,522],[280,234,355,228,326,316,24,2,20,10,298,248,575],[304,214,375,200,355,282,33,1,18,6,332,193,336],[229,236,301,233,269,306,26,0,18,7,264],[284,223,354,201,339,280,32,3,18,8,316,322,508]]};
+function roomArt(key,i,img){
+ const [x1,y1,x2,y2,mx,my,lips,kind,half,curve,cx,hx,hy]=roomMarks[key][i];
+ // Register each drawing on its own eyes and mouth instead of using
+ // a common intersection of the three head silhouettes.
+ const a=makeup({kg:50,register:[cx,x1,y1,x2,y2,mx,my,lips,kind]},i,img,null);
+ a.room=key;a.half=half;a.curve=curve;
+ if(hx){a.hx=hx+M-cx;a.hy=hy}
+ return a
+}
+function preloadRoom(r){
+ if(!r.lines||r.e.chat||typeof Image==='undefined')return;
+ const queue=new Set();
+ for(let j=r.at+1;j<r.lines.length&&queue.size<3;j++){
+  const [who,line]=r.lines[j],k=vnCast(who);
+  if(!Object.hasOwn(roomNames,k))continue;
+  const i=roomGesture({e:r.e,at:j,text:line,lines:r.lines},k,who);
+  queue.add(k+i)
+ }
+ for(const name of queue)get(name).catch(()=>{})
+}
+function roomPlayer(r,host){
+ let paint,cv,job=0,gen=0,art,mesh,live,shown='',wanted='',last=0,t=0,blinkAt=2.2,voice=0;
+ const current=()=>vnSession===r&&host.isConnected&&r.actor===art?.room&&wanted===shown&&!!art;
+ function draw(now){
+  job=0;
+  if(!current())return;
+  if(!r.reduced)job=requestAnimationFrame(draw);
+  if(last&&now-last<(paint.software?40:25))return;
+  const dt=last?Math.min(.085,(now-last)/1000):0;
+  last=now;
+  if(r.log||document.hidden)return;
+  t+=dt;
+  const time=r.reduced?3:t;
+  const speed=art.room==='ke'?1.1:art.room==='mian'?.89:1;
+  if(t>blinkAt+.24)blinkAt=t+2.45+.93*(1+Math.sin(t*1.82));
+  const shut=S(0,.082,t-blinkAt)*(1-S(.115,.227,t-blinkAt));
+  const focus=r.reduced?0:Math.sin(time*1.31*speed)*.47+Math.sin(time*2.7)*.21;
+  const target=r.talk&&!r.reduced?cut(.39+.42*Math.sin(22*t*speed)+.22*Math.sin(34*t*speed)):0;
+  voice+=(target-voice)*(1-Math.exp(-dt*30));
+  face(art,live,shut,focus,art.kind===4?0:voice);
+  paint.draw(mesh.pose(time*speed,time*speed,voice,focus),live,W,H)
+ }
+ function install(soft){
+  cv=sheet();cv.className='vnRoomActor';cv.setAttribute('role','img');
+  try{paint=soft?fallback(cv,mesh.indices):graphics(cv,mesh.indices)}
+  catch(e){if(soft)throw e;return install(true)}
+  if(!paint.software)cv.addEventListener('webglcontextlost',ev=>{
+   ev.preventDefault();
+   if(ev.target!==cv||!art)return;
+   cancelAnimationFrame(job);install(true);if(current())show()
+  },{once:true})
+ }
+ function show(){
+  if(!paint)install(false);
+  cancelAnimationFrame(job);last=voice=t=0;blinkAt=1.85+Math.random()*1.55;
+  paint.upload(art.raw,W,H);draw(performance.now());
+  cv.setAttribute('aria-label',vnName(art.room)+'，'+roomNames[art.room][art.index]);
+  if(cv.parentNode!==host)host.replaceChildren(cv);
+  else if(!r.reduced)cv.animate?.([{opacity:.66},{opacity:1}],{duration:146,easing:'ease-out'})
+ }
+ function pause(){gen++;wanted='';cancelAnimationFrame(job);job=0}
+ async function play(key,i,fail){
+  const name=key+i;
+  if(wanted===name)return;
+  pause();wanted=name;
+  const ticket=gen,valid=()=>gen===ticket&&r===vnSession&&r.actor===key&&host.isConnected;
+  try{
+   if(shown!==name){
+    const pic=await get(name);if(!valid())return;
+    art=roomArt(key,i,pic);mesh=bind(art);live=art.raw.slice();shown=name
+   }
+   show()
+  }catch(e){if(valid()){pause();fail()}}
+ }
+ return {play,pause,release(){
+  pause();art=mesh=live=paint=null;if(cv){cv.remove();cv.width=cv.height=1;cv=null}
+ }}
+}
+return {activate,roomPlayer,preloadRoom}
 })();
-function vnActor(r,who,speak){
- let key=vnCast(who)||r.actor||'me';
+/* Story direction, separate from game state. Numbers index each actor's
+   six paintings, not one shared mood list. Entries are line numbers
+   (including narration), with dialogue that changes length handled below.
+   ke   listen / delighted / startled / sheepish / idea / sincere
+   mian listen / glasses / laugh / uneasy / camera / firm
+   ruo  listen / time / reach / rally / serious / encourage */
+const roomBeats={
+ firstTable:{ke:{1:2,2:3,3:3,9:1,10:4},mian:{4:1,15:2,16:3},ruo:{5:1,6:0,13:2}},
+ guideCourses:{ke:{0:1,5:4},mian:{2:1,6:5},ruo:{4:1}},
+ guideDaily:{ke:{5:4},mian:{3:1},ruo:{1:1,4:5}},
+ vnA01:{ke:{1:4,5:1},mian:{6:1}},
+ vnA04:{ke:{0:2,2:1,5:1},mian:{1:1,3:2,6:0}},
+ vnA10:{ke:{3:3},mian:{0:4,4:3}},
+ vnA15:{ke:{0:0,3:0,4:2},mian:{6:5}},
+ vnA16:{ke:{1:0}},vnA18:{ke:{0:0,5:4}},
+ vnA19:{ke:{2:0,5:5},mian:{0:3,4:5}},vnA20:{ke:{4:5}},
+ vnA22:{ke:{1:2,3:5,5:4}},vnAEnd:{ke:{3:5}},
+ vnC01:{ruo:{0:5,2:1}},vnC02:{ruo:{0:4,2:1}},vnC03:{ruo:{5:1}},
+ vnC04:{ruo:{4:4}},vnC06:{ruo:{3:0,4:1}},vnC07:{ruo:{5:0}},
+ vnC08:{ruo:{2:3}},vnC09:{ruo:{3:5}},vnC10:{ruo:{1:3,4:5}},
+ vnC11:{ruo:{0:0,2:0,4:4}},vnCEnd:{ruo:{0:0,4:5}},
+ vnD01:{mian:{4:3}},vnD02:{mian:{3:5}},vnD03:{mian:{3:1}},
+ vnD04:{mian:{2:0,5:1}},vnD08:{mian:{1:0,3:3,5:4}},
+ vnD09:{mian:{3:3}},vnD10:{mian:{4:1,5:4}},vnD11:{mian:{1:0}},
+ vnDEnd:{mian:{1:0,3:1}},
+ legacy_firstTable:{ke:{0:4,4:1},mian:{5:2,6:3},ruo:{1:2}},
+ legacy_oldFinish:{ruo:{1:5,3:1,6:4}},
+ legacy_channelStart:{ke:{1:4,5:0},mian:{3:4}},
+ unusedShot:{ke:{0:4},mian:{1:4,4:0,6:5}},
+ laneEight:{ruo:{1:0,3:4,5:1}},firstDeal:{ke:{1:2,7:5},mian:{4:5}},
+ fridayChoice:{ke:{2:1,6:0},ruo:{3:5},mian:{5:1}},
+ fourVoices:{ke:{1:4},mian:{2:3,4:5,6:3}},
+ newShoes:{ke:{0:1},ruo:{1:0,4:1,6:5}},thirdShare:{mian:{1:0,3:1,6:5},ke:{2:3}},
+ liveOffer:{ke:{1:0,6:3}},friedRice:{ke:{5:0,7:5}},thirdNotice:{mian:{4:3}},
+ juneNotebook:{ke:{2:4,5:0},mian:{4:0},ruo:{3:1}},
+ juneOffice:{mian:{0:4,3:0,5:1}},juneRehearsal:{ke:{1:0,3:1,6:5}},
+ juneLive:{ke:{3:3}},juneTrack:{ruo:{2:2,4:5,6:1}},juneExam:{mian:{5:5}},
+ julyLane:{ruo:{1:0,3:4,5:4,6:3}},julyKeKitchen:{ke:{0:0,3:1,5:5,7:3}},
+ julyTicket:{mian:{2:1,4:0,6:4}},augBus:{mian:{2:1,4:0,5:3}},
+ augThirtyOne:{ke:{0:4,3:1},ruo:{2:1},mian:{4:0,5:4,7:0,8:1}}
+};
+function roomScene(r){return r.e?.oldOnly?'legacy_'+r.e.id:r.e?.id}
+// A short reaction shot can be silent. Use the script to reconstruct
+// the shot on a resumed line or a skip, including after the player replies.
+function roomFocus(r){
+ const id=roomScene(r);
+ for(let i=r.at;i>=0;i--){
+  const [who,text]=r.lines?.[i]||['',i===r.at?r.text:''];
+  if(who==='ke'||who==='ruo'||who==='mian')return who;
+  if(who&&(typeof vnCast==='function'?vnCast(who):true))break;
+  if(id==='firstTable'){
+   if(/第一次听见雨眠笑|雨眠举起手机/.test(text))return 'mian';
+   if(/可可低头看了看/.test(text))return 'ke'
+  }
+  if(id==='legacy_firstTable'&&i===5)return 'mian';
+  if(id==='channelStart'&&i===0)return 'ke';
+  if(id==='channelStart'&&/改成了「第一期」/.test(text))return 'mian';
+  if(id==='oldFinish'&&(i<2||/若曦把旧鞋/.test(text)))return 'ruo';
+  if(id==='vnA04'&&i===2||id==='vnA15'&&i===3)return 'ke';
+  if(id==='vnC06'&&i===3||id==='vnCEnd'&&i===0||id==='vnC11'&&/若曦看看表/.test(text))return 'ruo';
+  if(id==='augThirtyOne'&&(i===4||i===7))return 'mian'
+ }
+ return null
+}
+function roomGesture(r,key,who){
+ const id=roomScene(r),beats=roomBeats[id]?.[key];
+ // Retain the previous expression through a neutral stage direction.
+ for(let i=r.at;i>=0;i--){
+  const speaker=i===r.at?who:r.lines?.[i]?.[0];
+  const line=String((i===r.at?r.text:null)??r.lines?.[i]?.[1]??'');
+  if(beats?.[i]!=null)return beats[i];
+  if(id==='firstTable'&&i>=17){
+   if(key==='ke'){
+    if(/饼干还要|笑得东倒西歪|第一笔共同财产/.test(line))return 1;
+    if(/等等，我也|可可低头/.test(line))return 2;
+    if(/等四个人都说可以|原图留给自己/.test(line))return 5;
+    if(/加个?微信/.test(line))return 4
+   }
+   if(key==='mian'){
+    if(/能听我指挥|右边多留|雨眠举起手机/.test(line))return 4;
+    if(/当聊天背景/.test(line))return 1
+   }
+   if(key==='ruo'){
+    if(/编辑问|现在又在笑/.test(line))return 1;
+    if(/别甩/.test(line))return 0
+   }
+  }
+  // Optional memories, trial offers and replies move the cue indices.
+  if(id==='oldFinish'&&key==='ruo'){
+   if(/第四圈|脚踝扭了|来上大学之前|墙上空着|见了教练|万一明天|若曦把旧鞋/.test(line))return 4;
+   if(/最后一百米|挑了挑眉/.test(line))return 1;
+   if(/我自己停的|别让它成为|多久都要等|我自己来签|剩下那圈|这一段也要留/.test(line))return 3;
+   if(/明天跑完|明天也来|白线轻轻|她终于把手松开/.test(line))return 5;
+   if(/脚没事|一双是旧钉鞋/.test(line))return 0
+  }
+  if(id==='common14'&&key==='mian'){
+   if(/唐可可的拖鞋/.test(line))return 2;
+   if(/四年的纪录片|明天带上相机|看着光|替我拍最后/.test(line))return 4;
+   if(/假如这里|最想做什么/.test(line))return 5;
+   if(/别动|我猜的|我发现|别人喊你|走西门|你的相册|听出来了|我挺喜欢/.test(line))return 1;
+   if(/耳机分你|你说过|窗边录的|接力试训|毕业那天/.test(line))return 0
+  }
+  if(id==='channelStart'){
+   if(key==='ke'){
+    if(/不许笑我/.test(line))return 3;
+    if(/炸第二锅|负责介绍/.test(line))return 4;
+    if(/拍第一期|馄饨掉回/.test(line))return 1;
+    if(/签这么靠边/.test(line))return 2;
+    if(/最近忙|改天再约/.test(line))return 5
+   }
+   if(key==='mian'){
+    if(/十五秒就好|替你收音/.test(line))return 4;
+    if(/然后第二天|改成了「第一期」/.test(line))return 1;
+    if(/自己选/.test(line))return 0
+   }
+   if(key==='ruo'){
+    if(/别跑过来|差五分/.test(line))return 1;
+    if(/接力组集合|看前面/.test(line))return 3;
+    if(/教练也听见|教练提过|有人等你/.test(line))return 5
+   }
+  }
+  if(id==='vnC11'&&/若曦看看表/.test(line))return 1;
+  if(speaker)break
+ }
+ return 0
+}
+function vnActor(r,who,speak,legacy=false){
+ let key=vnCast(who)||roomFocus(r)||r.actor||'me';
  const stage=$('vnCast');if(!stage)return;
  r.talk=speak&&!!vnCast(who);
+ if(!legacy&&(key==='ke'||key==='mian'||key==='ruo')){
+  if(r.actor!==key){
+   if(r.actor==='me')r.performance?.pause();
+   cancelAnimationFrame(r.raf);r.actor=key;
+   stage.classList.remove('vnSelf','vnEnter');void stage.offsetWidth;stage.classList.add('vnEnter')
+  }
+  r.room??=portrait73.roomPlayer(r,$('vnOther'));
+  r.room.play(key,roomGesture(r,key,who),()=>{
+   // Missing art falls back to the previous portrait of this same speaker.
+   r.actor=null;vnActor(r,key,!!r.talk,true)
+  });
+  return
+ }
+ r.room?.pause();
  if(key==='me'){
   const next=storyGesture(r.e,r.at,who,r.text);
   if(r.actor!=='me'){
@@ -7048,7 +7424,7 @@ function vnActor(r,who,speak){
  stage.classList.toggle('vnSelf',key==='me');
  stage.classList.remove('vnEnter');void stage.offsetWidth;stage.classList.add('vnEnter');
  const host=$('vnOther');
- const [w,h,x1,y1,x2,y2,mx,my,eye]=vnMarks[key],pic=new Image();
+ const [w,h,x1,y1,x2,y2,mx,my,eye]=vnMarks[key],pic=new Image(),loadAt=r.at;
  const cv=document.createElement('canvas');cv.width=w;cv.height=h;
  cv.setAttribute('aria-label',vnName(key));cv.setAttribute('role','img');
  const ctx=cv.getContext('2d'),tilt=Math.atan2(y2-y1,x2-x1);
@@ -7093,7 +7469,7 @@ function vnActor(r,who,speak){
   ctx.drawImage(back,0,z,w,h-z,0,z-lift*.7,w,h-z+lift*.7);
   ctx.restore()
  };
- pic.onload=()=>{if(r===vnSession&&r.actor===key){host.replaceChildren(cv);paint(performance.now())}};
+ pic.onload=()=>{if(r===vnSession&&r.actor===key&&(!legacy||loadAt===r.at)){host.replaceChildren(cv);paint(performance.now())}};
  pic.onerror=()=>{if(r===vnSession&&r.actor===key)vnActor(r,'me',false)};
  pic.src='art/vn/'+key+'.webp'
 }
@@ -7101,8 +7477,8 @@ function vnActor(r,who,speak){
 function vnPlay(e,d,memory=null,chatReturn=false){
  vnDispose();
  const replay=!!memory,lines=memory?.lines||e.lines?.(s,vnRank(s)[0])||vnLegacy(e,s)||[['',e.body]];
- const resume=!replay&&s.vn?.cursor?.id===e.id&&s.vn.cursor.at;
- const r=vnSession={e,d,state:s,lines:lines.slice(),at:resume?clamp(resume,0,lines.length-1):0,done:replay,replay,chatReturn,
+ const resume=e.guide?s.vn.guide.at:!replay&&s.vn?.cursor?.id===e.id&&s.vn.cursor.at;
+ const r=vnSession={e,d,state:s,lines:lines.slice(),at:resume?clamp(resume,0,lines.length-1):0,done:replay||!!e.guide,replay,chatReturn,
   auto:false,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,stage:vnBG(e)};
  dlg.className='vnDlg';dlg.innerHTML=`<section class="vnScreen scene${r.stage} ${e.chat?'vnWX':''}" style="--plate:url('art/vn/bg${r.stage}.webp')" aria-label="${esc(e.title)}">
  <div class="vnBG"></div>${e.chat?vnPhone(e):`<div id="vnCast" aria-hidden="true">${vnHero(memory||{ids:wornIds(s),kg:s.weight})}<div id="vnOther"></div></div>
@@ -7119,7 +7495,7 @@ function vnPlay(e,d,memory=null,chatReturn=false){
   if(!replay)vnChatTick(r);else{vnEnd(r);$('vnFeed').scrollTop=0}
  }else{
   r.node.addEventListener('click',ev=>{if(!ev.target.closest('button,#vnAnswers,#vnLog,.wcLoader'))vnNext()});
-  vnLine()
+  vnLine();portrait73.preloadRoom(r)
  }
 }
 function vnSpeak(r,value){
@@ -7129,6 +7505,7 @@ function vnLine(){
  const r=vnSession;if(!r||r.e.chat)return;
  clearTimeout(r.timer);clearTimeout(r.next);
  const [who,t]=r.lines[r.at];r.text=heroLine(s,t);
+ if(r.e.guide&&s.vn.guide){s.vn.guide.at=r.at;put('auto',s)}
  $('vnSpk').textContent=vnName(who);
  $('vnWords').classList.toggle('narrate',!who);
  $('vnCount').textContent=String(r.at+1).padStart(2,'0')+' / '+r.lines.length;
@@ -7148,7 +7525,7 @@ function vnComplete(r){
  clearTimeout(r.timer);clearTimeout(r.next);
  r.typing=false;vnSpeak(r,false);
  $('vnLine').textContent=r.text;
- if(r.at===r.lines.length-1)$('vnNext').textContent=r.done?'读完　▾':'选择　▾';
+ if(r.at===r.lines.length-1)$('vnNext').textContent=r.e.guide?'试试看　▾':r.done?'读完　▾':'选择　▾';
  if(r.auto&&!r.log)r.next=setTimeout(()=>{if(vnSession===r)vnNext()},Math.min(4000,1250+r.text.length*48))
 }
 function vnNext(){
@@ -7212,6 +7589,7 @@ function vnSelect(i){
 }
 function vnContinue(plan=false){
  const r=vnSession;if(!r?.end||r.state!==s)return;
+ if(r.e.guide)return guideNext();
  if(r.replay)return vnClose();
  if(r.e.num===2&&wxWaiting(s))return wxTutorial();
  if(vnSample){if(r.e.num===3)return vnSampleExit();return vnSampleScene(r.e.num)}
@@ -7220,9 +7598,10 @@ function vnContinue(plan=false){
 function vnEnd(r){
  if(vnSession!==r||r.end)return;
  r.end=true;const el=vnPanel(r),v=s.vn;
+ if(r.e.guide)return guideResult(r,el);
  let route=r.e.num===15&&v?.route?'<h3>进入主线 · '+esc(vnTitles[v.route])+'</h3>':'';
  el.innerHTML=`<div class="vnResult">${r.replay?'':route+(r.e.chat||r.e.num?'<p>'+esc(r.summary||'')+'</p>':'<p>已记入手帐 · '+esc(r.e.title)+'</p>')+sceneChanges(r.changes)+(r.e.num===14?vnTryButton():'')}
- <div><button onclick="vnContinue()">${!r.replay&&r.e.num===2&&wxWaiting(s)?'和室友加微信':vnSample?(['','下一场 · 306','下一段 · 微信','结束试玩'][r.e.num]):r.replay?'返回记录':s.date===r.d?'按日程继续':'继续至 '+md(r.d)} ${icon('right',16)}</button>${r.replay||vnSample||wxWaiting(s)?'':'<button onclick="vnContinue(true)">调整日程</button>'}</div></div>`
+ <div><button onclick="vnContinue()">${!r.replay&&r.e.num===2&&wxWaiting(s)?'和室友加微信':!r.replay&&r.e.num===1&&guidePhase(s)?'下一场 · 306':vnSample?(['','下一场 · 306','下一段 · 微信','结束试玩'][r.e.num]):r.replay?'返回记录':s.date===r.d?'按日程继续':'继续至 '+md(r.d)} ${icon('right',16)}</button>${r.replay||vnSample||guidePhase(s)||wxWaiting(s)?'':'<button onclick="vnContinue(true)">调整日程</button>'}</div></div>`
  if(r.e.chat)vnBottom()
 }
 function vnBottom(){const feed=$('vnFeed');feed.scrollTop=feed.scrollHeight}
@@ -7775,7 +8154,8 @@ function campusLabel(s){
 }
 function campusEditable(s){
  const t=s.campus.current;
- return campusNeeds(s)||!!(!s.flow&&t&&t.start===s.date&&!Object.keys(t.records).length&&!t.quit.length);
+ const beforeFirst=!s.flow||(guidePhase(s)&&s.flow.i===3&&!s.flow.offer);
+ return campusNeeds(s)||!!(beforeFirst&&t&&t.start===s.date&&!Object.keys(t.records).length&&!t.quit.length);
 }
 function campusEnrollmentOpen(s,t){
  return s.campus.year!==t.year||!!(s.campus.current?.key===t.key&&s.campus.current.recruit);
@@ -7960,6 +8340,8 @@ function campusPreviewOverlap(s,t,ids){
  return clashes.length?'<div class="caNotice">'+esc(clashes[0])+'。共有 '+clashes.length+' 项原安排与课表重叠。确认后默认先上课或参加社团，到当天可点固定时段，请假并沿用原安排。</div>':'';
 }
 function campusPanel(view=''){
+ if(guidePhase(s)==='meeting')return goDay();
+ if(guidePhase(s)==='courses')return guideShow();
  const c=campusEnsure(s),t=campusTerm(s.date),need=campusNeeds(s);
  const edit=!!t&&campusEditable(s)&&(need||view==='edit');
  let electives=[],clubs=[];
@@ -7967,7 +8349,7 @@ function campusPanel(view=''){
   electives=c.current.ids.filter(k=>campusElectives.includes(k));clubs=[...c.clubs];
  }else if(t&&!campusEnrollmentOpen(s,t))clubs=[...c.clubs];
  campusDraft={edit,electives,clubs,term:t,view:view==='history'||!t?'history':edit?'courses':'week',date:s.date};
- campusRender();
+ guideRestore(campusDraft);campusRender();
 }
 function campusTab(view){
  campusDraft.view=view;campusRender();
@@ -7986,8 +8368,9 @@ function campusToggle(id){
 function campusConfirm(){
  const d=campusDraft;
  if(!d?.edit||s.date!==d.date)return;
+ const guided=guidePhase(s)==='enroll';
  if(!campusEnroll(s,d.electives,d.clubs))return toast('请检查学分及时间冲突');
- campusDraft=null;campusChanged();
+ campusDraft=null;if(guided)return guideEnrolled();campusChanged();
 }
 function campusResign(id){
  if(!s.campus?.clubs.includes(id))return;
@@ -8070,7 +8453,7 @@ function campusRender(keep=false){
   body=campusGrid(ids)+campusWorkload(ids);
   if(d.edit){
    body+=campusPreviewOverlap(s,t,ids);
-   body+='<div class="caNotice">'+(d.clubs.length?'本学年社团 · '+d.clubs.map(k=>campusCatalog[k].name).join('、'):'这学年暂不参加社团。')+'<br>课表每周重复，周末和假期停课。确认当天开始日程前可调整，之后可以请假或退社。</div>';
+   body+='<div class="caNotice">'+(d.clubs.length?'本学年社团 · '+d.clubs.map(k=>campusCatalog[k].name).join('、'):'这学年暂不参加社团。')+'<br>课表每周重复，周末和假期停课。'+(guidePhase(s)?'继续下午的日程前可以调整，之后可以请假或退社。':'确认当天开始日程前可调整，之后可以请假或退社。')+'</div>';
   }else{
    const active=c.current,sorted=ids.slice().sort((a,b)=>campusCatalog[a].day-campusCatalog[b].day||campusCatalog[a].slot-campusCatalog[b].slot);
    body+='<div class="caSub"><b>本学期出勤</b><small>在修 '+credits+' 学分</small></div><div>'+sorted.map(k=>campusRow(k,true)).join('')+'</div>'+
@@ -8086,7 +8469,7 @@ function campusRender(keep=false){
   footer='<div class="caFoot"><div aria-live="polite"><b>'+credits+' 学分</b><small>'+(!enough?'还差 '+(campusMin-credits)+' 学分':'社团 '+d.clubs.length+' 个')+'</small></div>'+
    '<button class="btn main" '+(!next&&!enough?'disabled':'')+' onclick="'+fn+'">'+label+icon('right',17)+'</button></div>';
  }
- modal(d.edit?'选课与社团':'校园课表','<section class="caPanel"><div class="caHead"><strong>'+icon('calendar',18)+termText+'</strong>'+(aside?'<small>'+aside+'</small>':'')+'</div>'+nav+body+footer+'</section>',true);
+ modal(d.edit?'选课与社团':'校园课表','<section class="caPanel"><div class="caHead"><strong>'+icon('calendar',18)+termText+'</strong>'+(aside?'<small>'+aside+'</small>':'')+'</div>'+nav+guideCampusHint(d,credits)+body+footer+'</section>',true);
  if(keep){
   dlg.scrollTop=scroll;
   if(focus)[...dlg.querySelectorAll('button')].find(el=>el.getAttribute('onclick')===focus)?.focus({preventScroll:true});
@@ -8788,16 +9171,20 @@ function stepSchedule(s,auto,animate){
  return {log:finishDay(s)}
 }
 function advance(s){
+ if(guidePhase(s))delete s.vn.guide;
  if(wxWaiting(s))wxShortcut(s,true);
  if(s.pending)throw Error('请先处理剧情');
  if(campusNeeds(s))campusEnrollDefault(s);
  return stepSchedule(s,true,false).log
 }
 function simulate(s,until,auto,animate=false){
+ if(auto&&guidePhase(s))delete s.vn.guide;
  if(wxWaiting(s)){if(auto)wxShortcut(s,true);else return {tutorial:true,done:0}}
  let done=0;
  while(s.date<=until&&done<370){
-  if(campusNeeds(s)){
+  const guide=guidePhase(s);
+  if(guide&&guide!=='meeting')return {guide,done};
+  if(!guide&&campusNeeds(s)){
    if(!auto)return {enroll:true,done};
    campusEnrollDefault(s);syncCampusPlan(s)
   }
@@ -11130,6 +11517,9 @@ document.addEventListener('visibilitychange',()=>{
 let gate5=null;
 function scheduleCampus(){
  gate5=null;
+ const guide=guidePhase(s);
+ if(guide==='meeting')return goDay();
+ if(guide==='courses')return guideShow();
  if(s.flow?.offer)return askMoment5();
  campusPanel()
 }
@@ -11143,6 +11533,7 @@ function campusChanged(){
  toast('课表已更新，点固定安排可以请假或改约')
 }
 function timetableEntry(){
+ if(guidePhase(s)==='meeting')return '<button class="termLink" onclick="goDay()">'+icon('book',17)+'<span>继续报到</span><small>在 306 和室友一起选课</small>'+icon('right',15)+'</button>';
  const need=campusNeeds(s);
  return `<button class="termLink ${need?'newTerm':''}" onclick="scheduleCampus()">${icon('book',17)}<span>${need?'选课与社团':'我的课表'}</span><small>${esc(campusLabel(s))}</small>${icon('right',15)}</button>`
 }
@@ -11177,6 +11568,7 @@ function pickSlot(i,k,t='',mode=''){
  const old=s.plan[i],act={id:k,manual:true,text:t.trim().replace(/[<>]/g,'').slice(0,44)};
  if(old.fixed&&!['leave','skip'].includes(mode)){fixedSlotDialog(i);return false}
  s.plan[i]=old.fixed?changeAttendance(old,mode,act):act;
+ if(i===3&&['plan','ready'].includes(guidePhase(s))){s.vn.guide.step='ready';draw();guideShow();return true}
  closeModal();draw();return true
 }
 function slotDialog(i,g='',mode=''){
@@ -11295,6 +11687,7 @@ function runTo(d,auto,animate=d===s.date&&!auto){
  if(s.journey?.start==null||s.journey.until!==d)s.journey={start:s.date,until:d};
  s.journey.fast=!animate;
  const start=s.journey.start,r=simulate(s,d,auto,animate);cal=null;
+ if(r.guide){draw();return guideShow()}
  if(r.tutorial){draw();return wxTutorial()}
  if(r.enroll){draw();gate5={state:s,date:s.date,until:d,animate,resume:d>s.date};campusPanel();return}
  if(r.event){draw();story(d);return}
@@ -11379,11 +11772,11 @@ function weekBoard(){
  }).join('')).join('');
  const cards=main[marked],ctx=pickerState(d,day);
  const nextTerm=campusTerm(d);
- const hint=nextTerm&&s.campus?.current?.key!==nextTerm.key;
+ const hint=guidePhase(s)!=='meeting'&&nextTerm&&s.campus?.current?.key!==nextTerm.key;
  return `<section class="wkPage"><div class="row wkTop"><div><h1>周日程</h1><small>${days[0].slice(0,4)} 年 · ${md(days[0])} 至 ${md(days[6])}</small></div>
  <div class="line"><button aria-label="上一周" class="square" onclick="weekShift(-1)" ${days[0]<=s.date?'disabled':''}>${icon('left',18)}</button><button class="btn" onclick="weekJump(s.date)">本周</button><button aria-label="下一周" class="square" onclick="weekShift(1)" ${days[6]>=weekLimit()?'disabled':''}>${icon('right',18)}</button></div></div>
  <div class="wkLayout"><section class="panel wkSheet">
- <div class="row wkTools"><button class="text" onclick="scheduleCampus()">${icon('book',17)}${campusNeeds(s)?'选课与社团':'课表与社团'}</button>
+ <div class="row wkTools"><button class="text" onclick="scheduleCampus()">${icon('book',17)}${guidePhase(s)==='meeting'?'报到剧情':campusNeeds(s)?'选课与社团':'课表与社团'}</button>
  <button class="text" onclick="routineDialog()">${icon('reload',15)}日程模板</button>
  <button class="text" onclick="weekCopy()">${icon('calendar',16)}复制到多天</button></div>
  <div class="wkGrid" aria-label="一周日程"><span class="wkMonday">周</span>${grid}</div>
@@ -11587,7 +11980,7 @@ function pickerChoices(d,i,group='',mode='',index=null){
  const title=md(d)+' · '+slots[i]+' '+clock[i]+(mode?' · '+(mode==='skip'&&p.fixed?.kind!=='club'?'逃课':schoolModes[mode]):'');
  const alt=!now?`<button class="text" onclick="saveWeekCell('${d}',${i},null)">${p.fixed?'正常出勤':s.routine?'跟随模板':'智能安排'}</button>`:mode?`<button class="text" onclick="fixedSlotDialog(${i})">出勤选择</button>`:'';
  modal(title,`<section class="pkPicker">
-  ${pickerValues()}
+  ${guidePicker(d,i)}${pickerValues()}
   <div class="pkHeader">
    <div class="pkFilters" role="group" aria-label="日程分类">${groups.map(([id,label,count])=>`<button type="button" aria-label="${label}，${count} 项" aria-pressed="${id===group}" onclick="${callback(id)}">${icon(area[id],16)}${esc(label)}<small>${count}</small></button>`).join('')}</div>
    <div class="pkActions">
@@ -11694,7 +12087,7 @@ function diaryArt(slot){
 function todayPage(){
  const ch=chapters[chapter(s.date)],f=s.flow,offer=f?.offer;
  const index=f?.i??(s.noon?3:0),finished=index>=6,p=s.plan[index];
- const need=campusNeeds(s),journey=s.journey?.until>s.date;
+ const guide=guidePhase(s),need=!guide&&campusNeeds(s),journey=s.journey?.until>s.date;
  const chosen=s.decisions.at(-1),resolved=chosen?.date===s.date;
  const e=(s.pending&&byId(s.pending,s))||(f?.storyId&&byId(f.storyId,s))||(!f&&!resolved?due(s.date):null);
  const forced=!finished&&lockedStory(s,s.date,index);
@@ -11705,7 +12098,16 @@ function todayPage(){
  const primary=need&&!journey?'scheduleCampus()':'goDay()';
  let button=need?'选课与社团':wxWaiting(s)?'继续微信教学':offer?'回应临时事件':s.pending?(e?.chat?'回复微信':'继续剧情'):finished?'查看日结算':journey?'继续快进':f||resolved?'继续今天':'开始今天';
  let tag='今日一刻',heading=name,copy='',open='',symbol='sun';
- if(need){
+ if(guide&&guide!=='meeting'){
+  const courses=guide==='courses'||guide==='enroll';
+  tag='新生教学 · '+(courses?'选课':'日常');heading=courses?'两堂课，一个我':'两点，从寝室出发';
+  copy=courses?'必修课已经排好，和室友们一起选课，看看每周还剩哪些空档。':'下午、傍晚、晚上。今天还剩三格，第一格留给谁？';
+  symbol=courses?'book':'calendar';open='goDay()';button=({courses:'继续选课教学',enroll:'继续选课',daily:'继续日常教学',plan:'安排下午',ready:'查看今日安排'})[guide]
+ }else if(guide==='meeting'&&wxWaiting(s)){
+  tag='微信 · 306 寝室';heading='四个人的第一条消息';copy='先加上三位室友，进群打个招呼。';open='goDay()';symbol='bubble';button='继续微信教学'
+ }else if(guide==='meeting'&&s.seen.common01&&!s.seen.firstTable&&!s.pending){
+  tag='今日故事 · 14:00';heading='四个人的第一张合照';copy='拖着那只总往左拐的箱子，我找到了 306。';open='goDay()';symbol='book';button='去 306 寝室'
+ }else if(need){
   tag='今日 · '+campusLabel(s);heading='新学期的第一张课表';symbol='book';
   copy=heroNick(s)+'翻开选课手册。想学的课、想认识的人，都从这一页开始。';
  }else if(offer){
@@ -11900,7 +12302,7 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 7.3</small></section>`
+ <small class="version">Ver. 7.4</small></section>`
 }
 function returnTitle(){closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
@@ -11936,7 +12338,7 @@ function toast(t){clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(
 function modal(title,html,wide=false){
  vnDispose();
  dlg.className='dialog'+(wide?' wide':'');
- dlg.innerHTML=`<div class="dhead row"><h2>${esc(title)}</h2><button class="square" aria-label="关闭" onclick="closeModal()">${icon('x')}</button></div><div class="dcontent">${html}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0
+ dlg.innerHTML=`<div class="dhead row"><h2>${esc(title)}</h2><button class="square" aria-label="${vnSample?'退出试玩':'关闭'}" onclick="closeModal()">${icon('x')}</button></div><div class="dcontent">${html}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
 function closeModal(){vnDispose();dlg.close()}
 dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal()}})
@@ -12141,7 +12543,7 @@ function starts(){
 }
 function newRun(j,identity={name:"夏知晴",birthday:"06-16"}){
  if(!cleanName(identity?.name)||!validBirthday(identity?.birthday))return admission(j);
- const begin=()=>{s=init(j,identity);jrTab=jrPage=0;gotoPage(0);if(campusNeeds(s))scheduleCampus()};
+ const begin=()=>{s=init(j,identity);if(!j)guideInit(s);jrTab=jrPage=0;gotoPage(0);if(guidePhase(s))goDay();else if(campusNeeds(s))scheduleCampus()};
  const start=()=>j?begin():playIntro(false,begin,identity);
  if(!hasProgress)return start();
  ask('确认开启新游戏？','当前自动档将移至「上次备份」，替换之前的备份。三个手动档都会保留。',()=>{
@@ -12177,7 +12579,7 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>解锁行动</b>九月开局时，每个自由时段都能选学习、休闲、工作、朋友、运动和恋爱，每类有两到三项。点分类切换，数字代表当前可选数量。实际参加活动后能解锁新安排。
  <b>两类属性</b>普通属性随行动变化，播放时可暂停核对前后值。自律、懒惰、贪食和食量属于长期属性，每月最后一天结束后统一更新。在「手机」的「手帐」里打开月报，可以看到四项变化。
  <b>培养与压力</b>压力达到 60 会降低效率，85 起兼职收入也会减少。每夜缓解 5 点压力，运动和听歌也能放松。专业能力越高，可选的研讨和有偿工作越多。
- <b>选课与社团</b>九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
+ <b>选课与社团</b>九月新生会先和 306 室友见面、加微信，再一起选课和安排下午。九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
  <b>从哪里开始</b>开始游戏时可选「九月新生」或「六月续篇」。九月开局会播放漫画片头，也可在标题页点「回看片头」，不影响存档。点击左上角的南川日记或右上角的小屋回到标题，继续游戏会接着上次的进度。
  <b>日历与快进</b>在「手机」打开「日历」，点未来日期可预排日程，选择过去日期可翻看日记。快进可选择全托管，或每逢选择暂停。学年在 2027 年 8 月 31 日结算，之后可自由生活，沿用日常活动和偶遇。
  <b>生活与经营</b>「属性」看身体、技能和习惯。手机底栏左侧是微信，在「发现」里打开朋友圈。点「设置」更换墙纸。主屏左上角的「今日」可以收起手机。点「今日」的日期能打开日历，点余额能查看经营账本。通讯录里可以看好感、恋爱状态和约见面。进入「衣柜」后，点右侧分类打开选衣菜单。在「我的」或「选购」里点衣物试穿，手机上可左右滑动。点左下角眼睛可隐藏菜单看全身，再点一次恢复。点「穿上」保存搭配并收起菜单。今日插画随时段和体型阶段变化，头像也会随体型更新。实际穿搭可在衣柜查看。标题、片头和开学照保留故事发生时的造型。穿搭加成随换装切换，属性页显示加成后的数值。点左下角体重数字可预览 38～150 kg 的体型变化，不会改变存档。衣柜显示每件衣物的尺码和松紧度。超码会自动换下，衣物仍保留，可点「选购」买合适的尺码。「背包」使用物品和补货。账号发布和模特交付按月结算，请到「手机」的「经营」查看工作量。兼职能临时补贴开支。余额可因房租和基本伙食变为负数。
@@ -12197,6 +12599,6 @@ function viewIntroLink(){
 }
 window.addEventListener('hashchange',viewIntroLink);
 viewIntroLink();
-if(vnSample)vnSampleScene(0);
+if(vnSample){guideInit(s);vnSampleScene(0)}
 
 </script></body></html>
