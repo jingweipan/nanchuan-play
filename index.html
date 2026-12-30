@@ -2418,7 +2418,7 @@ dialog.dialog.n76Dialog>.dcontent{padding:0;width:100%;height:100%;overflow:hidd
 
 .sk79Panel>.row small,.sk79Panel .sk79Help{font-size:13px;color:#686b82}
 .sk79Panel .sk79Help{display:block;margin-top:14px;line-height:1.6}
-.sk79Panel .stat{min-width:0}
+.sk79Panel .stat{min-width:0}.sk80Grade{display:block;margin-top:3px;color:#6c6791;font-size:12px;line-height:1.3}
 .sk79Panel .stat .row{gap:3px}
 .sk79Panel .stat .row b{font-variant-numeric:tabular-nums}
 .sk79Pop{position:fixed;inset:max(12px,env(safe-area-inset-top)) 0 auto;width:min(calc(100vw - 26px),328px);pointer-events:none;user-select:none;box-sizing:border-box;margin:0 auto;padding:11px 14px;border:1px solid #ffffff40;border-radius:17px;background:#292850f5;color:white;box-shadow:0 5px 22px #1d1c4230;z-index:99999;line-height:1.5;font:inherit;font-size:14px;overflow:visible}
@@ -2471,6 +2471,35 @@ dialog.dialog.n76Dialog>.dcontent{padding:0;width:100%;height:100%;overflow:hidd
  .trLong .stat .wcBoost{font-size:10px}
  .trLong .pill{font-size:12px}
 }
+
+.visit80,.visitArchive80{color:#282c46;line-height:1.6;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.visit80 header,.visit80 header div,.visitArchive80 .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+.visit80 header{background:linear-gradient(110deg,#e5f6f1,#eef3fc);border-radius:14px;padding:13px;color:#205f5e;font-weight:700;margin-bottom:12px}
+.visit80 header small{color:#38716f}.visit80 .row{flex-wrap:wrap;padding:0 3px}.visit80 .row strong{font-size:18px}
+.visit80 table{border-collapse:collapse;width:100%;margin:10px 0 15px;font-size:14px}
+.visit80 :is(td,th){border-bottom:1px solid #eaecf4;text-align:right;padding:8px 3px;font-weight:500}
+.visit80 th:first-child{text-align:left}.visit80 thead th{color:#69708b;font-size:13px;background:#f7f8fc}
+.visit80 th small{margin-left:4px;font-size:11px}.visit80 td:last-child{color:#526190;font-size:13px}
+.visitDates80{font-size:12px;color:#616a84}.visitGrid80{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 15px}
+.visitGrid80>div{background:#f2f4fb;flex:1 1 68px;border-radius:11px;padding:6px 9px;display:grid}
+.visitGrid80 small{font-size:12px}.visitGrid80 b{font-size:16px}
+.visit80 section{border-top:1px dashed #c8d3de;padding-top:10px}.visit80 section b{font-size:16px}
+.visit80 p{margin:6px 0;font-size:14px;line-height:1.65}.visit80 p strong{color:#197169;margin-right:8px}
+.visit80 aside{background:#f6f3ff;color:#53418d;border-radius:10px;padding:9px 13px;margin:13px 0}
+.visit80 aside p{margin:2px 0}.visit80 footer{color:#686e87;font-size:13px;margin:12px 0}
+.visit80+.btn{width:100%;margin:3px 0 6px}.visitRow80{display:flex;align-items:center;gap:11px;text-align:left;background:#f1f8f8;border:1px solid #dbeeea;border-radius:14px;padding:12px;color:#215d5c;width:100%;font-weight:500}
+.visitArchive80 .visitRow80{margin-top:9px}.visitArchive80 p{color:#616a84;font-size:14px;margin:3px 0 12px}
+.visitRow80>span:first-child{display:grid;place-items:center;min-width:34px;height:34px;background:white;border-radius:11px}
+.visitRow80>span:nth-child(2){flex:1}.visitRow80 small{display:block;color:#527574;font-size:12px}.visitRow80 b{font-size:14px}
+.budget80{border-radius:12px;background:#f1effb;color:#473683;font-size:14px;padding:10px 12px}
+.budget80 summary{font-weight:700;cursor:pointer}.budget80 .stack{margin-top:8px}.budget80 small{line-height:1.5;color:#585c77}
+.visitGrid80{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.visitGrid80>div{padding:7px 8px;text-align:center}.visitGrid80 b{font-size:15px}.visit80 footer{margin-bottom:18px}.visit80 th small{display:inline}
+.wrap.journal80{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wrap.journal80 .btn{font-size:14px;padding:8px 2px;min-width:0}
+.wrap.journal80 .btn:last-child{grid-column:span 2}
+@media(min-width:650px){.wrap.journal80{grid-template-columns:repeat(7,minmax(0,1fr))}.wrap.journal80 .btn:last-child{grid-column:auto}}
+@media(max-width:340px){.visitGrid80>div{padding:6px 3px}.visit80 table{font-size:13px}.visit80 th small{display:block;margin-left:0}}
+.vnScreen.scene8 .vnVeil{background:linear-gradient(180deg,#16272f88 0%,transparent 25%,transparent 42%,#10233544 59%,#0f2039eb 87%,#0f2039 100%)}
 </style></head>
 <body><header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
 <script>const lakePortrait="art/v6/lake.webp";
@@ -3761,7 +3790,7 @@ const acts={
  transcribe:['音频转写','线上兼职',0,null,'career',6,{edit:.08,live:.05,discipline:.06},'把访谈录音整理成文稿。剪辑和直播能力影响报酬。'],
  stretch:['拉伸放松','住处',0,null,'fit',-5,{sport:.16,mood:1},'舒展肩颈，缓一缓久坐的疲惫。'],
  journalLove:['写心动日记','住处',0,null,'love',-4,{mood:2,aura:.11},'记下让自己心动的小事，想想喜欢什么样的人。'],
- sunrise:['整理今天的书包','住处',0,null,'fit',0,{discipline:.18},'准备好上课资料，轻松出门。'],
+ sunrise:['整理今天的书包','住处',0,null,'fit',0,{discipline:.04},'上课日要准备功课，考试周格外忙。'],
  pause:['午间小憩','住处',0,null,'enjoy',-2,{mood:1},'缓解压力，给下午留一点余裕。'],
  dusk:['湖边散心','南川湖',0,null,'fit',-5,{sport:.14,mood:1},'不用花钱，在晚风里慢慢放松。'],
  class:['图书馆自习','图书馆',0,null,'study',8,{study:.65,major:.16,discipline:.22,lazy:-.1},'积累智力，也能提高采编水平。'],
@@ -3867,12 +3896,27 @@ function effortFactor(s){
 }
 // Advanced work needs more practice. Even the last points stay attainable.
 function learningRate(s,key){
- if(key==='major')return 1-clamp((s.major-40)/55,0,.90);
+ if(key==='major')return 1-clamp((s.major-28)/72,0,.86);
  if(key==='study')return 1-clamp((s.study-65)*.027,0,.92);
- if(key in skills)return 1-clamp((s[key]-5)*.125,0,.65);
- if(['study','sport','social','discipline','aura','looks'].includes(key))
+ if(key in skills)return .82-clamp((s[key]-1)*.085,0,.70);
+ if(key==='discipline')return .72-clamp((s.discipline-45)*.012,0,.64);
+ if(['sport','social','aura','looks'].includes(key))
   return 1-clamp((s[key]-60)*.019,0,.78);
  return 1
+}
+// Scripted scenes used to give several weeks' practice in one click.
+// Keep the character, currency, story and relationship effects intact.
+function scenePractice80(x,changes){
+ const gains={...changes};
+ for(const k in gains){
+  const n=gains[k];
+  if(!(n>0))continue;
+  if(k in skills)gains[k]=Math.max(.01,precise(n*.21*learningRate(x,k)));
+  else if(k==='major')gains[k]=Math.max(.01,precise(n*.27*learningRate(x,k)));
+  else if(['study','sport','discipline','aura','looks'].includes(k))
+   gains[k]=Math.max(.01,precise(n*(k==='study'?.24:.33)))
+ }
+ return gains
 }
 function skillGain(s,k,n){
  return n>0&&(k in skills||['major','study','social','sport','aura','discipline','looks'].includes(k))?
@@ -3919,15 +3963,17 @@ function paidShift(s,k){
  return Math.round(rate()*(s.stress>=85?.85:1))
 }
 function performanceChance(s,k,prior){
- if(k==='model'&&(s.equipment.lamp||s.model>5))return 1;
+ const lamp=k==='model'&&s.equipment.lamp?.085:0;
  const skill={model:s.model*2.6+s.makeup+s.style,live:s.live*2+s.camera,
  business:s.photo*1.8+s.biz*2,brand:s.style*2+s.biz*2,shoot:s.photo+s.taste,edit:s.edit*2}[k]||0;
  const boost=k==='model'&&prior.includes('practice')?.14:0;
- // Only the effective increment counts. The preview and the actual job use the same odds.
+ // Base ability matters even when the worn bonus brings the displayed total to 100.
  const key=k==='model'?'looks':k==='brand'||k==='business'?'aura':null;
- const outfit=key?(dressedStat(s,key)-s[key])*.01:0;
+ const presentation=key?(s[key]-75)*.0015+(dressedStat(s,key)-75)*.001:0;
  const tired=s.stress>=85?.26:s.stress>=60?.13:0;
- return clamp(.39+(s.discipline+s.mood)/600+skill*.008+boost+outfit-tired,.17,.97)
+ const raw=.39+(s.discipline+s.mood)/600+skill*.008+boost+lamp+presentation-tired;
+ // Equipment and extensive practice help but never remove the last risk.
+ return raw<=.85?clamp(raw,.17,.85):.85+.12*Math.tanh((raw-.85)/.12)
 }
 function freeEffects(s,k,i,previous){
  if(k==='idle75')return {values:idleRest77(s),notes:[]};
@@ -3942,7 +3988,7 @@ function freeEffects(s,k,i,previous){
  if(k==='spa'&&s.stock[3])add('looks',.32);
  if(k==='travel'&&s.flags.dating)add('spark',1);
  if(k==='review'&&previous.includes('class')&&!times){
-  add('major',.24);add('study',.23);notes.push('课后复盘 · 课堂上的难点终于串起来了。')
+  add('major',.14);add('study',.18);notes.push('课后复盘 · 课堂上的难点终于串起来了。')
  }
  if(['edit','retouch'].includes(k)&&!times&&previous.some(v=>v==='photo'||v==='shoot')){
   add('edit',.09);add('photo',.05);notes.push('趁热剪片 · 刚拍下的画面还能想起现场的声音。')
@@ -3954,7 +4000,13 @@ function freeEffects(s,k,i,previous){
  if(k==='quiet'&&s.stress>=60)add('mood',2);
  if(k==='seminar'&&s.major>=85)add('live',.05);
  // Short windows work well for recuperation. Full practice and intensive work need time.
- const work=values.stress>0;
+ if(k==='sunrise'&&!off75(s.date)){
+  const d=s.date.slice(5),exam=d>='01-05'&&d<='01-14'||d>='06-14'&&d<='06-23';
+  values.stress=exam?7:4;
+  if(exam||s.date==='2026-09-02')notes.push(exam?'期末临近，整理复习材料。压力 +7。':'上课日，准备今天的功课。压力 +4。')
+ }
+ if(k==='stretch'&&i===5)values.sport*=clamp((88-s.sport)/20,.12,1);
+ const work=values.stress>0&&k!=='sunrise';
  if(short&&work){
   values.stress=Math.ceil(values.stress*.75)
  }
@@ -4002,7 +4054,7 @@ function planPreview(s,p,i){
    else if(quote.notes.length)hint=quote.notes[0];
    if(k==='model'||k==='business'||k==='brand'){
     const odds=performanceChance(s,k,prior);
-    hint='当前交付概率 '+Math.round(odds*100)+'% · '+hint
+    hint='当前交付概率 '+precise(odds*100)+'% · '+hint
    }
   }
  }
@@ -4021,14 +4073,14 @@ function planPreview(s,p,i){
  if(practice){workLabels79.set(effects,practice);slotWork79.set(effects,values)}
  return {effects,hint,locked}
 }
-function idleRest77(s){return {stress:s.stress>=60?-2:-1}}
+function idleRest77(s){return {stress:s.stress>=60?-2:s.stress>=30?-1:-.5}}
 function restNight(s,log){
  const high=s.stress>=85,tense=s.stress>=60;
  if(tense){
   fx(s,{mood:high?-5:-2});
   log.notes.push('压力'+stressLabel(s.stress)+'，今晚心情下降 '+(high?5:2)+' 点。')
  }
- return {stress:log.late75?6:tense?-9:-6}
+ return {stress:log.late75?6:tense?-9:s.stress>=30?-6:-2}
 }
 
 // Ordinary values change in the slot. Long-term attributes collect evidence until month close.
@@ -4044,10 +4096,10 @@ function forecast79(s,k){
  const from=precise(s[k]),raw=s.month?.traitWork?.[k],v=Number.isFinite(raw)?raw:0;
  if(!v)return from;
  if(training79.includes(k)){
-  const cap={study:4,looks:2.5,aura:3,sport:4}[k];
+  const cap={study:2.7,looks:2.5,aura:3,sport:3.4}[k];
   // When practice is already strong, improvements become gradually smaller.
   // Apply this after the soft cap so a large story reward cannot skip the last stretch.
-  const pace=v>0?clamp((100-from)/(k==='study'?19:22),.05,1):clamp(from/40,.1,1);
+  const pace=v>0?clamp((100-from)/(k==='study'?26:24),.05,1):clamp(from/40,.1,1);
   return precise(clamp(from+cap*Math.tanh(v/cap)*pace))
  }
  const resistance=v>0?1-clamp((from-65)/46,0,.78):1-clamp((35-from)/46,0,.78);
@@ -4355,7 +4407,7 @@ const events1 = [
 ['只用锅铲声结尾，把话留给彼此','关了机，你把刚才的问题又问了一遍。这一次他终于慢慢说完了。',{flags:['quietMeal','met'],fans:12500,zhou:6,trust:8,mood:4},null,'love'],
 ['拍一下挂在门上的打烊牌','风吹得门铃响了两次。观众说听见那声音，想起了小时候从学校回家的路。',{flag:'closingBell',fans:23000,photo:.5,edit:.4},null,'enjoy']
 ]},
-{date:'2027-05-28',id:'thirdNotice',title:'第三次提醒',where:'班级通知群',when:s=>s.study<65||s.discipline<24,body:'辅导员发来了英语和体育的出勤预警。6 月 4 日前需要到办公室说明情况，才能确认考试资格。手机屏幕暗了，映出你正皱着眉的脸。',choices:[
+{date:'2027-05-28',id:'thirdNotice',title:'第三次提醒',where:'班级通知群',when:s=>academicRisk80(s)||s.study<65||s.discipline<24,body:'辅导员发来了学分与考勤核对表。6 月 4 日前需要到办公室说明情况，才能确认考试资格。手机屏幕暗了，映出你正皱着眉的脸。',choices:[
 ['列出欠交的作业，请班长核对','清单里有一项已经交过。你找到回执，剩下的只能等去办公室面谈。',{flags:['warned','receipts'],study:2,discipline:2},null,'study'],
 ['告诉室友，拜托她们提醒自己','寝室群的名字变成「六月四号前去办公室」。可可说，谁都不准改回来。',{flag:'warned',ke:4,mian:3,mood:2},null,'friends'],
 ['设置截止提醒，今晚先休息','日历上多了一小块红色。你把手机扣在桌上，终于听清窗外开始下雨了。',{flag:'warned',stress:-3,mood:2},null,'enjoy']
@@ -6212,10 +6264,19 @@ function vnBranches(){
 
 ;
 const vnAxes=['A','B','C','D'];
+const inviteBand80=s=>s.vn?.snapshot?(s.vn.inviteBand80??30):6;
+const freezeInvites80=s=>{
+ if(!s.vn.snapshot){s.vn.inviteBand80=inviteBand80(s);s.vn.snapshot=vnScore(s)}
+};
 const vnTitles={A:'一桌人间烟火',B:'镜头里的我',C:'听见发令枪',D:'南川来信'};
 const vnDays={A:'探店试拍',B:'线上试镜',C:'接力试训',D:'老街采访'};
-const vnActions={A:'cafe dinner club bake home cook solo shoot',B:'practice thrift model train assist shop improv retouch',C:'workout swim danceFit stretch walk spa',D:'class review photo press seminar edit transcribe proof'};
-const vnTests={A:[['appetite',43],['taste',1.6],['cook',.4],['social',78]],B:[['aura',83],['camera',1.6],['style',1.6],['fame',22]],C:[['sport',80],['discipline',73],['mood',75],['stress',25]],D:[['study',87],['photo',1.8],['major',14],['edit',1.4]]};
+const vnActions={A:'cafe dinner club bake home cook solo shoot',B:'photo practice thrift model train assist shop improv retouch',C:'workout swim danceFit stretch walk spa',D:'class review photo press seminar edit transcribe proof'};
+const vnTests={
+ A:[['appetite',42.2],['taste',1.6],['cook',.35],['social',79]],
+ B:[['aura',81.5],['camera',1.15],['style',1.1],['fame',20]],
+ C:[['sport',78],['discipline',73.2],['mood',83],['stress',25]],
+ D:[['study',86],['photo',2.1],['major',18],['edit',1.2]]
+};
 function vnInit(s){
  if(!s.vn&&s.id==='sep'&&s.date==='2026-09-01'&&!s.flow&&!s.pending&&!s.decisions?.length&&!s.seen?.firstTable)s.vn={v:1};
  if(!s.vn)return;
@@ -6236,16 +6297,16 @@ function routeDay77(log,keys){
 }
 function vnScore(s){
  const v=s.vn;if(v?.snapshot)return v.snapshot;
- const gained={A:Math.max(s.zhou,s.ke-25),B:Math.max(s.su-51,s.qing||0),C:s.ruo-12,D:Math.max(s.mian-15,s.wang-65)};
+ const gained={A:Math.max(s.zhou/2,s.ke-25),B:Math.max(s.su-51,s.qing||0)*2,C:s.ruo-12,D:Math.max((s.mian-15)*.6,s.wang-65)};
  const effective=k=>isSlow(k)?forecast79(s,k):precise(s[k]);
  const scores={};
  for(const key of vnAxes){
-  let active=0;const keys=vnActions[key].split(' ');
+  let active=0,core=0;const keys=vnActions[key].split(' '),direct=keys.filter(k=>!['class','proof','transcribe'].includes(k));
   for(const log of s.logs){
    if(log.date>'2026-09-23'||log.date<'2026-09-01')continue;
-   active+=routeDay77(log,keys)
+   active+=routeDay77(log,keys);if(key==='D')core+=routeDay77(log,direct)
   }
-  const actions=precise(Math.min(30,active)),tests=vnTests[key].map(([k,n])=>[k,n,effective(k),k==='stress'?effective(k)<=n:effective(k)>=n]);
+  const actions=precise(Math.min(30,active,key==='D'?core+8:30)),tests=vnTests[key].map(([k,n])=>[k,n,effective(k),k==='stress'?effective(k)<=n:effective(k)>=n]);
   const stats=tests.filter(t=>t[3]).length*5,friends=precise(clamp(gained[key]/2,0,10)),choice=Math.min(10,v?.points?.[key]||0);
   scores[key]={actions,stats,friends,choice,tests,total:precise(actions+stats+friends+choice)}
  }
@@ -6256,7 +6317,7 @@ function vnRank(s){
 }
 function vnOffers(s){
  const score=vnScore(s),best=Math.max(...vnAxes.map(k=>score[k].total));
- return vnAxes.filter(k=>best-score[k].total<=30||s.vn?.trial===k)
+ return vnAxes.filter(k=>precise(best-score[k].total)<=inviteBand80(s)||s.vn?.trial===k)
 }
 function vnTrialSlot(s){
  const d='2026-09-23';
@@ -6279,7 +6340,7 @@ function vnTrialAct(s,log){
 function vnDay(s,log){
  if(!s.vn)return;
  if(s.flags.nightRest&&log.date==='2026-09-12'){fx(s,{stress:-3});delete s.flags.nightRest}
- if(log.date==='2026-09-23')s.vn.snapshot=vnScore(s);
+ if(log.date==='2026-09-23')freezeInvites80(s);
  if(last(log.date)===log.date&&s.vn.album.length&&s.vn.album.length<14&&s.vn.album.at(-1)?.date!==log.date)vnPhoto(s,log.date)
 }
 function vnPhoto(s,date=s.date){
@@ -6295,6 +6356,11 @@ const vnOld=[...events1,...extra,...summer].map(e=>{
 const fixed=[...vnShared,...vnNew,...vnOld].sort((a,b)=>a.date.localeCompare(b.date)||(a.slot??3)-(b.slot??3));
 const allEvents=[...fixed,...encounters];
 function byId(id,state){
+ if(state?.clinic80&&/^check80-\d{4}-\d{2}-\d{2}$/.test(id)){
+  const d=id.slice(-10);
+  if(d===nextVisit80(state)||state.clinic80.reports.some(r=>r.date===d))return checkEvent80(state,d)
+  return null
+ }
  const e=allEvents.find(e=>e.id===id&&(state?.vn?!e.oldOnly:!e.num))||vnShared.find(e=>e.id===id);
  if(!e)return state&&typeof id==='string'&&id.startsWith('special-')?calendarLookup(id,state):null;
  if(e.num===3&&state?.vn&&state.cash<12){
@@ -6335,8 +6401,8 @@ function vnCapture(s,e,i){
   }
   if(e.num===14){v.tryKey=vnAxes[i];v.slot=vnTrialSlot(s);v.booked=false}
   if(e.num===15){
-   v.snapshot??=vnScore(s);v.route=vnAxes[i];v.final=v.snapshot[v.route].total+30;
-   v.byTrial=v.trial===v.route&&v.final<v.snapshot[leader].total;
+   freezeInvites80(s);v.route=vnAxes[i];v.final=v.snapshot[v.route].total+30;
+   v.byTrial=v.trial===v.route&&precise(v.snapshot[leader].total-v.snapshot[v.route].total)>inviteBand80(s);
    if(v.route==='A')s.flags.channel=true;
   }
   if(e.num===3||e.num===10){
@@ -6642,8 +6708,8 @@ function vnLegacy(e,s){
   ];
   case 'thirdNotice':return [
    n('班级群里，辅导员第三次发了同一张表。这回我的名字被单独圈了出来。'),
-   ['辅导员','英语和体育有出勤预警的同学，请在六月四日前来办公室说明情况，才能确认考试资格。'],
-   me('我记得那天交过请假条的。是哪天来着……'),
+   ['辅导员','有学分或考勤预警的同学，请在六月四日前来核对英语和体测资格。课表上的学分仍按各科成绩算。'],
+   me(academicRisk80(s)?'我把课表翻出来了。原来每一门都单独记着。':'我记得那天交过请假条的。是哪天来着……'),
    n('我把聊天记录往上翻了两个星期，手一滑，又回到了最底下。'),
    mian('怎么了？你盯着黑屏看好久了。'),
    n('手机里映出一张皱着眉的脸。我慢慢松开了下巴。')
@@ -7054,11 +7120,13 @@ function vnName(who){
  return !who?'旁白':who==='me'?heroName(s):people[who]||({mom:'妈妈',qing:'许清妍',forum:'校园论坛',phone:'手机',dorm:'306 寝室群'})[who]||who
 }
 function vnBG(e){
+ if(e.check80)return 8;
  const t=e.where+' '+e.title;
  return ({common01:0,firstTable:1,common03:4,namePhoto:0,breakfastNote:4,common06:5,ferryDate:2,common08:3,common09:7,common10:5,oldFinish:3,common12:6,common13:1,common14:5,channelStart:4})[e.id]??
  (/阳台|天台|夜晚|跨年/.test(t)?5:/田径|操场|跑道|赛场|接力|体育|训练|校队/.test(t)?3:/渡|站|江|海|老街|码头|河|旅|桥|列车/.test(t)?2:/工作室|样衣|试衣|摄影棚|研究所|直播|穿搭|试镜|影棚|拍摄|商场/.test(t)?6:/店|小馆|市场|餐|厨房|馄饨|咖啡|美食|食堂/.test(t)?4:/寝室|宿舍|公寓|客厅|家|306|花园/.test(t)?(storyHour(e)===5?5:1):/教室|楼|厅|图书馆|办|编辑|公司|室|校刊/.test(t)?7:0)
 }
 function vnLabel(e){
+ if(e.check80)return '主线 · 健康档案';
  if(e.guide)return e.id==='guideCourses'?'新生教学 · 选课':'新生教学 · 日常';
  if(!e.num)return s.vn?.route?vnTitles[s.vn.route]:'南川日记';
  let list=vnShared.filter(k=>!!k.chat===!!e.chat);
@@ -7066,9 +7134,9 @@ function vnLabel(e){
 }
 const routes78={
  A:{name:'美食探店',person:'ke',event:'和可可一起拍探店视频',tip:'晚上吃点夜宵，周末约可可探店，或去甜品店尝当日甜点。',friends:'唐可可、周予安'},
- B:{name:'模特试镜',person:'su',event:'去雨桐的影棚试镜',tip:'练习妆容或口播，周末到服装店试穿新品、去影棚看布光。',friends:'苏雨桐、许清妍'},
+ B:{name:'模特试镜',person:'su',event:'去雨桐的影棚试镜',tip:'先去校园扫街摄影，再练妆容或口播，周末到服装店试穿新品。',friends:'苏雨桐、许清妍'},
  C:{name:'田径接力',person:'ruo',event:'跟若曦一起练接力',tip:'睡前做拉伸，也可以约若曦散步，周末体验器械训练。',friends:'林若曦'},
- D:{name:'新闻采访',person:'wang',event:'跟王老师去老街采访',tip:'白天去图书馆自习，晚上复习功课，周末采集市井声音。',friends:'陈雨眠、王老师'}
+ D:{name:'新闻采访',person:'wang',event:'跟王老师去老街采访',tip:'白天练习校报采写，晚上复习功课，周末采集市井声音。',friends:'陈雨眠、王老师'}
 };
 function vnStrip(){
  const v=s.vn;if(!v)return '';
@@ -7103,7 +7171,7 @@ function vnLook(i){
 }
 function routeRow78(k,a,top,offers){
  const r=routes78[k],v=s.vn,got=offers.includes(k),locked=!!v.snapshot||!!v.route,chosen=v.route===k;
- const status=chosen?'已选择':v.route?got?'曾获邀':'未获邀':v.trial===k?'已保留':locked?got?'已收到':'未获邀':got?'预计获邀':'还差 '+precise(top-30-a.total)+' 分';
+ const status=chosen?'已选择':v.route?got?'曾获邀':'未获邀':v.trial===k?'已保留':locked?got?'已收到':'未获邀':got?'预计获邀':'还差 '+precise(top-inviteBand80(s)-a.total)+' 分';
  const names=[...new Set(vnActions[k].split(' ').map(id=>kind76(id)>=0?nightTitles76[kind76(id)]:acts[id][0]))].join('、');
  return `<details class="route78 ${chosen?'chosen':got?'can':'need'}">
  <summary>${phFace(r.person)}<span><b>${r.name}</b><small>${r.event}</small></span><strong>${status}</strong>${icon('down',15)}</summary>
@@ -7133,9 +7201,9 @@ function vnDetails(){
  <div class="label78"><b>${chosen?'当时的邀请':locked?'收到的邀请':'四条主线'}</b><small>${chosen?'点开查看记录':locked?'点开查看详情':'点开看怎样获邀'}</small></div>
  <div class="cards78">${rank.map(k=>routeRow78(k,scores[k],best,offers)).join('')}</div>
  <details class="math78"><summary>邀请怎么算？${icon('down',16)}</summary>
- <p>9 月 23 日结束时，最高分的主线一定会邀请你，其他主线只要与它相差不超过 30 分，也会邀请你。参加过体验的那条一定保留。</p>
- <p>${locked?'当时':'当前'}最高 ${best} 分，达到 ${Math.max(0,precise(best-30))} 分就${locked?'能收到邀请':'有望收到邀请'}。${!locked?'每天结束后更新，分数线也会跟着变。':''}</p>
- <p>只计算已完成的相关行动。亲自安排每次 1 分，重复模板 0.6 分，自动安排 0.2 分，熬夜追加 0.5 分。每条主线每天最多获得 3 点行动分。</p>
+ <p>9 月 23 日结束时，最高分的主线一定会邀请你，其他主线只要与它相差不超过 ${inviteBand80(s)} 分，也会邀请你。参加过体验的那条一定保留。</p>
+ <p>${locked?'当时':'当前'}最高 ${best} 分，达到 ${Math.max(0,precise(best-inviteBand80(s)))} 分就${locked?'能收到邀请':'有望收到邀请'}。${!locked?'每天结束后更新，分数线也会跟着变。':''}</p>
+ <p>只计算已完成的相关行动。亲自安排每次 1 分，重复模板 0.6 分，自动安排 0.2 分，熬夜追加 0.5 分。每条主线每天最多获得 3 点行动分。${inviteBand80(s)===30?'':'校园扫街摄影同时计入试镜和采访。自习、校对和转写给采访线合计最多加 8 分。'}</p>
  <p>手动回复哪份邀请，就进入哪条主线。全托管会代选排名第一的主线。</p></details></section>`
 }
 function vnLibrary(chat=false){
@@ -8061,8 +8129,9 @@ function vnActor(r,who,speak,legacy=false){
 }
 
 function vnPlay(e,d,memory=null,chatReturn=false){
+ if(e.check80){skillBadge79?.remove();skillBadge79=null}
  vnDispose();
- const replay=!!memory,lines=memory?.lines||e.lines?.(s,vnRank(s)[0])||vnLegacy(e,s)||[['',e.body]];
+ const replay=!!memory,lines=memory?.lines||e.lines?.(s,e.check80?null:vnRank(s)[0])||vnLegacy(e,s)||[['',e.body]];
  const resume=e.guide?s.vn.guide.at:!replay&&s.vn?.cursor?.id===e.id&&s.vn.cursor.at;
  const r=vnSession={e,d,state:s,lines:lines.slice(),at:resume?clamp(resume,0,lines.length-1):0,done:replay||!!e.guide,replay,chatReturn,
   auto:false,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,stage:vnBG(e)};
@@ -8153,7 +8222,7 @@ function vnChoose(r){
  const e=r.e,chat=e.chat,offers=e.num===15,el=vnPanel(r);
  el.innerHTML=`<div class="vnSelect"><div>${chat?'选择回复':offers?'选一份邀请，进入对应主线':e.num===14?'选择想体验的活动，稍后可预约':'我的选择'}</div>${visibleChoices(s,e).map(({c,i},j)=>{
   const low=c[2]?.cash<0&&-c[2].cash>s.cash;
-  return `<button onclick="vnSelect(${i})" ${low?'disabled':''}><i>${chat?'':offers?vnAxes[i]:String.fromCharCode(65+j)}</i><span>${offers?'<small>'+routes78[vnAxes[i]].name+' · '+vnTitles[vnAxes[i]]+(s.vn.trial===vnAxes[i]?' · 体验邀约':'')+'</small>':''}${esc(heroLine(s,c[0]))}${low?'（余额不足）':c[2]?.cash<0?'　'+yuan(-c[2].cash):''}</span>${icon(chat?'send':'right',16)}</button>`
+  return `<button onclick="vnSelect(${i})" ${low?'disabled':''}><i>${chat?'':offers?vnAxes[i]:String.fromCharCode(65+j)}</i><span>${offers?'<small>'+routes78[vnAxes[i]].name+' · '+vnTitles[vnAxes[i]]+(s.vn.trial===vnAxes[i]?' · 体验邀约':'')+'</small>':''}${esc(heroLine(s,c[0]))}${moveCost80(e,i)?'<small>每月房租 '+yuan(moveCost80(e,i))+' · '+(autoRent80(s,e,i,c)?'预留充足':'仅靠生活费有缺口')+'</small>':''}${low?'（余额不足）':c[2]?.cash<0?'　'+yuan(-c[2].cash):''}</span>${icon(chat?'send':'right',16)}</button>`
  }).join('')}</div>`
  if(chat)vnBottom()
 }
@@ -8185,6 +8254,7 @@ function vnEnd(r){
  if(vnSession!==r||r.end)return;
  r.end=true;const el=vnPanel(r),v=s.vn;
  if(r.e.guide)return guideResult(r,el);
+ if(r.e.check80&&!r.replay)return showVisit80(s.clinic80.reports.findIndex(p=>p.date===r.e.date),'live');
  let route=r.e.num===15&&v?.route?'<h3>进入主线 · '+esc(vnTitles[v.route])+'</h3>':'';
  el.innerHTML=`<div class="vnResult">${r.replay?'':route+(r.e.chat||r.e.num?'<p>'+esc(r.summary||'')+'</p>':'<p>已记入手帐 · '+esc(r.e.title)+'</p>')+sceneChanges(r.changes)+(r.e.num===14?vnTryButton():'')}
  <div><button onclick="vnContinue()">${!r.replay&&r.e.num===2&&wxWaiting(s)?'和室友加微信':!r.replay&&r.e.num===1&&guidePhase(s)?'下一场 · 306':vnSample?(['','下一场 · 306','下一段 · 微信','结束试玩'][r.e.num]):r.replay?'返回记录':s.date===r.d?'按日程继续':'继续至 '+md(r.d)} ${icon('right',16)}</button>${r.replay||vnSample||guidePhase(s)||wxWaiting(s)?'':'<button onclick="vnContinue(true)">调整日程</button>'}</div></div>`
@@ -8348,15 +8418,32 @@ function visibleChoices(s,e){
 function resolve(s,i,auto=false){
  let e=byId(s.pending,s),c=e.choices[i];if(!c||!visibleChoices(s,e).some(x=>x.i===i)||c[2]?.cash<0&&-c[2].cash>s.cash)throw Error('该选择暂时不可用');
  const text=e.id.startsWith('special-')?c[1]:heroLine(s,c[1]);
- const memory=vnCapture(s,e,i);fx(s,c[2],e.title);s.decisions.push({date:s.date,id:e.id,title:e.title,pick:c[0],text,slot:storyHour(e),...(e.id.startsWith('special-')?{where:e.where,body:e.body}:{}),auto,axis:c[4]||null,goal:s.goal,matched:s.growth.auto!==false&&s.inclination.active.includes(c[4])});
+ const memory=vnCapture(s,e,i);fx(s,scenePractice80(s,c[2]),e.title);s.decisions.push({date:s.date,id:e.id,title:e.title,pick:c[0],text,slot:storyHour(e),...(e.id.startsWith('special-')?{where:e.where,body:e.body}:{}),auto,axis:c[4]||null,goal:s.goal,matched:s.growth.auto!==false&&s.inclination.active.includes(c[4])});
  s.seen[e.id]=s.date;s.seen['@'+s.date]=1;s.pending=null;
  if(e.id==='juneLive')s.month.lives++;
- vnAfter(s,e,c,memory,auto);
+ if(e.check80)finishVisit80(s,e,i);else vnAfter(s,e,c,memory,auto);
  return text
 }
+function moveCost80(e,index){
+ if(index!==0)return 0;
+ return e.id==='southWindow'?1800:['vnA12','firstKey'].includes(e.id)?950:0
+}
+function autoRent80(x,e,i,c){
+ const rent=moveCost80(e,i);
+ if(!rent)return true;
+ const months=20-(Number(x.date.slice(0,4))-2026)*12-Number(x.date.slice(5,7));
+ const left=x.cash+(c[2]?.cash||0)-monthlyCosts80(x)-37*(+last(x.date).slice(-2)-Number(x.date.slice(8))+1);
+ const firstRent=e.id==='vnA12'&&!x.flags.together?rent:0;
+ return left-firstRent>=Math.max(0,rent+37*31+(x.equipment.studio?900:0)-allowance80())*Math.max(1,months)+rent
+}
 function chooseAuto(s,e){
+ if(e.check80){
+  const p=getPeriod80(s);
+  return p.stress>=55?2:p.late>p.n/6?0:p.active*7<2*p.n?1:s.clinic80.reports.length%3
+ }
  if(e.num===15)return vnAxes.indexOf(vnRank(s)[0]);
  let list=visibleChoices(s,e).filter(({c})=>!(c[2]?.cash<0&&s.cash< -c[2].cash));
+ const withinBudget=list.filter(({c,i})=>autoRent80(s,e,i,c));if(withinBudget.length)list=withinBudget;
  let preferred=[];
  if(s.growth.auto!==false){
   for(const axis of [s.goal,...s.inclination.active.filter(k=>k!==s.goal)]){
@@ -8369,12 +8456,71 @@ function chooseAuto(s,e){
  return pick(s,instinct.length?instinct:pool).i
 }
 const volume=k=>k>79?'大份':k<37?'小份':'常量';
+const pantry80=[0,9,11,0,12,6,10,15,8,22,14,12];
+const serving80={
+ 巧克力:.88,薯片:1,曲奇:.96,可乐:.46,奶茶:.81,小蛋糕:1.18,冰淇淋:.76,泡面:1.34,混合坚果:.93,水果:.48,
+ 焦糖布丁:.76,桂花奶茶:.79,海苔炸鸡:1.65,鲜虾馄饨:1.26,草莓小蛋糕:1.29,酸奶水果杯:.63,
+ 热粥:.94,当日甜点:1.04,隐藏甜点:.57,试菜小碗:.59,和可可的下午茶:1.06,可可的小饼干:.34,
+ 甜品店小蛋糕:1.15,分食小蛋糕:.58,半份甜品:.58,炸鸡和奶茶:2.04,两块炸鸡:.7
+};
+function servingSize80(name){return Object.hasOwn(serving80,name)?serving80[name]:.88}
+function portion80(name){
+ const size=servingSize80(name);
+ return size<.8?'小份':size<1.2?'常量':'大份'
+}
+const movement80={workout:1,walk:.29,travel:.26,photo:.22,date:.17,swim:1.2,danceFit:.91,garden:.27,go75Gym:1,go75Rivers:.39,go75Arcade:.69};
+function dailyFood80(s,log,stretched){
+ let amount=0,small=0,large=0;
+ for(const [i,dish] of (log.meals||[]).entries()){
+  // Check-in and saves partway through the old day have no precise portion.
+  const size=log.mealPortions80?.[i]??(dish.endsWith('小份')?33:dish.endsWith('大份')?84:52);
+  const menu=/甜品自助|四人小火锅|糖醋里脊|鸡排饭|奶油蘑菇意面|蜜汁叉烧|炭烤鱼/.test(dish)?4:
+   /清蒸鱼|凉面|酸奶、水果麦片|鸡丝面|番茄鸡蛋面/.test(dish)?-4:0;
+  amount+=clamp(size+menu-52,-30,55)/3;
+  if(dish.endsWith('小份'))small++;
+  if(dish.endsWith('大份'))large++
+ }
+ delete log.mealPortions80;
+ const extras=log.snacks.reduce((a,name)=>a+servingSize80(name),0);
+ const motion=log.keys.reduce((a,k)=>a+(movement80[k]||0),stretched?.16:0);
+ const sitting=log.keys.filter(k=>k==='home'||k==='rest'||k==='partner').length;
+ const prior=Number.isFinite(s.mean)&&Math.abs(s.mean-s.weight)<1?s.mean:s.weight;
+ // At regular meals the net change is close to zero. Light movement, stretching
+ // and sports carry distinct weights. Bound unusually large daily combinations.
+ const movement=.009*Math.min(2.1,motion);
+ const habit=.00054*amount+.015*extras+.002*sitting-movement;
+ const drift=.00098*(45.2-prior)+Math.max(0,44-prior)*.005;
+ const trend=.11*Math.tanh((habit+drift)/.11);
+ s.mean=clamp(prior+trend+(random(s)-.5)*.016,38,150);
+ s.weight=round(clamp(s.mean+(random(s)-.5)*.32,38,150));
+ // The new fields are optional when a 7.x save resumes during the month.
+ const m=s.month.food80??={days:0,snacks:0,meals:0,moving:0,small:0,large:0};
+ m.days++;m.meals+=log.meals.length;m.snacks+=log.snacks.length;
+ m.small+=small;m.large+=large;if(motion>=.15)m.moving++;
+ log.food80=[precise(extras),precise(motion)];
+ return {
+  appetite:.003*(42-s.appetite)+.001*(s.greed-45)+.00018*amount+.033*Math.min(3,extras),
+  greed:.002*(45-s.greed)+.047*Math.min(3,extras)
+ }
+}
+function foodDay80(log){
+ if(!log.food80)return '';
+ const [size,exercise]=log.food80;
+ const meal=size===0?'无加餐':size<.8?'加餐较少':size<1.2?'加餐适中':'加餐较多';
+ const move=exercise===0?'日常起居':exercise<.7?'轻量活动':exercise<1.5?'运动锻炼':'活动较多';
+ return '<small>'+meal+' · '+move+'　日末饱腹 '+Math.round(log.after.full)+'</small>'
+}
+function foodMonth80(r){
+ const m=r.food80;
+ if(!m?.days)return '';
+ return '<small>已记录 '+m.days+' 天 · 外出走动或运动 '+m.moving+' 天<br>正餐 '+m.meals+' 份，小份 '+m.small+'、常量 '+(m.meals-m.small-m.large)+'、大份 '+m.large+'。另有 '+m.snacks+' 份加餐。</small>'
+}
 function snack(s,hint){
  let choices=[1,2,4,5,6,7,8,9,10,11].filter(k=>s.stock[k]>0);
  let i=items.findIndex((v,k)=>choices.includes(k)&&hint&&hint.includes(v));
  if(!choices.length)return '';
  const favorites=s.growth?.active.sweet?choices.filter(j=>[1,4,6,7,8].includes(j)):[];
- if(i<0)i=pick(s,favorites.length?favorites:choices);s.stock[i]--;fx(s,{full:i===5?7:13,mood:1});s.month.extra++;return items[i];
+ if(i<0)i=pick(s,favorites.length?favorites:choices);s.stock[i]--;fx(s,{full:pantry80[i],mood:1});s.month.extra++;return items[i];
 }
 function action(s,p,i,log){
  let k=p.id;
@@ -8407,7 +8553,7 @@ function action(s,p,i,log){
  if(k==='consult')log.notes.push('辅导员收下了说明，提醒你别错过 6 月 4 日的最后确认。');
  if(k==='shop'){for(let j of [1,2,2,5,6,8,6])s.stock[j]++;log.notes.push('补货入库 · 巧克力、薯片×2、可乐、奶茶×2、冰淇淋。')}
  if(k==='spa'&&s.stock[3]){s.stock[3]--;log.notes.push('用掉一张面膜，今晚早点睡。')}
- if(k==='home'||k==='partner'||k==='rest'&&s.greed>65){
+ if((k==='home'||k==='partner'||k==='rest'&&s.greed>65)&&s.full<80){
  let n=snack(s,p.text);if(n)log.snacks.push(n);else if(k==='home')log.notes.push('零食架空了，记得补货。')
  }
  if(['shoot','edit'].includes(k)){
@@ -8449,6 +8595,7 @@ function eat(s,k,i,log){
  }
  money(s,-bill,['早餐','午餐','晚餐'][i]);s.month.meal+=bill;
  log.meals.push((inHouse&&s.flags.met?'予安做的':'')+text+' · '+volume(v));
+ (log.mealPortions80??=[])[i]=Math.round(v);
  fx(s,{full:23+v*.19});
 }
 function updateBody(s,log){
@@ -8456,16 +8603,13 @@ function updateBody(s,log){
  const stretched=log.keys.includes('stretch')||log.late75==='stretch';
  if(stretched)moves+=.5;
  if(!moves)log.noSport79=true;
- let sedentary=log.keys.filter(k=>['home','rest','partner'].includes(k)).length;
- let tendency=(s.appetite-50)*.00058+(s.greed-50)*.00026+(log.snacks.length-.55)*.018+sedentary*.007-moves*.019-(s.mean-49)*.00091+(random(s)-.5)*.044;
- s.mean=clamp(s.mean+tendency,38,150);
- s.weight=round(clamp(s.mean+(random(s)-.5)*.4,38,150));
+ const {appetite,greed}=dailyFood80(s,log,stretched);
  checkWornSize(s);
- fx(s,{sport:stretched?0:moves?-Math.max(0,(s.sport-70)*.003):-.09*clamp((s.sport-30)/40,.18,1),appetite:(s.greed-s.appetite)*.006+log.snacks.length*.032-.025,greed:log.snacks.length*.09-.05,
+ fx(s,{sport:stretched?0:moves?-Math.max(0,(s.sport-70)*.003):-.09*clamp((s.sport-30)/40,.18,1),appetite,greed,
  lazy:moves>1?-.22:moves?-.12:-.025,
  study:campusTerm(s.date)?-Math.max(0,(s.study-60)*.0042):0,
  social:Math.min(0,(72-s.social)*.009)-(log.keys.includes('home')?.06:0),
- mood:(70-s.mood)*.12,looks:((88+s.style*.38+(50-s.stress)*.02-clamp(Math.abs(s.weight-49)*.42,0,15))-s.looks)*.008});
+ mood:(70-s.mood)*.12,looks:((88+s.style*.38+(50-s.stress)*.02)-s.looks)*.008});
  if(s.flags.dating)fx(s,{spark:-.21,trust:spentTimeWithZhou78(log)?.14:-.12});
 }
 function settle(s,log){
@@ -8491,10 +8635,8 @@ function settle(s,log){
  let report={...m,traits,goal:s.goal,date:s.date,finish:sample(s),body:body(s),out,main,outcome};
  s.reports.push(report);s.history.push([s.date,s.weight]);
  if(s.date==='2027-08-31'){
- let top=Object.entries(s.reports.reduce((a,r)=>{for(let k in r.count)a[k]=(a[k]||0)+r.count[k];return a},{})).sort((a,b)=>b[1]-a[1])[0][0];
- let school=s.flags.makeupPassed?'八月的补考通过了。':s.flags.failed||s.flags.summerRetake?'还有课要补修，开学记得重新排课。':s.flags.passed?'期末成绩单已经到手，课程顺利收尾。':'你在暑假的最后一天合上课本。';
- let ending=s.major>=85&&s.study>=85&&top==='study'?'写在校报头版的名字':s.flags.brand&&s.style>=5?'缝在衣角的名字':s.fans>1000000&&top==='career'?'百万人的餐桌':s.flags.docShown||s.photo>=8&&s.study>=80?'镜头背后的夏天':({friends:'永远给你留张椅子',study:'凌晨的新闻楼',fit:'多跑一圈的理由',career:'南川第一间工作室',love:'两把钥匙',enjoy:'把时间还给自己'})[top];
- s.annual={title:ending,story:[school+' 本学年课表已获得 '+(s.campus?.credits||0)+' 学分。',s.major>=85?'校报排最后一期时，编辑让你在头版签下了自己的名字。':s.major>=60?'这一年积攒的采访笔记，够你向编辑部投第一篇专栏了。':'新闻楼的灯还亮着。你把这一年的练习稿装进了同一个文件夹。',s.flags.peRetry&&!s.flags.makeupPassed?'体测还有遗憾，若曦给你留下一份手写的训练表。':'操场吹起了和开学那天一样的风。',s.flags.dating?(s.trust>=60?'予安把定时器调到十秒。这次他来得及坐稳，你们却又笑着低下了头。':'你们重新商量了晚餐时间。两份课表在冰箱门上挨在一起。'):heroNick(s)+'独自去坐了最后一班渡轮。她请船上的阿姨帮忙拍了一张照。',s.flags.channel?'账号有了 '+fan(s.fans)+' 位关注者，作品里留着许多人说话的声音。':'这一年有些照片只给朋友看，也足够装满一本相册。',s.flags.privatePic?'306 的第一张合照依然只留在寝室群。':'可可在群里发了四个空座位，约大家开学再聚。','今年留给「'+activityNames[top]+'」的时间最多。日记翻到下一页，往后的生活还可以继续。'],finish:sample(s)};
+ const recap=yearSummary80(s,log);
+ s.annual={title:recap.title,story:[recap.school,...(recap.memory?[recap.memory]:[]),recap.work,s.flags.peRetry&&!s.flags.makeupPassed?'体测还有遗憾，若曦给你留下一份手写的训练表。':'操场吹起了和开学那天一样的风。',s.flags.dating?(s.trust>=60?'予安把定时器调到十秒。这次他来得及坐稳，你们却又笑着低下了头。':'你们重新商量了晚餐时间。两份课表在冰箱门上挨在一起。'):heroNick(s)+'独自去坐了最后一班渡轮。她请船上的阿姨帮忙拍了一张照。',s.flags.channel?'账号有了 '+fan(s.fans)+' 位关注者，作品里留着许多人说话的声音。':'这一年有些照片只给朋友看，也足够装满一本相册。',s.flags.privatePic?'306 的第一张合照依然只留在寝室群。':'可可在群里发了四个空座位，约大家开学再聚。',recap.life+'日记翻到下一页，往后的生活还可以继续。'],finish:sample(s)};
  }
  s.reports=s.reports.slice(-48);s.history=s.history.slice(-65);
  return report
@@ -8504,7 +8646,7 @@ function finishDay(s){
  if(s.planned)delete s.planned[s.date];
  delete s.seen['@'+s.date];
  if(s.wardSnacks?.length){log.treat=true;log.snacks.push(...s.wardSnacks);s.wardSnacks=[]}
- if(random(s)<(s.greed*.006-s.discipline*.002+.08)&&log.snacks.length<2){
+ if(random(s)<(.08+s.greed*.006-s.discipline*.002)*clamp((78-s.full)/45,0,1.25)&&log.snacks.length<2){
  let n=snack(s);if(n)log.snacks.push(n)
  }
  campusEnd(s,log);
@@ -8537,7 +8679,7 @@ function finishDay(s){
  }
  delete s.flow;s.noon=false;s.date=shift(s.date);fx(s,night);vnDay(s,log);
  log.night={stress:precise(s.stress-log.after.stress)};
- if(monthEnd){newMonth(s);money(s,2500,'每月生活费');ensureGrowth(s)}
+ if(monthEnd){newMonth(s);money(s,allowance80(),'每月生活费');ensureGrowth(s)}
  s.decisions=s.decisions.slice(-500);s.plan=suggest(s);return log
 }
 
@@ -8658,7 +8800,7 @@ function calendarRange(state,from,to){
    if(birthday)events.push(birthday);
   }
  }
- return events;
+ return [...events,...visitRange80(state,from,to)].sort((a,b)=>a.date.localeCompare(b.date)||storyHour(a)-storyHour(b));
 }
 
 ;
@@ -8846,7 +8988,9 @@ function classEffects(state,event,mode='attend'){
   const skill=Object.hasOwn(skills,k);
   const portion=whole?1:k==='major'?(late?.5:.75):skill?(late?.75:.5):.6;
   const training=skill||['study','major','sport','social','aura','discipline'].includes(k);
-  result[k]=Math.round(base*portion*(training?factor*learningRate(state,k):1)*100)/100;
+  // Class attendance gives a foundation. Most higher levels come from hands-on work.
+  const pace=skill?.46:k==='major'?.66:1;
+  result[k]=precise(base*portion*pace*(training?factor*learningRate(state,k):1));
   if(training&&base>0)result[k]=Math.max(.01,result[k]);
  }
  return result
@@ -8858,7 +9002,9 @@ function campusAttend(s,event,mode,log){
  if(!['attend','late','early','leave','skip'].includes(mode))return false;
  const r=campusRecord(t,id);
  if(r.last===s.date)return false;
+ const atRisk=r.total>=3&&attendance80(r)<.7;
  r.last=s.date;r.total++;r[mode]++;t.records[id]=r;
+ if(!club&&!atRisk&&r.total>=3&&attendance80(r)<.7)log.notes.push(e.name+' · 折算出勤低于 70%。学期末不足一半，这门课无法取得学分。');
  fx(s,classEffects(s,e,mode));
  if(mode==='skip'){
   if(!club)s.month.missed++;
@@ -8886,9 +9032,92 @@ function campusAttend(s,event,mode,log){
  }
  return true;
 }
+// The credits awarded by the actual course records are independent of the English/PE scenes.
+function attendance80(r){
+ return r?.total?(100*(r.attend||0)+65*((r.late||0)+(r.early||0))+25*(r.leave||0))/(100*r.total):1
+}
+function lowAttendance80(x){
+ const t=x.campus?.current;
+ if(!t||x.date>t.end)return [];
+ return t.ids.filter(id=>{
+  const r=t.records[id];return campusCatalog[id]?.credits&&r?.total>=3&&attendance80(r)<.7
+ })
+}
+function yearRecords80(x){
+ const y=+x.date.slice(0,4)-(x.date.slice(5)<'09-01'?1:0);
+ return (x.campus?.history||[]).filter(h=>h.key>=y+'-09-01'&&h.key<=(y+1)+'-06-30'&&h.held>0)
+}
+function academicRisk80(x){
+ return !!(lowAttendance80(x).length||yearRecords80(x).some(h=>h.earned<campusMin||h.rows.some(r=>campusRequired.includes(r.id)&&r.total&&!r.earned)))
+}
+function academicStatus80(x){
+ const low=lowAttendance80(x),terms=yearRecords80(x),f=x.flags;
+ const issues=terms.filter(t=>t.earned<campusMin||t.rows.some(r=>campusRequired.includes(r.id)&&r.total&&!r.earned));
+ const parts=issues.map(t=>t.label+' · '+t.earned+' 学分，'+(t.earned<campusMin?'学分不足':'有必修课未通过')+'，请查看成绩单。');
+ if(low.length)parts.push('出勤提醒 · '+low.map(id=>campusCatalog[id].name).join('、')+'折算出勤不足 70%，请核对课表。');
+ if(x.date<'2027-09-01'){
+  const msg=examStatus80(f)||(f.counseled?'已说明出勤情况。':f.warned?'教务预警中，请核对补交时间。':'');
+  if(msg)parts.push(msg)
+ }
+ return parts.join(' ')||'暂无待处理提醒'
+}
+function examStatus80(f){
+ const subjects=[f.failed?'英语':'',f.peRetry?'体测':''].filter(Boolean).join('和');
+ if(f.makeupPassed)return (subjects||'单项')+'补考通过了。';
+ if(subjects||f.summerRetake)return (subjects||'个别科目')+'还要补考或重修。';
+ return f.passed?'英语期末通过了。':''
+}
+function yearSummary80(x,log){
+ const terms=yearRecords80(x),f=x.flags,credit=total(terms.map(t=>t.earned));
+ const grades=terms.flatMap(t=>t.rows.filter(r=>r.total&&Number.isFinite(r.score)));
+ const pass=terms.length===2&&terms.every(t=>t.earned>=campusMin)&&!grades.some(r=>campusRequired.includes(r.id)&&!r.earned);
+ const mean=grades.length?total(grades.map(r=>r.score))/grades.length:0;
+ const exams=examStatus80(f);
+ const failed=[...new Set(grades.filter(r=>!r.earned).map(r=>campusCatalog[r.id].name))];
+ let school=terms.length?'本学年已记录 '+credit+' 学分。':'本学年没有可核对的成绩单。';
+ school+=terms.some(t=>t.earned<campusMin)?'有学期未修满 10 学分，开学要重新排课。':pass?'两学期学分达标，必修课都通过了。':terms.length<2?'只统计有出勤记录的学期。':'有必修课需要重修。';
+ if(failed.length)school+='未通过的课程有'+failed.join('、')+'。';
+ school+=exams;
+ const {personal,count}=personalActions80(x,log);
+ const wrote=count('press','column'),headline=pass&&mean>=75&&x.major>=65&&wrote>=6;
+ const top=Object.keys(personal).sort((a,b)=>personal[b]-personal[a])[0];
+ const camera=count('photo','shoot','edit','retouch','go75Clip')>=12&&x.photo>=6;
+ const axis=x.vn?.route,end=x.vn?.book?.find(b=>b.id==='vn'+axis+'End');
+ const memories={
+  A:['那盏小灯印上地图的时候，我们给第十二家店留了一整页。','有一天我没有带相机，店里仍然有人给我留座。','新生说，她也想把家乡的早饭画进地图。'],
+  B:['橱窗亮起来的时候，我等她自己喊了开始。','石子滚下车的那场戏，署名里多了我的名字。','封面上是两个人跳起来的瞬间。那张照片是我挑的。'],
+  C:['报名纸上，她的名字后面又跟着我的名字。','计时器换了主人。我跟若曦又跑了一个弯道。','我把第一次训练时回头的画面留在了招新海报上。'],
+  D:['新学期第一期校报，给第一次举起相机的人留了一个栏目。','第二天四点去老街。包里放着雨眠偷偷塞进来的电池。','寄件人一栏写着我的名字。下一部短片从一个问号开始。']
+ };
+ const memory=axis?'《'+vnTitles[axis]+'》'+(memories[axis]?.[end?.i]||'九月那份邀请，改变了我后来的日子。'):'';
+ const tag={study:'凌晨的新闻楼',fit:'多跑一圈的理由',career:'第一次独立接单',friends:'永远给你留张椅子',love:'两把钥匙',enjoy:'把时间还给自己'};
+ const annualTitle=headline?'写在校报头版的名字':top==='career'&&f.brand&&x.style>=5?'缝在衣角的名字':top==='career'&&x.fans>1000000?'百万人的餐桌':camera&&top==='study'?'镜头背后的夏天':tag[top]||'大一这一年';
+ const title=(axis?vnTitles[axis]+' · ':'')+annualTitle;
+ const work=headline?'校报排最后一期时，编辑让你在头版签下了自己的名字。':wrote?'翻到最早那篇稿子，才想起第一次按下录音键时手心全是汗。这一年主动采写和约稿共 '+wrote+' 次。':'新闻楼的灯还亮着。你把这一年的练习稿装进了同一个文件夹。';
+ const life=top?'自己安排的时间里，留给「'+activityNames[top]+'」的最多。':'这一年我跟着课表走，空白处还留着下学期的可能。';
+ return {title,school,memory,life,work}
+}
+function personalActions80(x,log){
+ const actions={},personal={};
+ for(const d of log?[...x.logs,log]:x.logs){
+  if(d.date<'2026-09-01'||d.date>'2027-08-31')continue;
+  function add(id){
+   const axis=acts[id]?.[4];if(!activityNames[axis])return;
+   actions[id]=(actions[id]||0)+1;personal[axis]=(personal[axis]||0)+1
+  }
+  d.keys?.forEach((id,i)=>{if(['M','R'].includes(d.intent?.[i])&&!(i===5&&d.night76?.id==='empty'))add(id)});
+  if(d.late75)add(d.late75)
+ }
+ return {personal,count:(...keys)=>keys.reduce((n,k)=>n+(actions[k]||0),0)}
+}
+function editorial80(x){
+ if(x.id!=='sep'||x.annual||x.date>'2027-08-31')return '';
+ const n=personalActions80(x).count('press','column');
+ return '<div class="caNotice"><b>校报头版 · 采写与约稿 '+n+' / 6 次</b><br>大一两学期各修满 10 学分、必修全过、课程均分至少 75，新闻采编达到 65。亲自安排或用模板完成校报采写、专栏约稿共 6 次，八月底结算。</div>'
+}
 function campusGrade(s,t,id){
  const e=campusCatalog[id],r=campusRecord(t,id),went=r.attend+r.late+r.early;
- const ratio=(r.attend+(r.late+r.early)*.65+r.leave*.25)/(r.total||1);
+ const ratio=r.total?attendance80(r):0;
  const row={id,attended:went,total:r.total,late:r.late,early:r.early,leave:r.leave,skip:r.skip,earned:0};
  if(e.kind==='club'){
   row.rating=t.quit.includes(id)?'已退社':!r.total?'未活动':ratio>=.8&&went>=6?'核心成员':ratio>=.6?'积极成员':went?'偶尔参与':'尚未参加';
@@ -8985,22 +9214,23 @@ function campusResign(id){
 function campusGains(e,details=false){
  const main=Object.keys(e.effect).filter(k=>Object.hasOwn(skills,k));
  const basic=e.kind==='club'?Object.keys(e.effect).slice(0,2):['major',...main.slice(0,details?2:1)];
- const gains=basic.filter(k=>!isSlow(k)).map(k=>'<span>'+(k==='major'?'新闻采编':skills[k]||names[k])+' +'+e.effect[k]+'</span>');
- const practice=practice79(e.effect);
+ const quote=classEffects(s,e);
+ const gains=basic.filter(k=>!isSlow(k)).map(k=>'<span>'+(k==='major'?'新闻采编':skills[k]||names[k])+' +'+quote[k]+'</span>');
+ const practice=practice79(quote);
  if(practice)gains.push('<span>'+esc(practice)+' · 月末结算</span>');
  const {stress}=e.effect;
  return '<span class="caGains">'+gains.join('')+
   '<span class="'+(stress>0?'caStrain':'caRelief')+'">压力 '+(stress>0?'+':'')+stress+'</span></span>';
 }
 function campusWorkload(ids){
- const sum=k=>Math.round(total(ids.map(id=>campusCatalog[id].effect[k]||0))*100)/100;
+ const sum=k=>precise(total(ids.map(id=>classEffects(s,campusCatalog[id])[k]||0)));
  const stress=sum('stress');
- return '<div class="caBudget"><small>每周满勤基准</small><strong>新闻采编 +'+sum('major')+'</strong><span class="'+(stress>0?'caStrain':'caRelief')+'">压力 '+(stress>0?'+':'')+stress+'</span></div>';
+ return '<div class="caBudget"><small>每周满勤预估</small><strong>新闻采编 +'+sum('major')+'</strong><span class="'+(stress>0?'caStrain':'caRelief')+'">压力 '+(stress>0?'+':'')+stress+'</span></div>';
 }
 function campusRow(id,progress=false){
  const e=campusCatalog[id],r=progress?campusRecord(s.campus.current,id):null;
  const note=r?(r.total?'到场 '+(r.attend+r.late+r.early)+'/'+r.total+' 次'+(r.skip?' · 缺席 '+r.skip:'')+(r.leave?' · 请假 '+r.leave:'')+(r.late?' · 迟到 '+r.late:'')+(r.early?' · 早退 '+r.early:''):'尚未开始'):'必修 · 2 学分';
- return '<div class="caRow"><span>'+campusWhen(e)+'</span><div><b>'+e.name+'</b> <small>'+e.place+'</small><small>'+note+'</small>'+campusGains(e,true)+'</div>'+
+ return '<div class="caRow"><span>'+campusWhen(e)+'</span><div><b>'+e.name+'</b> <small>'+e.place+'</small><small>'+note+'</small>'+(e.credits&&r?.total?'<small class="'+(attendance80(r)<.7?'down':'')+'">折算出勤 '+Math.floor(100*attendance80(r)+1e-7)+'%'+(attendance80(r)<.5?' · 不足一半，结课时无法及格':attendance80(r)<.7?' · 留意出勤':'')+'</small>':'')+campusGains(e,true)+'</div>'+
  (e.kind==='club'?'<button class="btn" onclick="campusResign(\''+id+'\')">退社</button>':'')+'</div>';
 }
 function campusCards(list,d){
@@ -9035,7 +9265,7 @@ function campusReport(h,open){
 function campusTranscript(c){
  return '<div class="caSub"><b>累计取得 '+c.credits+' 学分</b><small>每学期目标 '+campusMin+' 学分</small></div>'+
  (c.history.length?c.history.slice().reverse().map((h,i)=>campusReport(h,i===0)).join(''):'<div class="caNotice">本学期还没有成绩单。秋季在 1 月 15 日结算，春季在 6 月 30 日结算。</div>')+
- '<small>每门课满分 100 分，出勤 48 分、智力 18 分、自律 7 分、新闻采编 11 分、对应技能 16 分。60 分及格。出勤折算后不足一半，最高 59 分。迟到、早退按 65% 出勤计算，请假按 25% 计算。只考核选课后实际开过的课。社团单独评价。</small>';
+ editorial80(s)+'<small>每门课满分 100 分，出勤 48 分、智力 18 分、自律 7 分、新闻采编 11 分、对应技能 16 分。60 分及格。出勤折算后不足一半，最高 59 分。迟到、早退按 65% 出勤计算，请假按 25% 计算。只考核选课后实际开过的课。社团单独评价。</small>';
 }
 function campusRender(keep=false){
  const d=campusDraft,c=s.campus,t=d.term,ids=[...campusRequired,...d.electives,...d.clubs],credits=campusCredits(ids);
@@ -9049,7 +9279,7 @@ function campusRender(keep=false){
  let body='',footer='';
  if(d.view==='courses'){
   body='<div class="caSub"><b>专业必修 · 6 学分</b><button class="text" onclick="campusSuggest()">推荐搭配 '+icon('right',15)+'</button></div>'+
-  '<small>以下为单次满勤基准。新闻采编和专项技能的实际提升受压力和心情影响。</small><div class="caRequired">'+campusRequired.map(id=>'<span>'+campusCatalog[id].name+'<small>'+campusWhen(campusCatalog[id])+'</small>'+campusGains(campusCatalog[id])+'</span>').join('')+'</div>'+
+  '<small>以下按当前状态估算一次准时到课的收获，实际提升受基础水平、压力和心情影响。</small><div class="caRequired">'+campusRequired.map(id=>'<span>'+campusCatalog[id].name+'<small>'+campusWhen(campusCatalog[id])+'</small>'+campusGains(campusCatalog[id])+'</span>').join('')+'</div>'+
   '<div class="caSub"><b>选修课 · 至少两门</b><small>点已选课程可取消</small></div>'+campusCards(campusElectives,d);
  }else if(d.view==='clubs'){
   body='<div class="caSub"><b>'+(reg?'学年社团招新':'延续秋季社团')+'</b><small>已选 '+d.clubs.length+' 个</small></div>'+
@@ -9299,7 +9529,7 @@ function sceneResolve(s,day,index,auto=false){
  for(const [k,v] of Object.entries(c.effects||{}))
   if(Number.isFinite(v)&&(Object.hasOwn(names,k)||Object.hasOwn(skills,k)||Object.hasOwn(people,k)||['bond','trust','spark','stress','major'].includes(k)))
    effects[k]=k==='stress'?clamp(v,-12,12):clamp(v,-5,5);
- fx(s,effects);
+ fx(s,scenePractice80(s,effects));
  const id=offer.id.slice(7);
  const m=s.moments??={last:'',seen:{},mail:[]};m.seen??={};m.mail??=[];
  m.last=s.date;m.seen[id]=s.date;
@@ -9695,7 +9925,7 @@ function scheduleFrame(s,f){
  recordSlot(log,i,changes);
  if(i===5&&log.night76)log.night76.delta={...log.changes[i]};
  if(before.major<30&&s.major>=30)log.notes.push('新闻采编达到 30，解锁专题研讨。');
- if(before.major<60&&s.major>=60)log.notes.push('新闻采编达到 60，视频制作达到 3 就能接专栏约稿。');
+ if(before.major<60&&s.major>=60)log.notes.push('新闻采编达到 60。完成三次校报采写、视频制作达到 3，就能接专栏约稿。');
  if(before.major<85&&s.major>=85)log.notes.push('成为主笔，在专题研讨中还能练习口播。');
  if(before.stress<85&&s.stress>=85)log.notes.push('压力过载 · 兼职报酬下调，休息后再接下一单吧。');
  else if(before.stress<60&&s.stress>=60)log.notes.push('开始紧绷 · 练习效率下降，可以在日程里筛选减压活动。');
@@ -9717,6 +9947,11 @@ function stepSchedule(s,auto,animate,interactive=false){
   }
   if(day.storyId&&day.i>=storyHour(byId(day.storyId,s))){
    s.pending=day.storyId;delete day.storyId;
+   if(!auto)return {event:s.pending};
+   resolve(s,chooseAuto(s,byId(s.pending,s)),true)
+  }
+  if(day.i===2&&s.date===nextVisit80(s)&&!s.seen['check80-'+s.date]){
+   s.pending='check80-'+s.date;
    if(!auto)return {event:s.pending};
    resolve(s,chooseAuto(s,byId(s.pending,s)),true)
   }
@@ -10577,7 +10812,7 @@ function showSkills79(x,visible){
  // Wait for the current story, class or day report dialog to be mounted. This
  // non-interactive notification must never dismiss the dialog or take focus.
  Promise.resolve().then(()=>{
-  if(skillBadge79!==notice||x!==s||onTitle)return;
+  if(skillBadge79!==notice||x!==s||onTitle||vnSession?.e?.check80)return;
   if(typeof notice.showPopover==='function'){
    notice.setAttribute('popover','manual');document.body.appendChild(notice);
    try{notice.showPopover()}catch{notice.removeAttribute('popover');(dlg.open?dlg:document.body).appendChild(notice)}
@@ -10587,18 +10822,143 @@ function showSkills79(x,visible){
   },fresh.length?3600:1900)
  })
 }
+function skillRank80(n){
+ const v=precise(n);
+ return v>=9?'顶尖':v>=7?'专业':v>=5?'专长':v>=3?'熟练':'入门'
+}
 function skillsPanel79(){
  const known=skillKeys79.filter(k=>s[k]>0);
  return `<div class="panel sk79Panel"><div class="row">${title('star','专项能力')}<small>熟练度上限 10</small></div>
- ${known.length?'<div class="stats">'+known.map(k=>`<div class="stat"><div class="row"><span>${skills[k]}</span><b class="n">${precise(s[k])||'＜0.01'}</b></div><progress aria-label="${skills[k]}熟练度" max="10" value="${s[k]}" style="--fill:${['#7999e5','#a28be6','#9c8ce5','#ec9f61','#719fe5','#e99c6e','#4eb9a8','#7295db','#c785aa','#4eb9a8'][skillKeys79.indexOf(k)]}"></progress></div>`).join('')+'</div>':''}
- <small class="sk79Help">初次习得后显示，继续练习可提升熟练度。</small></div>`
+ ${known.length?'<div class="stats">'+known.map(k=>`<div class="stat"><div class="row"><span>${skills[k]}</span><b class="n">${precise(s[k])||'＜0.01'}</b></div><progress aria-label="${skills[k]}熟练度" max="10" value="${s[k]}" style="--fill:${['#7999e5','#a28be6','#9c8ce5','#ec9f61','#719fe5','#e99c6e','#4eb9a8','#7295db','#c785aa','#4eb9a8'][skillKeys79.indexOf(k)]}"></progress><small class="sk80Grade">${skillRank80(s[k])}</small></div>`).join('')+'</div>':''}
+ <small class="sk79Help">首次习得后显示。熟练度达到 3、5、7、9 时，依次升为熟练、专长、专业、顶尖。</small></div>`
 }
 function skillReview79(from,log){
  const rows=skillGains79(s.logs.find(day=>day.date===from)?.before,log.after);
  if(!rows.length)return '';
  return `<section class="sk79Recap"><b>${icon('star',16)} 这段时间的专项能力</b>${skillRows79(rows)}</section>`
 }
+// The first visit establishes the anchor. Compute each anniversary from it so a
+// February visit cannot permanently move a 31st-of-the-month appointment.
+function checkDate80(origin,n){
+ const t=new Date(utc(origin));
+ const m=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+n*6,1)).toISOString().slice(0,10);
+ return m.slice(0,8)+String(Math.min(+origin.slice(8),+last(m).slice(8))).padStart(2,'0')
+}
+function ensureClinic80(x){
+ if(x.clinic80&&Array.isArray(x.clinic80.reports)&&/^\d{4}-\d{2}-\d{2}$/.test(x.clinic80.anchor))return x.clinic80;
+ const start='2026-09-08';
+ // Old saves receive a new baseline, never a fabricated backlog.
+ const anchor=x.date<start||x.date===start&&!(x.flow?.i>2)?start:shift(x.date);
+ return x.clinic80={anchor,reports:[]}
+}
+function nextVisit80(x){
+ const c=ensureClinic80(x);
+ return checkDate80(c.anchor,c.reports.length)
+}
+function visitRange80(x,from,to){
+ const c=x.clinic80;if(!c||!from||!to||from>to)return [];
+ const a=[];
+ for(let i=c.reports.length;i<c.reports.length+12;i++){
+  const d=checkDate80(c.anchor,i);
+  if(d>to)break;
+  if(d>=from)a.push(checkEvent80(x,d,i));
+ }
+ return a
+}
+function getPeriod80(x){
+ const prev=x.clinic80.reports.at(-1);
+ const logs=prev?x.logs.filter(l=>l.date>=prev.date&&l.date<x.date):x.logs.slice(-30);
+ const n=logs.length,avg=k=>n?round(total(logs.map(l=>l.after?.[k]??x[k]))/n):null;
+ const active=l=>l.food80?l.food80[1]>=.15:l.keys?.some(k=>['danceFit','swim','workout','stretch','walk','go75Gym','go75Rivers'].includes(k))||l.late75==='stretch';
+ return {n,regular:logs.filter(l=>l.meals?.length===3).length,from:logs[0]?.date,stress:avg('stress'),mood:avg('mood'),active:logs.filter(active).length,
+  late:logs.filter(l=>l.late75).length,snack:logs.filter(l=>l.snacks?.length).length}
+}
+const focus80=['作息','活动','压力'];
+function healthNote80(p,i){
+ if(!p.n)return '还没有完整的日记。今天先记下起点，下次再来对照。';
+ if(i===0)return p.late?'有 '+p.late+' 晚在 23 点后追加了安排。下次忙起来，可以试试把复习挪到下午。':'这段时间没有追加深夜行动。忙完之后，你也给自己留了休息的时间。';
+ if(i===1)return p.active*7<p.n*2?'有记录的活动日不多。可以约室友散步，周末去河边走一圈也算。':'有 '+p.active+' 天外出走动或运动。看看哪几次是自己真正喜欢的。';
+ return p.stress>=60?'最近的日末压力偏高。试试在两次忙碌的安排之间插一段休闲。':p.stress>=30?'最近偶尔也有忙的时候。哪天日程排得满，晚上就少接一件事。':'这段时间日末压力比较低。给自己留出的空档，也值得保留。'
+}
+function visitReply80(p,i){
+ return [
+ p.late?'下次我想看看，能不能少几次熬夜。':'我想把关灯前那十分钟留给自己。',
+ '不赶时间的时候，我愿意绕着湖走回去。',
+ '下次事情挤到一起，我想试试先放下一件。'
+ ][i]
+}
+function checkEvent80(x,date,number){
+ const c=x.clinic80,idx=number??c.reports.findIndex(p=>p.date===date);
+ const order=idx<0?c.reports.length:idx,first=!order,prev=c.reports[order-1];
+ const title=first?'体检单背面的空白':['夹在校历里的约定','走廊尽头的身高尺','半年前的字迹'][((order-1)%3)];
+ return {date,id:'check80-'+date,check80:true,main:true,slot:2,title,where:'南川大学 · 校医院',
+ body:first?'午间，校医院发来了第一次体检的叫号。':'校医院的复查提醒到了。带上上次的记录，看看这半年。',
+ lines:x=>{
+  const p=getPeriod80(x),delta=prev?round(x.weight-prev.kg):0;
+  const diff=delta?'比上次'+(delta>0?'增加':'减少')+'了 '+Math.abs(delta).toFixed(1)+' 公斤':'和上次一样';
+  const open=first?[
+   ['','号码纸从掌心滑出去，贴着地砖一路飘到长椅底下。'],
+   ['ruo','找这个？我刚叫你半天了，你盯着那张表看什么呢。'],
+   ['me','最后一格，写着「想对半年后的自己说什么」。体检还要写作文啊？'],
+   ['ruo','我写了，别再穿系了死结的鞋来。刚在身高尺旁边蹲了五分钟。'],
+   ['','我没忍住笑了一声。叫号屏跳到了我的号码。'],
+   ['校医','身高 158.6 厘米，体重 '+x.weight.toFixed(1)+' 公斤。这里是你今天的记录。']
+  ]:[
+   ['','校医把两张表并排放在桌上。上一次写的那行字，透过纸背也认得出来。'],
+   ['me','「'+(prev?.note||'下次见。')+'」……原来是我写的。'],
+   ['校医','今天的体重是 '+x.weight.toFixed(1)+' 公斤，'+diff+'。上次你还圈了「'+focus80[prev?.focus||0]+'」。'],
+   ['me',prev?.focus===1?'我翻了下手帐，这半年有 '+p.active+' 天记了活动。原来连绕路散步也算。':prev?.focus===2?'我以为最忙的几天就是这半年。翻完整本手帐，才看到中间还有那么多空隙。':'我把手帐里熬夜的日子标出来了，数了数，一共 '+p.late+' 晚。'],
+   ['','候诊室的窗开了一条缝。我按住表角，伸手去拿那支熟悉的蓝笔。']
+  ];
+  return [...open,['校医','表背面留给你自己。下次拿回来，咱们先看看你想记住的那一件事。']]
+ },
+ choices:['记下关灯的时间','记下一段喜欢走的路','记下什么时候最累'].map((label,i)=>[label,'我在表背面写下了「'+focus80[i]+'」。',{}]),
+ answers:(x,i)=>[['me',visitReply80(getPeriod80(x),i)],['','蓝色圆珠笔在纸上洇开了一点。手机轻轻一响，这次的诊断表到了。']]
+ }
+}
+function finishVisit80(x,e,i){
+ const c=x.clinic80;if(c.reports.some(r=>r.date===e.date)||e.date!==nextVisit80(x))return;
+ const period=getPeriod80(x),r={date:e.date,name:heroName(x),kg:round(x.weight),height:158.6,waist:body(x)[2],sport:round(x.sport),
+  period,focus:i,note:visitReply80(period,i),assessment:focus80.map((_,k)=>healthNote80(period,k))};
+ c.reports.push(r);
+ r.next=nextVisit80(x);
+ if(x.flow)x.flow.log.notes.push('校医院 · 第 '+c.reports.length+' 次体检。诊断表已存入手机手帐。')
+}
+function visitCard80(x,i,context='archive'){
+ const r=x.clinic80.reports[i];
+ return `<button class="visitRow80" onclick="showVisit80(${i},'${context}')"><span>${icon('heart',19)}</span><span><b>${i?'半年复查':'首次体检'} · 健康诊断表</b><small>${yd(r.date)}　${r.kg.toFixed(1)} kg</small></span>${icon('right',17)}</button>`
+}
+function visitSummary80(from,d,recap=false){
+ const c=s.clinic80;
+ return c.reports.map((r,i)=>r.date>=from&&r.date<=d?visitCard80(s,i,recap?from:'end'):'').join('')
+}
+function archiveVisit80(){
+ const c=s.clinic80;
+ return `<div class="visitArchive80"><div class="row"><b>校医院 · 健康档案</b><small>共 ${c.reports.length} 份</small></div><p>下次体检　${yd(nextVisit80(s))} 中午</p>${c.reports.map((_,i)=>visitCard80(s,i)).reverse().join('')||'<small>第一次体检后，诊断表会自动存到这里。之后每六个月复查一次。</small>'}</div>`
+}
+function viewVisits80(){modal('历次体检',archiveVisit80())}
+function showVisit80(i,context){
+ const c=s.clinic80,r=c.reports[i],prev=c.reports[i-1];if(!r)return;
+ const p=r.period;
+ const measure=(name,k,unit)=>{
+  const a=r[k],b=prev?.[k],delta=prev?round(a-b):0;
+  return `<tr><th>${name}<small>${unit}</small></th><td>${prev?b.toFixed(1):'·'}</td><td><strong>${a.toFixed(1)}</strong></td><td>${prev?delta?(delta>0?'+':'')+delta.toFixed(1):'持平':'初测'}</td></tr>`
+ };
+ const days=p.n?`<div class="visitDates80">手帐 · ${p.n} 天　${md(p.from)} 至 ${md(shift(r.date,-1))}</div><div class="visitGrid80">${[['平均压力',p.stress],['平均心情',p.mood],['活动天数',p.active+' 天'],['熬夜',p.late+' 晚'],['有加餐',p.snack+' 天'],['三餐齐全',(p.regular??0)+' 天']].map(([n,v])=>'<div><small>'+n+'</small><b>'+esc(v)+'</b></div>').join('')}</div>`:'';
+ const action=/^\d{4}-\d{2}-\d{2}$/.test(context)?`<button class="btn main" onclick="summary('${context}')">返回结算</button>`:context==='live'?'<button class="btn main" onclick="closeModal();goDay()">收好诊断表，继续日程</button>':context==='archive'?'<button class="btn" onclick="viewVisits80()">查看历次体检</button>':'<button class="btn main" onclick="closeModal()">收好诊断表</button>';
+ modal('身体健康诊断表',`<article class="visit80">
+ <header><div>${icon('heart',20)} 南川大学校医院</div><small>第 ${i+1} 次 · ${i?'半年复查':'首次建档'}</small></header>
+ <div class="row"><strong>${esc(r.name)}</strong><small>${yd(r.date)}</small></div>
+ <table><thead><tr><th>测量项</th><th>上次</th><th>本次</th><th>变化</th></tr></thead><tbody>
+ ${measure('身高','height','cm')}${measure('体重','kg','kg')}${measure('腰围','waist','cm')}${measure('运动','sport','点')}
+ </tbody></table>${days}
+ <section><b>校医记录</b>${r.assessment.map((v,k)=>'<p><strong>'+focus80[k]+'</strong>'+esc(v)+'</p>').join('')}</section>
+ <aside><small>写给半年后的自己</small><p>「${esc(r.note)}」</p></aside>
+ <footer>下次体检　${yd(r.next)}<br>角色模拟记录，仅用于游戏剧情。</footer>
+ </article>${action}`)
+}
 function ensureLife(s){
+ ensureClinic80(s);
  lastSkills79.set(s,readSkills79(s));
  vnInit(s);
  ensureWardrobe(s);ensureTraining(s);
@@ -11269,7 +11629,7 @@ function bagPage(){
  </div>
  <div class="bagGrid">${list.map(i=>{
  const used=i===3?s.wardMask===s.date:i===0?s.wardWater===s.date:false,full=i!==0&&i!==3&&s.full>=100,price=prices[i]*wardQty;
- return `<div class="panel item"><div class="line"><span class="itemIcon c${category(i)}">${icon(['','','food','cup','star'][category(i)],24)}</span><div><b>${items[i]} × ${s.stock[i]}</b><small>${yuan(prices[i])} / 份</small></div></div>
+ return `<div class="panel item"><div class="line"><span class="itemIcon c${category(i)}">${icon(['','','food','cup','star'][category(i)],24)}</span><div><b>${items[i]} × ${s.stock[i]}</b><small>${yuan(prices[i])} / 份</small>${pantry80[i]?'<small>饱腹 +'+pantry80[i]+' · '+portion80(items[i])+'</small>':''}</div></div>
  <div class="wrap"><button class="btn" ${!s.stock[i]||used||full?'disabled':''} onclick="wardUse(${i})">${!s.stock[i]?'已用完':used?'今日已用':full?'已饱腹':'使用 1 份'}</button>
  <button class="btn light" ${s.cash<price?'disabled':''} onclick="wardBuy(${i})">补 ${wardQty} 份 · ${yuan(price)}</button></div></div>`
  }).join('')||'<div class="panel">背包空了。点「全部」选购补给。</div>'}</div></section>`
@@ -11315,6 +11675,17 @@ function mealAid77(m){
  const n=Number(m.aidMeals77);
  return n>0?'<small class="muted">本月校园助餐 '+n+' 份 · 免费，未计入支出</small>':''
 }
+function allowance80(){return 1450}
+function monthlyCosts80(x){
+ const f=x.flags, m=x.month;
+ return (f.newHome&&x.date>='2027-04-01'?1800:f.together&&x.date>='2026-11-01'?950:0)+(m.studio?900:0)+(f.outsource&&x.date>='2027-06-01'?m.posts*95:0)
+}
+function budget80(x){
+ const rates=[7,15,15],start=Math.min(3,x.flow?.log?.meals?.length||0);
+ const meals=(utc(last(x.date))-utc(x.date))/DAY*37+total(rates.slice(start)),bills=monthlyCosts80(x);
+ const room=x.cash-bills-meals;
+ return '<details class="budget80"><summary>本月'+(room>=0?'预计可用 ':'预计还差 ')+yuan(Math.abs(room))+'</summary><div class="stack"><div class="row"><span>余下三餐预留</span><b>'+yuan(meals)+'</b></div><div class="row"><span>月底租金及外包</span><b>'+yuan(bills)+'</b></div><small>按早餐 ¥7、午晚餐各 ¥15 预估。未计未来收入和额外消费，不会提前扣款。下月 1 日到账生活费 '+yuan(allowance80())+'。</small></div></details>'
+}
 function businessPage(){
  const f=s.flags,m=s.month,j=jobs(s),L=m.ledger;
  const income=total(L.map(x=>Math.max(x[1],0))),expense=total(L.map(x=>Math.max(-x[1],0)));
@@ -11345,7 +11716,7 @@ function businessPage(){
  ${bizStats([['当前余额',bizCash(s.cash)],['收入',yuan(income)],['支出',yuan(expense)]])}
  <div class="row"><small class="muted">月初余额 ${bizCash(m.start.cash)}</small><strong>净增减 ${bizCash(income-expense)}</strong></div>
  ${rent||outsource?`<small class="muted">月底待扣　${[rent?'租金 '+yuan(rent):'',outsource?'外包剪辑 '+yuan(outsource):''].filter(Boolean).join(' · ')}</small>`:''}
- ${mealAid77(m)}
+ ${budget80(s)}${mealAid77(m)}
  <h3>最近收支</h3>
  ${!L.length?'<small class="muted">第一笔收支会记在这里。</small>':''}
  ${[...L].reverse().map(([date,amount,name],i)=>`${i===4?'<details><summary style="cursor:pointer;color:#7057ce">展开其余 '+(L.length-4)+' 笔</summary><div class="stack" style="margin-top:14px;max-height:240px;overflow:auto">':''}<div class="row"><span><small class="muted">${esc(date.slice(5).replace('-','/'))}</small>　${esc(name)}</span><strong style="flex:none;color:${amount>0?'#277860':'inherit'};font-variant-numeric:tabular-nums">${amount>0?'+':''}${bizCash(amount)}</strong></div>`).join('')}${L.length>4?'</div></details>':''}
@@ -11360,7 +11731,7 @@ function businessPage(){
 }
 
 ;
-const jrTabs=['每日','每周','月报','抉择','成就','学年'];
+const jrTabs=['每日','每周','月报','抉择','成就','学年','体检'];
 let jrTab=0,jrPage=0;
 function jrList(){return [s.logs,s.weeks,s.reports,s.decisions,s.ach][jrTab]||[]}
 function jrChange(t,p=0){jrTab=t;jrPage=p;draw()}
@@ -11391,13 +11762,14 @@ function jrMoments(start,end){
  let a=s.decisions.filter(x=>x.date>=start&&x.date<=end);
  return a.length?`<details><summary>这一段的选择 · ${a.length}</summary><div class="stack">${a.map(o=>`<div><small>${esc(md(o.date))}</small>${jrChoice(o)}</div>`).join('')}</div></details>`:'';
 }
-function dayHTML(log){
+function dayHTML(log,omitVisit=false){
  return `<div class="stack" style="overflow-wrap:anywhere">
  <div class="row"><b>${esc(yd(log.date))} · ${week(log.date)}</b><small>当日收支 ${jrDiff(log.delta,' 元')}</small></div>
  ${jrSummary(log.after)}${jrLearning(log.before,log.after)}
- ${log.events.map(x=>jrChoice(x)).join('')}
+ ${omitVisit?'':visitSummary80(log.date,log.date)}${log.events.map(x=>jrChoice(x)).join('')}
  <table class="data"><tbody>${log.actions.map((v,i)=>`<tr><td style="white-space:nowrap">${slots[log.actions.length===3?2*i+1:i]}</td><td>${esc(v)}${log.meals.map((m,j)=>(log.actions.length===3?j:log.mealAt?.[j]??j*2)===i?`<br><small>${['早','午','晚'][j]}餐 · ${esc(m)}</small>`:'').join('')}</td></tr>`).join('')}${log.snacks.length?`<tr><td>加餐</td><td>${esc(log.snacks.join('、'))}</td></tr>`:''}</tbody></table>
  ${[log.night76,log.late76].filter(Boolean).map(r=>'<section class="n76Memory"><b>'+esc(r.title)+'</b><p>'+esc(r.line)+'</p></section>').join('')}
+ ${foodDay80(log)}
  ${jrSlotChanges(log)}
  ${log.noSport79?'<small>今天没有运动，月末结算时会计入。</small>':log.sportRest77?'<small>今天没有运动，日终运动属性减少 '+log.sportRest77+'。</small>':''}
  ${log.night?'<small>睡醒后　压力 '+esc(deltaText({key:'stress',delta:log.night.stress}))+'（另计）</small>':''}
@@ -11440,7 +11812,7 @@ function monthHTML(r){
  ${r.out.map(x=>`<div>${esc(x)}</div>`).join('')}
  <div class="row"><span>收入 ${yuan(income)}</span><span>支出 ${yuan(spend)}</span><strong>净额 ${jrMoney(income-spend)}</strong></div>
  ${lines?`<details><summary>月度明细 · ${r.ledger.length} 笔</summary><div style="max-height:280px;overflow:auto"><table class="data"><tbody>${lines}</tbody></table></div></details>`:''}
- <details><summary>身体记录与饮食</summary><div class="wrap">${r.body.map((v,i)=>`<span class="pill">${esc(bodyLabels[i].split(' ')[0])} ${round(v)} ${i?'cm':'kg'}</span>`).join('')}</div><p>三餐花费 ${yuan(r.meal)} · 加餐 ${+r.extra} 次</p>${mealAid77(r)}</details>
+ <details><summary>身体记录与饮食</summary><div class="wrap">${r.body.map((v,i)=>`<span class="pill">${esc(bodyLabels[i].split(' ')[0])} ${round(v)} ${i?'cm':'kg'}</span>`).join('')}</div><p>饮食支出 ${yuan(r.meal)}${r.food80?'':' · 加餐 '+(+r.extra)+' 次'}</p>${mealAid77(r)}${foodMonth80(r)}</details>
  ${jrMoments(r.date.slice(0,8)+'01',r.date)}${jrDelta(r.start,r.finish,r.traits)}</div>`
 }
 function annualHTML(){
@@ -11466,8 +11838,8 @@ function journalPage(){
   rows.push(`<button class="agenda" onclick="jrOpen(${i})"><time>${esc(d.slice(0,4))}<br>${esc(jrTab===2?+d.slice(5,7)+' 月':d.slice(5).replace('-','/'))}</time><span style="overflow-wrap:anywhere;min-width:0"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span aria-hidden="true" style="flex:none;color:var(--v);font-size:21px">›</span></button>`);
  }
  const nav=pages<2?'':`<div class="row"><button class="btn" ${jrPage?'':'disabled'} onclick="jrChange(${jrTab},${jrPage-1})">较新</button><small>${jrPage+1} / ${pages}</small><button class="btn" ${jrPage+1>=pages?'disabled':''} onclick="jrChange(${jrTab},${jrPage+1})">更早</button></div>`;
- return `<section class="panel stack"><div class="wrap">${jrTabs.map((t,i)=>`<button class="btn ${jrTab===i?'main':''}" aria-pressed="${jrTab===i}" onclick="jrChange(${i})">${t}</button>`).join('')}</div>
- ${jrTab===5?annualHTML():rows.length?`<div>${rows.join('')}</div>${nav}`:`<div class="msg">${['安排好今天的生活，结束一天后就会留下第一篇日记。','每个周日结束后，会留下这一周的变化。','月末结算后，可以查看长期属性、收支、作品与身体记录。','做出第一次剧情选择后，就能在这里重温。','旅途刚开始，第一枚成就等你来收集。'][jrTab]}</div>`}</section>`;
+ return `<section class="panel stack"><div class="wrap journal80">${jrTabs.map((t,i)=>`<button class="btn ${jrTab===i?'main':''}" aria-pressed="${jrTab===i}" onclick="jrChange(${i})">${t}</button>`).join('')}</div>
+ ${jrTab===6?archiveVisit80():jrTab===5?annualHTML():rows.length?`<div>${rows.join('')}</div>${nav}`:`<div class="msg">${['安排好今天的生活，结束一天后就会留下第一篇日记。','每个周日结束后，会留下这一周的变化。','月末结算后，可以查看长期属性、收支、作品与身体记录。','做出第一次剧情选择后，就能在这里重温。','旅途刚开始，第一枚成就等你来收集。'][jrTab]}</div>`}</section>`;
 }
 
 ;
@@ -11820,7 +12192,7 @@ function phDelivery(){
  <div class="row"><h2>送到${homeLabel(s).split(' ')[0]}</h2><b>${jrMoney(s.cash)}</b></div>
  <small>每日一单加餐 · 含配送费 · 饱腹 ${Math.round(s.full)} / 100</small>
  ${m.ordered===s.date?`<div class="msg">今天的${esc(m.orders[0].name)}已送达，今晚会记入手帐。</div>`:s.full>=100?'<div class="msg">已经吃饱了，明天再来。</div>':''}
- ${takeouts.map(([shop,name,line,cost],i)=>`<div class="phLine"><div><b>${name}</b><small>${shop}</small></div>
+ ${takeouts.map(([shop,name,line,cost],i)=>`<div class="phLine"><div><b>${name}</b><small>${shop}</small><small>饱腹 +${takeouts[i][4]} · ${portion80(name)}</small></div>
  <button class="btn light" aria-label="下单${name} ${yuan(cost)}" onclick="phOrder(${i})" ${s.full>=100||m.ordered===s.date||s.cash<cost?'disabled':''}>${yuan(cost)}</button></div>`).join('')}
  </section>${m.orders.length?`<section class="phWhite"><h3>最近的订单</h3>${m.orders.map(o=>`<div class="phLine"><span>${md(o.date)}　${esc(o.name)}</span><b>${yuan(o.cost)}</b></div>`).join('')}</section>`:''}</div>`
 }
@@ -11850,7 +12222,7 @@ function phWallet(){
  const inc=total(L.filter(o=>o[1]>0).map(o=>o[1]));
  return `<div class="stack"><section class="phBalance"><div>账户余额</div><h2>${jrMoney(s.cash)}</h2>
  <div class="row"><span>本月收入 ${jrMoney(inc)}</span><span>支出 ${jrMoney(inc-total(L.map(o=>o[1])))}</span></div></section>
- ${mealAid77(s.month)}
+ ${budget80(s)}${mealAid77(s.month)}
  <section class="phWhite"><div class="row"><b>最近收支</b><button class="text" onclick="phOpen('business')">完整账本</button></div>
  ${[...(old?.ledger||[]),...L].slice(-25).reverse().map(([date,n,name])=>`<div class="phLine"><span><small>${md(date)}</small>${esc(name)}</span><b class="${n>0?'up':''}">${n>0?'+':''}${jrMoney(n)}</b></div>`).join('')||'<p>第一笔消费会记在这里。</p>'}
  </section></div>`
@@ -12730,7 +13102,7 @@ function trainingHelp(){
  }).join('')}</div>
  <h3>穿插着排，给自己喘口气</h3>
  <div>压力低于 30 时，练习效率为 104%。压力达到 60 时降至 82%，达到 85 时降至 62%，兼职报酬也会减少 15%。心情低于 35 时，练习效率再打九折。</div>
- <div>按时睡觉减 6 点压力。压力达到 60 时，按时睡觉减 9 点，但心情会下降。熬夜会增加 6 点压力。压力达到 85 时，当晚无法再加一次行动。</div>
+ <div>按时睡觉会减压。压力低于 30 减 2 点，达到 30 减 6 点，达到 60 减 9 点。睡前压力达到 60 时心情也会下降。学期工作日早晨准备功课增加 4 点压力，期末复习期间增加 7 点。熬夜会增加 6 点压力。压力达到 85 时，当晚无法再加一次行动。</div>
  <div>清晨和午间比较短，紧张的训练收益会少一些。同一天反复做同一项活动，收益递减。试试上完课再整理笔记，或先拍摄再剪片。</div>
  <button class="btn main" onclick="gotoPage(8)">查看周日程</button></div>`)
 }
@@ -12814,7 +13186,7 @@ const storageKey='nanchuan.life.v4.',dlg=$('dlg');
  vnBind();
 let inMemory=false,timer,page=0,cal=null,filter='全部',result=null;
 function get(key){if(vnSample||preview75)return null;try{return JSON.parse(localStorage.getItem(storageKey+key)||'null')}catch{return null}}
-function put(key,obj){if(vnSample||preview75)return true;try{if(key==='auto'&&pre79&&preState79==='pending')fallback79();localStorage.setItem(storageKey+key,JSON.stringify(obj));if(key==='auto'&&!get('saved79'))put('saved79',true);return true}catch{return false}}
+function put(key,obj){if(vnSample||preview75)return true;try{if(key==='auto'&&pre80&&preState80==='pending')fallback80();localStorage.setItem(storageKey+key,JSON.stringify(obj));if(key==='auto'&&!get('saved80'))put('saved80',true);return true}catch{return false}}
 function valid(v){return v&&v.v===4&&(!v.identity||(cleanName(v.identity.name)&&validBirthday(v.identity.birthday)))&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&isFinite(utc(v.date))&&Number.isFinite(v.cash)&&['weight','fans',...Object.keys(names),...Object.keys(skills),...Object.keys(people)].every(k=>Number.isFinite(v[k]))&&(v.goal==='neutral'||Object.hasOwn(goals,v.goal))&&Array.isArray(v.plan)&&[3,6].includes(v.plan.length)&&v.plan.every(x=>x&&typeof x.id==='string'&&(x.id==='checkin'||Object.hasOwn(acts,x.id)))&&Array.isArray(v.closet)&&v.closet.every(a=>a&&Number.isInteger(a.i)&&clothes[a.i]&&(cat(a.i)==='鞋子'?a.size==='36':sizes.includes(a.size)||(starterOutfits.includes(a.i)&&a.size==='均码')))&&v.stock.length===items.length&&v.month?.ledger&&v.seen&&v.flags&&Array.isArray(v.decisions)&&(!v.pending||byId(v.pending,v))}
 // UI state is transient. Keep the 4.0 namespace and the simulation format.
 // The six underlying slots remain stable for 4.x-7.4 journals, story triggers and old saves.
@@ -13611,6 +13983,8 @@ function story76(x,k,log,before,late=false,who78){
  }
  const [id,,title,lines,adjust,hint]=dice76(x,rows,prior);
  const changes={...adjust};
+ if(family===3&&changes.sport>0)changes.sport=precise(changes.sport*clamp((88-x.sport)/20,.12,1));
+ if(family===1&&changes.major>0)changes.major=precise(changes.major*learningRate(x,'major'));
  if(family===1||family===3){
   for(const key of family===1?['study','major']:['sport']){
    const gain=precise(isSlow(key)?slotGain79(x,before,key):x[key]-before[key]);
@@ -13865,13 +14239,31 @@ function preRow79(){
  <button class="btn" onclick="exportSave(pre79,'_7.9升级前')">导出</button>
  <button class="btn" onclick="restore(copy(pre79))">读取</button></div></div>`
 }
+function readLegacy79(profile,state){
+ try{
+  if(profile&&valid(profile)){
+   pre79=profile;preState79=state;preRow79()
+  }
+ }catch{}
+}
+let pre80=null,preState80='';
+function preRow80(){
+ const el=document.getElementById('pre80row');
+ if(!el)return;
+ el.hidden=!pre80;
+ if(!pre80)return;
+ const label=['saved','local'].includes(preState80)?'升级前备份':preState80==='pending'?'正在备份':'临时副本，请先导出';
+ el.innerHTML=`<div class="row"><div><b>8.0 ${label}</b><small style="display:block">${esc(heroName(pre80))} · ${esc(yd(pre80.date))}</small></div><div class="line">
+ <button class="btn" onclick="exportSave(pre80,'_8.0升级前')">导出</button>
+ <button class="btn" onclick="restore(copy(pre80))">读取</button></div></div>`
+}
 // If the database is unavailable or an action arrives before its transaction
 // commits, keep a recovery copy with room for subsequent autosaves.
-function fallback79(){
- if(!pre79||preState79==='saved'||preState79==='local')return;
- preState79='memory';
+function fallback80(){
+ if(!pre80||preState80==='saved'||preState80==='local')return;
+ preState80='memory';
  try{
-  const raw=JSON.stringify(pre79),key=storageKey+'beforeUpdate79';
+  const raw=JSON.stringify(pre80),key=storageKey+'beforeUpdate80';
   if(!localStorage.getItem(key)){
    let used=0;
    for(let i=0;i<localStorage.length;i++){
@@ -13881,9 +14273,9 @@ function fallback79(){
    }
    if(used+raw.length<2000000)localStorage.setItem(key,raw)
   }
-  if(localStorage.getItem(key)===raw)preState79='local'
+  if(localStorage.getItem(key)===raw)preState80='local'
  }catch{}
- preRow79()
+ preRow80()
 }
 function readLegacy77(profile,state){
  try{
@@ -13892,15 +14284,16 @@ function readLegacy77(profile,state){
   }
  }catch{}
 }
-function backup79(old){
+function backup80(old){
  if(vnSample||preview75)return;
  readLegacy77(get('beforeBalance77'),'local');
  readLegacy78(get('beforeUpdate78'),'local');
- const retained=get('beforeUpdate79');
+ readLegacy79(get('beforeUpdate79'),'local');
+ const retained=get('beforeUpdate80');
  try{if(retained&&valid(retained))old=retained}catch{}
  const original=old?JSON.stringify(old):null;
- if(original){pre79=JSON.parse(original);preState79='pending'}
- const fallback=fallback79;
+ if(original){pre80=JSON.parse(original);preState80='pending'}
+ const fallback=fallback80;
  try{
   if(!window.indexedDB)return fallback();
   const open=window.indexedDB.open(storageKey+'rollback',1);
@@ -13910,7 +14303,7 @@ function backup79(old){
    const db=open.result;
    try{
     const tx=db.transaction('archives',original?'readwrite':'readonly');
-    const records=tx.objectStore('archives'),query=records.get('before79');
+    const records=tx.objectStore('archives'),query=records.get('before80');
     // Never replace or migrate the earlier archive.
     const legacy=records.get('before77');
     legacy.onsuccess=()=>{
@@ -13924,23 +14317,29 @@ function backup79(old){
       try{readLegacy78(JSON.parse(last.result),'saved')}catch{}
      }
     };
+    const before=records.get('before79');
+    before.onsuccess=()=>{
+     if(before.result!==undefined){
+      try{readLegacy79(JSON.parse(before.result),'saved')}catch{}
+     }
+    };
     tx.onabort=fallback;
     query.onsuccess=()=>{
      if(query.result===undefined){
-      if(original)records.add(original,'before79')
+      if(original)records.add(original,'before80')
      }else{
       const prior=JSON.parse(query.result);
       if(!valid(prior))return tx.abort();
-      pre79=prior
+      pre80=prior
      }
     };
     tx.oncomplete=()=>{
-     preState79='saved';
+     preState80='saved';
      try{
-      const key=storageKey+'beforeUpdate79';
-      if(pre79&&localStorage.getItem(key)===JSON.stringify(pre79))localStorage.removeItem(key)
+      const key=storageKey+'beforeUpdate80';
+      if(pre80&&localStorage.getItem(key)===JSON.stringify(pre80))localStorage.removeItem(key)
      }catch{}
-     preRow79()
+     preRow80()
     };
    }catch{fallback()}finally{db.close()}
   }
@@ -13949,7 +14348,7 @@ function backup79(old){
 let autoData=get('auto'),hasProgress=false;
 try{hasProgress=!!valid(autoData)}catch{}
 let s=hasProgress?autoData:init(false),onTitle=true;
-backup79(hasProgress&&!get('saved79')?s:null);
+backup80(hasProgress&&!get('saved80')?s:null);
 if(hasProgress){
  if(s.wardrobeVersion!==2&&!get('beforeWardrobe55'))put('beforeWardrobe55',s);
  ensureLife(s)
@@ -13968,10 +14367,10 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 7.9.1</small></section>`
+ <small class="version">Ver. 8.0</small></section>`
 }
-function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=7.9.1');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
-function continueGame(){if(!hasProgress)return starts();if(pre79&&preState79==='pending')fallback79();if(pre79&&preState79==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre79,'_7.9升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
+function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=8.0');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
+function continueGame(){if(!hasProgress)return starts();if(pre80&&preState80==='pending')fallback80();if(pre80&&preState80==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre80,'_8.0升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
 function gotoPage(i){
  if(i===3&&page!==3)wardFrom=onTitle?0:page;
  onTitle=false;
@@ -14109,9 +14508,10 @@ function statsPage(){
  ${skillsPanel79()}
  ${growthPanel()}</section>
  <section class="stack"><div class="panel">${title('user','身体记录')}<p class="muted">身高 158.6 cm · 游戏内模拟值</p>
+ <button class="visitRow80" onclick="viewVisits80()"><span>${icon('heart',20)}</span><span><b>健康档案 · ${s.clinic80.reports.length} 份</b><small>下次体检　${yd(nextVisit80(s))}</small></span>${icon('right',17)}</button>
  <table class="data"><tr><th>测量项</th><th>上月末</th><th>今天</th></tr>${body(s).map((n,i)=>`<tr><td>${bodyLabels[i]}</td><td>${prev?prev[i]:'·'}</td><td>${n.toFixed(1)}</td></tr>`).join('')}</table>
  <br><details><summary>历次称重</summary>${[...s.history].reverse().map(([d,w])=>`<div class="row"><small>${esc(d)}</small><b>${w.toFixed(1)} kg</b></div>`).join('')}</details></div>
- <div class="panel stack">${title('book','新闻传播系 · 课程进度')}${timetableEntry()}<span>本月到课 ${s.month.attend} 次 · 失约与缺勤 ${s.month.missed} 次</span><div class="msg">${f.makeupPassed?'已通过补考':f.failed?'等待补考或重修':f.passed?'期末已通过':f.counseled?'已说明出勤情况':f.warned?'教务预警中，注意补交时间':'暂无待处理提醒'}</div></div>
+ <div class="panel stack">${title('book','新闻传播系 · 课程进度')}${timetableEntry()}<span>本月到课 ${s.month.attend} 次 · 失约与缺勤 ${s.month.missed} 次</span><div class="msg">${esc(academicStatus80(s))}</div></div>
  <div class="panel stack">${title('clock','生活习惯')}<div class="wrap">${habits.map(([k])=>'<span class="pill">'+acts[k][0]+'</span>').join('')||'习惯会随着日常行动慢慢养成。'}</div></div></section></div>`
 }
 function inclinationRow(){
@@ -14185,8 +14585,8 @@ function fastDialog(d=last(s.date)){
  modal('快进模拟',`<div class="stack"><div class="wrap">${[['七天',shift(s.date,6)],['月底',last(s.date)],['三十天',shift(s.date,29)],['暑假结束','2027-08-31']].filter(x=>x[1]<=end&&x[1]>=s.date).map(([v,k])=>`<button class="btn" onclick="$('toDate').value='${k}'">${v}</button>`).join('')}</div><small>模拟至以下日期结束</small>
  <input type="date" class="form" id="toDate" min="${s.date}" max="${end}" value="${d>end?end:d}">
  <div class="msg">生活倾向 · ${goalLabel(s.goal)}<br>${s.routine?'重复保存的日程模板':'未安排的时间保留为自由行动'}，逐日记录三餐、收支和关系。日历预排优先。快进时跳过外出与夜间菜单，不会自行熬夜。</div>
- <button class="tile on" onclick="doFast(false)"><b>剧情暂停</b><small>遇到选课、生日、考试、主线或临时抉择时停下，决定之后继续。</small></button>
- <button class="tile" onclick="doFast(true)"><b>全托管</b><small>含主线、合约与恋爱等重大抉择，${heroNick(s)}会自己决定。新学期会自动选课及社团，决定会记入手帐。</small></button><small>快进前自动备份，可在「存档」恢复。</small></div>`)
+ <button class="tile on" onclick="doFast(false)"><b>剧情暂停</b><small>遇到选课、生日、体检、考试、主线或临时抉择时停下，决定之后继续。</small></button>
+ <button class="tile" onclick="doFast(true)"><b>全托管</b><small>含主线、合约与恋爱等重大抉择，${heroNick(s)}会自己决定。新学期会自动选课及社团，体检表和抉择会存入手帐。</small></button><small>快进前自动备份，可在「存档」恢复。</small></div>`)
 }
 function doFast(auto){
  let e=$('toDate');if(!e.reportValidity()||!e.value)return;
@@ -14197,13 +14597,13 @@ function summary(from){
  let log=s.logs.at(-1),d=log.date,r=s.reports.at(-1),w=s.weeks.at(-1),many=from!==d,win=d==='2027-08-31',monthly=r?.date===d;
  let recent=s.decisions.filter(x=>x.date>=from&&x.date<=d);
  modal(win?'大一学年结算':monthly?md(d)+' · 月度结算':(many?md(from)+' 至 ':'')+md(d)+' · '+(many?'模拟回顾':'日结算'),`<div class="stack">
- ${win?annualHTML():''}${termNotice(from,d)}
+ ${visitSummary80(from,d,true)}${win?annualHTML():''}${termNotice(from,d)}
  ${many&&s.growth.history.some(x=>x.date>=from)?`<details><summary>这段时间的成长</summary>${s.growth.history.filter(x=>x.date>=from).map(x=>`<p>${md(x.date)}　${esc(pastNote78(x.text))}</p>`).join('')}</details>`:''}
  ${phCount()?`<button class="text" onclick="closeModal();phOpen('inbox')">${icon('bubble',18)} 微信有 ${phCount()} 条未读消息</button>`:''}${monthly?(win?'<details><summary>八月结算</summary>'+monthHTML(r)+'</details>':monthHTML(r)):''}
  ${many?skillReview79(from,log):''}${many?jrPastMonths(from,d):''}
  ${many?`<div class="msg">本次模拟 ${1+(utc(d)-utc(from))/DAY} 天，完成 ${recent.length} 次抉择。${recent.length?'最近一次 · '+esc(recent.at(-1).pick):''}</div>`:''}
  ${w?.date===d?'<details><summary>本周结算</summary>'+weekHTML(w)+'</details>':''}
- ${monthly||many?'<details><summary>最后一天的记录</summary>'+dayHTML(log)+'</details>':dayHTML(log)}
+ ${monthly||many?'<details><summary>最后一天的记录</summary>'+dayHTML(log,true)+'</details>':dayHTML(log,true)}
  <div class="actions"><button class="btn main" onclick="gotoPage(0)">${win?'开启自由生活':md(s.date)+' · 新的一天'}</button><button class="btn" onclick="jrTab=${many?3:0};jrPage=0;gotoPage(4)">回看手帐</button></div></div>`)
 }
 function starts(){
@@ -14226,13 +14626,14 @@ function saves(readOnly=false){
  modal(readOnly?'读取存档':'我的存档',`<div class="stack">
  ${hasProgress?`<div class="msg"><div class="row"><div>${inMemory?'本局仅临时保存':'自动存档'}<br><small>${esc(heroName(s))} · ${yd(s.date)} · ${chapterLabel()}</small></div>${readOnly?'<button class="btn" onclick="continueGame()">继续</button>':''}</div></div>`:'<small>还没有自动存档。可以导入已有进度。</small>'}
  ${[1,2,3,'previous'].map(k=>{const key=k==='previous'?k:'slot'+k,a=get(key);return `<div class="row"><div><b>${k==='previous'?'上次备份':'存档 '+k}</b><small style="display:block">${a?esc(heroName(a))+' · '+esc(yd(a.date))+' · '+yuan(a.cash):'空'}</small></div><div class="line">${readOnly||k==='previous'?'':`<button class="btn" onclick="saveSlot(${k})">保存</button>`}<button class="btn" ${a?'':'disabled'} onclick="loadSlot('${key}')">读取</button></div></div>`}).join('')}
+ <div id="pre80row" hidden></div>
  <div id="pre79row" hidden></div>
  <div id="pre78row" hidden></div>
  <div id="pre77row" hidden></div>
  ${get('beforeWardrobe55')?'<div class="row"><small>衣柜升级前备份</small><button class="btn" onclick="exportSave(get(\'beforeWardrobe55\'))">导出旧档</button></div>':''}
  <div class="divider"></div><div class="wrap">${hasProgress?'<button class="btn" onclick="exportSave()">导出 JSON</button>':''}<button class="btn" onclick="$('importer').click()">导入存档</button></div><small>进度保存在本机浏览器。换设备或切换到离线版时，请先导出，再导入。</small>
  ${readOnly?'':'<button class="btn light" onclick="returnTitle()">返回开始界面</button>'}</div>`);
- preRow79();preRow78();preRow77()
+ preRow80();preRow79();preRow78();preRow77()
 }
 
 function saveSlot(i){const save=()=>{if(!put('slot'+i,s)){closeModal();return toast('存档空间不足，请导出存档')}saves()};if(get('slot'+i))ask('覆盖存档 '+i+'？','原先的手动进度会被替换。',save);else save()}
@@ -14256,17 +14657,19 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>夜间安排</b>20:00 回到住处，可以当面聊天、打电话、复习功课、吃点夜宵或睡前拉伸。聊天只会改变所选对象的好感，互动越频繁，收益越小。同晚第二次聊天要换个人和聊天方式。心情、压力、当天课程和人际关系都会影响结果。收下的故事可在手机手帐回看。打开手机和衣柜不消耗次数。23:00 可以关灯，压力低于 85 时还能再做一件事。熬夜后压力增加 6，失去当晚的减压效果。
  <b>预排与解锁</b>「日程」可以提前安排空档，点自由行动撤销单次安排。新活动会随经历逐步解锁。略过演出仍会停在未选的外出和夜间时段，快进模拟只执行已排的日程。
  <b>基础属性与长期属性</b>饱腹、社交、心情和压力随行动变化。智力、颜值、气质、运动、自律、懒惰、贪食和食量在月末统一结算。点「查看本月积累」看预计变化，手机手帐里可以回顾月报。
- <b>专项能力与新闻采编</b>第一次练出新能力时，它会出现在属性页。继续练习可提高熟练度，最高 10。上课和采写还能提高新闻采编水平，解锁专题研讨和约稿。
- <b>培养与压力</b>压力达到 60 会降低练习效率，达到 85 时兼职报酬也会减少。留出自由时间、听歌或睡前拉伸都能减压。按时睡觉减 6 点压力，压力达到 60 时减 9 点。
- <b>选课与社团</b>九月新生会先和 306 室友见面、加微信，再一起选课和安排下午。九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
+ <b>专项能力与新闻采编</b>第一次练出新能力时，它会出现在属性页。继续练习可提高熟练度，上限为 10。达到 3、5、7、9 时依次升为熟练、专长、专业、顶尖。上课和采写还能提高新闻采编水平，解锁专题研讨和约稿。
+ <b>培养与压力</b>压力达到 60 会降低练习效率，达到 85 时兼职报酬也会减少。留出自由时间、听歌或睡前拉伸都能减压。按时睡觉会减压。压力低于 30 减 2 点，达到 30 减 6 点，达到 60 减 9 点。上课日清晨准备功课会增加 4 点压力，期末复习期间增加 7 点。
+ <b>选课与社团</b>九月新生会先和 306 室友见面、加微信，再一起选课和安排下午。九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。准时到课计 100%，迟到或早退计 65%，请假计 25%。单科折算出勤不足一半无法及格，英语或体测补考不抵课表学分。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
  <b>从哪里开始</b>开始游戏时可选「九月新生」或「六月续篇」。九月开局会播放漫画片头，也可在标题页点「回看片头」，不影响存档。点击左上角的南川日记或右上角的小屋回到标题，继续游戏会接着上次的进度。
  <b>九月选主线</b>在「今日」点「主线怎么选？」查看四条主线。9 月 22 日晚上可预约一项体验，23 日参加就能保留对应邀请。24 日中午，在剧情里选择一份邀请进入主线。想亲自决定时，快进请选择「剧情暂停」。
  <b>日历与快进</b>在「手机」打开「日历」，点未来日期可预排日程，选择过去日期可翻看日记。快进可选择全托管，或每逢选择暂停。学年在 2027 年 8 月 31 日结算，之后可自由生活，沿用日常活动和偶遇。
+ <b>校医院体检</b>新生 9 月 8 日中午建档，错过入学体检的旧档和六月续篇从下一天开始。以后每六个月复查，不占行动。打开手机手帐的「体检」或「属性」里的健康档案，查看每次的身体健康诊断表。
+ <b>饮食与生活费</b>三餐份量随饱腹与食量调整，食物种类、份量和活动共同影响体重。每月 1 日发放 ¥1,450 生活费。手机钱包可查看预留餐费和待付账单。全托管会先估算租房预算，手动搬家请留意月租。
  <b>生活与经营</b>「属性」看身体、技能和习惯。手机底栏左侧是微信，在「发现」里打开朋友圈。点「设置」更换墙纸。主屏左上角的「今日」可以收起手机。点「今日」的日期能打开日历，点余额能查看经营账本。通讯录里可以看好感、恋爱状态和约见面。进入「衣柜」后，点右侧分类打开选衣菜单。在「我的」或「选购」里点衣物试穿，手机上可左右滑动。点左下角眼睛可隐藏菜单看全身，再点一次恢复。点「穿上」保存搭配并收起菜单。今日插画随时段和体型阶段变化，头像也会随体型更新。实际穿搭可在衣柜查看。标题、片头和开学照保留故事发生时的造型。穿搭加成随换装切换，属性页显示加成后的数值。点左下角体重数字可预览 38～150 kg 的体型变化，不会改变存档。衣柜显示每件衣物的尺码和松紧度。超码会自动换下，衣物仍保留，可点「选购」买合适的尺码。「背包」使用物品和补货。账号发布和模特交付按月结算，请到「手机」的「经营」查看工作量。兼职能临时补贴开支。三餐有校园助餐兜底，房租等固定支出仍可能产生欠款。
  <b>生活倾向</b>点「今日」状态栏右侧或「属性」里的生活倾向，查看${heroNick(s)}的想法和六项强度。倾向由长期行动和剧情选择形成。多种倾向可以共存，改变习惯后也会慢慢转变。读入旧存档时，会根据已有手帐估算。
  <b>日常习惯</b>经常做的事会逐渐成为习惯，做得少了也会慢慢淡去。在「属性」的「自主成长」里可以查看习惯带来的变化，也可以关闭自主建议。
  <b>手机消息</b>点手机进入消息与宿舍群。回复采用剧情选项，每个会话每天一次，部分对话次日有下文。外卖、网购、发动态和邀约都只影响游戏内的角色和账本。
- <b>记录和备份</b>存档保存在当前浏览器。首次用 7.9 打开旧自动档时会留一份副本，可在「读取存档」中读取或导出。之前的升级备份也会保留。手机里的手帐保留最近 400 天的日记、48 期月报。换设备前导出 JSON。所有故事与数值均为虚构。
+ <b>记录和备份</b>存档保存在当前浏览器。首次用 8.0 打开旧自动档时会留一份副本，可在「读取存档」中读取或导出。之前的升级备份也会保留。手机里的手帐保留最近 400 天的日记、48 期月报。换设备前导出 JSON。所有故事与数值均为虚构。
  <button class="btn main" onclick="closeModal()">知道了</button></div>`)}
 draw();
 
