@@ -4252,76 +4252,76 @@ function finishPaths(s,log){
 ;
 // Decisions between daily actions. A choice stores its own promises for later scenes.
 const events1 = [
-{date:'2026-09-01',id:'firstTable',title:'四个人的第一张合照',where:'女生宿舍 306',body:'拖箱子的声音终于停了。唐可可把手机架在行李箱上，倒计时第三秒，箱子顺着地砖滑了出去。\n照片里四个人都在伸手捞手机。雨眠笑出了声，又小声问：「能别把我的脸发出去吗？」',choices:[
-['只发进寝室群','你把群名改成「306 全员到齐」。雨眠第一个把照片设成了聊天背景。',{flags:['foursome','privatePic'],ke:5,mian:6,ruo:2,mood:3},null,'friends'],
-['裁出四只手，投给新生相册','雨眠帮你调平了画面。相册编辑回信问，这四个人究竟在抢什么？',{flags:['foursome','handsPic'],mian:3,photo:.5,fame:3},null,'career'],
-['用拍立得留四份，各自写下第一印象','你拿到的那张背后有三行字。若曦那行最短，「笑点很低」。',{flags:['foursome','paperPic'],ke:3,ruo:5,mian:3,mood:4},null,'enjoy']
+{date:'2026-09-01',id:'firstTable',title:'四个人的第一张合照',where:'女生宿舍 306',body:'拖箱子的声音终于停了。唐可可把手机架在行李箱上，倒计时第三秒，箱子顺着地砖滑了出去。\n照片里四个人都在伸手捞手机。雨眠笑出了声，又小声问，「能别把我的脸发出去吗？」',choices:[
+['只发进寝室群','你把群名改成「306 全员到齐」。雨眠第一个把照片设成了聊天背景。',{flags:['foursome','privatePic'],mian:6},null,'friends'],
+['问过大家，只投四只手去新生相册','雨眠帮你挑出四只手都在的那一块。编辑回信问，这四个人究竟在抢什么？可可笑得直拍桌子。',{flags:['foursome','handsPic'],mian:2,ke:2,ruo:2},null,'friends'],
+['把合照印成四张拍立得，各写下第一印象','你拿到的那张背后有三行字。若曦那行最短，「笑点很低」。',{flags:['foursome','paperPic'],ke:1,ruo:5},null,'friends']
 ]},
 {date:'2026-09-02',id:'namePhoto',title:'第一份摄影作业',where:'新闻楼天台',body:'王老师要求交一张「有人在等你」的照片。楼下，美食社的周予安端着标了 07 号的焦糖布丁，正四处找人试吃。另一边，若曦已经在操场起跑线上蹲了两分钟。\n夕阳就剩最后十分钟。',choices:[
-['叫一声「周予安」，抓拍他回头的瞬间','《听见名字》只交课堂。他说也要拍你，按完定时快门没坐稳。你伸手扶他，你俩都笑得低下了头。这一幕留在《慢了半步》里。',{flags:['met','photoPair'],zhou:15,photo:.7,study:2,mood:4},null,'love'],
+['叫一声「周予安」，抓拍他回头的瞬间','你帮他试吃了最后一份布丁，约好《听见名字》只交课堂。他按下定时快门，跑过来时没坐稳。你伸手扶他，两个人笑得低下了头。第二张就叫《慢了半步》。',{flags:['met','photoPair'],zhou:15,photo:.7,study:2,mood:4},null,'love'],
 ['拍下若曦等待发令的侧影','快门比发令枪早响半秒。若曦说，「这张像我，跑起来倒没这么紧张了。」',{flag:'startLine',ruo:9,photo:.8,study:3},null,'fit'],
-['借布丁的反光拍排队的人','周予安为了让你对焦，举着盘子站了七分钟。加上微信，他给你发来一句「下回记得给手也署名」。',{flags:['met','puddingPic'],zhou:10,photo:.6,taste:.5,study:2},null,'study']
+['借布丁杯的反光拍等着试吃的同学','周予安举着杯子等你对好焦。你尝了一口，告诉他焦糖再熬一会儿就该苦了。加上微信，他发来一句「下回记得给手也署名」。',{flags:['met','puddingPic'],zhou:10,photo:.6,taste:.5,study:2},null,'study']
 ]},
 {date:'2026-09-03',id:'breakfastNote',title:'七点四十的消息',where:'周家小馆',when:s=>s.flags.met,body:'周予安发来一张厚蛋烧三明治的照片。「我妈听说你昨天帮了美食社，非让我拿两个去学校。你在哪儿？」\n照片角落还露着一只标了 08 的布丁杯。',choices:[
-['「我去店里找你，一起吃吧」','店门一响，周妈妈先应了声「回来啦」。你这才知道，那只门铃从他小学放学时就挂在那儿了。',{flag:'bellStory',zhou:10,bond:3,cook:.4},null,'love'],
+['「我去店里找你，教我卷厚蛋烧吧」','店门一响，周妈妈先应了声「回来啦」。周予安握着你的手腕，教你把蛋皮卷起来。他说，那只门铃从他小学放学时就挂在那儿了。',{flag:'bellStory',zhou:10,bond:3,cook:.4},null,'love'],
 ['「要是我拍糊了，还能再做一份吗？」','他发来一张便签的照片。上面写着「09 号，预留给手抖的摄影师」。',{flag:'pudding09',zhou:8,spark:5,mood:3},null,'enjoy'],
-['请他送到美食社，留给值班的同学','傍晚收到了值班生合写的一张菜单，附注「三明治好吃，社长叮嘱别把盘子也吃了」。',{zhou:3,social:2,ke:3},null,'friends']
+['请他送到美食社，分给可可和一起值班的同学','可可喊你进值班群挑明天的菜单。附注那栏是她写的，「三明治好吃，社长叮嘱别把盘子也吃了」。',{zhou:3,social:2,ke:3},null,'friends']
 ]},
 {date:'2026-09-05',id:'ferryDate',title:'末班渡轮还剩八分钟',where:'南川渡口',when:s=>s.flags.met&&!s.flags.dating,body:'江风把票吹到你脚边。周予安蹲下去捡，半天没起来。\n「我其实还有一句话没说。以后给你做早餐，能不能用男朋友的身份？」\n检票员敲了敲窗，「同学，先决定过不过江。」',choices:[
 ['牵住他，「那明天别忘了叫我起床」','他把两张票都塞进你手里，检票时又紧张得伸手掏口袋。靠岸前，你踮脚亲了亲他的脸颊。',{flags:['dating','ferry'],zhou:24,spark:12,bond:8,trust:6,mood:7},s=>s.zhou>=12,'love'],
 ['「先从周末一起吃早餐开始，好吗？」','他点头。周末的闹钟多了个名字，叫「先吃饭，别急着下结论」。',{flag:'slowDate',zhou:7,trust:4,mood:2},null,'enjoy'],
-['说清只想做朋友，分他一张返程票','他靠在栏杆上安静了一会儿。下船时他向你挥手，「那社团见，摄影师。」',{flag:'justFriends',zhou:1,social:2},null,'friends']
+['说清只想做朋友，接过自己的船票','他靠在栏杆上安静了一会儿。下船时他向你挥手，「那社团见，摄影师。」',{flag:'justFriends',zhou:1,social:2},null,'friends']
 ]},
 {date:'2026-09-15',id:'oldFinish',title:'没有跑完的那一圈',where:'田径场看台',body:'若曦的鞋底开了个口。她把脚往椅子底下缩了缩，说校队选拔改到了明天。旁边坐着的美食社学长周予安，从书包里摸出一小管鞋胶。',choices:[
-['把起跑那张照片递给她','若曦翻到背面，看见你写的「今年，跑给自己」。她第一次和你提起上次因伤退赛的事。',{flag:'ruoPromise',ruo:13,photo:.4},s=>s.flags.startLine&&s.ruo>=17,'friends'],
-['陪她找教练借鞋，一起走完末圈','直到走过终点，她才说今天其实是她主动停下的。「总不能让一双鞋替我退赛两回。」',{flag:'ruoPromise',ruo:8,sport:2,discipline:1},null,'fit'],
-['和周予安去器材室找备用跑鞋','翻到最后一个箱子，还真有合适的。周予安把尺码记在手机里，说下次就不用翻了。',{flag:'met',zhou:10,ruo:4},null,'love']
+['把起跑那张照片递给她','若曦翻到背面，看见你写的「今年，跑给自己」。她第一次和你提起上次因伤退赛的事。',{flag:'ruoPromise',ruo:13},s=>s.flags.startLine&&s.ruo>=17,'friends'],
+['陪她借双鞋，按计划走完最后一圈','直到走过终点，她才说今天其实是她主动停下的。「总不能让一双鞋替我退赛两回。」',{flag:'ruoPromise',ruo:8,sport:2,discipline:1},null,'fit'],
+['和周予安去器材室找备用跑鞋','翻到最后一个箱子，还真有合适的。若曦试着跑了两步，冲你们比了个大拇指。你和周予安一起填好借鞋登记表，约好明天一块儿来还。',{flag:'met',zhou:10,ruo:4},null,'love']
 ]},
 {date:'2026-09-24',id:'channelStart',title:'可可与晴天',where:'校门口馄饨摊',body:'可可给你看她写在收据背面的十个店名。雨眠已经剪好一段十五秒的片头，桌面上连账号名都打好了。\n「我们三个试试？要是没人看，就当给自己留本菜单。」',choices:[
-['一起开号，负责拍摄和出镜','第一个粉丝是馄饨摊老板。第二个也是，老板说刚才用的是他老婆的号。',{flag:'channel',fans:2,ke:8,mian:6,camera:.7,photo:.4},null,'career'],
+['一起开号，拍好第一条探店视频发出去','你对着镜头重说了三遍店名。第一个粉丝是馄饨摊老板。第二个也是，老板说刚才用的是他老婆的号。',{flag:'channel',fans:2,ke:8,mian:6,camera:.7,photo:.4},null,'career'],
 ['先做一本只给寝室看的手写菜单','老板在第一张纸上盖了个收款章。可可嫌它丑，还是小心吹干了红印泥。',{flag:'dormMenu',ke:6,mian:7,mood:5},null,'friends'],
-['把摊主的故事投给校刊','你录下老板收摊前最后一声吆喝，校刊给你留了一个每月更新的街巷专栏。',{flag:'campusPress',wang:6,study:3,edit:.7},null,'study']
+['采访摊主，剪成有声故事投给校刊','你把老板收摊前最后一声吆喝剪进片尾。王老师听完，推荐你给校刊的街巷专栏供稿。',{flag:'campusPress',wang:6,study:3,edit:.7},null,'study']
 ]},
 {date:'2026-10-06',id:'wetMarket',title:'关门前的菜市场',where:'南川老街',body:'最后一排灯熄灭前，卖藕的阿婆把散落的葱扎成小束，交给隔壁摊主。一个穿校服的女孩拉起卷帘门，喊了声「奶奶，回家！」\n你手上还剩一格胶片。',choices:[
 ['征得同意，等她们牵手时再按快门','胶片冲出来，画面里祖孙的手一大一小，葱叶还在晃。王老师建议你把老街拍完一整年。',{flag:'marketDoc',photo:.8,wang:5,study:2},s=>s.photo>=1&&s.social>=65,'study'],
-['问问阿婆，今天的藕能不能煨汤','阿婆教你掰开藕节看丝，再把挑好的那一节递给你。你把她的方言口诀录了三遍。',{flag:'lotus',taste:.7,cook:.6,social:1},null,'enjoy'],
-['把相机收好，帮她把小车推到巷口','她把一株葱插进你车筐，和你约好，冬天来看这条街下第一场雪。',{flag:'streetSnow',mood:4,sport:1},null,'friends']
+['问问阿婆，今天的藕能不能煨汤','阿婆教你掰开藕节看丝，再把挑好的那一节递给你。你把她的方言口诀录了三遍。回去照着煨了一锅，果然粉糯得很。',{flag:'lotus',taste:.7,cook:.6,social:1},null,'enjoy'],
+['把相机收好，和女孩一起推车上坡','阿婆把一株葱插进你车筐，和你约好，冬天来看这条街下第一场雪。',{flag:'streetSnow',mood:4,sport:1},null,'friends']
 ]},
 {date:'2026-10-18',id:'secondChance',title:'小馆门口的长凳',where:'周家小馆',when:s=>s.flags.met&&!s.flags.dating&&!s.flags.justFriends,body:'小馆打烊了，周予安把长凳搬到门口。下过雨的路面亮得像河。他轻轻往边上挪了一点，留出一个人的空位。「上回没说完的话，现在还想听吗？」',choices:[
-['坐过去，把手放进他掌心','「我想好了。」他笑着把长凳往屋檐下移了半尺，刚好让两个人都淋不到雨。',{flag:'dating',zhou:18,trust:10,bond:8,spark:10,mood:6},s=>s.zhou>=15||s.flags.slowDate,'love'],
-['坐下聊聊彼此想过的生活','他想去外地厨房见习，怕家里人手不够。你第一次发现，原来他也有拿不定主意的时候。',{flag:'chefDream',zhou:7,trust:6},null,'enjoy'],
-['说明自己的心意，做回社团搭档','周予安点点头。你们一起抬起长凳，把它放回了店里。',{flag:'justFriends',social:2,zhou:2},null,'friends']
+['把手放进他掌心，答应和他交往','「我想好了。」他笑着把长凳往屋檐下移了半尺，刚好让两个人都淋不到雨。',{flag:'dating',zhou:18,trust:10,bond:8,spark:10,mood:6},s=>s.zhou>=15||s.flags.slowDate,'love'],
+['告诉他还没想好，先聊聊以后的打算','他想去外地厨房见习，怕家里人手不够。你第一次发现，原来他也有拿不定主意的时候。',{flag:'chefDream',zhou:7,trust:6},null,'enjoy'],
+['告诉他只想做朋友，继续做社团搭档','周予安点点头。你们一起抬起长凳，把它放回了店里。',{flag:'justFriends',social:2,zhou:2},null,'friends']
 ]},
 {date:'2026-10-31',id:'firstKey',title:'多配的一把钥匙',where:'晴川公寓 502',when:s=>s.flags.dating&&!s.flags.together,body:'周予安把钥匙放在餐桌上。「房租、水电、谁洗碗，还有各自想安静的时候怎么办，都可以先讲好。」\n冰箱上贴着他写的家务表。洗碗栏里，他给自己填了七个勾。',choices:[
-['一起住，做饭的人不用洗碗','你划掉那七个勾，把电饭煲和自己的马克杯放在一起。冰箱门上多了一张两个人签名的约定。',{flag:'together',bond:10,zhou:6,trust:6,cook:.3},null,'love'],
-['先留一把备用钥匙，继续住宿舍','你们约好每周日一起做晚饭。他把第二把钥匙扣到一只小布丁挂件上。',{flag:'sundayDinner',trust:4,spark:4,ke:3},null,'enjoy'],
-['暂时不搬，把周五留给室友','「那我也空出一天去店里帮忙。」桌上那张家务表翻过来，成了一张约会日历。',{flag:'fridayTable',zhou:2,ke:6,mian:4},null,'friends']
+['一起住，做饭的人不用洗碗','你划掉那七个勾，和他签好家务表。说好下个月起你每月分担 950 元房租。今晚你煎蛋，他洗锅。',{flag:'together',bond:10,zhou:6,trust:6,cook:.3},null,'love'],
+['先留一把备用钥匙，继续住宿舍','你们约好每周日一起做晚饭。他把第二把钥匙扣到一只小布丁挂件上。',{flag:'sundayDinner',trust:4,spark:4},null,'enjoy'],
+['暂时不搬，把周五留给室友','「那周五我去店里替班。」可可和雨眠一人报了一道菜，等你挑第三道。',{flag:'fridayTable',zhou:2,ke:6,mian:4},null,'friends']
 ]},
 {date:'2026-11-07',id:'unusedShot',title:'剪掉的二十七秒',where:'新闻楼剪辑室',body:'可可把自助餐厅的试吃邀请转给你。店家想要满桌的甜品特写，雨眠最喜欢的却是一段服务员帮走失的小朋友搬来椅子等妈妈的镜头。\n「我没拍到脸。你想留哪一段？」',choices:[
-['先问服务员，给这二十七秒单独做一期','当事人同意用自己的声音重新讲述。片尾她轻轻说，「我小时候也在这儿走丢过。」',{flags:['channel','serviceCut'],fans:3600,mian:8,ke:4,edit:.8},null,'career'],
-['照约定拍甜品，三个人一起出原创菜单','同一份布丁，可可写「脆」，你写「焦香」，雨眠写「收音灾难」。店长看了半天，决定三个词都留。',{flags:['channel','sweetMenu'],fans:2400,ke:8,taste:.6,biz:.4},null,'enjoy'],
-['退回邀约，把素材交还给店员','店员要了一个只存本地的副本，说想给家人看看自己上班的样子。你顺手教会了她剪片。',{edit:.6,study:2,mian:4},null,'study']
+['征得服务员同意，剪一期她的故事发到账号上','你们交了甜品特写，另录了服务员的讲述，没用孩子的画面。你和雨眠剪到片尾，留下了那句「我小时候也在这儿走丢过」。评论里好多人问后来找着妈妈没有。',{flags:['channel','serviceCut'],fans:3600,mian:8,ke:4,edit:.8},null,'career'],
+['试吃后和店长谈好，把三人的甜品菜单发上账号','同一份布丁，可可写「脆」，你写「焦香」，雨眠写「收音灾难」。店长同意三个词都留。视频发出去，评论里排起了队点菜。',{flags:['channel','sweetMenu'],fans:2400,ke:8,taste:.6,biz:.4},null,'enjoy'],
+['婉拒邀约，和雨眠教店员剪一份自留的片子','你们没发素材。你给店员演示怎么剪掉孩子的镜头，她自己留了一份，说想给家人看看上班的样子。',{edit:.6,study:2,mian:4},null,'study']
 ]},
 {date:'2026-11-14',id:'laneEight',title:'第八道的空位',where:'南川大学田径场',body:'体测名单贴在操场外，最后一组少了个领跑员。若曦一边绕胶带一边说，「教练喊我去开会，能替我照看一下最后一组吗？」',choices:[
 ['带大家熟悉起跑节奏','跑完最后一圈，有人问你怎么知道她会想停。你拍了拍自己的膝盖，「因为我也想啊。」',{sport:4,ruo:7,discipline:2,stress:2},s=>s.sport>=65&&s.stress<75,'fit'],
-['在终点帮大家记分段用时','有个女孩刚过线就哭了。你把两圈的成绩分开给她看，她才发现第二圈快了七秒。',{sport:1,ruo:4,study:2},null,'study'],
-['问过每个人，录下冲线时她们最想听的话','若曦回来时，手机里十几个声音一起喊着她的名字。她把那段录音设成了起床铃。',{ruo:9,mood:3,edit:.4},null,'friends']
+['在终点帮大家记分段用时','有个女孩刚过线就哭了。你把两圈的成绩分开给她看，她才发现第二圈快了七秒。',{ruo:4,study:2},null,'study'],
+['录下大家给若曦的加油声，剪到一起','若曦回来时，手机里十几个声音一起喊着她的名字。她把那段录音设成了起床铃。',{ruo:9,mood:3,edit:.4},null,'friends']
 ]},
 {date:'2026-11-24',id:'firstDeal',title:'合同上的第三个名字',where:'传媒公司会议室',when:s=>s.flags.channel&&!s.flags.signed,body:'12 月起签六个月，每周三条视频，团队每月保底 2 万。可可和你各拿 40%，雨眠负责剪辑，拿 20%。\n合同末页只留了两个签字位。雨眠把笔帽扣了回去。',choices:[
 ['请公司补上后期署名，三人一起签','雨眠仔细写完最后一笔。走出写字楼，你们第一次为了谁来保管合同吵了起来。',{flags:['signed','editorCredit'],mian:7,ke:6,biz:.6},null,'career'],
-['加上期末提前交稿的条款再签','你翻出排课表逐条对照。对方答应留出考试周，但需要三人提前备好两期内容。',{flags:['signed','examClause'],study:3,biz:.9,stress:2},s=>s.study>=75&&s.social>=70,'study'],
-['先不签，把账号留在自己手里','这周你们第一次没有按时发片。周日晚上，可可发来一张三个人空着手逛街的照片。',{flag:'indie',mood:6,ke:3,mian:3},null,'enjoy']
+['谈妥期末提前交稿，跟雨眠确认分成再签','你们三人签了分成协议。公司答应给考试周留出复习时间，条件是提前交齐那周的三条片子。回去你就赶着做完了一套模拟卷。',{flags:['signed','examClause'],study:3,biz:.9,stress:2},s=>s.study>=75&&s.social>=70,'study'],
+['先不签，把账号留在自己手里','你们把合同退了回去。周日晚上，可可发来一张三个人空着手逛街的照片。',{flag:'indie',mood:6,ke:3,mian:3},null,'enjoy']
 ]},
 {date:'2026-12-11',id:'fridayChoice',title:'周五，只有一个晚上',where:'校刊编辑部',body:'校刊想拍一组「打烊后的厨房」，只能周五进去。可可发来一张空桌的照片，桌子四角摆好了筷子。\n「这个月就今晚四个人都在。给你留个位？」',choices:[
-['答应校刊，跟到厨房最后一盏灯灭','你拍到厨师换下工服，蹲在门口给女儿绑鞋带。回到寝室，桌上还给你扣着一只碗。',{flag:'afterHours',study:4,photo:.8,wang:5,ke:-3},null,'study'],
+['答应校刊，跟到厨房最后一盏灯灭','可可回了个蔫巴巴的表情。你拍到厨师换下工服，蹲在门口给女儿绑鞋带。王老师看过样片，建议你把这张放在最后。',{flag:'afterHours',study:4,photo:.8,wang:5,ke:-3},null,'study'],
 ['回去坐下，让雨眠也放下相机','四碗面吃到最后，谁也没记起拍照。雨眠凭记忆把大家点的口味写在一张纸上。',{flags:['fridayTable','dormMenu'],mian:7,ke:6,ruo:5,mood:4},null,'friends'],
-['和编辑商量，改跟周日早市','你把阿婆的方言录音放给编辑听。他笑了，「行，你负责把那句翻成字幕。」',{flag:'marketDoc',wang:4,biz:.7,ke:4,discipline:1},s=>s.flags.lotus&&s.social>=72,'career']
+['谈好改拍周日早市，今晚去和室友吃面','你把阿婆的方言录音放给编辑听。他笑了，「行，你负责把那句翻成字幕。」可可发来一张空椅子的照片，「快来，面要坨了。」',{flag:'marketDoc',biz:.7,ke:4},s=>s.flags.lotus&&s.social>=72,'career']
 ]},
 {date:'2026-12-24',id:'snowCard',title:'今年的第一场雪',where:'南川老街',body:'雪下得很薄，落在地上转眼就化。街角照相馆还没关门，老板把最后一张相纸夹在指间，「今晚想洗哪一张？」',choices:[
 ['洗那张笑弯了腰的《慢了半步》','照片背面，他悄悄写了一行小字。「计时器有十秒。我跑过去只用了三秒，剩下七秒都在看你。」',{flag:'timerPrint',zhou:7,spark:8,mood:4},s=>s.flags.photoPair&&s.flags.dating,'love'],
-['给卖藕阿婆捎去一张雪中的街景','她真还记得你。你在门口喊了一声，她把热腾腾的搪瓷杯朝你那边推了推。',{flag:'winterStreet',photo:.6,mood:5},s=>s.flags.streetSnow||s.flags.marketDoc,'study'],
-['给寝室洗张合照，夹进菜单','相纸慢慢显影。你第一次数清，四个人加在一起，竟然闭了三只眼睛。',{flag:'menuPhoto',ke:5,mian:4,ruo:3,mood:4},null,'friends'],
-['洗一张雪地里的脚印，寄给明年的自己','信封投进校内慢递箱。你写下一个问题，「明年这个时候，会住在哪里？」',{flag:'slowLetter',mood:5,aura:1},null,'enjoy']
+['趁雪还没化，拍张街景洗给卖藕阿婆','你贴着橱窗找到一处能看清雪花的暗背景。阿婆接过照片，把热腾腾的搪瓷杯朝你推了推。',{flag:'winterStreet',photo:.6,mood:5},s=>s.flags.streetSnow||s.flags.marketDoc,'study'],
+['洗张寝室合照，和大家爱吃的菜名放一起','你在背面给每个人写了一道爱吃的菜。你第一次数清，四个人加在一起，竟然闭了三只眼睛。',{flag:'menuPhoto',ke:5,mian:4,ruo:3,mood:4},null,'friends'],
+['洗一张雪地里的脚印，寄给明年的自己','信封投进校内慢递箱。你写下一个问题，「明年这个时候，会住在哪里？」',{flag:'slowLetter',mood:5},null,'enjoy']
 ]},
 {date:'2027-01-06',id:'lastDesk',title:'图书馆最后一张桌子',where:'南川大学图书馆',body:'你和一个陌生女孩同时把书放了上去。她做的英语笔记比你整学期的教材都厚，封面贴着一张小纸条，「有谁会拍人像吗？」',choices:[
 ['一人一半桌子，拿摄影课换口语陪练','你教她看窗边的光，她教你怎么念出一句话重音。闭馆前，她终于拍出了一张自己喜欢的照片。',{flag:'languageBuddy',study:6,photo:.4,social:1},s=>s.photo>=2&&s.social>=65,'study'],
@@ -4331,17 +4331,17 @@ const events1 = [
 {date:'2027-01-25',id:'ticketsHome',title:'你家还有一双拖鞋吗',where:'返乡列车',when:s=>s.flags.dating,body:'妈妈来电问，今年家里要不要多备一双拖鞋。旁边的周予安赶紧把耳机摘了下来，嘴里无声地比划了一句「我带了礼物」。',choices:[
 ['正式介绍男朋友，约好回家一起做晚饭','周予安练了一路的开场白，见面却叫了声「师傅」。爸爸愣了一下，笑着把围裙递给了他。',{flag:'metFamily',zhou:8,trust:7,bond:8},null,'love'],
 ['先让两家人视频打个招呼','双方妈妈聊了二十分钟菜价。你和周予安举着手机，谁也没插上话。',{flag:'familyCall',trust:5,mood:3},null,'friends'],
-['商量各自过年，年后再见','你们换了两包家乡特产。他把一张写着「到站报平安」的便签塞进你外套口袋。',{spark:4,discipline:1},null,'enjoy']
+['商量各自过年，年后再见','你们换了两包家乡特产。他把一张写着「到站报平安」的便签塞进你外套口袋。',{spark:4},null,'enjoy']
 ]},
 {date:'2027-02-06',id:'oldClass',title:'同学群里多出来的一张照片',where:'老家客厅',body:'高中同学群忽然热闹起来，苏雨桐发了一张毕业照。你注意到她的头像换成一把软尺。\n「我在做女装店。春节过后，缺个愿意跟我一起试衣服的人。」',choices:[
-['给她打视频，听听她想做哪种衣服','她翻出十几条退货留言，有一句被描了三遍，「坐下来还合身吗？」你在纸上画了把椅子。',{flag:'chairIdea',su:15,style:.7,biz:.3},null,'career'],
+['和她视频，一起看版型和退货留言','她翻出十几条退货留言，有一句被描了三遍，「坐下来还合身吗？」你在纸上画了把椅子。',{flag:'chairIdea',su:15,style:.7,biz:.3},null,'career'],
 ['约她出来散步，先聊这半年过得怎样','逛到校门口，她终于承认店里的货全堆在自己卧室。床头那排纸箱被她叫作「客厅」。',{flag:'suBoxes',su:12,social:2},null,'friends'],
-['帮她重拍毕业照里的那条老街','从前的文具店改成了裁缝铺。雨桐问店主借到一卷软尺，你负责替她拍新头像。',{su:9,photo:.6,style:.3},null,'enjoy']
+['回老街替她搭配衣服，拍张新头像','从前的文具店改成了裁缝铺。雨桐问店主借到一卷软尺，你负责替她拍新头像。',{su:9,photo:.6,style:.3},null,'enjoy']
 ]},
 {date:'2027-02-20',id:'fourVoices',title:'空出来的那一轨',where:'寝室群视频通话',body:'雨眠把寒假拍的短片发进群。片尾四条音轨，最后一条空着。\n「你们总说我不肯出镜，所以，这次我想试着给自己配一句旁白。」她从没在这么多人面前念过自己写的东西。',choices:[
-['关掉摄像头，和她一起读第一遍','你读错了三个字，雨眠笑得发抖，反而一口气念完了。她说那一轨就用这一遍。',{flag:'voiceTake',mian:12,edit:.7,trust:2},null,'friends'],
-['用第一天的私藏合照做寝室限定片尾','她给当年的倒计时配了三声笑。文件名里多了一行「仅限 306 放映」，群里四个人依次点了确认。',{flag:'privateFilm',mian:10,ke:5,edit:.5},s=>s.flags.privatePic&&s.flags.foursome,'enjoy'],
-['分享录音室预约链接，让她独自录完','夜里她传来一段很轻的读白，背景音里有她小时候住过的那条街。你把耳机音量调高了一格。',{mian:6,study:3,edit:.4},null,'study']
+['关掉摄像头，陪她读一遍，再帮她剪好','你读错了三个字，雨眠笑得发抖，反而一口气念完了。你剪掉开头翻纸的声音，她说那一轨就用这一遍。',{flag:'voiceTake',mian:12,edit:.7},null,'friends'],
+['征得大家同意，把私藏合照剪进寝室限定版片尾','她给当年的倒计时配了三声笑。文件名里多了一行「仅限 306 放映」，群里四个人依次点了确认。',{flag:'privateFilm',mian:10,ke:5,edit:.5},s=>s.flags.privatePic&&s.flags.foursome,'enjoy'],
+['帮她约录音室，让她自己录','夜里她传来一段很轻的读白，背景音里有她小时候住过的那条街。你把耳机音量调高了一格。',{mian:6},null,'study']
 ]},
 {date:'2027-03-05',id:'halfBook',title:'半年前的船票',where:'南川渡口',when:s=>s.flags.ferry&&s.flags.dating,body:'周予安把两张起皱的船票贴在一本空相册上。封面是他手写的《和你的第一个半年》。最后一页留了两处空白，左边写「我想要」，右边写「我害怕」。',choices:[
 ['把《慢了半步》贴上去，问他害怕什么','他说想去更远的厨房学手艺，又怕隔着两座城市，连你笑起来的样子都要等视频接通才看得到。',{flags:['chefDream','halfAlbum'],trust:9,spark:5,zhou:6},s=>s.flags.photoPair&&s.zhou>=35,'love'],
@@ -4349,52 +4349,52 @@ const events1 = [
 ['各自写一封信，留给一周年再拆','你们背对背写了很久。回家的时候，谁也没有问起另一封信里写了什么。',{flags:['sealedLetters','halfAlbum'],spark:7,trust:3},null,'love']
 ]},
 {date:'2027-03-19',id:'newShoes',title:'她想自己选一张',where:'女生宿舍 306',body:'若曦的运动品牌照片进了校园人气榜。摄影师替她选了张微笑的正面照，可她想用另一张，跑过终点，皱着眉，半只鞋掉了。\n「你觉得我可以要求换吗？」',choices:[
-['替她找出开学时的起跑照，拼成前后两格','这一次她自己拨通了摄影师的电话。「第一张我在等枪响，第二张我跑完了。可以一起用吗？」',{flag:'runnerDiptych',ruo:14,photo:.6,fame:2},s=>s.flags.startLine&&s.ruo>=20,'friends'],
+['把起跑照拼进对照图，陪她申请换图','若曦自己拨通了电话。「第一张我在等枪响，第二张我跑完了。可以一起用吗？」品牌征得你们同意，把两张照片和摄影署名一起挂上校园人气榜。',{flag:'runnerDiptych',ruo:14,photo:.6,fame:2},s=>s.flags.startLine&&s.ruo>=20,'friends'],
 ['陪她给摄影师写信，由她亲自发出','当天傍晚品牌回复了。若曦把手机朝你一晃，笑得比那张正面照里灿烂多了。',{ruo:8,biz:.4,social:2},null,'fit'],
-['让她先问问照片用在哪里','原来两张都在备选里，横幅用一张，选手专访用另一张。她新学会了一个词，叫「使用范围」。',{ruo:5,biz:.7,study:2},null,'career']
+['和她一起核对合同里的照片用途','原来两张都在备选里，横幅用一张，选手专访用另一张。她新学会了一个词，叫「使用范围」。',{ruo:5,biz:.7,study:2},null,'career']
 ]},
 {date:'2027-03-29',id:'modelContract',title:'一封寄错地址的试镜函',where:'宿舍楼快递站',body:'苏雨桐把试镜函和布样寄到了 306。四月起每月四次拍摄，月薪 6,000 元，非独家。她连椅子和卷尺都备好了。\n「要是你只愿意拍衣服，也直说。咱俩别因为做生意变得说话拐弯。」',choices:[
-['接下模特工作，约好保留试穿实感','第一版脚本里，你给每件衣服都加了一个动作，坐下系鞋带。雨桐回了个大拇指。',{flag:'modelJob',su:12,model:.8,camera:.5},s=>s.su>=55||s.camera>=2||s.style>=2,'career'],
-['只做一次静物拍摄，交给她一套布光图','雨桐用你画的图在窗边支起两块白纸板。第一张订单的买家留言说，「终于看得清布纹了。」',{flag:'lookbook',cash:480,su:7,photo:.8},null,'study'],
+['接下模特工作，对着镜头试一遍脚本','你给每件衣服都加了一个动作，坐下系鞋带。试拍完，雨桐隔着监视器朝你竖起大拇指。',{flag:'modelJob',su:12,model:.8,camera:.5},s=>s.su>=55||s.camera>=2||s.style>=2,'career'],
+['接一次付费静物拍摄，附上布光图','雨桐结清摄影费，把你画的图贴在窗边。第一张订单的买家留言说，「终于看得清布纹了。」',{flag:'lookbook',cash:480,su:7,photo:.8},null,'study'],
 ['介绍社团同学去试镜，自己保留周末','她发来一张新模特的样片。你们在电话里聊了十来分钟，最后话题绕回了高中时常吃的那家凉面。',{su:4,social:2,mood:4},null,'enjoy']
 ]},
 {date:'2027-03-31',id:'southWindow',title:'有扇朝南的窗',where:'云溪花园 1206',when:s=>s.flags.dating&&!s.flags.newHome,body:'两室一厅，离学校十五分钟，房租平摊每人每月 1,800 元。周予安站在次卧门口，朝你比划一张书桌的宽度。\n房东说，钥匙今晚就能交。',choices:[
-['一起搬家，支付自己那份押金 ¥1,800','你们在门边画了一道铅笔线，量的却是新沙发能不能转过弯。最后它拆了四条腿才进门。',{flags:['together','newHome'],cash:-1800,bond:7,trust:4,mood:6},s=>s.cash>=3600,'love'],
+['先付押金 ¥1,800，另留一个月房租','房东收了押金，约好四月底再结首月房租。你们在门边画了一道铅笔线，量的却是新沙发能不能转过弯。最后它拆了四条腿才进门。',{flags:['together','newHome'],cash:-1800,bond:7,trust:4,mood:6},s=>s.cash>=3600,'love'],
 ['先不搬，留笔钱做各自想做的事','你递过去一张纸，周予安写了「进修」，你在旁边画了一台带长镜头的相机。',{flag:'chefDream',trust:5,discipline:2},null,'career'],
 ['暂时维持原样，周末再逛逛附近','下楼才发现巷子里有家放老电影的小店。你们在门口研究了半天排片表。',{spark:6,mood:3},null,'enjoy']
 ]},
 {date:'2027-04-10',id:'chairTest',title:'坐下以后呢',where:'雨桐穿搭研究所',when:s=>s.flags.modelJob,body:'试衣间门外传来一声脆响。摄影师手里的收腰夹掉在了地上。\n苏雨桐看着监视器问，「要不要再拍一遍？刚才那张站着很好看，坐下来就看不清腰线了。」',choices:[
-['把那把椅子搬到镜头中央','你先站着，再坐着，最后伸手去拿桌上的杯子。上线后第一条买家留言只有五个字，「我也要通勤」。',{flag:'chairSeries',model:.8,su:7,style:.7,fame:2},s=>s.flags.chairIdea||s.style>=3,'career'],
+['把椅子搬到镜头中央，拍一组通勤试穿照','你先站着，再坐下伸手去拿杯子，把腰线的变化拍清楚。店铺首页放上了这组照片。有人认出你，留言问「下回能试试长风衣吗？」',{flag:'chairSeries',model:.8,su:7,style:.7,fame:2},s=>s.flags.chairIdea||s.style>=3,'career'],
 ['换两种版型，给每张照片标上衣长','你和摄影师蹲在地上核对了半天尺码。雨桐把这张表挂在了详情页最上面。',{model:.6,style:.7,su:5,discipline:1},null,'study'],
 ['保留自然走动的几张花絮','摄影师笑着交来一张你追着滚走的夹子跑的照片。雨桐把它印在店里的感谢卡上。',{model:.5,mood:5,su:4},null,'enjoy']
 ]},
 {date:'2027-04-19',id:'noNarrator',title:'没有解说词的纪录片',where:'新闻楼放映室',body:'王老师手上还剩一个学生纪录片展映名额。要求只有一条，三分钟里不能出现解说词。你在剪辑台前坐下来，翻了翻过去八个月的素材。',choices:[
-['让老街从第一缕蒸汽醒来','摊主拉开铁门的声音和放学铃接在一起，最后一帧是孩子伸出的手。散场后，王老师问能不能给街坊们再放一遍。',{flag:'docShown',wang:12,study:6,edit:1,photo:.5},s=>(s.flags.marketDoc||s.flags.lotus||s.flags.afterHours)&&s.photo>=2,'study'],
+['补拍老街清晨的摊位，剪进展映短片','摊主拉开铁门的声音和放学铃接在一起，最后一帧是孩子伸出的手。散场后，王老师问能不能给街坊们再放一遍。',{flag:'docShown',wang:12,study:6,edit:1,photo:.5},s=>(s.flags.marketDoc||s.flags.lotus||s.flags.afterHours)&&s.photo>=2,'study'],
 ['录一段寝室四个人各自开门的声音','可可的钥匙会唱歌，若曦习惯用鞋尖顶门。雨眠的那一声最轻。片尾响起你拖着箱子进门的声音。',{flag:'doorFilm',mian:6,ke:4,ruo:5,edit:.7,study:3},null,'friends'],
-['让出名额，留下来给下一位放映员帮忙','投影机过热熄了一回。灯重新亮起时，后排的同学已经举着手机给她打好光了。',{wang:2,social:2,mood:3},null,'enjoy']
+['让出名额，留下来给下一位放映员帮忙','投影机过热熄了一回。你招呼后排同学举起手机，替放映员照亮插座。散场时王老师也来帮你们收线。',{wang:2,social:2,mood:3},null,'enjoy']
 ]},
 {date:'2027-05-04',id:'thirdShare',title:'合同背面的七个夜晚',where:'校门口咖啡馆',when:s=>s.flags.signed&&!s.flags.fair,body:'雨眠打开工时表，七行记录停在凌晨三点。她说另一家公司已经递来实习邀请，六月前得回复。\n「我想参与策划。下份合同，我想拿三成。」可可放下杯子，等你开口。',choices:[
 ['支持她拿三成，你和可可各拿 35%','雨眠把实习邀请放进归档。她打开另一个文件夹，里面躺着十四个她一直没敢拿出来的选题。',{flag:'fair',mian:13,ke:3,biz:.8},null,'friends'],
 ['接受新比例，请她主持每周选题会','会议纪要发到群里，第一项是「晚上十一点后，工作群全体静音」。你和可可同时回了句「收到」。',{flags:['fair','quietHours'],mian:10,discipline:3,biz:.7},s=>s.mian>=50&&s.social>=70,'career'],
-['保留原分成，五月底完成交接','雨眠接受了实习。她把常用片头、字体和联系人分好类，最后一栏写着「你们俩别忘了备份」。',{flag:'mianLeaving',ke:-3,mian:-4,edit:.6},null,'enjoy']
+['保留原分成，跟雨眠学完剪辑再交接','雨眠接了实习。你跟着她重剪了一遍片头，可可在旁边算下个月请人剪片的费用。临走前她只说了句「你们俩别忘了备份」。',{flag:'mianLeaving',ke:-3,mian:-4,edit:.6},null,'enjoy']
 ]},
 {date:'2027-05-08',id:'liveOffer',title:'每周再借两个晚上',where:'传媒公司会议室',when:s=>s.flags.signed&&!s.flags.renew,body:'新合同 6 月 1 日生效。团队月保底涨到 5 万元，原有每周三条视频照旧，另加两晚直播。可可翻到排班表，六月第一周已经用红笔圈了两天。',choices:[
-['续约，按新分工准备直播','你把第一场彩排写进日历。可可看了一眼自己的课表，又把日历往你这边推了推，「你也看看你的。」',{flag:'renew',biz:.7,ke:4,live:.5},null,'career'],
-['试着争取考试周预录，谈妥再签','你翻出旧合同里关于考试的附页。公司同意期末那周提前录，但六月首播日不能挪。',{flags:['renew','examReplay'],biz:1,study:2,live:.4},s=>s.flags.examClause&&s.biz>=1,'study'],
-['拒绝固定档期，六月起自己经营','可可迟疑了一会儿，在纸上写下「没有保底的第一个月」。你们决定先把这个月好好拍完。',{flag:'indie',mood:4,ke:-2,spark:3},null,'enjoy']
+['和可可对好排班，签下直播续约合同','你们把课表叠在一起，和公司敲定两个都没课的晚上。可可把签好的合同往包里一塞，「走，趁今晚还有空，吃宵夜去。」',{flag:'renew',biz:.7,ke:4},null,'career'],
+['试着争取考试周预录，谈妥再签','你翻出旧合同里关于考试的附页。公司同意期末那周提前录，但六月首播日不能挪。',{flags:['renew','examReplay'],biz:1},s=>s.flags.examClause&&s.biz>=1,'study'],
+['拒绝固定档期，六月起自己经营','可可迟疑了一会儿，在纸上写下「没有保底的第一个月」。你们决定先把这个月好好拍完。',{flag:'indie',mood:4,ke:-2},null,'enjoy']
 ]},
 {date:'2027-05-17',id:'twoExtra',title:'衣架末尾的两张吊牌',where:'夏装摄影棚',when:s=>s.flags.modelJob,body:'雨桐拿着度假系列的样衣来找你。加拍两场，酬劳 2,400 元，时间刚好占掉这周仅剩的两个空下午。她已经联系了另一位模特，今晚得给对方回话。',choices:[
-['接下两场，按实际尺码试穿','布景里那把遮阳伞倒了三次。最后你索性把它撑在手里，成了这次拍摄的主图。两场酬劳已经结清。',{flag:'summerShoot',cash:2400,stress:4,study:-3,model:.9,su:8},null,'career'],
+['接下两场，按实际尺码试穿','两场都拍到了天黑，复习计划也泡了汤。遮阳伞倒了三次，最后你索性撑在手里，成了主图。雨桐当晚结清了酬劳。',{flag:'summerShoot',cash:2400,stress:4,study:-3,model:.9,su:8},null,'career'],
 ['把档期让给新人，只帮忙选款','你给新人挑了一件有口袋的裙子。下班时她把两颗糖塞进那个口袋，跑回来分了你一颗。',{style:.6,su:4,mood:3},null,'friends'],
 ['留出两个下午，把落下的课程补上','你把课件按缺课日期排开，终于找到之前一直看不懂的那张图出自哪一讲。',{study:5,discipline:3},null,'study']
 ]},
 {date:'2027-05-25',id:'friedRice',title:'最后一盘蛋炒饭',where:'周家小馆',when:s=>s.flags.channel,body:'那期《餐厅打烊以后》只差最后一个镜头。周予安端着蛋炒饭坐下，镜头外的你问，「今天累不累？」\n他很久才说了声「有点」。可可把光标停在这句话前面。',choices:[
-['经他同意，留下这句没排练过的回答','有人留言，「看了这么多餐厅，最想吃的是最后这盘蛋炒饭。」评论下面，几百个夜班回家的人互道晚安。',{flag:'lastPlate',fans:126000,ke:4,trust:6,edit:.6},s=>s.flags.met&&s.zhou>=25&&(s.flags.fair||s.edit>=3),'career'],
-['只用锅铲声结尾，把话留给彼此','关了机，你把刚才的问题又问了一遍。这一次他终于慢慢说完了。',{flags:['quietMeal','met'],fans:12500,zhou:6,trust:8,mood:4},null,'love'],
-['拍一下挂在门上的打烊牌','风吹得门铃响了两次。观众说听见那声音，想起了小时候从学校回家的路。',{flag:'closingBell',fans:23000,photo:.5,edit:.4},null,'enjoy']
+['问过他，保留这句回答，剪好后公开发布','可可帮你把音乐淡出。视频上了热门，评论里几百个刚下夜班的人互道晚安。周予安说，「下次来拍，照旧就行。」',{flag:'lastPlate',fans:126000,ke:4,trust:6,edit:.6},s=>s.flags.met&&s.zhou>=25&&(s.flags.fair||s.edit>=3),'career'],
+['剪掉谈话，只发锅铲声收尾的版本','关了机，你又问了一遍「今天累不累」。这一次他终于慢慢说完了。成片发出去，观众都在跟着锅铲声猜调料。',{flags:['quietMeal','met'],fans:12500,zhou:6,trust:8,mood:4},null,'love'],
+['补拍打烊牌，配上门铃声发到账号上','风吹得门铃响了两次。观众说听见那声音，想起了小时候从学校回家的路。',{flag:'closingBell',fans:23000,photo:.5,edit:.4},null,'enjoy']
 ]},
-{date:'2027-05-28',id:'thirdNotice',title:'第三次提醒',where:'班级通知群',when:s=>academicRisk80(s)||s.study<65||s.discipline<24,body:'辅导员发来了学分与考勤核对表。6 月 4 日前需要到办公室说明情况，才能确认考试资格。手机屏幕暗了，映出你正皱着眉的脸。',choices:[
-['列出欠交的作业，请班长核对','清单里有一项已经交过。你找到回执，剩下的只能等去办公室面谈。',{flags:['warned','receipts'],study:2,discipline:2},null,'study'],
+{date:'2027-05-28',id:'thirdNotice',title:'第三次提醒',where:'班级通知群',when:s=>academicRisk80(s)||s.study<65||s.discipline<24,body:'辅导员发来了学分与考勤核对表。最迟 6 月 4 日下午两点半到办公室说明情况，逾期会影响英语成绩。手机屏幕暗了，映出你正皱着眉的脸。',choices:[
+['请班长核对回执，补做一道漏交的题','清单里有一项已经交过。你找到回执，又把另一道漏交的题补好，收进了面谈用的资料袋。',{flags:['warned','receipts'],study:2,discipline:2},null,'study'],
 ['告诉室友，拜托她们提醒自己','寝室群的名字变成「六月四号前去办公室」。可可说，谁都不准改回来。',{flag:'warned',ke:4,mian:3,mood:2},null,'friends'],
 ['设置截止提醒，今晚先休息','日历上多了一小块红色。你把手机扣在桌上，终于听清窗外开始下雨了。',{flag:'warned',stress:-3,mood:2},null,'enjoy']
 ]}
@@ -4505,7 +4505,7 @@ const summer=[
   date:'2027-06-01', id:'juneNotebook',title:'六月第一张便利贴',where:'南川大学 · 306 寝室',
   body:'可可把一本薄薄的台历拍在桌上。六月四号那格已经挤满了字，六月二十一号画着一只张嘴的大鲨鱼。\n「那是期末考。你自己挑个颜色，我这儿还有一支快没墨的绿笔。」',
   choices:[
-    ['把晚自习和雨眠写在同一格','雨眠把两人的手机扣在一起。「第一个翻过来的人，负责给另一个人默写单词。」',{flag:'studyPair',mian:3,study:2,discipline:1},null,'study'],
+    ['和雨眠约好晚自习，今晚开始互抽单词','你们背完第一单元，雨眠把两人的手机扣在一起。「第一个翻过来的人，负责给另一个人默写单词。」',{flag:'studyPair',mian:3,study:2,discipline:1},null,'study'],
     ['给自己留几个谁也约不到的晚上','绿笔果然写到一半就没墨了。你拿铅笔补上两个字。「休息。」',{flag:'summerEvenings',stress:-4,mood:4},null,'enjoy'],
     ['把直播放在前面，跟可可先对一遍台本','可可在第六页画了个箭头。「要是我卡壳，你就问我小时候最喜欢吃什么。」',{flag:'rehearsalNotes',live:0.4,ke:3,stress:1},s=>s.flags.renew,'career']
   ]
@@ -4514,20 +4514,20 @@ const summer=[
   date:'2027-06-03',id:'juneOffice',title:'空白的补交单',where:'明德楼 · 二楼',when:s=>!s.flags.renew && summerRisk(s),
   body:'雨眠拍下了办公室门口的通知。辅导员明天两点半就锁定出勤名单。桌上放着一张补交单，姓名和原因都得手写。',
   choices:[
-    ['敲门进去，跟老师说明经过','老师拉来一张椅子。你一条条对上缺勤日期，领了补交单，最后一页还夹着复习范围。',{flags:['counseled','officeHours'],study:4,wang:4},null,'study'],
-    ['不申诉，在空白栏写下八月补考时间','你把补交的机会留在桌上，今后有几门课需要从头再来。',{flag:'lateForm',study:-3,wang:-3},null,'enjoy']
+    ['进去说明出勤情况，核对后补交练习','辅导员收下补交单。你对着复习提纲订正了两道题，把练习交给王老师。',{flags:['counseled','officeHours'],study:4,wang:4},null,'study'],
+    ['放弃这次申诉，记下八月补考时间','你把笔还给雨眠。平时分就按原记录算，八月二十四日也得先空出来。',{flag:'lateForm',stress:2},null,'enjoy']
   ]
 },
 {
   date:'2027-06-04',id:'juneRehearsal',title:'两点整，关门前',where:'教学楼 · 二楼走廊',
-  body:'辅导员今天的谈话只排到两点半。手机上，直播间发来最后一次联排的进场码，开场也在两点。可可发来一条语音。\n「你等下在哪儿呀？导播让我数人头。」',
+  body:'辅导员今天的谈话只排到两点半。手机上，直播间发来最后一次联排的进场码，两点半就得进棚。可可发来一条语音。\n「你等下在哪儿呀？导播让我数人头。」',
   when:s=>s.flags.renew,
   choices:[
-    ['把办好的手续拍给可可，准时进棚','办公室早就留好了回执。你比导演还早到两分钟，第一次在提词器上看见自己的名字。',{flag:'rehearsed',live:0.7,ke:3,discipline:2},s=>!summerRisk(s),'career'],
-    ['去办公室，把主讲位让给可可','老师在两张补交单上都盖了章。「体育还是得自己跑。」手机上，可可的头像旁多了两个字，主讲。',{flags:['counseled','officeHours','keLeads'],study:5,wang:5,ke:2,stress:2},s=>summerRisk(s),'study'],
-    ['先去联排，等下周再找老师','镜头调准时，班群也发出了锁定名单。两门课的平时分都没能申诉，接下来能补的只剩卷面。',{flags:['rehearsed','lateForm'],live:0.8,study:-4,wang:-5},s=>summerRisk(s),'career'],
-    ['请可可主讲，自己留下核对复习范围','一行小字写着「听力录音不再重播」。你在笔记旁边画了三颗星。可可发来了自己站在一号机前的照片。',{flags:['officeHours','keLeads'],study:3,ke:2,wang:2},s=>!summerRisk(s),'study'],
-    ['缺席联排，请人帮忙录排练视频','回放里有一段十几秒的冷场。你把时间码记下，准备在首播当天补救。那段空白被你剪进了一支练习短片里。',{flag:'keLeads',ke:-3,study:-2,live:0.2},null,'enjoy']
+    ['告诉可可这边没事了，直接赶去联排','你踩着点赶到棚里，来得及和可可把开场练上两遍。第一次在提词器上看到自己的名字，你差点把它也念出来。',{flag:'rehearsed',live:0.7,ke:3,discipline:2},s=>!summerRisk(s),'career'],
+    ['请可可主讲，自己去补交材料和练习','辅导员盖好章，王老师带你过了一遍补交的练习。刚改完最后一道题，可可的照片就来了。她站在一号机前，朝你比了个耶。',{flags:['counseled','officeHours','keLeads'],study:5,wang:5,ke:2,stress:2},s=>summerRisk(s),'study'],
+    ['放弃这次申诉，赶去参加联排','你练到第三遍，班群里发出了锁定名单。平时分没能复核，英语得准备八月补考了。',{flags:['rehearsed','lateForm'],live:0.8,stress:4},s=>summerRisk(s),'career'],
+    ['请可可主讲，留下跟王老师核对复习范围','一行小字写着「听力录音不再重播」。你在笔记旁边画了三颗星。可可发来了自己站在一号机前的照片。',{flags:['officeHours','keLeads'],study:3,ke:2,wang:2},s=>!summerRisk(s),'study'],
+    ['两边都不去，晚点再看联排录像','临时顶上主讲的可可有点生气。你把回放里冷场的那十几秒反复听了几遍，试着对着镜子把话接上。',{flag:'keLeads',ke:-3,live:0.2},null,'enjoy']
   ]
 },
 {
@@ -4535,28 +4535,28 @@ const summer=[
   when:s=>s.flags.renew,
   body:'第一盒小馄饨刚盛进碗，勺子就把皮捅破了。屏幕上飘过一条弹幕，「跟我煮的一模一样」。\n导播在耳机里催，「换碗，快换碗。」',
   choices:[
-    ['把破了的那只捞起来，照着排练切近景','镜头正好拍见剖开的虾仁。可可接过话头，「好了，切面展示完毕。」那段回放成了店铺置顶。',{flag:'brokenWonton',live:1.2,biz:0.4,fans:12600,cash:1080,ke:3},s=>s.flags.rehearsed && (s.camera>=5||s.social>=74),'career'],
-    ['递给可可，问她小时候最爱吃什么','可可笑得差点没拿稳碗。「我爸包的，煮出来全是肉丸汤。」她一个人讲了四分钟，品牌方问能不能单约她一期。',{flags:['keSoloPitch','brokenWonton'],ke:5,live:0.5,fans:6700,cash:620},s=>s.flags.keLeads||s.flags.rehearsalNotes,'friends'],
-    ['承认煮过了头，现场重煮一锅','你老老实实守了三分钟的锅。在线人数掉了一截，留下的人开始在弹幕里报自己的煮法。',{flag:'brokenWonton',live:0.55,fans:1350,cash:220,stress:2},null,'enjoy'],
-    ['按导播的要求换碗，照着台本继续','这场播得很准时。下播后雨眠问，「那只破的能留给我吗？我中午还没吃。」',{live:0.35,cash:380,fans:720,mood:-2},null,'career']
+    ['把破了的那只捞起来，照着排练切近景','镜头正好拍见剖开的虾仁。可可接过话头，「好了，切面展示完毕。」你和店铺谈好置顶回放，当晚就收到了带货提成。',{flag:'brokenWonton',live:1.2,biz:0.4,fans:12600,cash:1080,ke:3},s=>s.flags.rehearsed && (s.camera>=5||s.social>=74),'career'],
+    ['递给可可，问她小时候最爱吃什么','可可笑得差点没拿稳碗。「我爸包的，煮出来全是肉丸汤。」这段带来不少新订单。品牌方结了提成，又问能不能单约她一期。',{flags:['keSoloPitch','brokenWonton'],ke:5,live:0.5,fans:6700,cash:620},s=>s.flags.keLeads||s.flags.rehearsalNotes,'friends'],
+    ['承认煮过了头，现场重煮一锅','你守了三分钟的锅。在线人数掉了一截，留下的人开始在弹幕里报自己的煮法。临下播又卖出几盒，赚了点提成。',{flag:'brokenWonton',live:0.55,fans:1350,cash:220,stress:2},null,'enjoy'],
+    ['按导播的要求换碗，照着台本继续','直播准点收工，店铺也结了提成。回看时，你还是觉得那只破掉的小馄饨比台本有意思多了。',{live:0.35,cash:380,fans:720,mood:-2},null,'career']
   ]
 },
 {
   date:'2027-06-12',id:'juneTrack',title:'白线另一头',where:'南川大学 · 东操场',
   body:'八百米分组表贴在铁丝网上。若曦的号码布压在水杯底下，她今天比完就得赶省队的选拔车。\n「最后一个弯道往左看，那里有棵长得特别像西兰花的树。过了它就快到了。」',
   choices:[
-    ['跟第一组起跑，守住自己的配速','最后一个弯道你真的看到了那棵树。若曦在成绩单边上画了一颗西兰花，旁边写着「通过」。',{flag:'peClear',sport:3,ruo:5,study:2,stress:4},s=>s.sport>=56 && s.stress<80,'fit'],
+    ['跟第一组起跑，守住自己的配速','最后一个弯道你真的看到了那棵树。若曦在成绩单边上画了一颗西兰花，旁边写着「通过」。',{flag:'peClear',sport:3,ruo:5,stress:4},s=>s.sport>=56 && s.stress<80,'fit'],
     ['请若曦教自己分段跑，留在第二组','若曦用鞋尖在地上划了两道刻度。第二组冲线时她已经上车了，你把合格的成绩拍给她看。',{flag:'peClear',sport:2,ruo:4,stress:3},s=>s.sport>=37 && (s.ruo>=30||s.discipline>=55),'friends'],
     ['按平常的节奏跑，接受这次成绩','到终点已经没人喊加油了。老师勾完出勤，在表上写下「基础项完成」。',{flag:'peClear',sport:1,stress:2},s=>s.sport>=43,'fit'],
     ['慢慢跑完，领一张暑期补测单','你和最后一位同学互相击了个掌。老师把补测单递过来，提醒你八月二十四日还要回来一次。',{flag:'peRetry',sport:1,stress:2,mood:-2},s=>s.sport<43,'fit'],
-    ['申请缓测，帮若曦赶上校车','校车关门前，若曦把一张写着训练计划的便签塞进你手里。「八月二十四，别又忘啦。」',{flag:'peRetry',ruo:6,stress:-1},null,'friends']
+    ['申请缓测，帮若曦赶上校车','你办好缓测，替若曦拎着包跑到车站。上车前她塞给你一张训练表。「八月二十四，记得回来跑啊。」',{flag:'peRetry',ruo:6,stress:-1},null,'friends']
   ]
 },
 {
   date:'2027-06-18',id:'juneBrand',title:'裙子上的一只口袋',where:'雨桐穿搭研究所 · 板房',
   body:'雨桐的第一批样衣已经排上衣架。她拿起一条裙子，「打样师说，做口袋要多一道工序。可是我拍摄的时候，手都不知道往哪儿放。」\n桌上摊着一份联名邀请，还有一张沾了粉笔灰的摄影报价单。',
   choices:[
-    ['签下联名，第一款就做带口袋的裙子','雨桐在版纸上描出你的手机轮廓。「得够深。以后这条线的样衣，每批都得请你回来试。」',{flags:['brand','pocketDress'],su:4,biz:0.6,style:0.6,model:0.5,stress:2},s=>s.flags.modelJob || (s.style>=4 && s.su>=55),'career'],
+    ['签下联名，试穿样裙，调整口袋位置','你把临时缝上的口袋往下挪了两厘米，走了几步。雨桐顺着你的手机描了个圈。「得够深。以后每批样衣都得请你回来试。」',{flags:['brand','pocketDress'],su:4,biz:0.6,style:0.6,model:0.5,stress:2},s=>s.flags.modelJob || (s.style>=4 && s.su>=55),'career'],
     ['接一次拍摄，把同一条裙子拍出三种穿法','最后一张是在公交车上拍的。雨桐把那张选做封面，给你结了摄影费。',{flag:'summerPhoto',su:2,photo:0.5,cash:680},s=>s.photo>=4,'career'],
     ['帮她找几个身材不同的同学来试版','试到第五个人，大家一致要求把口袋往下移两厘米。雨桐把每个人的名字都写进了鸣谢。',{flag:'testPanel',su:4,social:2,style:0.35},null,'friends'],
     ['暑假先不接新工作，帮她把样衣收好','雨桐把笔帽扣上。「行，等我忙完，咱俩穿睡衣去楼下吃刨冰。」',{mood:4,stress:-2},null,'enjoy']
@@ -4566,10 +4566,10 @@ const summer=[
   date:'2027-06-21',id:'juneExam',title:'英语听力最后一道题',where:'明德楼 · 402',
   body:'录音里问，火车究竟在哪一站停。你犹豫着改了一次答案。交完卷，才发现大家争得最凶的也是这一题。\n这周的成绩会直接发到教务系统。最后半天复核时间，怎么用？',
   choices:[
-    ['带上课堂笔记，逐项核对平时分','一页漏登的课堂练习补了回来。英语险过，你给自己那本卷了边的笔记拍了张纪念照。',{flag:'passed',study:3,wang:3,mood:4},s=>summerReady(s)||(!summerRisk(s)&&s.study>=46),'study'],
+    ['带上课堂笔记，逐项核对平时分','一页漏登的课堂练习补了回来，英语险过。你照着笔记把那页题重做了一遍。',{flag:'passed',study:3,mood:4},s=>summerReady(s)||(!summerRisk(s)&&s.study>=46),'study'],
     ['和同学对答案，查清听力的地名','原来两站同名，一站在河东，一站在河西。教务系统刷新后，英语一栏亮起了绿色。',{flag:'passed',study:1,social:2},summerReady,'friends'],
     ['先关手机，等系统自己出分','雨眠发来一张列车时刻表，圈出了正确答案。你笑着点进教务系统，英语过了。',{flag:'passed',stress:-2,mood:3},summerReady,'enjoy'],
-    ['找老师把错题拷走，登记八月补考','老师拿出往年卷子。「今天先弄明白你丢分最多的地方。」英语补考定在八月二十四日。',{flags:['failed','examNotes'],wang:3,study:3},s=>!summerReady(s),'study'],
+    ['请老师讲解错题，准备八月补考','英语没过。你跟着老师把听力错题捋了一遍，带走一份往年卷。补考定在八月二十四日。',{flags:['failed','examNotes'],study:3},s=>!summerReady(s),'study'],
     ['让成绩先落定，回去好好睡一觉','醒来时收到一封补考通知。你把八月二十四日圈好，顺手把闹钟名字改成了「别上错火车」。',{flag:'failed',mood:-2,stress:-3},s=>!summerReady(s),'enjoy']
   ]
 },
@@ -4577,19 +4577,19 @@ const summer=[
   date:'2027-06-29',id:'juneLastDoor',title:'借一张照片，放在片尾',where:'校刊编辑部 · 西窗',
   body:'即将毕业的顾辰在剪一部校园短片，最后几秒还是黑屏。\n「我想找一张能让人听见声音的照片。放映只在礼堂，不过观众有可能会拍下来。」',
   choices:[
-    ['把《慢了半步》留在相册，另拍一次定时快门','两人又一次没赶上倒计时。这回镜头只对着桌面，画面里一只手扶住了差点翻倒的杯子。',{flag:'timerAgain',photo:0.4,trust:3,spark:3},s=>s.flags.photoPair && s.flags.dating,'love'],
-    ['去拍打烊时的门铃，借给他做片尾','顾辰把门铃声放在黑屏前的半秒。第一排有人下意识回头看门。',{flag:'bellPhoto',photo:0.5,aura:2,wang:2},null,'study'],
-    ['把这几秒留给毕业生的笑声','顾辰采纳了这个主意。片尾一片漆黑，全场却跟着笑了起来。',{flag:'blackScreen',edit:0.4,mood:4},null,'enjoy']
+    ['保留私藏照，和予安另拍一张借给顾辰','你们把镜头对准桌面。快门响时，他正好扶住你差点碰翻的杯子。你们都同意，片尾就用这张。',{flag:'timerAgain',photo:0.4,trust:3,spark:3},s=>s.flags.photoPair && s.flags.dating,'love'],
+    ['去小馆拍下门铃，连同铃声一起借给顾辰','顾辰把门铃声放在画面变黑前的半秒。第一排有人下意识回头看门。王老师回过头来，朝你竖了个大拇指。',{flag:'bellPhoto',photo:0.5,wang:2},null,'study'],
+    ['录下毕业生的笑声，剪进黑屏的几秒钟','顾辰采纳了这个主意。片尾一片漆黑，全场却跟着笑了起来。',{flag:'blackScreen',edit:0.4,mood:4},null,'enjoy']
   ]
 },
 {
   date:'2027-07-01',id:'julyTripod',title:'写在菜单背面的日子',where:'周家小馆 · 靠窗的桌子',when:s=>s.flags.dating,
   body:'周予安把小馆的菜单翻到背面，画了一张歪歪扭扭的八月日历。\n「北岸那边有位师傅肯教我做鱼，整个八月，每周过去三晚。我很想去。你先别急着答，今晚想怎么过？」',
   choices:[
-    ['「第三百天了，学长。今晚换我给你做饭？」','他把菜单翻过来，画了一碗面，旁边写着「300」。厨房里两双筷子同时伸进锅里，抢最后一颗丸子。',{flag:'sundayDate',cook:0.4,spark:5,zhou:3},s=>s.flags.ferry || s.flags.juneStart,'love'],
-    ['一起翻看两张拍糊的照片，挑个固定的约会日','他把每周四用红笔圈住。「这天都不接活。谁先加班，谁就负责重新约。」',{flag:'thursdayDate',trust:5,spark:6,zhou:3},s=>s.flags.timerAgain,'love'],
+    ['「第三百天了，学长。今晚换我给你做饭？」','他在菜单背面画了碗面，旁边写着「300」，又圈出周日，「以后这天咱俩一起做饭吧。」你煮好面，两双筷子同时伸进锅里，抢最后一颗丸子。',{flag:'sundayDate',cook:0.4,spark:5,zhou:3},s=>s.flags.ferry || s.flags.juneStart,'love'],
+    ['一起翻看两张定时快门照，挑个固定的约会日','他把每周四用红笔圈住。「这天都不接活。谁先加班，谁就负责重新约。」',{flag:'thursdayDate',trust:5,spark:6,zhou:3},s=>s.flags.timerAgain,'love'],
     ['撒娇要一份布丁，请他把课表也发过来','他给布丁插上小纸旗，上面写着「周日，休息」。课表发来后，两个人挑了一个都能睡懒觉的周日。',{flag:'sundayDate',trust:3,zhou:3,mood:4},null,'love'],
-    ['把八月的晚上留给自己，今晚只聊好吃的','周予安认真听完你的暑假计划，在菜单背面给你写了三家自己一个人也好点菜的小店。',{flag:'soloNights',bond:-3,spark:3,mood:5},null,'enjoy']
+    ['把八月的晚上留给自己，今晚只聊好吃的','周予安认真听完你的暑假计划，在菜单背面给你写了三家自己一个人也好点菜的小店。',{flag:'soloNights',mood:5},null,'enjoy']
   ]
 },
 {
@@ -4597,26 +4597,26 @@ const summer=[
   body:'若曦发来省队选拔赛的录像。她在终点慢了七秒，没进名单。赞助商却把她冲线前的画面配上了「赢家」两个字。\n「我想自己剪一版。那七秒，我想留着。」',
   choices:[
     ['陪她剪完，最后七秒只留喘气声','若曦删除了草稿里的所有标语，按下发布。第一条评论来自跑在她前面的选手，「下次一起练？」',{flag:'sevenSeconds',edit:0.45,ruo:7,stress:2},null,'friends'],
-    ['问她愿不愿意把原片留给校队做训练分析','教练回了三页批注。若曦挑出最难看的那张截图，设成下一轮训练的手机壁纸。',{flag:'runNotes',sport:3,ruo:4},null,'fit'],
-    ['帮她和品牌谈原片授权，署名归她','品牌同意把采访交给若曦自己剪。她开出的第一个条件是，片名只能叫《第九名》。',{flag:'sevenSeconds',biz:0.55,ruo:6,social:2},s=>s.biz>=4 && s.ruo>=34,'career']
+    ['问她能否请教练分析原片，跟着练配速','若曦同意了。教练回了三页批注。你照着第一条跑了两圈才明白，想在最后一段加速，起步就得慢一点。',{flag:'runNotes',sport:3,ruo:4},null,'fit'],
+    ['帮她和品牌谈原片授权，署名归她','品牌同意授权若曦剪辑并署名。她留下了冲线前的七秒，片名只写了三个字，《第九名》。',{flag:'sevenSeconds',biz:0.55,ruo:6,social:2},s=>s.biz>=4 && s.ruo>=34,'career']
   ]
 },
 {
   date:'2027-07-14',id:'julyKeKitchen',title:'可可想一个人出镜',where:'唐家厨房 · 视频电话',
   body:'可可把手机架在酱油瓶前。画面里，唐爸爸正低头包馄饨。\n「我想做一期只有我和我爸的。以后，可能还会有第二期。」她停了停，「我一直在想，开头应该叫我什么。」',
   choices:[
-    ['把首播时的那句话剪给她，给她的个人栏目开头','唐爸爸隔着镜头纠正，「我煮的叫元宝汤！」当天晚上，可可把新栏目定名为《老唐不服》。',{flag:'tangShow',ke:7,mian:3,fans:3600,edit:0.3},s=>s.flags.keSoloPitch,'friends'],
-    ['在共同账号开个专栏，署她自己的名字','可可发来一版片头。她把两个人的账号名缩到角落，正中间第一次只有「唐可可」三个字。',{flag:'tangShow',ke:4,fans:1100,biz:0.25},s=>s.flags.channel,'career'],
+    ['用首播那句「肉丸汤」做片头，发到共同账号','唐爸爸隔着镜头纠正，「我煮的叫元宝汤！」可可给栏目起名《老唐不服》。视频一发，首播那晚的观众全来报到了。',{flag:'tangShow',ke:7,fans:3600,edit:0.3},s=>s.flags.keSoloPitch,'friends'],
+    ['在共同账号开专栏，用可可的名字发布','你和可可谈好栏目分工。《老唐不服》第一期上线，片头正中间只有「唐可可」三个字。评论区已经有人在催下一集。',{flag:'tangShow',ke:4,fans:1100,biz:0.25},s=>s.flags.channel,'career'],
     ['陪她注册自己的账号，今晚当第一个观众','可可的第一条视频只有四次播放。你看了三次，剩下一次是唐爸爸。',{flag:'keOwn',ke:6,mood:3},null,'friends'],
-    ['让她自己选，先听她爸讲完那年过年的事','可可自己开了账号。那段讲了两遍都没讲完的往事，最后被她留给了家里人。',{flag:'keOwn',taste:0.3,mood:4},null,'enjoy']
+    ['让她自己选，先听她爸讲完那年过年的事','可可自己开了账号。那段讲了两遍都没讲完的往事，最后被她留给了家里人。',{flag:'keOwn',mood:4},null,'enjoy']
   ]
 },
 {
   date:'2027-07-23',id:'julyTicket',title:'雨眠的单程票',where:'南川站 · 候车厅',
   body:'雨眠要去海边参加一个月的纪录片工作坊。行李箱里装着收音杆，拉链怎么也合不上。\n「我想拍末班公交。每天最后一趟，像一场散场电影。」她把一只备用耳机递给你，「家乡这边的声音，你能留一段给我吗？」',
   choices:[
-    ['用上次的门铃，录下小馆收摊后的一站路','雨眠在车上就剪出了第一版。门铃一响，下一秒正好是公交车关门。她在片头加上了两个名字。',{flag:'lastBus',mian:5,edit:0.65,stress:1},s=>s.flags.bellPhoto,'study'],
-    ['答应录一段窗外的报站声，保留整段环境声','窗外的报站声被楼下的炒菜声盖住一半。雨眠听完说，「真好，这一站有人在等饭吃。」',{flag:'lastBus',mian:4,edit:0.3},null,'friends'],
+    ['把上次录的门铃声和末班车关门声剪在一起','你赶上末班车，录下一站路的声音。第一版发过去，雨眠正好到站。她在片头加上了两个名字。',{flag:'lastBus',mian:5,edit:0.65,stress:1},s=>s.flags.bellPhoto,'study'],
+    ['录下报站声，剪一段带着街上动静的录音','你剪掉开头的杂音，把楼下盖过半句报站声的炒菜声留下了。雨眠听完说，「真好，这一站有人在等饭吃。」',{flag:'lastBus',mian:4,edit:0.3},null,'friends'],
     ['不接录音，只帮她把收音杆寄走','她干脆在海边找了搭档。寄件单的备注栏里，你替她写了一句「请轻放，这里面装着整座城」。',{flag:'seaPartner',mian:2,stress:-2},null,'enjoy']
   ]
 },
@@ -4626,17 +4626,17 @@ const summer=[
   body:'样衣坐下去时口袋会翻边。雨桐已经试了十次，第十一次干脆把手机放在了凳子上。\n「改版要晚一个星期，赶不上这轮上新了。预售的客人还在等。」',
   choices:[
     ['延期，录一条试穿说明，让客人自己决定退不退','有人退单，也有人寄来一张自己画的版纸。雨桐把那张纸钉到了墙上，第一批成衣晚了一周寄出。',{flag:'pocketDelay',su:5,biz:0.5,stress:2,style:0.4},null,'career'],
-    ['这批先撤下，把布留给下一季','雨桐在订单页写下停产说明。两个人拆掉一件样衣的口袋，把它缝在工作室的围裙上。',{flag:'pocketStop',mood:-2,su:2,stress:-2},null,'enjoy'],
-    ['按新的裁片试一版，把过程拍给预购用户','第十二次，手机终于安安稳稳待在原处。雨桐在你的签名旁写下「联合设计」，转来首笔设计费。',{flag:'pocketDesign',cash:1200,style:0.6,stress:3,su:6},s=>s.style>=6 && s.biz>=4 && s.stress<75,'study']
+    ['这批先撤下，把布留给下一季','你们给预售的客人退了款，雨桐写下停产说明。两个人拆掉一件样衣的口袋，缝在工作室的围裙上。',{flag:'pocketStop',mood:-2,su:2,stress:-2},null,'enjoy'],
+    ['一起改裁片试穿，把过程拍给预购的客人','第十二次，手机终于稳稳待在口袋里。你把试穿视频和新发货日期一起发了出去。雨桐在你名字旁写下「联合设计」，转来首笔设计费。',{flag:'pocketDesign',cash:1200,style:0.6,stress:3,su:6},s=>s.style>=6 && s.biz>=4 && s.stress<75,'study']
   ]
 },
 {
   date:'2027-08-10',id:'augNight',title:'没有人催着关灯的晚上',where:'南川 · 客厅',
   body:'暴雨把街口的灯照成一团橙色。短剧停在「是否继续播放」，手机只剩 8% 的电。一条本地电台的征集滚过屏幕，「请发来你家此刻的声音。」',
   choices:[
-    ['趁予安在北岸学做鱼，录一段给他听','发送时忘了掐掉结尾那句「他什么时候回来呀」。周予安回了一段油锅滋啦声，最后也小声补了一句，「快啦。」',{flag:'rainAudio',spark:6,trust:3,mood:4},s=>s.flags.dating && (s.flags.thursdayDate||s.flags.sundayDate||s.flags.soloNights),'love'],
-    ['剪一条客厅里的迷你深夜食堂','镜头里没有人，只有茶几、靠垫和摊开的菜单。有人留言说，今天第一次觉得一个人吃晚饭也挺有意思。',{flag:'rainAudio',fans:8200,edit:0.45,taste:0.35},s=>s.flags.channel && s.lazy>=65 && s.greed>=65 && s.photo>=4,'career'],
-    ['把雨声发给电台，戴上耳机等自己的名字','半小时后，主持人说「这一段来自南川的知晴」。雨声从耳机里传回来，和窗外错开了半拍。',{flag:'rainAudio',mood:5,aura:2},null,'friends'],
+    ['趁予安在北岸学做鱼，录一段给他听','发送时忘了掐掉结尾那句「他什么时候下课呀」。周予安回了一段油锅滋啦声，最后也小声补了一句，「快啦。」',{flag:'rainAudio',spark:6,trust:3,mood:4},s=>s.flags.dating && (s.flags.thursdayDate||s.flags.sundayDate||s.flags.soloNights),'love'],
+    ['拍一段独自吃晚饭的短片，剪好发到账号上','镜头里没有人，只有茶几上的一碗面。你试了两种拌酱，留了句「还是加点醋好吃」。有人留言说，第一次觉得一个人吃晚饭也挺有意思。',{flag:'rainAudio',fans:8200,edit:0.45,taste:0.35},s=>s.flags.channel && s.lazy>=65 && s.greed>=65 && s.photo>=4,'career'],
+    ['把雨声发给电台，戴上耳机等自己的名字','半小时后，主持人说「这一段来自南川的知晴」。雨声从耳机里传回来，和窗外错开了半拍。',{flag:'rainAudio',mood:5},null,'friends'],
     ['把手机插上电，窝回沙发再看一集','片尾曲快结束的时候，雨停了。你把剧里那句好笑的台词抄进了备忘录。',{mood:5,stress:-3},null,'enjoy']
   ]
 },
@@ -4644,29 +4644,29 @@ const summer=[
   date:'2027-08-19',id:'augBus',title:'末班车，终点站',where:'海边工作坊 · 线上放映室',
   body:'雨眠的短片进了工作坊的结业展。最后一个空镜里，司机从座椅下面捡起一只落单的童鞋。\n「灯亮了以后，我要上台。你觉得第一句话说什么好？」',
   choices:[
-    ['「前几个月，我连出现在合照里都要犹豫。」','她说完第一句，主动走到灯下。她仍不愿别人代发自己的照片，这次却亲手按下了直播键。',{flag:'mianSpeaks',mian:6,social:2},s=>s.flags.privatePic && s.mian>=60,'friends'],
-    ['「请大家再听一次，你们能听见炒菜或关门吗？」','第二次放映，有人在黑暗中笑出声。字幕滚到最后，你看见了自己的名字和工种，南川录音。',{flag:'soundCredit',edit:0.65,mian:4,wang:3},s=>s.flags.lastBus,'study'],
-    ['「那只鞋后来有人领走了。」','全场笑了。雨眠说，司机记得那孩子坐哪一趟，第二天就把鞋带过去了。',{mian:3,mood:4},null,'enjoy'],
-    ['「我的搭档也在现场，想请她一起说两句。」','雨眠把话筒分给身边的女孩。两个人决定把拍摄手记整理出来，投给秋季影展。',{flag:'festivalTeam',mian:2,edit:0.2},s=>s.flags.seaPartner,'career'],
-    ['让她先问观众，他们最后一次坐公交是什么时候','连主持人也开始翻乘车记录。雨眠忘了背稿，反倒把半小时的交流会主持完了。',{flag:'mianSpeaks',mian:3,aura:1},null,'friends']
+    ['「刚开学时，我还不愿意让别人发我的照片。」','雨眠说完，自己走到了镜头前。你在屏幕这头朝她挥手，她也笑着挥了挥。',{flag:'mianSpeaks',mian:6},s=>s.flags.privatePic && s.mian>=60,'friends'],
+    ['「再听一遍好吗？你们听见南川的声音了吗？」','第二次放映，有人在黑暗中笑出声。字幕滚到最后，你看见了自己的名字和工种，南川录音。',{flag:'soundCredit',mian:4,mood:4},s=>s.flags.lastBus,'study'],
+    ['让她讲讲那只鞋后来怎么样了','「司机记得那孩子坐哪一趟，第二天就把鞋带过去了。」说到这儿，雨眠也跟着台下的人一起笑了。',{mian:3,mood:4},null,'enjoy'],
+    ['「我的搭档也在现场，想请她一起说两句。」','雨眠把话筒分给身边的女孩。两个人决定把拍摄手记整理出来，投给秋季影展。',{flag:'festivalTeam',mian:2},s=>s.flags.seaPartner,'career'],
+    ['让她先问观众，他们最后一次坐公交是什么时候','连主持人也开始翻乘车记录。雨眠忘了背稿，反倒把半小时的交流会主持完了。',{flag:'mianSpeaks',mian:3},null,'friends']
   ]
 },
 {
   date:'2027-08-24',id:'augMakeup',title:'提前开学的那一批人',where:'南川大学 · 补考报到处',when:s=>s.flags.failed || s.flags.peRetry,
   body:'校园里只有两扇门开着，东操场的铁门和明德楼的玻璃门。报到处的桌上有薄荷糖，还有一份秋季重修课表。\n老师把表格翻到你的那一页。',
   choices:[
-    ['带齐资料，按通知完成所有补考','最后一枚章落下时，你把薄荷糖揣进兜里。回宿舍路上，你把秋季重修课表折成了一架飞机。',{flag:'makeupPassed',study:4,sport:2,mood:7,stress:4},s=>(!s.flags.failed||s.study>=56||s.flags.examNotes)&&(!s.flags.peRetry||s.sport>=43||s.flags.runNotes),'study'],
-    ['参加现有场次，缺的学分留到秋天','老师核对完登记表，划掉了其中一个时段。「秋季还有小班，别和别的选修撞了。」',{flag:'summerRetake',study:2,discipline:2,stress:2},null,'fit'],
-    ['登记跟下一届重修，给新课表空出时间','你收下课表。新任课老师叫你开学第一周来坐第一排，方便认脸。',{flag:'summerRetake',wang:1,stress:-2},null,'enjoy']
+    ['按通知参加全部补考和补测','核对完成绩，老师盖了章。「都过了。」你把薄荷糖揣进兜，回去路上把秋季重修课表折成了一架飞机。',{flag:'makeupPassed',study:4,sport:2,mood:7,stress:4},s=>(!s.flags.failed||s.study>=56||s.flags.examNotes)&&(!s.flags.peRetry||s.sport>=43||s.flags.runNotes),'study'],
+    ['找老师核对缺的学分，排好秋季重修计划','你逐项对过学分，把重修小班的时间抄进课表，又跟老师确认了一遍，和别的选修都错开了。',{flag:'summerRetake',discipline:2,stress:2},null,'study'],
+    ['登记跟下一届重修，给新课表空出时间','你收下课表。新任课老师叫你开学第一周来坐第一排，方便认脸。',{flag:'summerRetake',stress:-2},null,'enjoy']
   ]
 },
 {
   date:'2027-08-31',id:'augThirtyOne',title:'旧相册的最后一格',where:'南川大学 · 306 寝室',
   body:'一年过去，306 的门依然要往上提一下才能关好。可可带回来几张贴纸，若曦洗了床单，雨眠掏出一本只剩最后一格的相册。\n「明天就有新生叫我们学姐了。放哪张？」',
   choices:[
-    ['照着甜品店那张再坐一遍，依旧只留给四个人','店里的椅子换了，四个人倒是一次就找对了位置。两张照片叠在一起，可可的手都在偷偷够最后一块蛋糕。',{flag:'tableAgain',ke:4,ruo:4,mian:4,mood:6},s=>s.flags.foursome,'friends'],
-    ['把旧门铃旁的定时快门照洗出来','相纸显影的时候，才看到玻璃上重叠的两个影子。你把日期端端正正地写在背面。',{flag:'summerAlbum',spark:4,bond:3,photo:0.4},s=>s.flags.dating && (s.flags.bellPhoto||s.flags.timerAgain),'love'],
-    ['放进一张自己拍的校园夜景','你在最后一格写道，「我在这里住了一年，今天才发现图书馆楼顶有一颗星星。」',{flag:'summerAlbum',photo:0.35,mood:4},null,'study'],
+    ['照着开学那天的合照再拍一张，只留给四个人','可可又把手机架到箱子上。若曦这次踩住了轮子，倒计时一响，四个人还是一起伸手去捞。',{flag:'tableAgain',ke:4,ruo:4,mian:4,mood:6},s=>s.flags.foursome,'friends'],
+    ['和予安在小馆门口补拍一张定时合照','你调好角度，让门铃也入了镜。快门响的时候，你们刚好一起回头。两个人挑中同一张，洗出来夹进了相册。',{flag:'summerAlbum',spark:4,bond:3,photo:0.4},s=>s.flags.dating && (s.flags.bellPhoto||s.flags.timerAgain),'love'],
+    ['去拍一张校园夜景，洗出来放进相册','你在最后一格写道，「我在这里住了一年，今天才发现图书馆楼顶有一颗星星。」',{flag:'summerAlbum',photo:0.35,mood:4},null,'study'],
     ['先空着，等明年今天再决定','可可把空位拿贴纸封上。有人写下一个日期，有人画了一只没包好的馄饨。',{flag:'emptyFrame',mood:5,ke:2},null,'enjoy']
   ]
 }
@@ -5040,26 +5040,26 @@ function commonStories(){
   ['','昨晚还在想，到了一个谁都不认识我的地方，第一句话要怎么介绍自己。'],
   ['','进校门才十分钟，那张照片就又跑到了我前面。']
  ],[
-  ['是我，不过那都是以前的事啦。','清妍翻过地图，在空白处给我画了一条通往食堂的小路。',{flag:'newStart',social:1,mood:2},'enjoy',{A:2},[
-   ['qing','好。那重新认识一下，夏同学，在南川的第一顿想吃什么？'],
-   ['me','这题我会。哪家最好吃？'],
+  ['是我呀。学姐，南川哪家食堂最好吃？','清妍翻过地图，在空白处给我画了一条通往食堂的小路。',{flag:'newStart',social:1,mood:2},'enjoy',{A:2},[
+   ['qing','那得先问问你，第一顿想吃甜的还是咸的？'],
+   ['me','这题我会。糖醋小排，两边都沾！'],
    ['','她把地图翻过来，从宿舍楼画了一条歪歪扭扭的线，一直画到二食堂的糖醋小排。'],
    ['qing','近路。一般人我可不告诉她。']]],
-  ['本人和照片比起来怎么样？','清妍加了我的微信，发来的第一条是两秒的语音。',{flag:'qingFocus',aura:1,fame:2,qing:5},'career',{B:2},[
-   ['qing','大庭广众的，你确定要我在这儿说？'],
+  ['本人和照片比起来怎么样？帮我拍张新头像呗。','清妍加了我的微信，发来的第一条是两秒的语音。',{flag:'qingFocus',camera:.3,qing:5},'career',{B:2},[
+   ['qing','站树荫底下吧。至于哪张好看，你确定要我在这儿说？'],
    ['me','那私下说。扫我？'],
-   ['','人都走出好几步了，手机轻轻震了一下。我点开一条两秒的语音。'],
+   ['','我按她的手势侧过身，试了两次才没眯眼。走出好几步，手机震了一下。新头像下面还有条语音。'],
    ['qing','本人更好看。这句话我只说一次。']]],
-  ['那场运动会我还拿过奖呢。','清妍替我圈出校田径队招新的日期。',{flag:'oldRunner',sport:1,discipline:.2},'fit',{C:2},[
+  ['那场接力我拿了奖。学姐，校队还招人吗？','清妍替我圈出校田径队招新的日期。',{flag:'oldRunner',mood:3},'fit',{C:2},[
    ['qing','怎么没人把这个也写上去？跑的哪一棒？'],
-   ['me','最后一棒。回头是在等队友。我们那天破了校纪录。'],
+   ['me','最后一棒。照片里回头是在等队友。我们那天破了校纪录。'],
    ['','说到最后十米，我下意识攥紧了空出来的那只手。'],
    ['qing','操场从东门进。校队招新，日期我帮你圈上了。']]],
-  ['我一直想知道，拍这张照片的人是谁。','清妍把旧帖地址传给了我。最早的那条转发没有署名。',{flag:'photoAuthor',photo:.2,major:1},'study',{D:2},[
+  ['能把原帖发我吗？我想查查拍这张照片的人是谁。','清妍把旧帖地址传给了我。最早的那条转发没有署名。',{flag:'photoAuthor',major:1},'study',{D:2},[
    ['qing','你也不知道？我以为是你们学校请的摄影师。'],
    ['me','我问过老师。学校摄影队都站在终点，这张是从弯道外边拍的。'],
    ['qing','旧帖发你了。找到了，替我问问那天还拍了谁。'],
-   ['','我把照片放到最大。画面左下角，露着半截很旧的红色相机带。']]]
+   ['','我翻到最早一条转发，没找到署名，又把照片放到最大。画面左下角，露着半截很旧的红色相机带。']]]
  ]),
  chapter(1,3,'firstTable','四个人的第一张合照','女生宿舍 306','倒计时还剩三秒，行李箱自己跑了。',s=>[
   ['','门牌上写着 306。我推开门，一只粉拖鞋迎面飞来。'],
@@ -5080,29 +5080,29 @@ function commonStories(){
   ['','我第一次听见雨眠笑。她笑得要靠着桌子，耳机都挂到了下巴底下。'],
   ['mian','等一下，照片能发我一张吗？还有……能不能别把我的脸发到网上？']
  ],[
-  ['好，这张只留给我们四个。','雨眠挑中了未来的聊天背景。可可提议建个四人寝室群。',{flags:['foursome','privatePic'],ke:5,mian:6,mood:3},'friends',{A:2},[
+  ['放心，雨眠。原图只发咱们寝室群。','雨眠挑中了未来的聊天背景。可可提议建个四人寝室群。',{flags:['foursome','privatePic'],mian:6},'friends',{},[
    ['mian','我想拿它当聊天背景。你们看，把气泡放到可可嘴边……'],
    ['me','就像那半块饼干在说话。'],
    ['','可可低头看了看自己的手机，又抬头看了看我们。'],
    ['ke','哎，饼干都说上话了，咱们还没加微信呢！来，建个寝室群，照片只传给咱们四个。']]],
-  ['再拍一张，你来掌镜，发之前先给大家看。','雨眠让我们三个人重演了一次抢救手机的现场。',{flags:['foursome','groupPic'],social:2,mian:3,fame:2},'career',{B:2},[
+  ['可可，咱们再演一遍？雨眠掌镜，发不发大家一起定。','雨眠让我们三个人重演了一次抢救手机的现场。',{flags:['foursome','groupPic'],ke:4,mian:2},'friends',{},[
    ['mian','那……能听我指挥吗？知晴，你再往左边挪一点点。'],
    ['ke','饼干还要吗？我能再贡献一块。'],
    ['','这回箱子没动，倒是我们三个笑得东倒西歪。'],
    ['','雨眠举起手机，我们三个脑袋挤在她肩膀上，谁也看不全。'],
    ['ke','别挤啦，咱们先加个微信，建个群传照片吧。等四个人都说可以，咱们再往外发。']]],
-  ['用拍立得留四份，四年后咱们再换个姿势。','四张相纸背面都写上了同一个日期，四年后的今天。',{flags:['foursome','paperPic'],ruo:5,ke:3,mood:4},'friends',{C:2},[
+  ['若曦，咱们印四张拍立得，背面互写第一印象吧。','四张相纸背面都写上了同一个日期，四年后的今天。',{flags:['foursome','paperPic'],ruo:5,ke:1},'friends',{},[
    ['ruo','别甩。平放，等它自己显出来。'],
-   ['','四张脸在白纸上一点点浮起来。我们轮流在相纸背面写下自己的第一印象。'],
+   ['','四张脸在白纸上一点点浮起来。我们轮流在相纸背面写下对彼此的第一印象，又约好四年后的今天再拍一次。'],
    ['me','谁在我这张背后写的「笑点很低」？'],
    ['ruo','我。你现在又在笑。'],
    ['ke','等等，我也想看你们那三张背面写了什么！'],
    ['ke','咱们加个微信，建个群，把正反面都拍下来互相传一下吧。']]],
-  ['把脸都裁掉，只投四只手去新生相册，行吗？','雨眠替我调平画面。可可想把原图留给我们四个。',{flags:['foursome','handsPic'],photo:.5,mian:5,major:1},'study',{D:2},[
+  ['只截下四只手给大家看看。都点头，再投新生相册？','雨眠替我调平画面。可可想把原图留给我们四个。',{flags:['foursome','handsPic'],ke:2,ruo:2,mian:2},'friends',{},[
    ['mian','可以。右边多留一点，可可手里的饼干要留住。'],
    ['ruo','要是编辑问这四个人在抢什么呢？'],
    ['ke','抢救咱们寝室第一笔共同财产。我的手机。'],
-   ['','她把原图和裁好的照片来回划了两遍。'],
+   ['','四个人凑在屏幕前挨个确认。雨眠点了头，可可才把裁好的那张加进投稿邮件。'],
    ['ke','咱们加个微信，建个群传照片吧。原图留给自己，投稿就用四只手那张。']]]
  ]),
  chapter(1,5,'common03','今天不用算了吧','大学路甜品店','新生第二份半价。可可已经把菜单发进了群里。',s=>[
@@ -5121,15 +5121,15 @@ function commonStories(){
    ['me','好吃……真的好好吃。'],
    ['ke','我宣布，南川甜品探索小组今天成立！'],
    ['mian','成员几人？'],['ke','目前两人，但前景广阔。']]],
-  ['点两份，咱们四个分着尝？','四把叉子在同一块千层蛋糕上划出了四片大小不一的地盘。',{flag:'sharedCake',cash:-16,social:2,mood:3,full:8},'friends',{A:1,B:1},[
+  ['点两份，咱们四个分着尝？','四把叉子在同一块千层蛋糕上划出了四片大小不一的地盘。',{flag:'sharedCake',cash:-16,social:2,mood:3,full:8},'friends',{},[
    ['ruo','同意。我拿四把叉子。'],['ke','[照片] 先说好，哪个人画的分界线这么歪？'],
    ['mian','你。视频为证。']]],
-  ['帮我带杯果茶吧，明天想早起。','若曦把清晨开门的那家早餐店发给了我。',{flag:'earlyTea',cash:-12,discipline:.5,ruo:3},'fit',{C:2},[
+  ['帮我带杯果茶。若曦，明早跑步带我一个？','若曦把清晨开门的那家早餐店发给了我。',{flag:'earlyTea',cash:-12,ruo:3,full:4},'fit',{C:1},[
    ['ke','收到，果茶。'],['ruo','[位置] 东门豆浆铺。六点半就开。'],
-   ['ruo','要是起得来，给你占座。']]],
-  ['我也分半块。先别切，让我拍张照！','千层边上的糖壳在镜头里亮了起来。',{flag:'foodPhoto',cash:-16,photo:.3,taste:.2,full:8},'study',{D:2},[
+   ['ruo','六点操场见。跑完咱俩去占座。']]],
+  ['我分半块。先让我拍张特写，给这家店写个小评！','千层边上的糖壳在镜头里亮了起来。',{flag:'foodPhoto',cash:-16,photo:.3,taste:.2,full:8},'study',{A:1,D:1},[
    ['ke','给你三十秒，我的叉子很难管住。'],
-   ['me','[照片] 糖壳透光，边上那把小叉子是可可的。'],
+   ['me','[照片] 糖壳敲起来脆，底下的奶油有点苦，刚好解腻。旁边那把等不及的小叉子是可可的。'],
    ['mian','等我存完这张，借我当壁纸。']]]
  ],dorm,'306'),
  chapter(2,4,'namePhoto','第一份摄影作业','新闻楼天台','王老师给出题目。天黑前只剩十分钟。',s=>[
@@ -5142,23 +5142,23 @@ function commonStories(){
   ['me','电池剩一格了，天也快黑了。哪张更切题呀？'],
   ['wang','十分钟后就看不清了。你最舍不得错过哪一张？']
  ],[
-  ['我想拍端布丁的学长听见有人叫他。','07 号布丁和周予安一起回了头。定时拍下的第二张叫《慢了半步》。',{flags:['met','photoPair'],zhou:15,photo:.5,taste:.2},'love',{A:2},[
+  ['想拍端布丁的学长，等有人喊他名字的那一刻。','07 号布丁和周予安一起回了头。定时拍下的第二张叫《慢了半步》。',{flags:['met','photoPair'],zhou:15,photo:.5,taste:.2},'love',{A:2},[
    ['me','[照片] 《听见名字》。美食社的周予安。那杯焦糖布丁上写着 07。'],
-   ['me','他说前六份都失败了。等我吃完才说是开玩笑的。'],
+   ['me','拍之前约好只交课堂。还说前六份都失败了。等我吃完才说是开玩笑的。'],
    ['wang','他在看你？'],
    ['me','嗯，他问我是不是眨眼了，还说要拿定时快门拍张合影。'],
    ['me','结果慢了半步没坐稳，我去扶他，两个人都笑得低下了头。那张叫《慢了半步》，我们自己留着。']]],
-  ['我去问问橱窗边那个女生能不能拍。','朋友刚进画面，她就忘了整理刘海。',{flag:'portraitPic',camera:.3,aura:1,photo:.3},'career',{B:2},[
-   ['me','[照片] 《等到你了》。她朋友一来，她就把刘海全撩上去了。'],
+  ['问问橱窗边的女生能不能拍她。交完作业，换她拍我。','朋友刚进画面，她就忘了整理刘海。',{flag:'portraitPic',camera:.3,photo:.3},'career',{B:2},[
+   ['me','[照片] 《等到你了》。她点头后我就一直等着。她朋友一来，她就把刘海全撩上去了。'],
    ['wang','玻璃里还有半张笑脸。看见没？'],
    ['me','啊，那是我。原来我按快门的时候也在笑。'],
-   ['me','她说她认识清妍学姐，问我愿不愿意去宣传部试试。']]],
-  ['我下去拍若曦。想赶在枪响之前。','照片里，若曦的指尖还抵着起跑线。',{flag:'startLine',ruo:9,sport:1,photo:.5},'fit',{C:2},[
-   ['me','[照片] 《预备》。她的指尖把跑道上的一小粒胶都压扁了。'],
+   ['me','作业交完，换我站到橱窗前，试了好几个姿势，她才说这回自然了。她还问我愿不愿去清妍学姐的宣传部试试。']]],
+  ['我去拍若曦起跑。想赶在枪响之前。','照片里，若曦的指尖还抵着起跑线。',{flag:'startLine',ruo:6,photo:.5},'fit',{C:1,D:1},[
+   ['me','[照片] 《预备》。若曦让我拍的。她的指尖把跑道上的一小粒胶都压扁了。'],
    ['wang','你也跑过？知道该看手。'],
-   ['me','跑过。其实等枪的那一小会儿，才最让人紧张。']]],
-  ['我想等一等，看第二杯水是给谁的。','阿姨挪开保温杯，给来接她下班的人腾了个位置。',{flag:'benchCups',photo:.7,major:2,study:1},'study',{D:2},[
-   ['me','[照片] 《长椅上的两杯水》。阿姨说每天收工，她爱人都来接她。'],
+   ['me','跑过。其实等枪的那一小会儿，才最让人紧张。若曦看了预览，说想洗一张夹进训练日记。']]],
+  ['我想问问那位阿姨，第二杯水是给谁的。','阿姨挪开保温杯，给来接她下班的人腾了个位置。',{flag:'benchCups',photo:.5,major:2},'study',{D:2},[
+   ['me','[照片] 《长椅上的两杯水》。拍前先问过阿姨了。她说每天收工，她爱人都来接她。'],
    ['me','人还没出现，她就把杯子挪到旁边了。'],
    ['wang','她怎么知道人到了？'],
    ['me','听自行车的响儿。那辆车链条有点松。']]]
@@ -5178,19 +5178,19 @@ function commonStories(){
   ]),
   ['ke','学长说可以去店里，也可以帮忙带。知晴怎么说？']
  ],[
-  ['我自己去小馆，问问他要不要一起吃。','周妈妈听到铃响，脱口而出一句「回来啦」。',{flags:['met','bellStory'],zhou:10,cook:.3,mood:4},'love',{A:2},[
+  ['去小馆一起吃吧。顺便请学长教我做厚蛋烧。','周妈妈听到铃响，脱口而出一句「回来啦」。',{flags:['met','bellStory'],zhou:10,cook:.3,mood:4},'love',{A:2},[
    ['ke','他说靠窗的位子空着。'],
    ['me','[语音转文字] 我刚一推门，铃叮咚一响，阿姨就喊回来啦。抬头一看，哎呀，认错人了。'],
    ['me','周予安说妈这是我同学，阿姨就哦了好长一声，让他忙自己的去。'],
    ['ke','他的事情具体指？'],
    ['me','现在是教我怎么把蛋卷得四四方方。门铃是从他小学放学那会儿就挂着的。']]],
-  ['我加他微信，麻烦留一份，晚点自己去拿。','冰箱里有一杯写着我名字的 09 号布丁。',{flags:['met','savedBreakfast','pudding09'],zhou:5,social:1},'friends',{A:1,B:1},[
-   ['ke','报我的名字。'],['me','报完了。他说你那份已经给你装双倍了。'],
-   ['me','[照片] 他刚发来的，冰箱第二层。09 号布丁，便签上写着一个「晴」。'],
+  ['我直接给他发微信，麻烦留一份，晚点自己去拿。','冰箱里有一杯写着我名字的 09 号布丁。',{flags:['met','savedBreakfast','pudding09'],zhou:5,social:1},'friends',{},[
+   ['ke','名片推你啦，报我的名字。'],['me','报完了。他说你那份已经给你装双倍了。'],
+   ['me','[照片] 他刚发来的，冰箱第二层。09 号布丁，便签上写着我的名字。'],
    ['mian','我看看。怎么你的那份还有名字。']]],
-  ['不用留啦，我先跑一圈，回来吃食堂。','若曦在食堂靠窗的位置给我留了座。',{flag:'breakfastPlan',discipline:.5,sport:1,stress:1},'fit',{C:2},[
+  ['不用留啦，我先跑一圈，回来吃食堂。','若曦在食堂靠窗的位置给我留了座。',{flag:'breakfastPlan',sport:1,ruo:2,stress:-1},'fit',{C:2},[
    ['ruo','我快跑完了。二食堂等你？'],['me','好，先帮我占个座。'],
-   ['ke','那你们也给我留个座。我可以带三明治去吃。']]],
+   ['me','跑完了！靠窗那个朝我挥手的是你吧？'],['ke','那你们也给我留个座。我可以带三明治去吃。']]],
   ['帮我问问，能去拍他们店里的早晨吗？','从开门到第一盘三明治端上桌，刚好三分半钟。',{flags:['met','morningShop'],zhou:4,photo:.4,major:1},'study',{D:2},[
    ['ke','他同意啦，说你快来，第一锅刚开火。'],
    ['me','[照片] 周予安掀锅盖的那一秒，整块玻璃都白了。'],
@@ -5207,18 +5207,18 @@ function commonStories(){
   ['me','说实话，看见前两句有点高兴。往下划就有点不敢看了。'],
   ['mian','要我帮你找版主吗？']
  ],[
-  ['先不管它啦。可可，明天吃什么？','可可很快把论坛截图顶出了聊天窗口。',{flag:'snackChat',mood:3,ke:4,greed:.3},'enjoy',{A:2},[
+  ['先不看了。可可，咱俩挑挑明天要去吃的店？','可可很快把论坛截图顶出了聊天窗口。',{flag:'snackChat',mood:3,ke:4},'enjoy',{A:1},[
    ['ke','[图片] 鲜虾馄饨。'],['ke','[图片] 葱油拌面。'],['ke','[图片] 照烧鸡肉饭团，不放葱。我记得！'],
    ['mian','谢谢。现在屏幕上已经看不到那张截图了。']]],
-  ['我自己发一张喜欢的吧，顺便介绍一下。','我发了张自己选的照片，收到了清妍的私信。',{flag:'forumPost',fame:6,aura:1,qing:4},'career',{B:2},[
+  ['我自己发一张喜欢的吧，顺便介绍一下。','我发了张自己选的照片，收到了清妍的私信。',{flag:'forumPost',fame:6,qing:4},'career',{B:2},[
    ['me','[截图] 大家好，我是夏知晴。那天在研究行李箱怎么修。修好了，谢谢关心。'],
    ['ke','我投行李箱一票。'],
    ['me','清妍学姐给我发消息了。她问我有没有兴趣去宣传部拍迎新视频。']]],
-  ['帮我找下版主吧。我想请楼主把照片撤掉。','帖子撤了。雨眠把联系版主的方法置顶在群里。',{flag:'forumDown',discipline:.5,mian:4,social:1},'friends',{C:1,D:1},[
+  ['帮我找下版主吧。我想请楼主把照片撤掉。','帖子撤了。雨眠把联系版主的方法置顶在群里。',{flag:'forumDown',mian:4,stress:-3,social:1},'friends',{},[
    ['mian','[名片] 联系这个就行，不用解释理由。'],
    ['me','撤掉了。楼主说没想过我能看见，跟我道歉了。'],
    ['mian','好。下次谁遇到这种事，也可以来找我。']]],
-  ['雨眠，能帮我找找高中那张照片最早是谁发的吗？','一条旧帖里留下了老街冲印店的名字。',{flag:'firstAuthor',major:2,photo:.2,mian:3},'study',{D:2},s=>[
+  ['雨眠，能帮我找找高中那张照片最早是谁发的吗？','一条旧帖里留下了老街冲印店的名字。',{flag:'firstAuthor',major:2,mian:3},'study',{D:2},s=>[
    ['mian',s.flags.photoAuthor?'把清妍发给你的旧帖转我一下。':'你还有最早存的那个版本吗？发原图给我。'],
    ['me','[图片] 左下角有截红带子的这张。'],
    ['mian','找到了。最早那条写着「在老街冲印店看见的样片，谁认识这个女生？」'],
@@ -5251,31 +5251,31 @@ function commonStories(){
   ['zhou','再做两个呗。'],
   ['','饭团还有一点温度。我咬到里面那块煎得焦焦的鸡肉，忽然想起来。'],
   ['me','你怎么知道我喜欢吃这个？'],
-  ['zhou',s.flags.bellStory?'那天在我家店里，你翻菜单，翻到这一页又翻回来两次。':s.flags.snackChat?'可可把菜单发给我了。她在这一行打了三个星，还标了个「晴」。':'可可问我照烧饭团能不能单做一份不放葱的。说她室友很喜欢。'],
+  ['zhou',s.flags.bellStory?'那天在我家店里，你翻菜单，翻到这一页又翻回来两次。':s.flags.snackChat?'可可把菜单发给我了。她在这一行打了三个星，还写了你的名字。':'可可问我照烧饭团能不能单做一份不放葱的。说她室友很喜欢。'],
   ['','以前总有人记得我上台要穿多大的裙子，拍照时哪边脸好看。很少有人记得我爱吃什么。'],
   ['','检票口的铁链哗啦一声拉开了。他把剩下那个饭团分成两半，较大的那半朝我递过来。']
  ],[
-  ['以后还能尝尝你做的东西吗？','我收好了两张船票。晚上十点十六分，予安又发来一条消息。',{flags:['met','ferry','slowDate'],zhou:12,taste:.3,mood:5},'love',{A:2},[
+  ['鸡肉边上焦焦的，真香。以后还能来试吃吗？','我收好了两张船票。晚上十点十六分，予安又发来一条消息。',{flags:['met','ferry','slowDate'],zhou:12,taste:.3,mood:5},'love',{A:2},[
    ['zhou','可以。规矩就一条，不喜欢要说。'],
    ['me','那我先说一句。这个我还想再吃半个。'],
    ['','他把自己手里那半个也递了过来。船靠岸的时候，我把两张票夹进相机包。'],
    ['','晚上十点十六分。'],
    ['zhou','到寝室了吗？'],
    ['zhou','还有，明天早餐想吃什么？']]],
-  ['下次换我请你。你喜欢吃什么？','我欠周予安一碗小馄饨，凭两张船票兑现。',{flags:['met','ferry','slowDate'],zhou:7,social:2},'friends',{A:1,B:1},[
+  ['下次换我请你。你喜欢吃什么？','我欠周予安一碗小馄饨，凭两张船票兑现。',{flags:['met','ferry','slowDate'],zhou:7,social:2},'friends',{},[
    ['zhou','校门口那家小馄饨。多放虾皮，少放醋。'],
    ['me','就这？那可得给我开个收据。'],
    ['','他把两张船票叠在一起，在背面写下「小馄饨一碗」。我小心地把它们夹进相机包。'],
    ['','晚上十点十六分。'],
    ['zhou','到寝室了吗？'],
    ['zhou','刚才忘了问，你明天早餐想吃什么？']]],
-  ['下船以后，陪我沿江走一段吧。','从码头走回学校要三千八百步。我们走了四千一百步。',{flags:['met','ferry','riverWalk'],zhou:6,sport:1,stress:1},'fit',{C:1,A:1},[
+  ['下船以后，陪我沿江走一段吧。','从码头走回学校要三千八百步。我们走了四千一百步。',{flags:['met','ferry','riverWalk'],zhou:6,sport:.5,stress:-3},'fit',{C:1},[
    ['zhou','可以。上次我数过，三千八百步就能到。'],
    ['','我们绕过夜跑的人群，沿着江岸走到学校。手机上是四千一百步。'],
    ['me','你上次走的哪条路？'],
    ['zhou','同一条。可能今天步子迈小了点。'],
    ['','我把两张票夹进相机包。总觉得以后还会想起这多出来的三百步。']]],
-  ['先别说话。能让我录一会儿这里的声音吗？','船笛、江水和一声很轻的笑，我都留了下来。',{flags:['met','ferry','ferryAudio'],zhou:3,photo:.3,edit:.3},'study',{D:2},[
+  ['能让我录一会儿吗？我想给渡口做篇声音日记。','船笛、江水和一声很轻的笑，我都留了下来。',{flags:['met','ferry','ferryAudio'],zhou:3,major:1},'study',{D:2},[
    ['','他点点头，连剥饭团包装纸的动作都停在了半空。'],
    ['','江水轻轻拍着船舷，背后有人拖着小车过跳板。一声长笛。接着，是我的肚子又响了一声。'],
    ['zhou','噗。对不起，这段能剪掉吗？'],
@@ -5284,7 +5284,7 @@ function commonStories(){
  ]),
  chapter(7,0,'common08','早晨六点的操场','田径场','若曦发来一张清晨的终点线。',s=>[
   ['ruo','[照片] 六点整，今天的终点线。'],
-  ['ruo','我坚持到第六天，终于在操场上捡到一个室友。'],
+  ['ruo','今天第六天了。总算有室友陪我跑完最后一圈！'],
   ['me','我就是想看看每天这个点起来的人都在想什么。'],
   ['ruo','所以最后一个直道你突然加速，把我超了？'],
   ['me',s.flags.oldRunner?'接力赛跑最后一棒的毛病，前面有人就想追。':'以前练过接力。听见后面有脚步声，腿自己就动了。'],
@@ -5293,15 +5293,16 @@ function commonStories(){
   ['ruo','刚才你跑起来的时候，好像比照片里开心。'],
   ['ruo','明早还来吗？']
  ],[
-  ['偶尔来吧。现在先去吃早餐？','若曦把东门早餐铺的隐藏菜单告诉了我。',{flag:'morningRun',ruo:3,mood:3,taste:.1},'enjoy',{A:2},[
-   ['ruo','东门。跟老板说要刚出锅的咸豆花，加一勺脆萝卜。'],['ruo','跑慢点，这个不用抢。']]],
-  ['来呀，最近想让自己上镜时状态好一点。','若曦答应明天教我做肩背放松。',{flag:'keepFit',aura:1,discipline:.3,ruo:2},'career',{B:2},[
-   ['ruo','明天带条毛巾，我教你松松肩背。'],['me','有那么明显吗？'],['ruo','嗯。你拍照的时候总不自觉地耸肩。']]],
-  ['明天也叫上我。最后一百米再比一次？','我的手机里多了一个清晨五点五十的闹钟。',{flag:'trainingDate',ruo:10,sport:3,discipline:.8,stress:3},'fit',{C:2},[
-   ['ruo','五点五十，楼下等。'],['ruo','先说好，明天我会认真跑。'],
+  ['偶尔来。今天先带我去尝尝东门那家早餐？','若曦把东门早餐铺的隐藏菜单告诉了我。',{flag:'morningRun',ruo:3,mood:3,taste:.1},'enjoy',{A:1},[
+   ['ruo','东门。跟老板说要刚出锅的咸豆花，加一勺脆萝卜。'],['me','[照片] 萝卜脆，豆花嫩，再加一点辣油就完美了。']]],
+  ['来呀。你看我上镜总耸肩，能教我怎么放松吗？','若曦拿手机帮我试了两个机位，这回我总算放下了肩膀。',{flag:'keepFit',camera:.2,ruo:2,stress:-2},'career',{B:2},[
+   ['ruo','拿毛巾往后拉，再慢慢松开。'],['me','[照片] 按你说的试了试，这张呢？'],['ruo','这回肩膀放下来了。明天把毛巾也带上。']]],
+  ['明天也叫上我。趁现在，再比一趟一百米？','我的手机里多了一个清晨五点五十的闹钟。',{flag:'trainingDate',ruo:8,sport:2,discipline:.5,stress:2},'fit',{C:2},[
+   ['ruo','五点五十，楼下等。'],['ruo','[视频] 刚跑完这一趟，我只赢你半步。先说好，明天我会认真跑。'],
    ['me','[截图] 闹钟已设。名字叫赢林若曦。']]],
-  ['我想拍一组《清晨六点》，明天能跟着你吗？','若曦给我的取景清单补上了每天来画线的师傅。',{flag:'dawnPic',ruo:4,photo:.4,major:1},'study',{D:2},[
-   ['ruo','那你得再早一点。你看今天这条终点线。'],
+  ['我想拍《清晨六点》。先拍跑道，明天再跟你拍一组？','若曦给我的取景清单补上了每天来画线的师傅。',{flag:'dawnPic',ruo:4,photo:.4},'study',{D:2},[
+   ['me','[照片] 第一张。跑道上这条线怎么每天都这么白？'],
+   ['ruo','那你明天得再早一点。'],
    ['ruo','五点半，师傅推着石灰车从这头走到那头。从来没人给他拍过照。']]]
  ],'林若曦','ruo'),
  chapter(9,3,'common09','这是你拍的吗','新闻楼摄影教室','王老师在作业里挑出了一张照片。',s=>[
@@ -5314,17 +5315,17 @@ function commonStories(){
   ['wang','又没说要招个有三年工作经验的应届毕业生。'],
   ['wang','校园里好多人，做了四年的事也没一个观众。你会想把镜头对准谁？']
  ],[
-  ['想做校园美食专栏，先拍每天给我们做饭的人。','王老师把一张食堂后厨的采访申请表发给了我。',{flag:'foodColumn',wang:3,taste:.3,photo:.2},'enjoy',{A:2},[
-   ['wang','[文件] 二食堂后厨采访申请表。'],['wang','问问做糖醋小排的师傅，每天第一块出锅的小排给谁尝。']]],
-  ['我想拍校园穿搭，也想试试自己站在镜头前。','第一次拍摄练习从交换相机开始。',{flag:'fashionColumn',camera:.3,style:.3,wang:2},'career',{B:2},[
+  ['想做食堂专栏。我能先申请采访后厨的师傅吗？','王老师把一张食堂后厨的采访申请表发给了我。',{flag:'foodColumn',wang:3,major:1},'enjoy',{A:1,D:1},[
+   ['wang','[文件] 二食堂后厨采访申请表。'],['me','[文件] 填好了！我想从师傅们的第一顿饭问起。'],['wang','问问做糖醋小排的师傅，每天第一块出锅的小排给谁尝。']]],
+  ['我想拍校园穿搭，也想试试自己站在镜头前。','第一次拍摄练习从交换相机开始。',{flag:'fashionColumn',camera:.3,photo:.3,wang:2},'career',{B:2},[
    ['wang','两人一组，拍到一半交换相机。'],
-   ['wang','站到那头，才知道摄影师说的「自然一点」有多难办。']]],
-  ['我能跟校队一段时间吗？想从训练开始拍。','若曦把一张被汗水洇开的训练表发给了我。',{flag:'teamPhoto',ruo:3,photo:.3,sport:1},'fit',{C:2},[
+   ['wang','站到那头，才知道摄影师说的「自然一点」有多难办。'],['me','[组图] 我们交换相机试完了。她让我假装赶八点的课，那张最自然。']]],
+  ['我想跟拍校队。先找队员聊聊训练，再列拍摄清单。','若曦把一张被汗水洇开的训练表发给了我。',{flag:'teamPhoto',ruo:3,major:1,wang:2},'fit',{C:1,D:1},[
    ['wang','可以。最要紧的是没比赛那几天，你还肯不肯去。'],
-   ['me','[照片] 已经找室友要到训练表啦。她说最上面那行糊掉的字是休息。']]],
-  ['老师，下次您出去采访，能带我一起吗？','校刊的实习采访证上，多了我的名字。',{flag:'traineePress',wang:9,photo:.5,major:3},'study',{D:2},[
+   ['me','[照片] 已经找室友要到训练表啦。她说最上面糊掉的两个字是休息。我把这天也列进清单了。']]],
+  ['想跟您去老街采访。我先写份提纲，您帮我看看？','校刊的实习采访证上，多了我的名字。',{flag:'traineePress',wang:7,major:2},'study',{D:2},[
    ['wang','[图片] 实习采访证。核对下名字。'],
-   ['me','夏知晴，没写错。谢谢老师！'],
+   ['me','夏知晴，没写错。谢谢老师！[文件] 老街采访提纲，第一问是「在这条街上，您最想给谁留张照片？」'],
    ['wang','先别谢。第一次去老街，得替我提一下午脚架。']]]
  ],'王老师','wang'),
  chapter(12,5,'common10','第一次没有人催我睡觉','女生宿舍 306','周六深夜，寝室群里闪出一张外卖拼单。',s=>[
@@ -5338,21 +5339,21 @@ function commonStories(){
   ['ke','我第一晚在这儿熬到两点，翻来覆去等人催我睡觉。'],
   ['ke','后来想起来明天是星期天，后天才有课。那你呢，拼不拼？']
  ],[
-  ['拼！再帮我加杯奶茶，少冰。','我第一次在深夜给自己点了一份外卖。',{flag:'firstDelivery',cash:-39,full:22,mood:5,greed:.8,lazy:.4,ke:6},'enjoy',{A:2},[
+  ['拼！加杯少冰奶茶，咱俩边吃边追剧。','我第一次在深夜给自己点了一份外卖。',{flag:'firstDelivery',cash:-39,full:22,mood:5,greed:.8,ke:6},'enjoy',{A:2},[
    ['ke','已下单。等会儿来我这儿追剧，耳机分你一边。'],
-   ['me','只是吃个炸鸡，怎么感觉像明天要放暑假一样高兴。'],
+   ['me','第一集才演完，炸鸡就见底了。怎么感觉像明天要放暑假一样高兴。'],
    ['ke','因为没人替我们规定下一件事该做什么了呀。']]],
-  ['我也尝两块吧。雨眠，还睡不着吗？','那一晚，我们在相隔不到两米的床上聊了很久。',{flag:'nightTalk',cash:-10,full:8,social:2,mian:4},'friends',{A:1,D:1},[
+  ['我也尝两块吧。雨眠，还睡不着吗？','那一晚，我们在相隔不到两米的床上聊了很久。',{flag:'nightTalk',cash:-10,full:8,social:2,mian:4},'friends',{},[
    ['mian','嗯。家里窗户对着火车道。这个点会有一辆货车开过去。'],
    ['mian','以前嫌它吵，来了这儿居然觉得太安静。'],
-   ['me','下次回去录一段吧。我还没听过夜里开过窗边的火车。']]],
-  ['我先睡啦。若曦，明早一起出门？','我把手机扣在枕边，听见对床的闹钟也调到了同一刻。',{flag:'nightRest',discipline:.8,ruo:4},'fit',{C:2},[
+   ['me','我吃完这两块也睡不着。下次回去录一段吧。我还没听过夜里开过窗边的火车。']]],
+  ['我先睡啦。若曦，明早一起去操场跑步？','我把手机扣在枕边，听见对床的闹钟也调到了同一刻。',{flag:'nightRest',discipline:.8,ruo:4},'fit',{C:1},[
    ['ruo','好，起得早的那个负责叫人。'],['ke','我开着小台灯等外卖，保证不出声。'],
    ['ruo','你刚才那句已经念出来了。']]],
-  ['你们先吃。小台灯别关，我想拍张夜景。','一盏台灯，四张床，照片里还藏着一只举高的鸡翅。',{flag:'nightPic',photo:.3,fame:2,camera:.2},'career',{B:2},[
+  ['别关灯，我想拍张《寝室夜宵》，留在咱们群里。','一盏台灯，四张床，照片里还藏着一只举高的鸡翅。',{flag:'nightPic',photo:.3,mood:2},'study',{},[
    ['ke','需要模特吗？'],['me','需要一只手，帮我把灯举高点。别照到大家的脸。'],
-   ['mian','[照片] 拍夜景的人。给你发动态用。'],
-   ['ke','左下角那只鸡翅是我友情出镜。']]]
+   ['mian','[照片] 拍夜景的人。也留在咱们群里。'],
+   ['me','[照片] 《寝室夜宵》。'],['ke','左下角那只鸡翅是我友情出镜。']]]
  ],dorm,'306'),
  chapter(15,3,'oldFinish','没有跑完的那一圈','田径场看台','若曦在最后一圈停了下来。跑道外侧留着一小片脱落的鞋底。',s=>[
   ['','第四圈，若曦在弯道前突然停了。后面的人绕过她，一圈一圈跑远。'],
@@ -5374,17 +5375,17 @@ function commonStories(){
    ['me','一直想给你。这张特别像你。'],
    ['ruo','……那就别让它成为最后一张。']
   ]:[]),
-  ...(s.flags.trainingDate?[['ruo','我还答应跟你比最后一百米。记着，我没赖账。']]:[]),
+  ...(s.flags.trainingDate?[['ruo','我还等着跟你比下一趟一百米呢。']]:[]),
   ['','她终于把手松开了。我摸了摸口袋里的手机。离明天下午四点，还有一整天。']
  ],[
-  ['我问问予安。他给校队送过餐，应该认识人。','我们在器材室的最后一个箱子里找到了合脚的备用跑鞋。',{flags:['ruoPromise','shoeZhou'],zhou:4,ruo:5,social:1},'friends',{A:2},[
+  ['我问问予安。他给校队送过餐，应该认识人。','我们在器材室的最后一个箱子里找到了合脚的备用跑鞋。',{flags:['ruoPromise','shoeZhou'],zhou:4,ruo:5,social:1},'friends',{},[
    ['','电话接通的那一刻，听筒里的声音和看台底下的声音重在了一起。'],
    ['zhou','抬头。左边。再左一点。别给我打电话了，我就站在你面前。'],
    ['','周予安领我们找到了看器材室的师兄。最后一个箱子里，正好有一双合脚的。'],
    ['ruo','明天跑完，我请你们吃饭。'],
    ['zhou','好，几点？'],
    ['ruo','等我跑完。多久都要等。']]],
-  ['我找清妍问问，学生会能调到备用鞋吗？','清妍借来三双样鞋，若曦在借用人一栏签了自己的名字。',{flags:['ruoPromise','shoeQing'],qing:5,biz:.3,ruo:4},'career',{B:2},[
+  ['我找清妍问问，学生会能调到备用鞋吗？','清妍借来三双样鞋，若曦在借用人一栏签了自己的名字。',{flags:['ruoPromise','shoeQing'],qing:4,social:1,ruo:5},'friends',{},[
    ['qing','运动品牌上周来办过试穿活动，样鞋还没收走。尺码发我。'],
    ['','二十分钟后，清妍拎着三只鞋盒出现在看台下，借用单上只空着最后一栏。'],
    ['ruo','我自己来签。明天我也会自己拿去还。'],
@@ -5395,10 +5396,10 @@ function commonStories(){
    ['ruo','慢一点。今天就把剩下那圈补完。'],
    ['','最后一个弯道，她看了我一眼。我们肩并肩跑过去，白线轻轻滑到了身后。'],
    ['ruo','知晴，明天也来吧。我想冲过终点的时候，一抬头就能看见你。']]],
-  ['明天我来拍你。想从你去借鞋的这一刻开始，可以吗？','镜头里，若曦把开胶的旧鞋轻轻并拢，敲响了教练的门。',{flags:['ruoPromise','shoePhoto'],ruo:6,major:2,photo:.3},'study',{D:2},[
+  ['从借鞋这一步开始，我能拍一段你的参赛日记吗？','镜头里，若曦把开胶的旧鞋轻轻并拢，敲响了教练的门。',{flags:['ruoPromise','shoePhoto'],ruo:6,major:2,photo:.3},'study',{D:2},[
    ['ruo','可以。万一明天没选上呢？'],
    ['me','那也给你留一张。要不要给别人看，由你决定。'],
-   ['','若曦把旧鞋并排放好，赤着袜子去敲教练的门。不久，门缝里递出来一双鞋。'],
+   ['','若曦把旧鞋并排放好，只穿着袜子去敲教练的门。不久，门缝里递出来一双鞋。'],
    ['ruo','这一段也要留。好让我爸看看，这回我自己知道停，也知道去借。']]]
  ]),
  chapter(17,5,'common12','高中同学的来电','苏雨桐的工作间','老同学把镜头转向一屋子的纸箱。',s=>[
@@ -5411,19 +5412,19 @@ function commonStories(){
   ['su','高中学校每次有活动，都给你安排特别端正的衣服。'],
   ['su','我一直想看看，要是衣架推到你面前，让你自己挑，你会挑哪件。']
  ],[
-  ['行，拍完请我吃饭。我来挑店。','雨桐在试拍预算里郑重加了一项晚饭。',{flag:'mealShoot',su:5,mood:3,style:.2},'enjoy',{A:1,B:1},[
+  ['我来试拍，报酬就定一顿晚饭。店我来挑！','雨桐在试拍预算里郑重加了一项晚饭。',{flag:'mealShoot',su:5,mood:3,biz:.2},'enjoy',{B:1},[
    ['su','[截图] 模特费用，晚饭一顿。'],['su','你看一下，这个小数点后面我应该留几位？'],
    ['me','你把甜点单独列一行就行。']]],
-  ['把样衣和拍摄要求发我吧。我想认真试一次。','第一份试镜邀请进了我的收藏夹。',{flag:'modelInvite',su:12,camera:.5,style:.5},'career',{B:2},[
+  ['把要求发来吧。我搭一套，先录段试镜给你。','雨桐看完试镜片段，选中了我自己搭的那件衬衫。',{flag:'modelInvite',su:9,camera:.5,style:.4},'career',{B:2},[
    ['su','[文件] 秋季样衣试镜邀请。'],
    ['me','你连邀请函都准备好了？'],
-   ['su','嗯。写了一个礼拜，怕你觉得我在开玩笑。']]],
-  ['有运动系列吗？我想穿着跑一跑再拍。','雨桐特意留了一套带口袋的运动服。',{flag:'sportShoot',su:5,sport:1,style:.2},'fit',{C:2},[
+   ['su','嗯。写了一个礼拜，怕你觉得我在开玩笑。'],['me','[视频] 我搭了两身，第二段没看镜头，能用吗？'],['su','就它！白衬衫那段我看了三遍。']]],
+  ['有运动系列吗？想试试穿着它跑接力，口袋会不会晃。','雨桐特意留了一套带口袋的运动服。',{flag:'sportShoot',su:5},'fit',{B:1,C:1},[
    ['su','[照片] 这套。口袋是有拉链的，放得下手机。'],
    ['su','你高中跑接力前找人替你拿手机那回，我举着手追了你半个操场。']]],
-  ['先让我拍一组产品图？想看看你那屋的光。','照片上，雨桐用胶带在地板上标出了下午的光。',{flag:'productPhoto',su:6,photo:.4,biz:.2},'study',{D:2},[
+  ['我来试拍产品图。先用手边的衣服试试光线？','照片上，雨桐用胶带在地板上标出了下午的光。',{flag:'productPhoto',su:6,photo:.4},'study',{},[
    ['su','[照片] 昨天下午四点，床脚到衣架这一条都是太阳。'],
-   ['me','拿胶带贴一下光落在哪儿，明天同一时间再看。'],
+   ['me','[照片] 我在窗边试过了，侧光能看清绒面。你拿胶带贴一下光落在哪儿，明天同一时间再看。'],
    ['su','贴好了。夏老师，现在我那个房间看着像个正经工作室了。']]]
  ],'苏雨桐','su'),
  chapter(20,3,'common13','衣柜里的那套衣服','女生宿舍 306','清妍想补拍报到那天的画面。我翻出了那条学院格裙。',s=>{
@@ -5457,16 +5458,16 @@ function commonStories(){
    ['mian','我给这两张建了个成长相册。以后翻回今天，你想在底下看见一句什么话？']
   ];
  },[
-  ['「现在这样，我挺喜欢的。」','可可在相册旁边添了一张我们一起吃饭的照片。',{flags:['growthAlbum','todayMe'],mood:5,ke:4},'enjoy',{A:2},[
+  ['「今天这顿饭和这张笑脸，我都想留着。」','可可在相册旁边添了一张我们一起吃饭的照片。',{flags:['growthAlbum','todayMe'],mood:5,ke:4},'enjoy',{A:1},[
    ['ke','[照片] 那我投这张。你在笑，我在努力接住筷子上这颗丸子。'],['me','好，就它了。']]],
-  ['「今天这身，很适合现在的我。」','我把今天的照片发给了雨桐，请她替我看看配色。',{flags:['growthAlbum','newStyle'],style:.5,aura:1,su:3},'career',{B:2},[
-   ['mian','拍摄那天也可以跟清妍商量一下，让你自己挑。'],
-   ['me','我给雨桐发过去了。她正在给我配一柜子的颜色。']]],
-  ['「从今天起，重新排排作息。」','若曦和我把一周的作息表贴到了门后。',{flags:['growthAlbum','newPlan'],discipline:1,ruo:4},'fit',{C:2},[
+  ['「今天这身，换条围巾会不会更搭？」','我把今天的照片发给了雨桐，请她替我看看配色。',{flags:['growthAlbum','newStyle'],style:.5,su:3},'career',{B:2},[
+   ['mian','光看一条猜不出来。多换几条，站同一个地方拍。'],
+   ['me','我搭了三条围巾，给雨桐发过去了。我俩都挑了那条浅蓝的。']]],
+  ['「把晨跑排进下周的作息表，和若曦一起。」','若曦和我把一周的作息表贴到了门后。',{flags:['growthAlbum','newPlan'],discipline:1,ruo:4},'fit',{C:1},[
    ['ruo','我有空白表格。起床时间给你填几点？'],
-   ['me','先把睡觉时间填了吧。剩下的咱俩商量。']]],
-  ['「每个月拍一张，等毕业了连起来看。」','雨眠在窗边贴了一小段胶带，用来记住相机的位置。',{flags:['growthAlbum','monthPic'],photo:.5,major:1,mian:3},'study',{D:2},[
-   ['mian','[照片] 窗边地上这个小十字别揭。我拿它对机位。'],
+   ['me','周二、周四六点跑。表贴门后了，你看这样成吗？']]],
+  ['「每月同一个角度拍一张，今天就拍第一张定点照。」','雨眠在窗边贴了一小段胶带，用来记住相机的位置。',{flags:['growthAlbum','monthPic'],photo:.5,mian:3},'study',{},[
+   ['me','[照片] 机位调好了，第一张定点照归档！'],['mian','[照片] 窗边地上这个小十字别揭。我拿它对机位。'],
    ['mian','四年，四十八张。到时候我帮你剪。']]]
  ],dorm,'306'),
  chapter(22,5,'common14','如果不用考虑别人','306 的阳台','雨眠递来一只耳机。里面是来南川以后，我们每天发出的声音。',(s,leader)=>{
@@ -5499,22 +5500,22 @@ function commonStories(){
    ['','一阵风把床单吹了起来。对面宿舍楼的灯一盏盏亮着。我忽然很想知道，四年后的我会怎么回答。']
   ];
  },[
-  ['我想跟喜欢的人坐在一起，把每天过得很幸福。','雨眠存下了我的答案。明天，可可想拉我一起试拍。',{flag:'lastTape',mood:5,ke:3,zhou:3},'enjoy',{A:2},[
+  ['我想和喜欢的人吃遍街角小店，把每顿饭都拍下来。','雨眠存下了我的答案。明天，可可想拉我一起试拍。',{flag:'lastTape',mood:4,mian:4},'enjoy',{A:2},[
    ['me','像今天这样。饭都吃完了，可谁也不想第一个站起来收盘子。'],
    ['mian','那我明天带上相机？可可挑了家馄饨摊，想试着拍一段。'],
    ['me','刚才那句，也录进去了？'],
    ['mian','嗯，录下来了。毕业那天，再放给你听。']]],
-  ['我想站到更大的舞台上，让人看见我自己选的样子。','录音笔亮着红灯。我点开了雨桐发来的线上试镜时间。',{flag:'lastTape',aura:2,camera:.3},'career',{B:2},[
+  ['我想去试镜。让人看见我自己挑的样子。','录音笔亮着红灯。我点开了雨桐发来的线上试镜时间。',{flag:'lastTape',mood:4,mian:4},'career',{B:2},[
    ['me','以前我站上台，只能念别人写好的稿子。下次第一句话，我要自己说。'],
    ['mian','明天雨桐要线上试镜吧？你要是去，我帮你看着光。'],
    ['me','刚才那句听起来会不会有点狂？'],
    ['mian','我挺喜欢。录下来了，毕业那天再放给你听。']]],
-  ['我想把一件喜欢的事坚持下去，看看自己能跑到哪。','明天田径场有接力试训。录音笔里留下了我说这句话时的呼吸。',{flag:'lastTape',discipline:1,sport:1},'fit',{C:2},[
+  ['我想重新上场跑接力，看看自己还能跑多远。','明天田径场有接力试训。录音笔里留下了我说这句话时的呼吸。',{flag:'lastTape',mood:4,mian:4},'fit',{C:2},[
    ['me','高中最后一场，我一直在回头看队友。现在想试试，把棒接到自己手里以后，能跑多远。'],
    ['mian','明天有接力试训。若曦替你留了个位置。'],
    ['me','我刚才说这句话，好像有点喘。'],
    ['mian','听出来了。录下来了，毕业那天再放给你听。']]],
-  ['我想拍那些平时没人注意的人，看看他们是怎么生活的。','明天王老师去老街采访。雨眠给我留了一张空白的存储卡。',{flag:'lastTape',mian:8,major:2},'study',{D:2},[
+  ['我想去采访那些平时没人注意的人，拍下他们的生活。','明天王老师去老街采访。雨眠给我留了一张空白的存储卡。',{flag:'lastTape',mood:4,mian:4},'study',{D:2},[
    ['me','说起来，我还没好好拍过你呢。连拖鞋都出场了，摄影师藏哪儿去了？'],
    ['mian','那等毕业的时候，你替我拍最后一个镜头。'],
    ['','她从口袋里摸出一张新的存储卡，塞进我的手心。'],
@@ -5559,23 +5560,23 @@ function commonStories(){
    ['','靠窗那排树的影子慢慢移过桌面。我把收据又翻了回来，在第十家店后面，还剩一行空白。']
   ];
  },[
-  ['在收据上签下名字。「第十一家，周家小馆。」','《可可与晴天》第一期在深夜发了出去。',{flag:'channel',ke:12,mian:8,mood:8,taste:.5,edit:.3},'enjoy',{A:30},[
+  ['在探店收据上签名。「第十一家，周家小馆。」','《可可与晴天》第一期在深夜发了出去。',{flag:'channel',ke:12,mian:8,mood:8,taste:.5,edit:.3},'enjoy',{A:30},[
    ['ke','等一下！你签这么靠边，给谁留这么大块地方？'],
    ['me','给你和雨眠呀。签一个人的名字算怎么回事。'],
    ['','下午四点，周家小馆门口。门铃卡了一下，画面里伸来一只手，轻轻替它补了一声叮。'],
    ['zhou','今天想吃什么？'],
    ['me','今天想请你教教大家，那个 07 号到底是怎么做的。'],
-   ['','晚上十一点四十七分，我们三个人一起按下了发布。'],
+   ['','焦糖刚好有一点苦。我剪完试吃那一段，已经是晚上十一点四十七分。我们三个人一起按下了发布。'],
    ['','雨眠把桌面上那个叫「试试看」的文件夹，改成了「第一期」。']]],
-  ['回复雨桐。「把影棚地址发我吧。」','第一张试镜照里，我刚刚抬起眼睛。',{su:12,qing:5,camera:.8,style:.5,aura:2},'career',{B:30},[
+  ['回复雨桐。「我来试镜，把影棚地址发我吧。」','第一张试镜照里，我刚刚抬起眼睛。',{su:12,qing:5,camera:.8,style:.5,aura:2},'career',{B:30},[
    ['su','给你发了！我到楼下接你。'],
-   ['','下午四点。更衣帘外，两只衣架轻轻碰在一起。没人把规定好的衣服塞到我手里。'],
+   ['','下午四点。更衣帘外，两只衣架轻轻碰在一起。我自己挑了白衬衫和牛仔裤，对着镜子练了几次转身。'],
    ['qing','紧张？'],
    ['me','有点。以前站在哪儿，怎么笑，都有人事先告诉我。'],
    ['su','那今天就一句。知晴，看着我。'],
    ['','我循着声音抬起眼睛。快门响了。'],
    ['','回去的路上，雨桐发来第一张试镜照。照片里我还没来得及笑。我点了保存。']]],
-  ['拎起运动包。「若曦，17 号给我。」','17 号贴在我的背上。发令枪响，我迎着风跑了出去。',{ruo:15,sport:3,discipline:1,mood:5,stress:3},'fit',{C:30},[
+  ['拎起运动包。「若曦，接力试训的 17 号给我。」','17 号贴在我的背上。发令枪响，我迎着风跑了出去。',{ruo:15,sport:3,discipline:1,mood:5,stress:3},'fit',{C:30},[
    ['ruo','收到。别跑过来，热身留到操场做。'],
    ['','下午四点差五分。若曦早就等在看台下。她把号码布最后一枚别针扣好，退后一步。'],
    ['me','你怎么每次都来这么早。'],
@@ -5583,7 +5584,7 @@ function commonStories(){
    ['','这一次，我从观众席走到了起跑线。跑道尽头，有人高高举起了一只手。'],
    ['ruo','夏知晴！看前面！'],
    ['','发令枪响。我迈出第一步的时候，背后那块薄薄的号码布轻轻响了一下。']]],
-  ['背上相机。「王老师，我现在去新闻楼。」','老街冲印店最后一只没人认领的纸袋上，写着我高中的校名。',{wang:12,mian:6,photo:.8,major:4},'study',{D:30},s=>[
+  ['背上相机。「王老师，老街的采访我跟您去。」','老街冲印店最后一只没人认领的纸袋上，写着我高中的校名。',{wang:12,mian:6,photo:.8,major:4},'study',{D:30},s=>[
    ['mian','等我一下。我替你收音。'],
    ['','下午四点，王老师摘下眼镜，拿衬衫下摆擦了擦，把采访本递给我。'],
    ['wang','进去先别急着开机。人家今天要跟这间店告别，咱们得等他准备好。'],
@@ -5591,7 +5592,7 @@ function commonStories(){
    ['冲印店老板','小姑娘，这个校名你认识吗？好些年了，留的电话打不通。'],
    ['','纸袋上写着我高中的名字。袋口滑出一角相纸，蓝天，红色跑道，一只举到半空的手。'],
    ['me',s.flags.firstAuthor||s.flags.photoAuthor?'师傅，我找这张照片的摄影师，找了很久了。':'师傅，照片里这个人，好像是我。'],
-   ['','我把采访本翻到第一页。准备了一路的问题，一个也没用上。']]]
+   ['','师傅点了头，我拍下他整理纸袋的双手，把采访本翻到第一页。准备了一路的问题，一个也没用上。我问他，还记不记得那个来洗照片的人。']]]
  ])
  ];
 }
@@ -5629,9 +5630,9 @@ function vnBranches(){
   ['ke','嚯，你光看一只布丁就知道是谁了。'],
   ['mian','还有三分钟七点半。咱们要让第一位观众空着肚子等多久？']
  ],[
-  ['用账号认真回一遍营业时间','「七点半。靠窗第二桌不晒。」十分钟后，他回了张照片。那张桌子上摆着三副碗筷。',{ke:3,biz:.3,social:1},'career'],
-  ['私聊问他，07 号还能预订吗','周予安发了段语音。开头传来一声锅盖响，接着他压低声音说，「给你留好了。」',{zhou:5,trust:3},'friends'],
-  ['去店里拍一段开门的声音','门铃响了一半就卡住了。周予安踮脚拨了一下，替它补上一个迟到的「叮」。',{photo:.3,mian:3,major:1},'study']
+  ['和可可用账号回复，顺便推荐座位','可可报时间，我挑座位。「七点半。靠窗第二桌不晒。」十分钟后，他回了张照片。那张桌子上摆着三副碗筷。',{ke:3,social:1},'career'],
+  ['私聊问予安，07 号布丁还能订吗','周予安发了段语音。开头传来一声锅盖响，接着他压低声音说，「给你留好了。」',{zhou:5,trust:3},'friends'],
+  ['跟雨眠去拍开门的第一声铃响','雨眠刚举起收音杆，镜头里的门铃就卡住了。周予安踮脚拨了一下，替它补上一个迟到的「叮」。',{photo:.3,mian:3},'study']
  ]);
  add('A02','09-28',2,'第一次有人记住我的口味','周家小馆 · 收银台','一本被酱油洇湿的点单簿，翻到了写着我名字的那页。',[
   ['',echo('A01','靠窗第二桌今天真没晒到太阳。','冰柜里的小陶盅上，用胶布贴着一个「07」。','门铃修好了。周予安说那天的录音能当维修前的证据。','一阵风把桌上的点单簿翻了几页。')],
@@ -5643,9 +5644,9 @@ function vnBranches(){
   ['zhou','那今天的布丁呢？'],
   ['me','……布丁留下。']
  ],[
-  ['把他的口味也记一页','他想了半天才说，「我喜欢锅底那层焦饭。」我在下面加了一句，「要趁热给他。」',{zhou:5,taste:.3},'friends'],
-  ['借一把勺，尝尝今天的焦糖','第一口比上次苦。厨房里探出一颗脑袋，「你也觉得火关晚了？」我们一起把定时器往前拨了十秒。',{cook:.3,taste:.4,mood:3},'enjoy'],
-  ['在最后一行补上「下次记得再问」','他照着新规矩又问了一次。我说下回想试咸的。周予安愣了两秒，认真记了下来。',{trust:4,discipline:1,zhou:3},'friends']
+  ['也给他留一页，记下他爱吃什么','他想了半天才说，「我喜欢锅底那层焦饭。」我在下面加了一句，「要趁热给他。」',{zhou:5,bond:2},'friends'],
+  ['尝尝今天的焦糖，跟上回比比','第一口比上次苦。厨房里探出一颗脑袋，「你也觉得火关晚了？」我们一起把定时器往前拨了十秒。',{cook:.3,taste:.4,mood:3},'enjoy'],
+  ['告诉他，下回还得再问我想吃什么','他照着新规矩又问了一次。我说下回想试咸的。周予安愣了两秒，认真记了下来。',{trust:4,zhou:3},'friends']
  ]);
  add('A04','10-12',5,'第一条破万的视频','新闻楼剪辑室','可可怕错过一万的瞬间，守着刷新键，最后只截到了 10003。',[
   ['ke','九千九百九十七……欸？刚刚谁又看了六遍！'],
@@ -5657,9 +5658,9 @@ function vnBranches(){
   ['mian','第二多的，问一个人去吃，老板会不会让拼桌。'],
   ['me','一万个人里面，有个问题我也想知道。']
  ],[
-  ['我一个人去坐一次，拍给她看','老板递来一只书架，「上回有个同学边吃边背单词，两本书都泡坏了。」第一集《一个人坐哪儿》有了开头。',{fans:480,camera:.5,photo:.3},'career'],
-  ['在花絮里留下那颗逃跑的馄饨','视频最后放慢四倍，可可给馄饨配了一声「再见」。连保安叔叔都用它做了表情包。',{fans:850,fame:2,ke:5},'enjoy'],
-  ['回去问老板，画一张座位图','老板特地标了东边的桌脚不平。图交给雨眠时，她已经画好了十一个店铺的空白页。',{edit:.4,major:2,mian:5},'study']
+  ['我一个人去吃，拍一期给问拼桌的人看','我架好手机，刚坐进画面，老板就递来一只小书架。「一个人也能坐。上回有个同学背单词，两本书都泡坏了。」《一个人坐哪儿》发出去，问拼桌的姑娘第一个留言，「那我也去试试。」',{fans:120,camera:.5,photo:.3},'career'],
+  ['和可可把逃跑的馄饨剪成花絮发出去','我把馄饨滑下去那一秒放慢四倍，可可配了一声「再见」。花絮传遍了年级群，连保安叔叔都用它做了表情包。',{fans:180,fame:1,edit:.4,ke:5},'enjoy'],
+  ['跟老板核对座位，给雨眠画张图','老板特地标了东边的桌脚不平。图交给雨眠时，她已经画好了十一个店铺的空白页。',{major:2,mian:5},'study']
  ]);
  add('A06','10-24',4,'两个人的日常','南川市场 · 两元小铺','为了凑满十元，两个人站在货架前选最后一样东西。',[
   ['zhou',s=>s.flags.dating?'今天约会的预算还剩两块。你男朋友能送你一只漏勺。':'社团报销还差两块。咱俩再凑个什么？'],
@@ -5670,9 +5671,9 @@ function vnBranches(){
   ['zhou','会啊。我想要这个。'],
   ['','他指着一只捏起来会叫的小黄鸭。']
  ],[
-  ['把鸭子买下，负责叫大家开饭','第一声吓得整条巷子的猫都跑了。第二声，可可端着碗就来了。',{mood:5,ke:3,zhou:4},'enjoy'],
-  ['拿筷架，给他试拍第一张菜单照','他用筷子把一块鱼肉翻来翻去。拍到第十九次才发现，漂亮的那面早就让我吃了。',{photo:.4,cook:.3,zhou:4},'career'],
-  ['先不凑单，问问他今天累不累','他说从早上到现在还没坐下过。我们坐在店门口，两块钱买的车票一直捏在手里，错过了三班车。',{trust:6,stress:-2,zhou:3},'friends']
+  ['给他买小黄鸭，捏一声叫大家开饭','第一声吓得整条巷子的猫都跑了。第二声，可可端着碗就来了。',{mood:5,ke:3,zhou:4},'enjoy'],
+  ['拿筷架，给他试拍第一张菜单照','他用筷子把一块鱼肉翻来翻去。拍到第十九次才发现，漂亮的那面早就让我吃了。',{photo:.4,zhou:4},'career'],
+  ['先不凑单，陪他坐会儿，问问他累不累','他说从早上到现在还没坐下过。我们坐在店门口，两块钱买的车票一直捏在手里，错过了三班车。',{trust:6,stress:-2,zhou:3},'friends']
  ]);
  add('A10','11-20',3,'最近的照片','新闻楼 · 校样台','入学照和新照片摊在同一张桌上。做封面的人想在中间加一道箭头。',[
   ['mian',s=>s.flags.monthPic?'你九月挑的那张月度照，我也洗了一份。':'你入学第一天的照片在这儿。边角卷了，我找本书压一压。'],
@@ -5682,9 +5683,9 @@ function vnBranches(){
   ['mian','编辑想写「探店两个月，她变了多少」。他说有箭头的封面，点开的人多一倍。'],
   ['me','那我得想想，我想让别人点进来看什么。']
  ],[
-  ['自己写一封近况，保留两张原照','第一句写「最近，我能分清白胡椒和盐了」。可可把那句圈了出来，批了四个字，「有待考察」。',{camera:.4,fame:1,trust:3},'career'],
-  ['用三个人的合照，问她们愿不愿意','雨眠挑了一张只有三双沾了面粉的手的照片。「这个可以。我那天还做了指甲。」',{ke:5,mian:5,photo:.3},'friends'],
-  ['把对照照收回相册，重拍一碗汤','白气把镜头熏成一片雾。等它慢慢散开，桌子另一头的可可正把胡椒瓶塞进书包。',{discipline:2,photo:.5,mood:3},'study']
+  ['保留原照，我给校报写篇近况','第一句写「最近，我能分清白胡椒和盐了」。校报一发，可可就把那句圈了出来，批了四个字，「有待考察」。',{major:2,fame:1,ke:3},'career'],
+  ['先问她俩愿不愿意，一起挑张合照','可可把相册往中间一推，雨眠挑中三双沾了面粉的手。「这个可以。我那天还做了指甲。」',{ke:5,mian:5},'friends'],
+  ['把两张照片收回相册，重拍一碗汤','白气把镜头熏成一片雾。等它慢慢散开，桌子另一头的可可正把胡椒瓶塞进书包。',{photo:.5,mood:3},'study']
  ]);
  add('A12','12-03',5,'搬进来一起住吧','晴川公寓 502','予安在水电单背后，重写了一遍过冬的预算。',[
   ['zhou','楼下那家店开始卖双人份的砂锅了。我已经一个人吃了两回。'],
@@ -5694,9 +5695,9 @@ function vnBranches(){
   ['','他把铅笔放在账单边上。家务表后留了一大片空白，标题叫「想自己待着的时候」。'],
   ['me','那块空白，我有好多想写的。']
  ],[
-  ['写好各自的时间，搬来一起住','周予安把柜子腾出一半。我搬进去的第一件东西，是一块写着「剪片中，请发消息」的小黑板。',{flag:'together',bond:8,trust:5,zhou:5},'love'],
-  ['继续住宿舍，每周一起买一次菜','他把下周的购物单发给我。最后一行写着「别让她一个人拎米」。',{zhou:5,trust:4,cook:.3},'love'],
-  ['先攒钱，各自留一个晚上做喜欢的事','我去暗房，他试新汤。出来时各自发了张照片，黑漆漆的两张图居然分不清谁是谁。',{discipline:2,photo:.3,trust:4},'study']
+  ['约好独处时间，搬过去，每月出九百五','周予安把柜子腾出一半。我搬进去的第一件东西，是一块写着「剪片中，请发消息」的小黑板。',{flag:'together',bond:8,trust:5,zhou:5},'love'],
+  ['继续住宿舍，每周一起买一次菜','他把下周的购物单发给我。最后一行写着「别让她一个人拎米」。',{zhou:5,trust:4},'love'],
+  ['先攒房租，今晚我洗照片，他试新汤','我把这个月能存的钱记在账单背面。出了暗房，我俩各发了张照片，黑漆漆的两张图居然分不清谁是谁。',{discipline:2,photo:.3,trust:4},'study']
  ],s=>s.flags.dating&&!s.flags.together);
  add('A12x','12-03',5,'留一把空椅子','周家小馆 · 后厨','关店前多出一份砂锅。桌子只够放两张凳子。',[
   ['zhou',s=>s.flags.together?'你那件外套忘在家里了。我出门时给你拿了。':'今天社团试菜只剩咱们两个，够吃吧？'],
@@ -5706,9 +5707,9 @@ function vnBranches(){
   ['me','她来不及坐的话，端走也可以啊。'],
   ['zhou','你帮我问。我一开口招呼人，听着像催人点菜。']
  ],[
-  ['请她进来，三人分一锅','她把倒扣的空米桶拖来坐下。「我在对面装柜子，坐这个习惯了。」饭后，摇摇晃晃的桌腿被她顺手修好了。',{social:2,cook:.3,zhou:5},'friends'],
-  ['问她想不想打包回去','她接过砂锅，留下了自己的保温桶作抵押。第二天还锅时，锅里盛着热腾腾的红豆汤。',{taste:.4,mood:4,zhou:3},'enjoy'],
-  ['商量一个能提前留饭的办法','姑娘拿铅笔写下明天要留的份数。她走后我们才看到，背面还画了一张能伸缩的小餐桌。',{biz:.4,zhou:3,major:1},'career']
+  ['请她进来，三人分一锅','她把倒扣的空米桶拖来坐下。「我在对面装柜子，坐这个习惯了。」饭后，摇摇晃晃的桌腿被她顺手修好了。',{social:2,zhou:4},'friends'],
+  ['问她要不要把砂锅带回去慢慢吃','她留下保温桶作抵押。第二天还锅时，锅里盛着红豆汤。予安跟我一人一碗，喝到底才发现，锅底还藏着两颗汤圆。',{mood:4,zhou:3},'enjoy'],
+  ['跟她和予安商量，怎么提前留饭','我们商量好，下午报份数，关店后多留一刻钟。姑娘写下明天要留的份数。她走后我们才看到，背面还画了一张能伸缩的小餐桌。',{biz:.4,zhou:3},'career']
  ],s=>!s.flags.dating||s.flags.together);
  add('A15','12-30',5,'去年的那件衣服','女生宿舍 306','整理换季衣物，学院格裙的口袋里藏着一张褪色的收据。',[
   ['ke','这条裙子你去年就有了吧？我在你高中照片里见过。'],
@@ -5719,9 +5720,9 @@ function vnBranches(){
   ['me','还有第十一家。周家小馆快看不清了。'],
   ['mian','热敏纸怕热。要留的话，得快点。']
  ],[
-  ['摊平收据，连格裙一起拍下来','快门响之前，可可又伸手在旁边摆了两枚硬币。她说那天付完饭钱，兜里真的只剩这么多。',{photo:.5,mian:3},'study'],
-  ['请可可照原样再写一张','她记得所有店名，唯独写错了第一家。对着褪色的原件看了很久，她忽然说，「咱们回去一趟吧。」',{ke:6,mood:4},'friends'],
-  ['把第十一家的招牌绣在口袋里','我绣歪了「家」字的最后一笔。拍给予安看，他说他爸当年写招牌也是这么歪的。',{style:.4,zhou:5,mood:2},'enjoy']
+  ['请雨眠帮忙压平收据，连格裙一起拍','雨眠按住卷起的纸角，可可又伸手摆了两枚硬币。她说那天付完饭钱，兜里真的只剩这么多。',{photo:.5,mian:3},'study'],
+  ['请可可照原样再写一张','她一口气写完十一家，唯独写错了第一家。对着褪色的原件看了很久，她忽然说，「咱们回去一趟吧。」',{ke:6,mood:4},'friends'],
+  ['把第十一家的招牌绣在口袋里，拍给他看','我绣歪了「家」字的最后一笔。我拍给周予安看，他说他爸当年写招牌也是这么歪的。',{style:.4,zhou:5,mood:2},'enjoy']
  ]);
  add('A16','01-09',0,'摊子换了方向','校门口 · 人行天桥','寒假前去找收据上的第一家店，招牌却朝向了另一条街。',[
   ['',echo('A15','我对着格裙上的收据照片，把街角的电线杆认了出来。','可可拿着亲手重写的名单，转了三圈。','绣线勾住了收据的一角。纸上第一行，只剩一个「晨」字。','名单上第一行已经褪色了。')],
@@ -5730,9 +5731,9 @@ function vnBranches(){
   ['me','那头一锅是给谁吃的？'],
   ['摊主','你看那辆车。白班往医院去，夜班从医院来。新来的头一回下车，都找不着热的。']
  ],[
-  ['替夜班客人写份指路单','第一条，别顺着人流上桥。第二条，往有葱花味的方向拐。老板说第二条还得看风向。',{major:2,ke:3},'study'],
-  ['问老板要不要拍一集特别篇','他答应了，只提一个条件，「别让人以为我天天都在，周三我要送孙子去画画。」',{camera:.3,biz:.3,ke:3},'career'],
-  ['买两碗，坐下来听客人聊一会儿','刚下夜班的姐姐掰开筷子，说她最怕吃到一半，有人过来把旁边的凳子翻上桌。',{social:2,mood:3,taste:.3},'friends']
+  ['跟可可走一遍，给夜班客人写份指路单','我写「别顺着人流上桥」，可可补了句「往有葱花味的方向拐」。老板说第二条还得看风向。',{major:2,ke:3},'study'],
+  ['和可可去谈一集早班车特别篇','我跟老板敲定开拍时间，可可记下他唯一的条件。「别让人以为我天天都在，周三我要送孙子去画画。」',{biz:.4,ke:3},'career'],
+  ['买两碗，坐下来听客人聊一会儿','刚下夜班的姐姐掰开筷子，说她最怕吃到一半，有人过来把旁边的凳子翻上桌。',{social:2,mood:2},'friends']
  ]);
  add('A17','02-15',4,'妈妈下班以后','家里 · 厨房','我打算在夜班早餐地图上补上家乡那一格。妈妈看了很久。',[
   ['mom','这家店还在？我刚上班那会儿也去。'],
@@ -5741,8 +5742,8 @@ function vnBranches(){
   ['','她把水龙头关小了些。'],
   ['mom','我想吃完了，坐一会儿再走。你做的地图能看出哪家让人坐一会儿吗？']
  ],[
-  ['添一栏「吃完还能坐多久」','妈妈给旧同事打了三个电话。第一家答案很精确，「够你听完一整段评书」。',{major:2,biz:.3},'study'],
-  ['录下这番话，请她做第一位向导','试录时她一本正经地报了菜价。正式录的时候，她先告诉大家哪张椅子有靠背。',{camera:.4,trust:2,mood:3},'career'],
+  ['添一栏「吃完还能坐多久」，跟老客核实','妈妈拨通旧同事的电话，我挨个问了三家。第一家答案很精确，「够你听完一整段评书」。',{major:2,social:1},'study'],
+  ['请妈妈当向导，我来录第一段解说','我按下录音键。试录时她一本正经地报了菜价。正式录的时候，她先告诉大家哪张椅子有靠背。',{major:2,mood:3},'career'],
   ['接过围裙，今天换我端给她','她吃完又坐了二十分钟。最后问我能不能再煎个蛋，边要脆一点。',{cook:.5,mood:4},'enjoy']
  ]);
  add('A18','03-10',0,'六点四十的空桌','附院后街','地图上的第一张空桌，放在一家还没开灯的小店门外。',[
@@ -5753,9 +5754,9 @@ function vnBranches(){
   ['护士','七点半。老板留给我们等车的。下雨还能避一避。'],
   ['ke','一口吃的也没有。咱们的早餐地图收不收？']
  ],[
-  ['给这张桌子画个小屋顶','雨眠在图例里添了一行「不用点单」。当天就有两家花店发来门前长凳的照片。',{edit:.4,mian:4,social:1},'friends'],
+  ['跟雨眠画个小屋顶，标出能歇脚的地方','我画屋顶，雨眠在图例里添了一行「不用点单」。我们发出去征集歇脚处，当天就有两家花店发来门前长凳的照片。',{major:1,mian:4,social:1},'friends'],
   ['只收开门的店，逐家核实第一锅时间','十家店，四家的开门时间和出餐时间差了半个钟头。我把笔记本的格子重新画了一遍。',{discipline:2,major:3,stress:1},'study'],
-  ['找老板做一回清早的试营业','老板说可以试十份。可可一转身，兴奋地在保温袋上写下了一个巨大的「十」。',{biz:.5,ke:4},'career']
+  ['跟可可找老板商量，试着提前卖几份','老板说可以试十份。可可一转身，兴奋地在保温袋上写下了一个巨大的「十」。',{biz:.5,ke:4},'career']
  ]);
  add('A19','04-15',2,'照片里的箭头','新闻楼 · 楼梯间','一家赞助商想印一千份早餐地图，封底的示意图却有些眼熟。',[
   ['mian',echo('A10','他们找到了你写白胡椒那篇。想把原来的两张照片拆出来。','他们说那三双手不够醒目。想补两张你的全身照。','你收起来的那组照片，他们还在问能不能补拍。','他们想用一组前后对照照。')],
@@ -5765,9 +5766,9 @@ function vnBranches(){
   ['mian','我还没把文件给人家。我只想先告诉你，校印刷室也能印，最多五十份。'],
   ['ke','我知道你担心我那一千份。老实说，是挺想要的。可我更怕你不想跟我拍下一集。']
  ],[
-  ['谈一个新封面，拍我等第一班车','我发去一段车窗起雾的样片。对方回信说可以试印三百份，署名旁边得写清赞助。',{biz:.6,camera:.3},'career'],
-  ['用校印刷室，先印五十份','我和可可一人折一半。最后一份纸卡在机器里，变成一架像模像样的小飞机。',{ke:5,major:2},'friends'],
-  ['改做手机地图，把更新权留给自己','雨眠用一只手试了十遍，把入口挪到底下。「另一只手留给早餐。」',{edit:.6,discipline:2,mian:3},'study']
+  ['拿我等车的样片去谈，换掉对比照','我在站牌下出镜，身后第一班车慢慢停稳。对方同意撤下箭头，先试印三百份，署名旁边得写清赞助。',{biz:.6,camera:.3},'career'],
+  ['和可可在学校排好版，先印五十份','我把漏掉的那一栏补回去，和可可一人折一半。最后一份纸卡在机器里，变成一架像模像样的小飞机。',{ke:5,major:2},'friends'],
+  ['和雨眠做手机地图，约好每周核对一次','我把每周要核对的店名排成表。雨眠用一只手试了十遍，把入口挪到底下。「另一只手留给早餐。」',{major:2,discipline:2,mian:3},'study']
  ]);
  add('A20','05-22',0,'明明写着开门','附院后街 · 雨棚','第一条差评只有六个字。明明写着开门。',[
   ['',echo('A19','三百份试印图发出去的第二天，下起了雨。','第一张退回的折页，已经被水泡软了。','手机地图上，有人把门牌号圈了出来。','有人给地图留了条差评。')],
@@ -5777,9 +5778,9 @@ function vnBranches(){
   ['ke','可我刚才在这儿站了十分钟，已经有四个人白跑一趟了。'],
   ['me','咱们先管今天。这四个人，往哪儿去？']
  ],[
-  ['我去街口指路，可可去找替代店','最后一位客人坐下来时，我鞋里都是水。她从包里掏出一双崭新的袜子，硬要我收下。',{social:2,stress:2,ke:5},'friends'],
-  ['把出餐消息改成当天确认才亮灯','第一盏灯是卖烧饼的阿姨按亮的。她按了又按，给我打电话，「你看见没有呀？」',{biz:.5,discipline:2},'career'],
-  ['补上备用路线和最后核实日期','我跑了一遍备用路线，发现换班时过街要等两轮红灯。原来的五分钟，被我改成了八分钟。',{major:3,sport:1},'study']
+  ['我冒雨在街口指路，可可去找别家','最后一位客人坐下来时，我鞋里都是水。她从包里掏出一双崭新的袜子，硬要我收下。',{social:2,stress:2,ke:5},'friends'],
+  ['先打电话留四份早饭，再商量出餐亮灯','卖烧饼的阿姨给四个人留了早饭。我在地图旁加了张出餐表，跟她约好每天出炉就点亮一盏灯。第一回她按了又按，给我打电话，「你看见没有呀？」',{biz:.5,discipline:2},'career'],
+  ['带他们改走备用路线，沿途重新计时','我把四个人送到最近的摊子，又往前走了一段，一路数到三家。换班时过街得等两轮红灯，我把五分钟改成八分钟，旁边标上今天的日期。',{major:3,social:1},'study']
  ]);
  add('A21','06-10',4,'半勺葱油','周家小馆 · 灶边','周家小馆愿意试做一份能带上早班车的早餐。',[
   ['zhou',s=>s.flags.dating?'来得正好。今天你先当试吃员，等我关了火再当我女朋友。':'试吃员，麻烦先把意见写下来。别让可可偷看到。'],
@@ -5789,8 +5790,8 @@ function vnBranches(){
   ['me','我知道了。你想让我回来替你洗包。']
  ],[
   ['把葱油减半，试试用脆锅巴垫底','他咬了一口，安静了两秒。「我小时候偷吃锅底的事，谁告诉你的？」',{cook:.6,taste:.3,zhou:4},'enjoy'],
-  ['给纸袋折一只托底，留下原来的味道','试到第五张，予安的手指和我的拇指同时按住最后一道折痕。这次拆开，桌上一滴油也没有。',{style:.4,biz:.3,zhou:4},'career'],
-  ['请开早班车的司机一起试吃','司机师傅只提了一个要求，「包装能不能单手打开？停站那会儿，我还得扶着茶杯。」',{social:2,zhou:4,major:1},'friends']
+  ['跟予安折个双层袋底，葱油一滴也不减','试到第五张，予安的手指和我的拇指同时按住最后一道折痕。这次拆开，桌上一滴油也没有。',{discipline:1,zhou:4},'career'],
+  ['和予安请早班车司机试吃，记下改法','司机师傅只提了一个要求，「包装能不能单手打开？停站那会儿，我还得扶着茶杯。」我在本上画了个拉口，予安点了点头。',{social:2,zhou:4,major:1},'friends']
  ]);
  add('A22','07-18',0,'今天谁来开门','附院后街 · 食堂窗口','医院愿意借出一扇早间窗口，第一周的排班表上只有我的名字。',[
   ['',echo('A21','早餐单第一行是葱油锅巴饭团。予安在旁边标了个小火苗，提醒大家趁热吃。','柜台上摆着十只叠了双层底的纸袋。予安记得把折痕压平。','司机师傅试过的单手拉口纸袋，今天刚好到货。','菜单贴好了，只剩排班还没定。')],
@@ -5800,9 +5801,9 @@ function vnBranches(){
   ['','她拿走了我的笔，第一次没在下面填上她自己的名字。'],
   ['ke','我愿意来一天。还有六天，你得去问。']
  ],[
-  ['找街坊轮值，每家只排愿意来的那天','第一轮排出了四天。剩下三格，我老老实实写上「休息」。贴出去以后，居然有人拿着笔来认领。',{biz:.5,social:2,ke:5},'career'],
-  ['每周只开一个早晨，拍下换班的人','可可挑了周五。「我周五自己也想来吃。你别每次都把我的份卖了。」',{photo:.5,ke:5,mood:2},'friends'],
-  ['把窗口交给食堂，自己只做地图','食堂师傅拿走了排班表。我在群里删掉七个闹钟，剩下一个叫「记得去买早饭」。',{discipline:3,stress:-2,major:1},'study']
+  ['和可可挨家商量，哪天有空哪天来','第一轮排出了四天。剩下三格，我老老实实写上「休息」。贴出去以后，居然有人拿着笔来认领。',{biz:.5,social:2,ke:5},'career'],
+  ['每周只开一天，和可可拍下换班的人','可可挑了周五。我刚拍完第一拨下班的客人，她就把手伸进镜头里。「我也想吃。你别每次都把我的份卖了。」',{photo:.5,ke:5,mood:2},'friends'],
+  ['把窗口交给食堂，我每周核对一次地图','食堂师傅接过排班表。我定好每周核对地图的日子，删掉七个开门闹钟，只留一个叫「记得去买早饭」。',{discipline:2,stress:-2,major:1},'study']
  ]);
  add('AEnd','08-27',0,'第十二家','南川大学 · 迎新站','又一辆载着新生的车开进了南川。有人在地图边缘写了个小小的十二。',[
   ['',echo('A22','早餐窗口今天轮到烧饼阿姨。她远远扬起夹子，当是跟我打招呼。','今天周五，窗口只开一天。可可老早就把自己那份藏在了台面底下。','窗口交给食堂后，我头一回也成了排队的人。','早餐窗口已经亮了灯。')],
@@ -5813,9 +5814,9 @@ function vnBranches(){
   ['forum','摄影师推荐的那家店，明天早餐也营业吗？'],
   ['me','这回我知道要怎么回了。']
  ],[
-  ['「营业。来看看我们新画的地图吧。」','第二版地图的封面，画着一盏刚刚亮起的小灯。我在第一张清样上签下了自己的名字。',{flag:'breakfastGuide',major:3,fans:950,biz:.5},'career'],
-  ['「明天我也休息，给我留个座。」','我把机器留在了包里。店门一响，桌子旁边的椅子被人轻轻拉开，面前是一份还冒着热气的早饭。',{flag:'breakfastSeat',zhou:6,mood:6,stress:-2},'enjoy'],
-  ['「等我们一下，还有个新同学。」','可可把笔递过去。新生一边问能不能写家乡的小店，一边把「十二」写得又重又黑。',{flag:'breakfastRelay',ke:7,mian:4,social:2},'friends']
+  ['「营业。新地图发了，来看看吧。」','我逐条核完第二版，在清样上签下名字。地图发到账号上，当晚多了几十个新关注。有人认出了封面那盏灯，「我下夜班就靠它认路。」',{flag:'breakfastGuide',major:3,fans:60},'career'],
+  ['「明天我休息，给我留个座。」','我把机器留在包里。店门一响，予安就替我拉开椅子，把还冒着热气的早饭推到我面前。',{flag:'breakfastSeat',zhou:6,mood:6,stress:-2},'enjoy'],
+  ['「等我们一下，我和可可带个新同学来。」','可可把笔递过去。新生一边问能不能写家乡的小店，一边把「十二」写得又重又黑。',{flag:'breakfastRelay',ke:6,social:2},'friends']
  ]);
 
  // B · 镜头里的我
@@ -5827,9 +5828,9 @@ function vnBranches(){
   ['su','没。最后发现是袜子穿反了。'],
   ['','九张照片。我习惯性地去找笑得最好看的那张，手指却停在了右下角。']
  ],[
-  ['就用单脚蹦的那张','雨桐在白边写了一句「等我一下」。拿到样张时，我也想知道这个姑娘接下来要跑去哪儿。',{model:.4,aura:1,su:4},'career'],
-  ['挑一张正面照，自己写招贴文案','我在照片旁写「这双鞋我走了四站路」。雨桐打来电话，坚持让我把第四站的烤地瓜也写上去。',{biz:.3,style:.3,su:4},'study'],
-  ['先留作纪念，借她的机位试一次自拍','倒计时走完，我低头检查袜子的样子落在相纸上。原来连我自己也会抓到这一瞬间。',{photo:.5,camera:.3,mood:3},'enjoy']
+  ['就用单脚蹦的那张，白边也留着','雨桐在白边写了句「等我一下」。招贴挂进橱窗，路过的人停下来猜这个姑娘接下来要跑去哪儿。',{fame:1,su:4},'career'],
+  ['挑一张正面照，自己写招贴文案','我在照片旁写「这双鞋我走了四站路」。雨桐打来电话，坚持让我把第四站的烤地瓜也写上去。',{major:1,su:4},'study'],
+  ['这张自己留着，借她的机位试试自拍','倒计时走完，我低头检查袜子的样子落在相纸上。原来连我自己也会抓到这一瞬间。',{photo:.5,camera:.3,mood:3},'enjoy']
  ]);
  add('B02','10-15',4,'校花的使用期限','学生会 · 宣传部','清妍拿着两本相同的招生册。她那本上的人是她，我这本上的人是我。',[
   ['qing','封底是同一句话。「她在南川等你。」'],
@@ -5840,7 +5841,7 @@ function vnBranches(){
  ],[
   ['「我在等放学。」邀她合拍一张','宣传部收到了一张我和清妍盯着墙上挂钟的照片。老师问几点拍的，清妍说，「您开会拖堂那天。」',{qing:6,model:.4,social:1},'friends'],
   ['商量只用一学期，春天再见','我第一次在样稿上写截止日期。清妍抽走我手里的笔，给她自己的那本也补了一行。',{biz:.5,discipline:2,qing:3},'career'],
-  ['把镜头转向校门口等人的家长','采访了六位家长，五个人说在等孩子。最后一位说，「我等这学校开门，给自己报个夜校。」',{photo:.5,major:2,qing:3},'study']
+  ['拉上清妍，去校门口拍一组等人的家长','清妍递话筒，我掌镜。六位家长里，五个人说在等孩子。最后一位说，「我等这学校开门，给自己报个夜校。」',{photo:.5,major:2,qing:3},'study']
  ]);
  add('B03','11-12',2,'被风吹走的红围巾','南川路 · 橱窗外','街区冬季橱窗招募表演者，每场要在玻璃后面重复一个动作。',[
   ['su',echo('B01','招募的人看见你那张单脚蹦的招贴了。','人家看了你写四站路的那张招贴，问你愿不愿意试试。','我还没给他们看你的试拍照。你想去，就当面试给他们看。','这家店十二月要做真人橱窗。')],
@@ -5849,9 +5850,9 @@ function vnBranches(){
   ['','中央空调启动，红围巾被吹落到地上。一个小姑娘隔着玻璃，着急地指给我看。'],
   ['me','我想让她多看一会儿。']
  ],[
-  ['把找围巾演成一出哑剧','小姑娘给我指了八次方向。到第九次，她妈妈也蹲下来，指着我背后笑。',{model:.6,fame:2},'career'],
-  ['请她教我一种系法','她把两根手指交叉，打出一对兔子耳朵。隔着玻璃，我俩各自顶着一只红兔子。',{aura:2,social:2},'friends'],
-  ['退到外面，掐表看谁停下来','停得最久的是个送水师傅。玻璃反光，他说靠近了看倒影，才发现自己帽子歪了。',{photo:.3,biz:.4,major:1},'study']
+  ['把找围巾演成一出哑剧','小姑娘给我指了八次方向。到第九次，她妈妈也蹲下来，指着我背后笑。再抬头，玻璃外已经围了一圈人。',{model:.6,fame:1},'career'],
+  ['请她隔着玻璃教我系围巾','她把两根手指交叉，打出一对兔子耳朵。隔着玻璃，我俩各自顶着一只红兔子。',{style:.4,social:2},'friends'],
+  ['到街上掐表，问问路人为什么停下','停得最久的是个送水师傅。玻璃反光，他说靠近了看倒影，才发现自己帽子歪了。',{social:1,major:2},'study']
  ]);
  add('B04','12-14',5,'橱窗里下雪了','南川路 · 冬季橱窗','倒计时还剩九十秒，清妍的提词纸被假雪打湿了。',[
   ['',echo('B03','上个月指挥我找围巾的小姑娘，今天又站到了最前面。','一对熟悉的红兔子耳朵出现在最前排。小姑娘认出了我。','上回照着玻璃扶正帽子的送水师傅，这次带着女儿一起看。','我把红围巾绕上脖子。')],
@@ -5862,9 +5863,9 @@ function vnBranches(){
   ['qing','这下好了，连我要写给谁都不知道了。'],
   ['me','要不我们自己挑个人写？']
  ],[
-  ['写给上回停下来的小姑娘','我把围巾系成两只歪耳朵。刚刚还在念词的清妍转过头来，笑得雪全掉进领口。',{qing:6,model:.4,mood:2},'friends'],
-  ['让观众选，举起写有称呼的卡片','「今晚加班的人」得票最多。清妍念完最后一句，隔壁柜台的店员把两只手都举起来鼓掌。',{live:.5,fame:2,qing:3},'career'],
-  ['写给去年第一次接活动的自己','清妍朝玻璃哈了一口气，指尖写下「别穿新鞋」。散场她脱了鞋给我看，后跟贴了三层创可贴。',{aura:2,trust:3,qing:5},'enjoy']
+  ['写给玻璃外的小姑娘，拿围巾演给她看','我把围巾系成两只歪耳朵，朝前排的小姑娘鞠了一躬。清妍念到一半转过头来，笑得雪全掉进领口。',{qing:6,model:.4,mood:2},'friends'],
+  ['举起称呼卡，让观众选这封信写给谁','我举起卡片，请大家举手投票。「今晚加班的人」得票最多。清妍念完最后一句，隔壁柜台的店员把两只手都举起来鼓掌。',{social:2,fame:1,qing:3},'career'],
+  ['跟清妍一起写给去年的自己','清妍朝玻璃哈了一口气，指尖写下「别穿新鞋」。散场她脱了鞋给我看，后跟贴了三层创可贴。',{mood:3,qing:5},'enjoy']
  ]);
  add('B05','01-16',3,'把脸借给春天','新闻楼 · 资料室','活动方发来春季档补充协议，要把橱窗录像用到明年。',[
   ['',echo('B04','文件名里还写着《给小姑娘的信》，点开却是另一段台词。','文件名里还写着《给今晚加班的人》，点开却是另一段台词。','文件名里还写着《给去年的自己》，点开却是另一段台词。','录像的开头被换掉了。')],
@@ -5874,8 +5875,8 @@ function vnBranches(){
   ['me','可我连它的名字都得翻领标才知道。'],
   ['qing','我也没穿过。你要怎么回？']
  ],[
-  ['退回文案，只许用当晚的实录','活动方同意重剪。清妍把签过字的那页拍了三遍，最后一张才记得把手指拿开。',{biz:.6,qing:4},'career'],
-  ['另约一次实测，穿过以后再写','三天后我的评语只有一句，「围巾洗完缩水，两只兔耳只能系出一只。」对方居然留了下来。',{style:.4,discipline:2,model:.3},'study'],
+  ['只用当晚实录，重谈播放期限','对方同意重剪，播到春季档结束。清妍把签过字的那页拍了三遍，最后一张才记得把手指拿开。',{biz:.6,qing:4},'career'],
+  ['先戴几天，洗过一回再写感受','三天后我的评语只有一句，「围巾洗完缩水，两只兔耳只能系出一只。」对方居然留了下来。',{style:.4,discipline:1},'study'],
   ['不续，和清妍去拆橱窗','我们各领回一袋假雪。清妍说她这辈子第一次亲手把自己的大头照卷成一根纸棍，心情很爽。',{mood:5,qing:6},'friends']
  ]);
  add('B06','02-17',4,'同一排，隔三个座位','高中门口 · 凉面店','雨桐带来一张旧合照。我的脸被翻得发白，她那边还像新的一样。',[
@@ -5885,9 +5886,9 @@ function vnBranches(){
   ['','她把筷子往碗边一搁。'],
   ['su','我现在也老跟别人说，往后站一点，别挡住模特。说完就想起那块板。']
  ],[
-  ['把筷子递过去，请她主持一场凉面比赛','她站起来一口气念完六位调料的出场词。老板在后厨大喊，「漏了蒜泥！」',{su:7,mood:4,live:.3},'friends'],
+  ['递双筷子当话筒，请她主持一场凉面比赛','她站起来一口气念完六位调料的出场词。老板在后厨大喊，「漏了蒜泥！」',{su:7,mood:4},'friends'],
   ['问她愿不愿意当一次我镜头里的主角','她挑的地方就是这排塑料凳。拍完她没先看脸，先看旁边那张空凳，「你也坐进来。」',{photo:.5,su:6},'study'],
-  ['一起写一份轮换机位的试拍计划','第一条，凡是说「我都会」的人，可以优先选自己最想做的。雨桐抢走了主持。',{biz:.5,su:5,social:1},'career']
+  ['跟雨桐商量轮换分工，谁都能试主持','第一条，凡是说「我都会」的人，可以优先选自己最想做的。雨桐抢走了主持。',{biz:.4,su:5,social:1},'career']
  ]);
  add('B07','03-12',3,'三分钟的春装秀','南川大学 · 小礼堂','校园创意展借给我们三分钟。清妍拿来一张空白的出场顺序表。',[
   ['qing','走到台口十五秒，停五秒，走回去十五秒。最多五个人。'],
@@ -5896,9 +5897,9 @@ function vnBranches(){
   ['me','我想让每个人穿着同一件外套上来。等车、找钥匙、抱一箱书。衣服跟着人走。'],
   ['su',echo('B06','那我负责报幕。这回不用拿筷子了吧？','你说会让我当一次主角。我可以演搬了一箱书的那个吗？','我把咱们那份轮换计划印出来了。你先挑。','你想在里面做什么？')]
  ],[
-  ['我来演第一个等车的人','我把公交卡攥在手里试了三趟。清妍说第三趟终于像快迟到了，前两趟都像来剪彩。',{model:.5,camera:.4},'career'],
-  ['我跟着她们走，负责调度','清妍把那张表递给我。原来表背面已经写满了哪一级台阶会响，哪个位置有风。',{major:2,qing:4,edit:.3},'study'],
-  ['我坐到台下，问观众想看什么','第一张纸条写着「下了车才发现坐反了」。我念到一半，三个人已经抢着要演。',{social:2,live:.4,su:3},'friends']
+  ['我先上，练练快迟到的人怎么等车','我把公交卡攥在手里试了三趟。清妍说第三趟终于像快迟到了，前两趟都像来剪彩。',{model:.5,aura:1},'career'],
+  ['跟清妍走一遍台，掐表排出场顺序','清妍把表递给我，背面写满了哪一级台阶会响，哪个位置有风。我们掐着表走了三遍，总算给鞠躬留够了五秒。',{discipline:2,qing:4},'study'],
+  ['跟雨桐去台下收纸条，问观众想看什么','雨桐递来的第一张写着「下了车才发现坐反了」。我念到一半，三个人已经抢着要演。',{social:2,su:3},'friends']
  ]);
  add('B08','04-23',4,'第五件外套','小礼堂 · 化妆间','五份报名表，四个衣架。最后来的阿岑跟我在门口站了很久。',[
   ['me',s=>s.flags.modelJob?'我从拍摄棚赶过来时，衣架上已经只剩四件了。':s.flags.lookbook?'我带来雨桐要的两块补光板。衣架上却只有四件外套。':'我把公告栏上那张报名海报撕下来，仔细数了一遍。确实写了五个人。'],
@@ -5907,9 +5908,9 @@ function vnBranches(){
   ['qing','她的衣服挺好看的，怎么袖口有个洞？'],
   ['阿岑','掏公交卡的。我自己拆的，背着琴不用摘手套。']
  ],[
-  ['让她穿自己的，给那个洞一个特写','阿岑当着镜头刷了三次公交卡。第三次，清妍拿着扩音器在后面喊，「余额不足！」',{camera:.4,edit:.3,qing:3},'career'],
-  ['借她的针线，大家一起试改袖口','针脚歪得不忍看，卡倒是真的掏出来了。雨桐一边拆线一边问阿岑能不能画张图给她。',{style:.6,su:4},'study'],
-  ['把预告拍成两人交换外套的接力','镜头里有人把公交卡塞进袖口，另一只手从画面外抽走。第五个人也赶上了这趟车。',{social:2,model:.3,qing:4},'friends']
+  ['让她穿自己的，我给袖口拍个特写','阿岑当着镜头刷了三次公交卡。第三次，清妍拿着扩音器在后面喊，「余额不足！」',{photo:.5,qing:3},'career'],
+  ['请阿岑教我们改袖口，拿自己的衣服试','针脚歪得不忍看，卡倒是真的掏出来了。雨桐一边拆线一边问阿岑能不能画张图给她。',{style:.6,su:4},'study'],
+  ['请阿岑和我换着穿一件，拍个接力镜头','清妍喊了声「换！」我把公交卡塞进袖口，阿岑接过外套，把卡一抽。第五个人也赶上了这趟车。',{social:2,model:.3,qing:4},'friends']
  ]);
  add('B09','05-11',2,'封面只够一个人','校刊编辑室','春装秀入围，编辑给了一张封面和一个问题。谁代表你们？',[
   ['',echo('B07','他们先挑中了我攥着公交卡的那张。','他们拍到了我蹲在场边发号施令的样子。','他们认出了收纸条的我，问我能不能坐到台前来。','编辑递来一沓候选照片。')],
@@ -5918,9 +5919,9 @@ function vnBranches(){
   ['me','好巧。我也想。'],
   ['','我们仨盯着桌上那一页纸，看着看着，忍不住一起笑出声。']
  ],[
-  ['我去试封面，三个人各交一张','我的稿子被选上时，清妍第一个来道喜。隔了半分钟她又说，「容我酸到明天早上。」',{model:.6,fame:3,stress:1},'career'],
-  ['争取一张拉开的折页，自己排版','编辑匀了两页内文给我。试印一拉，清妍的鼻尖正好卡在折缝里。今晚还得重排。',{edit:.6,major:3,stress:2},'study'],
-  ['请两位都来，拍一张橱窗倒影','清妍站在玻璃里面，雨桐站在街上。我举着相机，脸从她们中间那点空隙冒了出来。',{qing:5,su:5,photo:.4},'friends']
+  ['三个人各拍一张，让编辑挑封面','我攥着公交卡又试了几遍。出刊那天，封面上只有我。清妍第一个来道喜，隔了半分钟又说，「容我酸到明天早上。」',{model:.5,fame:2},'career'],
+  ['争取一张三人折页，我来排版','编辑匀了两页内文给我。试印一拉，清妍的鼻尖正好卡在折缝里。今晚还得重排。',{biz:.4,major:2,stress:2},'study'],
+  ['借橱窗的倒影，把我们仨拍进同一张','清妍站在玻璃里面，雨桐站在街上。我举着相机，脸从她们中间那点空隙冒了出来。',{qing:5,su:5,photo:.4},'friends']
  ]);
  add('B10','06-14',5,'我想重来一遍','小礼堂 · 正式演出','距离闭幕还剩四十秒，最后一位演员突然停在了台口。',[
   ['',echo('B09','前排有人举起单人封面，喊出了我的名字。','折页贴满了过道，清妍路过时还特地摸了一下自己的鼻尖。','那张三人倒影放大在幕布上，连我的镜头盖都看得清。','聚光灯越过观众，落在台中央。')],
@@ -5930,8 +5931,8 @@ function vnBranches(){
   ['su','还有三十五秒。要我递给她吗？']
  ],[
   ['我把琴盒送上去，演一个追车的同伴','我边跑边喊「同学，你的琴」，台下一整排跟着喊。她接过去，终于跑完最后一段。',{model:.5,fame:2,mood:2},'career'],
-  ['请清妍重报站名，给她第二次出发','「各位乘客，本车回到始发站。」阿岑背起琴，第二次出来时冲我们比了个小小的胜利。',{qing:6,live:.4,social:1},'friends'],
-  ['把灯留给阿岑，由她自己讲','她说每天上车前都要回头确认琴在不在。今天第一次忘，居然忘在五百人面前。她自己先笑了。',{aura:2,major:2,trust:3},'study']
+  ['请清妍重报站名，我把琴递给阿岑','「各位乘客，本车回到始发站。」我在侧幕把琴递给阿岑。她第二次出来时，冲我们比了个小小的胜利手势。',{qing:6,social:1},'friends'],
+  ['给灯光师打手势，留点时间让阿岑自己讲','我示意灯光师别切，盯着倒计时，给阿岑比了个三十秒的手势。她说每天上车前都要回头确认琴在不在。今天第一次忘，居然忘在五百人面前。她自己先笑了。',{social:1,discipline:1},'study']
  ]);
  add('B11','07-11',3,'橱窗撤下来的那天','南川路 · 路口','工作人员在拆去年的灯箱。我第一次看见街角没有人的样子。',[
   ['qing',echo('B05','那段实录也到期了。上面写的截止日，居然真的有人记得。','我的兔耳朵只剩一只那条围巾，最后还真有人来买。','你看看，换了春装的橱窗也没撑过夏天。','橱窗在换季了。')],
@@ -5940,9 +5941,9 @@ function vnBranches(){
   ['','她从袋子里抽出新一届的招募表。第一行写着「现场指导」。'],
   ['qing','今年我来举板子。你接不接？这回，名字能写在最上面。']
  ],[
-  ['接，我还想站一次灯下','我在模特那一栏落了笔。清妍把反光板往上挪，阳光正好打在我脸上。「先适应一下。」',{model:.6,aura:2,qing:4},'career'],
-  ['接，我想编下一场戏','我在导演栏写下名字，把第一场的地点定在一辆真的公交车里。司机由第一个报名的人来演。',{edit:.5,major:3,discipline:1},'study'],
-  ['先带一轮新人，把机位挨个试遍','第一个报名的女孩悄悄问我，可不可以只试十秒。我拿起表，「刚好，十秒一轮。」',{social:2,qing:5,su:4},'friends']
+  ['继续当模特，请清妍陪我试光','我在模特那栏落了笔。清妍把反光板往上挪，我迎着阳光试了三次转身。总算有一回没眯眼。',{model:.4,qing:4},'career'],
+  ['我来当导演，先把第一场戏画成分镜','我在导演栏写下名字，坐公交车绕了一圈，把沿途的光影画进分镜。第一场就借辆真车，司机由第一个报名的人来演。',{study:2,discipline:1},'study'],
+  ['和清妍带一轮新人，让每个人都试试','清妍扶着反光板，第一个报名的女孩悄悄问我，可不可以只试十秒。我拿起表，「刚好，十秒一轮。」',{social:2,qing:5},'friends']
  ]);
  add('BEnd','08-26',4,'等我一下','南川路 · 新橱窗','向新生开放的第一场试镜开始了。雨桐把九月的照片夹在场记板上。',[
   ['su','还记得你鞋里那粒不存在的小石子吗？'],
@@ -5952,9 +5953,9 @@ function vnBranches(){
   ['新生','等我一下！'],
   ['','她蹦着脱下一只鞋。这次真的有粒小石子，骨碌碌滚到我脚边。']
  ],[
-  ['「别急，你准备好了就叫我。」','没人替她喊最后那个一。她站稳，抬起头，自己说了声「开始」。也就在那一秒，整条街亮起灯来。',{flag:'ownCue',aura:3,qing:5},'friends'],
-  ['「能把这一幕写进新戏里吗？」','她点头，给石子加了个滚下车的结尾。雨桐在第一行署了我们的名字，新戏叫《等我一下》。',{flag:'newWindow',major:4,edit:.5,su:4},'study'],
-  ['「借我半边灯光，一起走一次？」','两个人一高一低跳进橱窗，玻璃外传来小朋友的笑声。这张新照片，我自己选来做了封面。',{flag:'sharedCover',fame:4,model:.6,fans:750},'career']
+  ['「别急，你准备好了就叫我。」','清妍和我一起放下了手。没人替她喊最后那个一。她站稳，抬起头，自己说了声「开始」。也就在那一秒，整条街亮起灯来。',{flag:'ownCue',social:2,qing:5},'friends'],
+  ['「咱们把这粒石子写进新戏里，好吗？」','她点点头。我写开场，她给石子加了个滚下车的结尾。雨桐在第一行署了我们的名字，新戏叫《等我一下》。',{flag:'newWindow',study:2,su:4},'study'],
+  ['「借我半边灯光，一起走一次？」','两个人一高一低跳进橱窗，玻璃外传来小朋友的笑声。我选了这张合照做招募册封面。第二天，有人拿着册子来找我们学那一跳。',{flag:'sharedCover',fame:2,model:.6},'career']
  ]);
 
  // C · 听见发令枪
@@ -5966,21 +5967,21 @@ function vnBranches(){
   ['me','抱歉，十七号的老毛病。你叫什么？'],
   ['小满','小满。你要实在想回头，咱们交换一下，换我追你。']
  ],[
-  ['请她再伸一次手，我想把第三棒送到','这回我盯住她的掌心，直到她喊「有了」。跑出去老远，她还把那只手举给我看。',{sport:2,ruo:4},'fit'],
-  ['交换位置，试试等棒的人在怕什么','我听见她的脚步越来越近，手却不自觉往回缩。原来被人追着，也得拿出一点勇气。',{discipline:2,social:2},'friends'],
-  ['架好手机，找出回头的那一步','慢放里有人举起相机，我先笑，才回头。若曦看了一遍，默默把相机搬到终点去了。',{photo:.3,sport:1,major:2},'study']
+  ['小满，再来一趟。这回我看着你的手。','若曦替我们喊了声开始。这回我盯住小满的掌心，直到她喊「有了」。跑出去老远，她还把那只手举给我看。',{sport:2,ruo:4},'fit'],
+  ['咱俩换换，你来追我。','我听见她的脚步越来越近，手却不自觉往回缩。又试了两趟，我们才找准彼此的步子。',{sport:1,social:2},'friends'],
+  ['架好手机，拍下来看看我在哪一步回了头','慢放里有人举起相机，我先笑，才回头。若曦看了一遍，默默把相机搬到终点去了。',{photo:.3,sport:1},'study']
  ]);
  add('C02','10-17',4,'没有队名的报名表','东操场 · 器材室','明年六月的环校接力要开始登记了。四人一队，我们只有两个人。',[
   ['ruo','别看我，我是校队的，不能替你们跑公开组。'],
   ['me','可是去年明明有支队伍叫「校队来不了」。'],
   ['ruo','所以人家叫这个名字。'],
-  ['小满',echo('C01','你递棒的手挺稳，可我跑出去还得看你在不在。','换了位置我才知道，你追上来也挺不容易的。','我看了你拍的慢放。你在笑，我那手抓得跟捞鱼似的。','上回练完，我给老同学打了电话。')],
+  ['小满',echo('C01','你递棒的手挺稳，可我跑出去还得看你在不在。','上回换我追你才知道，想把棒递到你手里可真难。','我看了你拍的慢放。你在笑，我那手抓得跟捞鱼似的。','上回练完，我给老同学打了电话。')],
   ['小满','问过六个人了，都说怕拖后腿。我没敢说，我其实也怕。'],
   ['','我在报名表最上面写下集合时间。晚上八点，新生晚课下课以后。']
  ],[
-  ['「夜班四人组」，夜里有空就来','在图书馆上晚班的阿遥第一个签了字。她说她一直想知道，闭馆以后外面的脚步声是谁的。',{social:2,mood:3},'friends'],
-  ['「再来一棒」，每月给自己计一次时','阿遥和宁宁拿着表来找我。宁宁说她上次拿秒表还是给热水器定时。',{sport:2,discipline:1},'fit'],
-  ['「十七号以后」，把训练拍成短片','阿遥问能不能拍鞋子，宁宁问能不能收进她的喘气声。傍晚，报名表最后两行都填满了。',{photo:.4,edit:.3,major:2},'study']
+  ['「夜班四人组」，夜里有空就来','在图书馆上晚班的阿遥第一个签了字。她说她一直想知道，闭馆以后外面的脚步声是谁的。宁宁在她下面签了名，「我的。」',{social:2,mood:3},'friends'],
+  ['叫「再来一棒」吧，每月测一次，看能快多少。','阿遥和宁宁拿着秒表来报了名。我和小满先跑了一趟，宁宁按下秒表，笑说她上次用这玩意儿还是给热水器定时。',{sport:2,discipline:1},'fit'],
+  ['「十七号以后」，把训练拍成短片','我把自己练交接的镜头剪成一小段招募短片。阿遥问能不能只拍鞋子，宁宁问能不能收进她的喘气声。报名表最后两行都填满了。',{photo:.4,edit:.3},'study']
  ]);
  const cTeam=echo('C02','夜班四人组','再来一棒','十七号以后','我们队');
  add('C03','11-18',5,'末棒跑过了头','南川大学 · 东门','第一次合练，第四棒越过终点，一头扎进了校园巴士。',[
@@ -5991,12 +5992,12 @@ function vnBranches(){
   ['me','……我。'],
   ['ruo','队长，群名你改得挺勤。时间呢？']
  ],[
-  ['分两组练交接，周末再合一次','星期六，阿遥带回了接力棒。她妈妈还给棒套缝了条带子，说下回跑的时候腾出手刷卡。',{discipline:2,sport:1,ruo:3},'fit'],
-  ['先问四个人最迟几点得走','宁宁还要赶去勤工岗，原来每天能聚齐的时间只有二十分钟。那天结束时，四个人头一次一起走出校门。',{social:2,trust:3},'friends'],
-  ['我去申请东门旁边那段空跑道','申请被打回来两次。第三次我把车站和路灯都画了上去，老师批了一行字，「八点半熄灯」。',{major:2,discipline:2,stress:1},'study']
+  ['分两组练交接，周末再合一次','星期六，阿遥带回了接力棒，若曦陪我们四个练了趟交接。她妈妈还给棒套缝了条带子，说下回跑的时候腾出手刷卡。',{discipline:2,sport:1,ruo:3},'fit'],
+  ['先问大家最迟几点得走，再一起定收操时间','宁宁还要赶去勤工岗，原来每天能聚齐的时间只有二十分钟。那天结束时，四个人头一次一起走出校门。',{social:2,mood:3},'friends'],
+  ['我去申请东门那段跑道，练完就能赶车。','申请被打回来两次。第三次我把车站和路灯都画了上去，跟老师商量好，八点半熄灯前一定收队。',{biz:.3,discipline:2,stress:1},'study']
  ]);
  add('C04','12-21',5,'落地的两声轻响','东操场 · 第三弯道','合练结束了。收拾器材时，我听到了一个有些年头的声音。',[
-  ['',echo('C03','今天轮到我和小满练交接，另外两人已经从东门走了。','二十分钟一到，阿遥赶车，宁宁去上班。剩下我和小满收器材。','八点半，东门跑道的灯准时熄了。阿遥早就上了末班车。','阿遥赶上车了，我们在原地收器材。')],
+  ['',echo('C03','今天轮到我和小满练交接，另外两人已经从东门走了。','二十分钟一到，阿遥赶车，宁宁去上班。剩下我和小满收器材。','八点半，东门跑道的灯准时熄了。阿遥已经到了车站，离发车还有十分钟。','阿遥赶上车了，我们在原地收器材。')],
   ['小满','你等下，掉了个什么东西。我开手电。'],
   ['','黑暗里啪的一声，接力棒掉在塑胶地面，弹了两下。'],
   ['me','我高二最后一场接力，也是这声音。那次没接住。'],
@@ -6004,9 +6005,9 @@ function vnBranches(){
   ['me','也是真的。后来老师把话筒递过来，我特别庆幸，话筒有线，掉不了。'],
   ['小满','你早说啊。我以为只有我一个人怕。']
  ],[
-  ['说完那次落棒的事，再一起回去','我讲到捡错隔壁道的棒，小满笑得扶住了我。说完才发现，我好久没这么轻松地提起高中。',{mood:5,ruo:6,social:1},'friends'],
-  ['把灯下的交接拆成三个慢动作','我们移到明亮的走廊，站着练。递出去，握牢，松手。宁宁把动作编成了一支很难看的舞。',{sport:2,discipline:2},'fit'],
-  ['翻出旧比赛，看看当时究竟发生了什么','录像里前一棒也在回头找我。她跑完朝我张了张嘴。以前我总在这里关掉视频。',{edit:.4,major:2,ruo:3},'study']
+  ['说完那次落棒的事，再一起回去','我讲到捡错隔壁道的棒，小满笑得扶住了我，若曦也没忍住。说完才发现，我好久没这么轻松地提起高中。',{mood:5,ruo:6,social:1},'friends'],
+  ['把灯下的交接拆成三个慢动作','我们移到明亮的走廊，站着练。递出去，握牢，松手。小满把动作编成了一支很难看的舞。',{sport:2,discipline:2},'fit'],
+  ['和若曦把那场比赛的录像看完','录像里前一棒也在回头找我。她跑完朝我张了张嘴。以前我总在这里关掉视频。这回若曦陪我看到了最后。',{stress:-2,ruo:3},'study']
  ]);
  add('C05','01-11',2,'迟了两年的语音','图书馆 · 楼梯平台','雨桐找到了高中接力队的群。最后一条语音，发在比赛当晚。',[
   ['su','你那天退群退得真快。我还以为你听过了。'],
@@ -6015,9 +6016,9 @@ function vnBranches(){
   ['su','我知道。看第三排，大家中间空了一块。'],
   ['','我把图片放大。那道窄窄的空隙里，有人把两根手指弯成了一颗心。']
  ],[
-  ['现在就回她一句「我听见了」','过了整整一节自习，她回了段气喘吁吁的语音。「太好了，我还以为你一直在生我气。」',{mood:5,su:4,trust:3},'friends'],
-  ['邀请她六月来看我再跑一次','她发来一张课程表，在六月画了一颗心。这一次我认出了那两根弯弯的手指。',{discipline:2,su:4,sport:1},'fit'],
-  ['请雨桐帮我补拍一张，寄回去','我站在图书馆的白墙前，学着照片里那个人的样子，把手指弯了起来。',{photo:.4,su:6},'enjoy']
+  ['现在就回她一句「我听见了」','雨桐陪我等了整整一节自习。第二棒终于回了段气喘吁吁的语音。「太好了，我还以为你一直在生我气。」',{mood:5,su:4},'friends'],
+  ['六月我还要跑接力，你能来吗？','她发来一张日历，在比赛那天画了一颗心。我也在自己的训练表上画了一颗，每次练完，我就涂满一点。',{discipline:2,mood:3},'fit'],
+  ['请雨桐帮我补拍一张，寄回去','我站在图书馆的白墙前，学着照片里那个人的样子，把手指弯了起来。雨桐按下快门，低声说，「第三排，齐了。」',{mood:4,su:6},'enjoy']
  ]);
  add('C06','02-22',4,'四座城的交接区','寒假 · 家门口','四个人分散在四座城。小满想知道，隔着几百公里怎么交接。',[
   ['phone',s=>'「'+cTeam(s)+'」语音通话中。四名队员，三种风声，一辆收废品的三轮车。'],
@@ -6027,9 +6028,9 @@ function vnBranches(){
   ['ruo','我在群里看半天了。你们究竟想传一根棒，还是想约一次见面？'],
   ['me','想听有人说，下一段我来吧。']
  ],[
-  ['轮流拍十秒窗外，从左边递给右边','阿遥递来一把葱，宁宁接住一根胡萝卜。我把接力视频发出去，队名被临时改成了「今晚炖什么」。',{edit:.5,social:2},'friends'],
-  ['每个人挑一段熟悉的路，开学串起来','四段路合起来，从早餐铺出发，路过河边、公园和菜市场，刚好回到学校。',{sport:2,discipline:2},'fit'],
-  ['先听阿遥讲讲店里这个年怎么过的','她放下账本，带我们看藏在柜台底下的小猫。挂断前，她轻轻说了句「下一段我来吧」。',{mood:4,trust:3},'enjoy']
+  ['一人拍一段，东西从画面左边接，右边递。','阿遥递来一把葱，宁宁接住一根胡萝卜。我把四段剪到一起发进群里，队名被临时改成了「今晚炖什么」。',{edit:.5,social:2},'friends'],
+  ['各挑一段家门口的路，跑完画给大家看。','我从早餐铺一路跑到河边，回家把路线画了下来。四张小地图拼在一起，穿过公园和菜市场，终点居然又是家早餐铺。',{sport:2,discipline:2},'fit'],
+  ['先听阿遥讲讲店里这个年怎么过的','她放下账本，带我们看藏在柜台底下的小猫。挂断前，她轻轻说了句「下一段我来吧」。',{mood:4,stress:-2},'enjoy']
  ]);
  add('C07','03-17',4,'队长不一定跑最后','东操场 · 看台','棒次要定了。小满提出，最后一段由她来跑。',[
   ['',echo('C06','群名还叫「今晚炖什么」。小满拉着我，说今天先不谈胡萝卜。','我把寒假画的四段路拼在一起，小满指着最后一段。','阿遥家的那只猫已经长大了。小满等她发完照片，才过来叫我。','小满把我叫到看台。')],
@@ -6039,9 +6040,9 @@ function vnBranches(){
   ['','我重新看了看那张排了四遍的名单。前三棒换来换去，最后一行从来都是我的名字。'],
   ['ruo','一圈四百米。你最喜欢哪一段？']
  ],[
-  ['我要第三棒，弯道出来把棒交给小满','小满把手伸到背后，五根指头又开了花。她说上次等我递过来，已经是半年前了。',{sport:2,trust:3},'fit'],
-  ['跑第一棒，我想再听一次枪响','队里最安静的宁宁想跑第三棒。她打开手机，里面全是自己画的交接路线。',{discipline:2,ruo:4},'study'],
-  ['我也想撞线，和小满公开比一次','小满先到一步。我认输认得痛快，她指着第二棒那段最长的直道，「那这里拜托你了。」',{sport:2,social:2,stress:1},'friends']
+  ['我要第三棒，弯道出来把棒交给小满。','我们去弯道试跑了一趟。小满把手伸到背后，五根指头又开了花。「这回不用我追你了吧？」',{sport:2,mood:3},'fit'],
+  ['我跑第一棒。若曦，陪我练练起跑吧。','若曦帮我喊口令，我一连练了好几趟。收工时，宁宁拿着自己画的交接路线来找我。她想跑第三棒。',{sport:1,discipline:1,ruo:4},'study'],
+  ['我也想撞线。咱俩跑一趟，谁快谁跑末棒？','起跑前，我紧张得把鞋带又系了一遍。小满先到一步。我认输认得痛快，她指着第二棒那段最长的直道，「那这里拜托你了。」',{sport:2,social:2,stress:1},'friends']
  ]);
  add('C08','04-21',5,'换一个口令','东操场 · 交接区','练习赛第二回落棒。看慢放才发现，两个队伍喊了同一个口令。',[
   ['',echo('C07','小满听到邻道喊「接」，提前把手收了回去。','我刚要递给阿遥，邻道喊了声「接」，她一下子窜出两步。','我听见邻道的「接」就伸手，阿遥的棒还隔着一大截。','两根棒几乎同时递了出来。')],
@@ -6049,9 +6050,9 @@ function vnBranches(){
   ['ruo','那就捡。裁判没吹哨，别自己给自己判出局。'],
   ['小满','队长，得挑个别人绝对不会喊的。']
  ],[
-  ['喊「十七」，从九月一直记到今天','阿遥嫌两个字太短，喊成了「十七呀」。听起来像家里人隔着两条巷子喊我吃饭。',{sport:2,mood:3},'fit'],
-  ['用每个人的小名，叫到谁谁伸手','宁宁的小名叫大壮。我们在操场上笑了三分钟，终于能在一片喊声里认出彼此。',{social:2,trust:3},'friends'],
-  ['请雨眠录下场边噪音，试出最清楚的一声','隔着广播和加油声，传得最远的居然是阿遥的一声「到站」。定了。',{mian:4,major:2,edit:.3},'study']
+  ['试试喊「十七」，听见再伸手。','阿遥嫌两个字太短，喊成了「十七呀」。我们照着这声练了好几趟，越听越像家里人隔着两条巷子喊我吃饭。',{sport:2,mood:3},'fit'],
+  ['报报小名吧，挑个最响亮的当口令。','宁宁的小名叫大壮。我们在操场上笑了三分钟。试了几回，满场的喊声里，果然就数「大壮」最好认。',{social:2,mood:3},'friends'],
+  ['雨眠帮我录点场边的声音吧，我把口令叠上去听听。','我把几种口令分别混进同一段广播和加油声里。听得最清楚的居然是阿遥那声「到站」。定了。',{mian:4,edit:.3},'study']
  ]);
  add('C09','05-15',4,'计时器背面','器材室 · 公告栏','本月最好成绩仍然离校纪录很远。宁宁把计时器翻过来给我看。',[
   ['','背面贴着三个数字。第一次四个人同时到齐的日子，第一次不掉棒的日子，第一次有人问我们收不收新人。'],
@@ -6060,9 +6061,9 @@ function vnBranches(){
   ['ruo','我跟她说得问你。毕竟刚来的时候，你也老在第三个弯停下来。'],
   ['me','我要给她留哪条道？']
  ],[
-  ['留一条随时能停的道，我陪她走一圈','她边走边问我十七号是第十七名吗。我说是集合第一天，有个好朋友专门给我留的。',{social:2,ruo:5,mood:2},'friends'],
-  ['把我们最慢的那次计时也贴出来','第一次的成绩后面，小满用红笔补了一句，「含等末班车六分钟」。报名纸上很快多了三个名字。',{discipline:2,major:1},'study'],
-  ['邀请她来报圈，我想再试一次个人最好','我没追上前半圈的自己，最后直道却听到一个清清楚楚的声音，「还有十米！」',{sport:3,stress:1},'fit']
+  ['留一条随时能停的道，我陪她走一圈','她边走边问我十七号是第十七名吗。我指了指若曦，「是集合第一天，她专门给我留的。」',{social:2,ruo:5,mood:2},'friends'],
+  ['把我们最慢的成绩也写上，贴在招新启事里','我把第一次的成绩写在最上面。小满用红笔补了一句，「含等末班车六分钟」。报名纸上很快多了三个名字。',{major:1,social:2},'study'],
+  ['请她帮我报圈，再冲一次个人最好成绩','我盯着秒表，越想追上前半圈的自己，脚步越乱。最后直道却听到一个清清楚楚的声音，「还有十米！」',{sport:3,stress:1},'fit']
  ]);
  const cCall=echo('C08','十七呀','大壮','到站','接');
  const cClean=s=>(s.sport>=75?2:s.sport>=55?1:0)+(s.discipline>=60?1:0)+(s.flags.vnC04b?1:0)+(s.flags.vnC03a?1:0)>=3;
@@ -6075,9 +6076,9 @@ function vnBranches(){
   ['小满','看见了吧？'],
   ['me','看见了。这回我一直看着你。']
  ],[
-  ['把全队的成绩写上号码布','写到最后一笔，小满握住我手腕。「等等，还有个数字。」她在下面添了个大大的四。',{sport:3,discipline:2,flag:'relayRecord'},'fit'],
-  ['请若曦进来，给五个人拍一张','若曦往外躲了两次，最后让阿遥拽进了正中间。她手上还捏着四个人的水瓶盖。',{ruo:7,photo:.4,flag:'relayFive'},'friends'],
-  ['回头找刚刚喊我的人','看台有人把两根手指弯成心。隔着整片操场，我也弯起手指，补上两年前空着的那格。',{mood:6,su:4,flag:'relayHeart'},'enjoy']
+  ['对照训练表，把今天的成绩写上号码布','我把每一棒的用时都核了一遍。写到最后一笔，小满握住我手腕。「等等，还有个数字。」她在下面添了个大大的四。',{discipline:2,mood:3,flag:'relayRecord'},'fit'],
+  ['架好相机定时拍，若曦也得进来。','我调好构图，按下快门就往回跑。若曦往外躲了两次，最后让阿遥拽进了正中间。她手上还捏着四个人的水瓶盖。',{ruo:7,photo:.4,flag:'relayFive'},'friends'],
+  ['回头找刚刚喊我的人','雨桐在看台上拼命朝旁边指。她身边的姑娘把两根手指弯成心。隔着整片操场，我也弯起手指，补上两年前空着的那格。',{mood:6,su:4,flag:'relayHeart'},'enjoy']
  ]);
  add('C11','07-16',5,'倒着走完一圈','东操场 · 暑假开放日','若曦约我去操场。她没有带秒表，也没换跑鞋。',[
   ['ruo','今天陪我从终点走回去，行吗？'],
@@ -6099,9 +6100,9 @@ function vnBranches(){
   ['me',s=>'我们队叫「'+cTeam(s)+'」。我带你去看一样东西。'],
   ['','我掀开那只旧计时器。背后那张小纸条上，已经密密麻麻写了两面。']
  ],[
-  ['给她看第一次训练的成绩，约下一场比赛','新生写下自己的名字。我接过笔，在她下面签了第二个。明年，我还想再听一次发令枪。',{flag:'relayAnother',sport:3,discipline:2},'fit'],
+  ['给她看第一次的成绩，陪她跑一趟再约下一场','我陪她跑完一圈，跟她一起记下了今天的用时。新生写下自己的名字。我接过笔，在她下面签了第二个。明年，我还想再听一次发令枪。',{flag:'relayAnother',sport:3,discipline:2},'fit'],
   ['把计时器交给她，今天由她喊开始','第一声有点轻。第二声响起来，若曦和我一起冲了出去。跑过弯道，身后传来一串新的脚步。',{flag:'relayHandover',ruo:6,social:2},'friends'],
-  ['给她看队里的第一段录像','画面里那个总忍不住回头的姑娘又回了一次头。这回我留下了这一帧，做了社团招新的第一张海报。',{flag:'relayFilm',major:3,edit:.5},'study']
+  ['翻出队里的第一段录像，和她一起挑招新海报的照片','画面里那个总忍不住回头的姑娘又回了一次头。我把这一帧截下来，配上她想的那句「还有人要跑吗」，做成了第一张招新海报。',{flag:'relayFilm',major:2,edit:.3},'study']
  ]);
 
  // D · 南川来信
@@ -6113,9 +6114,9 @@ function vnBranches(){
   ['mian','要停一下吗？录音笔还没开。'],
   ['me','师傅，我有三个问题。让我先问第一个。']
  ],[
-  ['「把底片送来的人，来过几次？」','师傅竖起三根手指。「第三趟带了把拆线的小剪子，说相机带得缝。」',{major:2,wang:4},'study'],
-  ['「你为什么没有把它收起来？」','师傅没辩解。他去柜台下面找出一只布罩，后来每张待取的样片都盖着这个。「对不起，小姑娘。」',{trust:3,mian:4},'friends'],
-  ['「这间店关了，纸袋都去哪儿？」','他指指两只结实的铁皮箱。「跟我回家。就是有些人，下次怕找不到我了。」',{photo:.4,social:2},'career']
+  ['「送底片来的人，一共来过几次？」','师傅竖起三根手指。「第三趟带了把拆线的小剪子，说相机带得缝。」我照王老师教的，一趟一趟地把时间问清楚，记进了本子。',{major:2},'study'],
+  ['「那张样片，怎么会让别的客人拿到？」','师傅没辩解。他从柜台下面找出一只布罩，说从那天起，每张待取的样片都盖着这个。「对不起，小姑娘。」雨眠在桌下轻轻握住了我的手。',{stress:-2,mian:4},'friends'],
+  ['「这间店关了，纸袋都去哪儿？」','他指指两只结实的铁皮箱。「跟我回家。就是有些人，下次怕找不到我了。」我跟他约好，改天一起看看哪些人还没联系上。',{major:1,social:2},'career']
  ]);
  add('D02','10-09',3,'关门以后，信往哪儿寄','老街邮局','冲印店摘了招牌。师傅抱着一摞退回来的信，坐在邮局门前。',[
   ['',echo('D01','我把那把拆线小剪子的事写进采访本，留了个大大的问号。','他取信的时候，还用布罩盖住了信封上的地址。','师傅说，铁皮箱搁在他家饭桌下面，坐下时老踢到。','师傅给每个纸袋都编了号。')],
@@ -6124,9 +6125,9 @@ function vnBranches(){
   ['mian','只登店名和取件办法。先让他们自己来找。'],
   ['wang','那你的名字呢？你是记者，也是来找照片的人。这两件事，你想怎么写？']
  ],[
-  ['从我的纸袋写起，讲清楚我为什么找','启事第一句改了六次。最后留下「如果你手里也有张发黄的取件单，我想听听你的故事」。',{major:3,wang:5},'study'],
-  ['把版面留给师傅，请他自己写','他一笔一画写完「店搬走了，人还在」，把第一张折起来寄给了以前的学徒。',{mian:4,social:2},'friends'],
-  ['借校报的信箱，做三个月转信员','编辑把一把小钥匙给了我。信箱在最底下一排，开门的时候得单膝跪下。',{discipline:2,biz:.3,wang:3},'career']
+  ['从我的纸袋写起，讲清楚我为什么找','我和王老师推敲了六遍开头。「我在这家店找到了自己的高中照片。如果你手里也有张发黄的取件单，我想听听你的故事。」',{major:3,wang:5},'study'],
+  ['把版面留给师傅，我和雨眠帮他排版。','他一笔一画写完「店搬走了，人还在」。我和雨眠商量着，在这行字下面添上取件办法。第一张印出来，师傅折起来寄给了以前的学徒。',{mian:4,social:2},'friends'],
+  ['找编辑商量借用校报信箱，我来转三个月的信。','我跟编辑谈好借用期限和收信时间，拿到一把小钥匙。信箱在最底下一排，开门的时候得单膝跪下。',{discipline:2,biz:.3},'career']
  ]);
  add('D03','11-10',2,'红带子是我缝的','新闻楼 · 收发室','第一张寄给冲印店的明信片上，画着一台歪歪扭扭的相机。',[
   ['',echo('D02','我的启事剪报寄回来了。纸角粘着一张明信片。','师傅的学徒转来一张明信片。','我在最底下一排信箱里，摸到一张硬硬的明信片。','收发室递来一张明信片。')],
@@ -6137,9 +6138,9 @@ function vnBranches(){
   ['me',s=>s.flags.photoAuthor?'那张图左下角露出来的，果然是相机带。':'我把旧帖里的图放大，左下角露出半截旧得发白的红带子。'],
   ['wang','别急着写结论。她的相机怎么到了别人手里？']
  ],[
-  ['请江阿姨讲讲最后一次借相机的事','电话里传来钥匙串晃动的声音。「那天每个人只能拍一张。拍完，还得往下传。」',{major:3,wang:4},'study'],
-  ['问她能否画一张运动会当天的座位图','她画了看台、摊位和一条长长的虚线，从最后一排一直绕到裁判席。',{photo:.4,mian:4},'career'],
-  ['寄去一卷新线，附上我的回信','三天后她寄回半条红布。「还剩这些。以后你肩带磨破了，垫上，不勒。」',{mood:4,trust:3},'friends']
+  ['请江阿姨讲讲最后一次借相机的事','我先问相机借给了谁。电话里传来钥匙串晃动的声音。「那天每个人只能拍一张。拍完，还得往下传。」王老师指了指我的笔记，「这句留着。」',{major:3,wang:4},'study'],
+  ['请江阿姨画张座位图，和雨眠一起找相机走过的路线','图上画了看台和摊位。我和雨眠对着图核了一遍，那条长长的虚线从最后一排一直绕到裁判席。',{major:2,mian:4},'career'],
+  ['寄去一卷新线，附上我的回信','三天后她寄回半条红布。「还剩这些。以后你肩带磨破了，垫上，不勒。」',{mood:4,social:2},'friends']
  ]);
  add('D04','12-16',4,'第三十六格','新闻楼 · 暗房门外','江阿姨寄来运动会的活动单。三十六格胶卷，三十六位临时摄影师。',[
   ['',echo('D03','我把那句「拍完就往下传」抄在纸边。','江阿姨画的虚线一直连到裁判席。我顺着线，一个座位一个座位数过去。','我用那半条红布当了书签。翻到这页，正好压着一份手写的名单。','我把活动单铺在桌上。')],
@@ -6149,9 +6150,9 @@ function vnBranches(){
   ['','活动单最下面印着「请在这里写下你拍的人」。最后一栏本该是我的名字，却写着「我妈」。'],
   ['mian','你记得那时候，你身后有谁吗？']
  ],[
-  ['问雨桐有没有拍到看台的另一边','雨桐回了一张曝光过头的全景。跑道外侧，一排人在收遮阳棚，手举得比我还高。',{photo:.4,su:5},'friends'],
-  ['请师傅帮忙核对格号','师傅透过放大镜看了半天。「三十六，没错。可这张纸洗出来的时候，两边都裁了。」',{major:3,photo:.3},'study'],
-  ['请雨眠和我重新画一次取景框','用纸板裁出的长方形慢慢移向门边。我一站到中间，原本靠边的那个人就只剩一只手。',{edit:.4,mian:5},'career']
+  ['问雨桐有没有拍到看台的另一边','雨桐回了一张曝光过头的全景。我和她对着旗杆找到了当时的位置。跑道外侧，一排人在收遮阳棚，手举得比我还高。',{major:2,su:5},'friends'],
+  ['带上照片，和师傅一起核对底片的格号','我把照片和底片对着看，师傅递来放大镜。「三十六，没错。你再看看，两边各少了什么？」相纸上，连旗杆都被裁掉了。',{major:3,photo:.3},'study'],
+  ['请雨眠和我重新画一次取景框','用纸板裁出的长方形慢慢移向门边。我一站到中间，原本靠边的那个人就只剩一只手。',{photo:.4,mian:5},'career']
  ]);
  add('D05','01-21',3,'借我站回去一分钟','高中 · 旧看台','寒假回到母校，跑道已经翻修。只有一根生锈的旗杆还在老地方。',[
   ['su',echo('D04','那天我拍的全景就是这儿。遮阳棚在旗杆底下。','你说照片被裁过。咱们往后再退一步试试？','纸框借我瞧瞧。你站到那块白漆旁边。','你站在那儿，我试试看。')],
@@ -6161,7 +6162,7 @@ function vnBranches(){
   ['me','「运动会期间，家长志愿者在此领水。」']
  ],[
   ['找广播站要一份能公开的节目单','最后一项是感谢志愿者，备注里有行小字，「由家属点播」。我把时间抄下来。',{major:3,discipline:1},'study'],
-  ['请江阿姨替我转交一封给志愿者的信','江阿姨把信装进红色布袋。「每年开学大家还会回来的，你等我消息。」',{social:2,trust:3},'friends'],
+  ['请江阿姨替我转交一封给志愿者的信','我在信里写明采访的来意和自己的电话。江阿姨把信装进红色布袋。「每年开学大家还会回来的，你等我消息。」',{social:2,major:1},'friends'],
   ['从那扇窗反拍一张跑道','取景框里，雨桐远远冲我招手。我第一次发现，站在窗里的那个人，也会下意识举手。',{photo:.6,su:4},'career']
  ]);
  add('D06','02-18',5,'电话里的小孩','家里 · 阳台','江阿姨转达了我的请求。当年的志愿者回了电话。',[
@@ -6172,9 +6173,9 @@ function vnBranches(){
   ['','电话那头隐约传来一声「妈，别说了」。她笑起来，把电话递给了女儿。'],
   ['阿禾','你就是跑道上招手的那个同学？我有件事一直没敢跟你讲。']
  ],[
-  ['「我把录音关了。你说吧。」','阿禾小声说，她看到网上那张照片时，本来想认领，评论里全在猜哪个男生喜欢我。她就把回复删了。',{trust:5,mian:3},'friends'],
+  ['「这段咱们私下聊，不录音。你慢慢说。」','我放下录音笔。阿禾小声说，她看到网上那张照片时，本来想认领，评论里全在猜哪个男生喜欢我。她就把回复删了。',{major:2,social:2},'friends'],
   ['「先听听我那天为什么回头，好吗？」','我说认错了人，她说喊错了方向。电话两头都安静了一下，接着一起笑了起来。',{mood:4,social:2},'enjoy'],
-  ['「你想自己写下来，寄给我吗？」','第二天，她拍来一张写了一半的信纸。开头是「照片里还有一个人，请你帮我找回来」。',{major:3,wang:3},'study']
+  ['「要是电话里难开口，你愿意写信给我吗？」','第二天，她拍来一张写了一半的信纸。开头是「照片里还有一个人，请你帮我找回来」。我把这句话抄在采访本上，旁边写下要跟她核实的细节。',{major:3},'study']
  ]);
  add('D07','03-09',4,'给举手的姑娘','老街邮局 · 长凳','阿禾带来半张取件单。撕口刚好和师傅留在纸袋上的那半张合拢。',[
   ['阿禾','拍完那卷我就跟妈妈搬走了。等我想起来，手机也换过号了。'],
@@ -6184,9 +6185,9 @@ function vnBranches(){
   ['','阿禾把最后一格举到天光里。我的肩膀旁，有一只手，一张只露出一半的笑脸。'],
   ['阿禾','妈在这儿。']
  ],[
-  ['请阿禾亲手把第一张送给妈妈','她打了视频电话。妈妈隔着屏幕指着照片边缘，「你看，我那时候手上还攥着你那瓶水。」',{mood:5,trust:3},'friends'],
+  ['阿禾，要不要先把第一张给妈妈看？','我替她举着照片。她拨通视频电话，问妈妈能不能录下这次取件。妈妈点点头，隔着屏幕指着照片边缘，「再往旁边一点就是我了。我还攥着你那瓶水呢。」',{mood:5,social:2},'friends'],
   ['请她授权，试着把整格重新印出来','师傅借来一台老放大机。我调焦，阿禾压相纸，第一张出来的时候，三个人的手都有点抖。',{photo:.6,major:2},'study'],
-  ['先给师傅拍下取件单合拢的瞬间','他同意只拍手。手上的铅笔顿了顿，把那个小勾，一直拉到格子外面。',{camera:.4,photo:.4},'career']
+  ['问师傅能不能拍下他在取件单上打勾的那一刻','他同意只拍手。我把镜头推近，按下录像键。师傅手上的铅笔顿了顿，把那个小勾一直拉到格子外面。',{photo:.5},'career']
  ]);
  add('D08','04-13',3,'可以不把我放进去吗','新闻楼 · 样片室','短片初剪只有我们三个人看过。雨眠看完，把耳机摘下来搁在桌上。',[
   ['',echo('D07','阿禾和妈妈同意用那天的视频通话声。片尾接上了雨眠的镜头。','暗房里重印的那一段刚播完，片尾接上了雨眠的镜头。','师傅那支铅笔在取件单上落了勾，片尾接上了雨眠的镜头。','片子快放完了。')],
@@ -6197,8 +6198,8 @@ function vnBranches(){
   ['mian','可我舍不得那个声音。要不，咱们再听一次？']
  ],[
   ['保留信落下的声音，让画面黑三秒','黑到第二秒，耳机里传来轻轻一声笑。雨眠点了点时间线，「这里，把我的名字打出来。」',{edit:.6,mian:6},'study'],
-  ['把剪辑台让给雨眠，请她自己收尾','她把我拍到的地面裁出一小块。门缝里透出的阳光闪了一下，信落进去了。',{mian:7,trust:3},'friends'],
-  ['重录一回，请她以录音师的身份讲解','她把话筒对着两种信封，「听，薄的是明信片，重的那个，里面有照片。」',{camera:.3,mian:5,major:2},'career']
+  ['把剪辑台让给雨眠，请她自己收尾','她把我拍到的地面裁出一小块。门缝里透出的阳光闪了一下，信落进去了。',{mian:7,mood:3},'friends'],
+  ['雨眠，你来讲怎么听出区别，我只录声音。','我调好录音电平，等雨眠把两只信封挨个投进去。她对着话筒小声说，「听，薄的那只装着明信片，重的那只，里面有照片。」',{mian:5,major:2},'career']
  ]);
  add('D09','05-19',4,'题目里那个男生','校报编辑室','校报样版送来了。标题多出了一个从来没有出现过的人。',[
   ['me','「藏在毕业照里的暗恋，终于等到他的回信」。他是谁？'],
@@ -6207,9 +6208,9 @@ function vnBranches(){
   ['mian',echo('D06','阿禾连那条回复都没敢发出去。结果现在又绕回这里。','你和她那天笑了那么久。到底哪里像暗恋了？','她信里写着「还有一个人」。有人只读到了这里吧。','我把阿禾的信读了三遍，实在找不到这个人。')],
   ['wang','今晚截版。你们想换个题目，撤下来，还是把这张样版也写进去？']
  ],[
-  ['换成「她想拍妈妈上班的一天」','阿禾先打来电话，说妈妈抱着手机读了三遍，问报纸在外地能不能买到。',{major:3,wang:5},'study'],
-  ['撤下整版，先给当事人看完再说','截版前一分钟，空位换成了校园失物招领。雨眠指着第一条，「我那只耳机原来在这儿。」',{discipline:2,mian:5},'friends'],
-  ['征得同意，把改标题的过程写进后记','后记比正文多出三百字。王老师把红笔递给我，「这回你自己决定，哪句能删。」',{edit:.5,biz:.3,wang:4},'career']
+  ['换成「她想拍妈妈在学校上班的样子」','我把改好的标题念给王老师听。他搁下了红笔。阿禾打来电话，说妈妈抱着手机读了三遍，问报纸在外地能不能买到。',{major:3,wang:5},'study'],
+  ['撤下整版，和雨眠把稿子分头送给当事人看','我和雨眠忙着逐个核对地址。截版前一分钟，空位换成了校园失物招领。雨眠指着第一条，「我那只耳机原来在这儿。」',{discipline:2,mian:5},'friends'],
+  ['改回《第三十六格》，征得同意后把改题的事写进后记','后记比正文多出三百字。王老师把红笔递给我，「这回你自己决定，哪句能删。」',{major:3,wang:4},'career']
  ]);
  add('D10','06-15',2,'信箱里塞不下的包裹','新闻楼 · 收发室','师傅打来电话，最后一箱待取照片只剩六袋。有人想把它们买下来。',[
   ['',echo('D09','寄给阿禾妈妈的那份报纸退回来了。师傅说他替我问问新地址。','那篇撤下来的稿子，师傅也收到了。他说名字都对，自己念了三遍。','师傅刚读到后记，讲了两句改标题的事，就把话锋一转。','师傅问我有没有空。')],
@@ -6219,8 +6220,8 @@ function vnBranches(){
   ['mian','墙的尺寸有吗？我想到一个法子。'],
   ['','她把六只空信封摆在窗前，逆着光，影子清清楚楚地落在了墙上。']
  ],[
-  ['展出空信封，每一只留一道取件口','有人从取件口塞进一张新纸条。「我的照片已经拿到了，能不能留在这儿给下一个人看？」',{major:3,edit:.4,mian:4},'study'],
-  ['征集已经取到照片的人，请他们自愿借展','第一位报名的是师傅。他拿来一张年轻时的工作照，玻璃柜台亮得像水。',{social:2,photo:.3,wang:4},'friends'],
+  ['和雨眠做一面空信封墙，每只信封留一道取件口','我写好取件说明，和雨眠把空信封一只只挂上去。有人从取件口塞进一张新纸条。「我的照片已经拿到了，能不能留在这儿给下一个人看？」',{major:2,mian:4},'study'],
+  ['问问已经取到照片的人，谁愿意把自己的照片借来展出','我挨个问过，记下每个人愿意展出哪张、展多久。第一位报名的是师傅。他拿来一张年轻时的工作照，玻璃柜台亮得像水。',{social:2,discipline:2},'friends'],
   ['请展方付费租借老设备，纸袋仍归师傅','展方答应只借老机器。师傅把放大机擦了两回，说讲解那天他想自己来。',{biz:.6,discipline:2},'career']
  ]);
  add('D11','07-21',5,'放映前的最后一封信','老街 · 露天放映场','阿禾和妈妈同意在老街放一次未裁的相片。轮到我签字了。',[
@@ -6229,21 +6230,21 @@ function vnBranches(){
   ['me','我找了快一年，刚才才想起来。我自己也可以说，不想给人看。'],
   ['wang','放映机在你手里。我们等你。']
  ],[
-  ['只放今晚这一次，完整地放','第一排的阿禾站了起来，替妈妈指了指银幕上的自己。观众跟着她的手，第一次往我身后看。',{photo:.5,major:3,flag:'screenOnce'},'study'],
-  ['换成一张今天刚拍的合照','阿禾、妈妈和我挤进镜头，三个人一起举手。有人问谁在按快门。雨眠从后排举起第四只手。',{mian:6,social:2,flag:'screenNow'},'friends'],
-  ['这张留给自己，只放找信的过程','银幕上没有出现我的高中照。散场时有个姑娘走过来，问我，信箱还收不收信。',{discipline:2,wang:5,flag:'screenLetters'},'career']
+  ['原照只放今晚这一次，我来讲被裁掉的那半张脸。','我对着话筒，讲起阿禾那天想拍的人。第一排的阿禾站了起来，指给妈妈看她在银幕上的位置。观众跟着她的手，第一次往我身后看。',{major:3,social:2,flag:'screenOnce'},'study'],
+  ['问过阿禾和妈妈，换成我们今天的合照','她们都说好。银幕上，我们三个人一起举手。有人问谁按的快门。雨眠从后排举起第四只手。',{mian:6,social:2,flag:'screenNow'},'friends'],
+  ['原照我想自己留着。剪掉这张，只放找信的过程。','我剪掉原照，把开头那段拆信的镜头又接了回来。散场时有个姑娘走过来，问我，信箱还收不收信。',{edit:.5,major:2,flag:'screenLetters'},'career']
  ]);
  add('DEnd','08-29',4,'南川来信','南川大学 · 收发室','九月的校报快印好了。编辑问我，那个小小的信箱还要不要留。',[
-  ['',echo('D11','那次放映后，我把原照装回纸袋，系上一小截红带子。','那张四只手的合照被我们贴在剪辑室门口，每个路过的人都会跟着举手。','散场时问起信箱的姑娘，今天真的寄来了一封信。','收发室的门下塞进一封信。')],
+  ['',echo('D11','那次放映后，我把原照装回纸袋，系上一小截红带子。今天信箱里又多了一封信。','阿禾和妈妈同意把那张合照贴在剪辑室门口。雨眠在旁边画了第四只手，每个路过的人都会跟着举手。今天门下多了一封信。','散场时问起信箱的姑娘，今天真的寄来了一封信。','收发室的门下塞进一封信。')],
   ['mian','收件人写的是「给举手的姑娘」。'],
   ['me','又是阿禾？'],
   ['mian','拆开看看。'],
   ['','里面装着今年迎新站的照片。画面中央没人，边缘却有一只举起来的手。背面写着，「这是我第一次来南川，能教教我，怎么拍到自己想拍的人吗？」'],
   ['me','这次，我得亲手回信。']
  ],[
-  ['「先走近一点，问她愿不愿意。」','九月校报最下方多了一个窄窄的栏目。《南川来信》，第一期，写给第一次举起相机的人。',{flag:'lettersColumn',major:4,wang:5},'study'],
-  ['「明天四点，老街见。带上相机。」','雨眠取下门后的录音包。走到楼梯口，她又折回来，往我包里多塞了一块电池。',{flag:'lettersWalk',mian:6,photo:.5},'friends'],
-  ['「先告诉我，那只手是谁的？」','我贴好回邮的邮票。下一部短片有了第一个问题。寄件人那一栏，我工工整整写下自己的名字。',{flag:'lettersFilm',edit:.6,camera:.5,wang:4},'career']
+  ['「先走近一点，问她愿不愿意。」把这封回信写成专栏。','我和王老师改完最后一稿，九月校报最下方多了一个窄窄的栏目。《南川来信》，第一期，写给第一次举起相机的人。',{flag:'lettersColumn',major:4,wang:5},'study'],
+  ['「明天四点，老街见。带上相机，咱们一起拍。」','雨眠往我包里多塞了一块电池。第二天在老街，我和新生轮流取景，雨眠站在画面边上，等我们开口才把手举起来。',{flag:'lettersWalk',mian:6,photo:.5},'friends'],
+  ['「先告诉我，那只手是谁的？」把这个问题拍成短片的开头。','我在信封上工工整整写下自己的名字，贴好邮票。架好相机，我对着镜头念出这个问题，又把寄信的画面剪在后面。',{flag:'lettersFilm',edit:.6,camera:.5},'career']
  ]);
  return list;
 }
@@ -6283,7 +6284,8 @@ function routeDay77(log,keys){
 }
 function vnScore(s){
  const v=s.vn;if(v?.snapshot)return v.snapshot;
- const gained={A:Math.max(s.zhou/2,s.ke-25),B:Math.max(s.su-51,s.qing||0)*2,C:s.ruo-12,D:Math.max((s.mian-15)*.6,s.wang-65)};
+ const gifts=v?.dormGifts||{},peer=k=>s[k]-(gifts[k]||0);
+ const gained={A:Math.max(s.zhou/2,peer('ke')-25),B:Math.max(s.su-51,s.qing||0)*2,C:peer('ruo')-12,D:Math.max((peer('mian')-15)*.6,s.wang-65)};
  const effective=k=>isSlow(k)?forecast79(s,k):precise(s[k]);
  const scores={};
  for(const key of vnAxes){
@@ -6315,10 +6317,10 @@ function vnIsTrial(s,i){
 function vnTrialAct(s,log){
  const k=s.vn.tryKey;
  const [action,where,text,effects]={
-  A:['cafe','校门口馄饨摊','可可把话筒塞进我手里。我刚说到第三个字，一颗馄饨滑回了碗里。她说这条最好，别剪。',{taste:.3,ke:3,stress:2}],
+  A:['cafe','校门口馄饨摊','可可把话筒塞进我手里。我尝了口汤，刚说到第三个字，一颗馄饨滑回了碗里。她说这条最好，别剪。',{taste:.3,ke:3,stress:2}],
   B:['practice','空教室','最后一遍，雨桐忽然收走了提词板。屏幕里的我愣了愣，居然还接得上。',{camera:.3,su:3,stress:2}],
   C:['workout','田径场','第三棒交到我手里，若曦没松手。等我说了声「接稳了」，她才笑着放开。',{sport:1.5,ruo:3,stress:4}],
-  D:['photo','南川老街','王老师把话筒递给我。卖藕的阿婆说着说着，给我搬了一把小凳子。',{photo:.3,wang:3,stress:2}]
+  D:['photo','南川老街','王老师把话筒递给我。卖藕的阿婆说着说着，给我搬了一把小凳子。',{major:1,wang:3,stress:2}]
  }[k];
  fx(s,effects);s.vn.trial=k;log.actions.push(vnDays[k]);log.notes.push('完成'+vnDays[k]+'，收到明天的正式邀请。');
  return {action,where,text}
@@ -6350,8 +6352,14 @@ function byId(id,state){
  const e=allEvents.find(e=>e.id===id&&(state?.vn?!e.oldOnly:!e.num))||vnShared.find(e=>e.id===id);
  if(!e)return state&&typeof id==='string'&&id.startsWith('special-')?calendarLookup(id,state):null;
  if(e.num===3&&state?.vn&&state.cash<12){
-  const choices=e.choices.slice(),c=choices[2];choices[2]=['今天先不点啦。明天想早起。',c[1],{discipline:.5,ruo:3,flag:'earlyWalk'},...c.slice(3)];
-  return {...e,choices,answers:(s,i)=>i===2?[['ke','收到，那就先不点。'],['ruo','东门豆浆铺六点半开门。你要是起得来，我给你占座。']]:e.answers(s,i)}
+  const choices=e.choices.slice(),c=choices[2];choices[2]=['今天先不点啦。若曦，明早跑步带我一个？',c[1],{ruo:3,flag:'earlyWalk'},...c.slice(3)];
+  return {...e,choices,answers:(s,i)=>i===2?[['ke','收到，那就先不点。'],['ruo','六点操场见！跑完一起去东门豆浆铺。']]:e.answers(s,i)}
+ }
+ if(id==='augMakeup'&&state){
+  const choices=e.choices.map(c=>c.slice()),g={...choices[0][2]};
+  if(!state.flags.failed)delete g.study;
+  if(!state.flags.peRetry)delete g.sport;
+  choices[0][2]=g;return {...e,choices}
  }
  if(!state?.vn||e.num||!e.main||!['firstKey','secondChance','julyTripod','halfBook','oldClass'].includes(id))return e;
  const o={...e,choices:e.choices.map(c=>c.slice())};
@@ -6379,7 +6387,9 @@ function vnCapture(s,e,i){
  v.book.push(item);
  if(e.num){
   v.picks[e.id]=i;
-  if(e.num<15)for(const k of vnAxes)v.points[k]+=c[5]?.[k]||0;
+  if(e.id==='firstTable'){
+   v.dormGifts=Object.fromEntries(['ke','ruo','mian'].map(k=>[k,Math.max(0,Math.min(100-s[k],c[2][k]||0))]))
+  }else if(e.num<15)for(const k of vnAxes)v.points[k]+=c[5]?.[k]||0;
   if(e.num===11&&s.flags.startLine)fx(s,{ruo:5});
   if(e.num===13){
    if(!v.album.length)v.album.push({date:'2026-09-01',weight:45.2,ids:[39],fit:fitInfo({weight:45.2},{i:39,size:'S'}).label});
@@ -6392,7 +6402,7 @@ function vnCapture(s,e,i){
    if(v.route==='A')s.flags.channel=true;
   }
   if(e.num===3||e.num===10){
-   const snack=(e.num===3?['甜品店小蛋糕','分食小蛋糕','','半份甜品']:['炸鸡和奶茶','两块炸鸡'])[i];
+   const snack=(e.num===3?['甜品店小蛋糕','分食小蛋糕',c[2].flag==='earlyTea'?'果茶':'','半份甜品']:['炸鸡和奶茶','两块炸鸡'])[i];
    if(snack&&s.flow)s.flow.log.snacks.push(snack)
   }
  }
@@ -6411,7 +6421,7 @@ function vnAfter(s,e,c,item,auto){
   }
   return
  }
- if(e.id==='channelStart'){chatAdd(s,'dorm',({A:'今晚 23:47 定时发布！到时候谁替我看一眼？',B:'试镜那天我帮你带包，回来的时候记得给我们讲讲。',C:'接力赛哪天？我去占个好位置！',D:'录音笔放你桌上了，出去采访别忘了带。'})[s.vn.route],'ke');return}
+ if(e.id==='channelStart'){chatAdd(s,'dorm',({A:'第一期发出去啦！谁也别熬夜刷评论，尤其是我。',B:'第一张试镜照出来了？快来讲讲今天棚里发生了什么。',C:'今天试训跑得怎么样？下次比赛我去占个好位置！',D:'雨眠说你们找到一张老照片，回来慢慢讲给我听。'})[s.vn.route],'ke');return}
  if(e.id==='ferryDate'){chatAdd(s,'zhou','船票收好了。下次不用跑，我等你。');return}
  if(e.id==='firstTable'&&s.vn.wx)return wxMeet(s,auto);
  if(e.id==='firstTable'||e.id==='oldFinish')chatStory(s,e,c)
@@ -6694,7 +6704,7 @@ function vnLegacy(e,s){
   ];
   case 'thirdNotice':return [
    n('班级群里，辅导员第三次发了同一张表。这回我的名字被单独圈了出来。'),
-   ['辅导员','有学分或考勤预警的同学，请在六月四日前来核对英语和体测资格。课表上的学分仍按各科成绩算。'],
+   ['辅导员','有学分或考勤预警的同学，最迟六月四日下午两点半来说明情况，逾期会影响英语成绩。课表上的学分仍按各科成绩算。'],
    me(academicRisk80(s)?'我把课表翻出来了。原来每一门都单独记着。':'我记得那天交过请假条的。是哪天来着……'),
    n('我把聊天记录往上翻了两个星期，手一滑，又回到了最底下。'),
    mian('怎么了？你盯着黑屏看好久了。'),
@@ -6850,7 +6860,7 @@ function vnLegacy(e,s){
    ruo('我刚洗的床单，谁都别往上坐啊。'),
    ke('行，那借你枕头一用。我带了贴纸回来。'),
    n('雨眠从包里捧出一本相册。我们四个挤在同一张书桌前，跟刚来那天一样。'),
-   mian(f.privatePic?'第一张还在这儿。那天我说别发出去，你们真的替我保管了一整年。':'这一页是九月。你们看，可可那天的行李箱上还贴着托运条。'),
+   mian(f.privatePic?'第一张还在这儿。那天我说别发出去，你们真的替我保管了一整年。':f.groupPic?'第二张是我拍的。你们三个笑成一团，我一看就记得可可那半块饼干。':f.paperPic?'四张拍立得都带来了吧？背面的第一印象，谁写的「笑点很低」？':f.handsPic?'新生相册里那四只手，我现在闭着眼也知道哪只是你们的。':'这一页是九月。你们看，可可那天的行李箱上还贴着托运条。'),
    me('翻慢点。我还没看够。'),
    n('她把手停在最后一页。四个透明的护角，中间一小块空白。'),
    mian('明天就有新生叫我们学姐了。最后这一格，放哪张？')
@@ -7189,6 +7199,7 @@ function vnDetails(){
  <details class="math78"><summary>邀请怎么算？${icon('down',16)}</summary>
  <p>9 月 23 日结束时，最高分的主线一定会邀请你，其他主线只要与它相差不超过 ${inviteBand80(s)} 分，也会邀请你。参加过体验的那条一定保留。</p>
  <p>${locked?'当时':'当前'}最高 ${best} 分，达到 ${Math.max(0,precise(best-inviteBand80(s)))} 分就${locked?'能收到邀请':'有望收到邀请'}。${!locked?'每天结束后更新，分数线也会跟着变。':''}</p>
+ ${v.dormGifts||!s.seen.firstTable?'<p>寝室第一张合照只影响室友关系和后续回忆。这次获得的好感不计入邀请分。</p>':''}
  <p>只计算已完成的相关行动。亲自安排每次 1 分，重复模板 0.6 分，自动安排 0.2 分，熬夜追加 0.5 分。每条主线每天最多获得 3 点行动分。${inviteBand80(s)===30?'':'校园扫街摄影同时计入试镜和采访。自习、校对和转写给采访线合计最多加 8 分。'}</p>
  <p>手动回复哪份邀请，就进入哪条主线。全托管会代选排名第一的主线。</p></details></section>`
 }
@@ -8265,11 +8276,19 @@ function vnPanel(r){
  if(!r.e.chat){vnSpeak(r,false);$('vnWords').hidden=true;$('vnSkip').hidden=true;$('vnAuto').hidden=true}
  const el=$('vnAnswers');el.hidden=false;el.scrollTop=0;return el
 }
+const vnChoiceOrder803={
+ 3:[1,2,0,3],4:[3,0,2,1],5:[2,1,3,0],6:[2,0,1,3],7:[1,3,0,2],
+ 8:[2,0,3,1],9:[3,1,2,0],10:[0,2,1,3],11:[1,3,2,0],12:[2,0,1,3],13:[3,1,0,2]
+};
+function vnDisplayChoices(s,e){
+ const list=visibleChoices(s,e),order=vnChoiceOrder803[e.num];
+ return order&&s.vn?.dormGifts?list.sort((a,b)=>order.indexOf(a.i)-order.indexOf(b.i)):list
+}
 function vnChoose(r){
  if(vnSession!==r||r.state!==s||s.pending!==r.e.id)return;
  r.choices=true;
  const e=r.e,chat=e.chat,offers=e.num===15,el=vnPanel(r);
- el.innerHTML=`<div class="vnSelect"><div>${chat?'选择回复':offers?'选一份邀请，进入对应主线':e.num===14?'选择想体验的活动，稍后可预约':'我的选择'}</div>${visibleChoices(s,e).map(({c,i},j)=>{
+ el.innerHTML=`<div class="vnSelect"><div>${chat?'选择回复':offers?'选一份邀请，进入对应主线':e.num===14?'选择想体验的活动，稍后可预约':'我的选择'}</div>${vnDisplayChoices(s,e).map(({c,i},j)=>{
   const low=c[2]?.cash<0&&-c[2].cash>s.cash;
   return `<button onclick="vnSelect(${i})" ${low?'disabled':''}><i>${chat?'':offers?vnAxes[i]:String.fromCharCode(65+j)}</i><span>${offers?'<small>'+routes78[vnAxes[i]].name+' · '+vnTitles[vnAxes[i]]+(s.vn.trial===vnAxes[i]?' · 体验邀约':'')+'</small>':''}${esc(heroLine(s,c[0]))}${moveCost80(e,i)?'<small>每月房租 '+yuan(moveCost80(e,i))+' · '+(autoRent80(s,e,i,c)?'预留充足':'仅靠生活费有缺口')+'</small>':''}${low?'（余额不足）':c[2]?.cash<0?'　'+yuan(-c[2].cash):''}</span>${icon(chat?'send':'right',16)}</button>`
  }).join('')}</div>`
@@ -8475,7 +8494,7 @@ function resolve(s,i,auto=false){
 }
 function moveCost80(e,index){
  if(index!==0)return 0;
- return e.id==='southWindow'?1800:['vnA12','firstKey'].includes(e.id)?950:0
+ return e.id==='southWindow'?1800:(e.id==='vnA12'||(e.id==='firstKey'&&e.choices[0][2].flag==='together'))?950:0
 }
 function autoRent80(x,e,i,c){
  const rent=moveCost80(e,i);
@@ -8510,7 +8529,7 @@ const serving80={
  巧克力:.88,薯片:1,曲奇:.96,可乐:.46,奶茶:.81,小蛋糕:1.18,冰淇淋:.76,泡面:1.34,混合坚果:.93,水果:.48,
  焦糖布丁:.76,桂花奶茶:.79,海苔炸鸡:1.65,鲜虾馄饨:1.26,草莓小蛋糕:1.29,酸奶水果杯:.63,
  热粥:.94,当日甜点:1.04,隐藏甜点:.57,试菜小碗:.59,和可可的下午茶:1.06,可可的小饼干:.34,
- 甜品店小蛋糕:1.15,分食小蛋糕:.58,半份甜品:.58,炸鸡和奶茶:2.04,两块炸鸡:.7
+ 甜品店小蛋糕:1.15,分食小蛋糕:.58,果茶:.45,半份甜品:.58,炸鸡和奶茶:2.04,两块炸鸡:.7
 };
 function servingSize80(name){return Object.hasOwn(serving80,name)?serving80[name]:.88}
 function portion80(name){
@@ -8685,7 +8704,7 @@ function settle(s,log){
  s.reports.push(report);s.history.push([s.date,s.weight]);
  if(s.date==='2027-08-31'){
  const recap=yearSummary80(s,log);
- s.annual={title:recap.title,story:[recap.school,...(recap.memory?[recap.memory]:[]),recap.work,s.flags.peRetry&&!s.flags.makeupPassed?'体测还有遗憾，若曦给你留下一份手写的训练表。':'操场吹起了和开学那天一样的风。',s.flags.dating?(s.trust>=60?'予安把定时器调到十秒。这次他来得及坐稳，你们却又笑着低下了头。':'你们重新商量了晚餐时间。两份课表在冰箱门上挨在一起。'):heroNick(s)+'独自去坐了最后一班渡轮。她请船上的阿姨帮忙拍了一张照。',s.flags.channel?'账号有了 '+fan(s.fans)+' 位关注者，作品里留着许多人说话的声音。':'这一年有些照片只给朋友看，也足够装满一本相册。',s.flags.privatePic?'306 的第一张合照依然只留在寝室群。':'可可在群里发了四个空座位，约大家开学再聚。',recap.life+'日记翻到下一页，往后的生活还可以继续。'],finish:sample(s)};
+ s.annual={title:recap.title,story:[recap.school,...(recap.memory?[recap.memory]:[]),recap.work,s.flags.peRetry&&!s.flags.makeupPassed?'体测还有遗憾，若曦给你留下一份手写的训练表。':'操场吹起了和开学那天一样的风。',s.flags.dating?(s.trust>=60?'予安把定时器调到十秒。这次他来得及坐稳，你们却又笑着低下了头。':'你们重新商量了晚餐时间。两份课表在冰箱门上挨在一起。'):heroNick(s)+'独自去坐了最后一班渡轮。她请船上的阿姨帮忙拍了一张照。',s.flags.channel?'账号有了 '+fan(s.fans)+' 位关注者，作品里留着许多人说话的声音。':'这一年有些照片只给朋友看，也足够装满一本相册。',s.flags.privatePic?'306 的第一张合照依然只留在寝室群。':s.flags.groupPic?'雨眠重拍的那张还在群里。三个笑得站不稳的人，一块快要掉下来的饼干。':s.flags.paperPic?'四张拍立得又摆在了一起。若曦指着「笑点很低」那一行，说她一个字都不想改。':s.flags.handsPic?'翻到新生相册里的四只手，大家又抢着指认，哪一只差点没捞住手机。':'可可在群里发了四个空座位，约大家开学再聚。',recap.life+'日记翻到下一页，往后的生活还可以继续。'],finish:sample(s)};
  }
  s.reports=s.reports.slice(-48);s.history=s.history.slice(-65);
  return report
@@ -10538,7 +10557,7 @@ function chatStory(s,e,c){
   ensureChat(s);
   switch(e.id){
     case 'firstTable':
-      post('dorm',f.privatePic?'已设成聊天背景。谢谢你把这张留给我们四个。':f.handsPic?'照片过审了！编辑问左边那只手为什么还攥着半块饼干。':'把拍立得夹进笔记本了，不许偷看我写了什么。','mian');break;
+      post('dorm',f.privatePic?'已设成聊天背景。谢谢你把这张留给我们四个。':f.groupPic?'第二张发来啦。等大家都点头，咱们再决定发到哪里。':f.handsPic?'照片过审了！编辑问左边那只手为什么还攥着半块饼干。':'把拍立得夹进笔记本了，不许偷看我写了什么。','mian');break;
     case 'namePhoto':
       if(f.startLine)post('ruo','那张起跑照我存了。我妈一眼就认出了我的鞋。');
       else if(f.photoPair)post('zhou','《慢了半步》洗两张吧。那一秒我其实连凳子在哪儿都没找着。');
@@ -10547,7 +10566,7 @@ function chatStory(s,e,c){
     case 'ferryDate': case 'secondChance':post('zhou',f.dating?'我把你的备注改了三遍。最后还是改回知晴，多加了一颗小小的心。':f.justFriends?'很高兴咱们说清楚了。下次社团见，记得带相机。':'今天谢谢你肯听我慢慢说完。');break;
     case 'oldFinish':if(f.ruoPromise)post('ruo','今天那些话，我想自己跟教练说。你陪我走到这儿就够了。');break;
     case 'channelStart':post('dorm',f.channel?'馄饨摊老板又来了。他问当我们的首位粉丝有没有奖状。':f.dormMenu?'寝室菜单第一条，鲜虾馄饨。小心，收款章还没干！':'校刊寄来样张了！老板问能不能替他多留两份。','ke');break;
-    case 'firstKey':post('zhou',f.together?'你的杯子在左边。那七个勾我擦了半天，还看得到。':f.sundayDinner?'周日的晚饭我记下了。钥匙上那个小布丁是我妈挑的。':'周五我来替班。和室友玩得开心点。');break;
+    case 'firstKey':post('zhou',f.together?'你的杯子在左边。那七个勾我擦了半天，还看得到。':f.spareKey?'备用钥匙收好了吧？你来之前给我打个电话。':f.sundayDinner?'周日的晚饭我记下了。钥匙上那个小布丁是我妈挑的。':'周五我来替班。和室友玩得开心点。');break;
     case 'xLastMinute':post('dorm','新年快乐！去年说过的糗话今天起不许拿来当群名。','ke');break;
     case 'fourVoices':post('mian',f.privateFilm?'文件只发到咱们群里了，片尾看完再关。':'听回放的时候，我居然能认出自己的声音了。');break;
     case 'modelContract':post('su',f.modelJob?'小凳子到位，试穿清单第一项，坐下系鞋带。':f.lookbook?'你那张布光图我贴在了窗户边。':'下次咱俩打电话，先聊凉面。');break;
@@ -12303,7 +12322,7 @@ function phAlbum(){
  ${vnAlbum()}<div class="phPhotos paperAlbum"><button onclick="phPicture(1)"><img src="${lakePortrait}" alt="湖边的白裙子"></button><button aria-label="湖边背影" onclick="phPicture(0)"></button><button onclick="phPicture(2)">${entryPhoto('入学照')}</button></div>
  <small>点照片放大，湖边的两张照片还可以设为手机壁纸。</small></section>
  ${s.mobile.park75?`<section class="phWhite"><button class="rhAlbum" onclick="park75()"><img src="art/together75.webp" alt="306 的摩天轮合影"><b>四个人的摩天轮</b><small>${md(s.mobile.park75)} · 306 出游纪念</small></button></section>`:''}<section class="phWhite"><h3>拍摄手记</h3>
- ${s.flags.privatePic?'<p>306 合照 · 只留寝室群</p>':''}
+ ${s.flags.privatePic?'<p>306 合照 · 只留寝室群</p>':s.flags.groupPic?'<p>306 合照 · 雨眠掌镜的第二张</p>':s.flags.paperPic?'<p>306 合照 · 背面写着第一印象的拍立得</p>':s.flags.handsPic?'<p>306 合照 · 新生相册里的四只手</p>':''}
  ${s.flags.photoPair?'<p>《听见名字》 · 仅课堂<br>《慢了半步》 · 私藏</p>':''}
  ${a.map((o,i)=>`<button class="phLine" onclick="phMemory(${i})"><span>${esc(o.label)}<small>${esc(o.caption)}</small></span><small>${md(o.date)}</small></button>`).join('')||'<p>摄影、约会、下厨和外出时会自动记下穿搭与故事。</p>'}</section></div>`
 }
@@ -14415,9 +14434,9 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 8.0.2</small></section>`
+ <small class="version">Ver. 8.0.3</small></section>`
 }
-function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=8.0.2');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
+function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=8.0.3');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();if(pre80&&preState80==='pending')fallback80();if(pre80&&preState80==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre80,'_8.0升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
 function gotoPage(i){
  if(i===3&&page!==3)wardFrom=onTitle?0:page;
