@@ -183,13 +183,7 @@ body:not(.atTitle){background:radial-gradient(ellipse at 50% 0,#edf0ff,transpare
 .incIdea:hover:not(:disabled){background:#eaf5f1}
 @media(max-width:420px){.incItem{gap:6px;padding:7px 5px}.incLetter{padding:12px 14px}.incItem b{width:36px}.incItem .line{gap:5px}.incView>small{font-size:13px;line-height:1.6}}
 
-/* Daily wish & habits */
-.grStrip{display:flex;align-items:center;width:100%;border-radius:12px;gap:12px;background:#fff5e6;color:#88511d;padding:11px 14px;font-size:14px}
-.grStrip:hover{background:#fff0d6}
-.grStrip .line{flex:none;color:#9a5b1f}
-.grStrip b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;text-align:left}
-.grStrip>span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
-.dayBody>.grStrip{margin:0 0 14px}
+/* Habits */
 .grTraits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grOne{display:flex;gap:5px;padding:12px;background:#f7f8fd;flex-direction:column;border-radius:14px;color:#515776;align-items:stretch;font-size:14px}
 .grOne span{display:flex;align-items:center;gap:5px;text-align:left}
@@ -198,11 +192,8 @@ body:not(.atTitle){background:radial-gradient(ellipse at 50% 0,#edf0ff,transpare
 .grOne.formed{background:#f1edff;color:#5c44b9}.grOne.formed .icon,.grOne.formed span+span{color:#6453bf}
 .grOne progress{height:5px;--fill:#a2abd1}.grOne.formed progress{--fill:#8c73ea}
 .grOne:hover{box-shadow:inset 0 0 0 1px #9180da}
-.grLetter{padding:18px 20px;border-radius:14px;background:linear-gradient(103deg,#fffaed,#fff0e8);color:#754927;font-size:16px}
-.grLetter h2{margin:6px 0 10px;font-size:21px}
-.grLetter small{color:#8d5e37}.grPopup progress{height:8px;--fill:#eca457}
+
 .grRecord{padding-left:12px;border-left:3px solid #d5ceff;line-height:1.75}
-.grReview{border-radius:14px;background:#fff6e8;color:#80512c;padding:14px}
 /* Phone desktop */
 .phWrap{width:min(100%,570px);margin:0 auto}
 .phone{font-size:16px;width:100%;box-shadow:0 18px 60px #35427619,0 3px 8px #343f7710;border-radius:30px;min-width:0;overflow:hidden}
@@ -265,11 +256,9 @@ body:not(.atTitle){background:radial-gradient(ellipse at 50% 0,#edf0ff,transpare
  .phContent{padding:10px}.phWhite{padding:15px}.phBar{min-height:51px;grid-template-columns:74px minmax(0,1fr) 74px}
  .phContact{gap:8px}.phContact .btn{padding:7px 10px}.phContact>button:first-child{gap:8px}
  .phMsg>div{max-width:82%}.phRow{gap:9px}.phChatLog{max-height:39dvh}
- .grStrip{gap:8px;font-size:14px;padding:10px}.grStrip>.line{gap:4px}.dayBody>.grStrip{margin-bottom:11px}
  .grOne{padding:10px 8px;font-size:14px}.grOne span{gap:3px}
 }
-@media(max-width:395px){.grStrip .line span{font-size:13px}.grOne .icon{display:none}.phQty .btn{padding:7px 10px}}
-@media(max-width:350px){.grStrip .line span{display:none}}
+@media(max-width:395px){.grOne .icon{display:none}.phQty .btn{padding:7px 10px}}
 
 .phPlanner{width:min(100%,1000px)}
 .phPlanner.ph-journal{max-width:720px}
@@ -295,7 +284,6 @@ body:not(.atTitle){background:radial-gradient(ellipse at 50% 0,#edf0ff,transpare
 @media(max-width:395px){
  .phPlanner .phContent{padding:6px}
  .phPlanner .panel{padding:12px}
- .phPlanner .grStrip{gap:5px;padding:9px}
  .phPlanner .phContent .row{gap:8px}
 }
 
@@ -1040,7 +1028,6 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
 .hcTime span,.hcMoment b,.hcScene strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hcTime time{font-weight:650;letter-spacing:.03em}
 .hcHome .hcBody{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:23px 30px 28px}
-.hcBody>.grStrip{margin:0;min-height:42px}
 .hcScene{display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1fr);text-align:left;gap:7px;padding-bottom:4px}
 .hcTag{color:#7460c6;font-size:14px;letter-spacing:.035em;display:flex;align-items:center;gap:7px;font-weight:600}
 .hcTag svg:nth-child(2){margin-left:auto}
@@ -1737,7 +1724,6 @@ img.phZoom{display:block;margin:auto;max-width:100%;height:auto}
 .ipGlass.phPlanner .panel{padding:14px;border-radius:15px;min-width:0}
 .ipGlass.phPlanner .phContent{padding:9px}
 .ipGlass.ph-journal .panel>.wrap:first-child{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ipGlass.phPlanner .grStrip{gap:5px;padding:9px}
 .ipGlass .calPage .cal>*{height:37px}
 .ipGlass .calPage .calkey{gap:8px}
 .ipGlass .calPage .cal b{height:29px}
@@ -1965,7 +1951,6 @@ dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:1
 .rhythmHome .hcMoment>div{flex:1}
 .rhythmHome .hcMoment>div>b{min-width:0}
 .rhythmHome .hcMoment .text{padding-block:0}
-.rhythmHome .hcBody>.grStrip{min-height:34px;padding-block:8px}
 .rhythm75{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:9px}
 .rhHead,.rhHead b,.rhNight,.rhRow>button>span,.rhHint,.rhDates>div{display:flex;align-items:center;gap:6px}
 .rhHead,.rhRow>button>span{justify-content:space-between}
@@ -1999,7 +1984,7 @@ dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:1
  .playView.rhythmHome .hcBody{padding:15px;gap:11px}
  .rhythmHome .hcText{font-size:14px}
  .rhythmHome .hcScene strong{font-size:19px}
- .rhythmHome .hcBody .vnStrip>button,.rhythmHome .hcBody>.grStrip{font-size:13px}
+ .rhythmHome .hcBody .vnStrip>button{font-size:13px}
  .rhRow{gap:7px}
  .rhRow>button{padding:9px;gap:4px}
  .rhRow>button.open{padding:8px}
@@ -2127,7 +2112,7 @@ dialog.dialog.n76Dialog>.dcontent{padding:0;width:100%;height:100%;overflow:hidd
 .n76Stage button:disabled{opacity:.62;cursor:default}
 .n76Stage button:active:enabled{transform:scale(.98)}
 .n76Stage h2,.n76Stage p,.n76Stage b,.n76Stage em,.n76Stage strong,.n76Stage small{margin:0;color:inherit;font-style:normal}
-.n76Sky,.n76Pic,.n76Stage:after,.n76Stage:before{position:absolute;inset:0;pointer-events:none}
+.n76Sky,.n76Stage:after,.n76Stage:before{position:absolute;inset:0;pointer-events:none}
 .n76Stage:before{content:'';background:linear-gradient(#0c123974,transparent 32%),linear-gradient(92deg,#11163245,transparent 65%);z-index:-4}
 .n76Stage:after{content:'';background:linear-gradient(0deg,#0d132c 1%,#101934ee 15%,#0e183a87 35%,transparent 59%);z-index:-1}
 .n76Sky{z-index:-3;overflow:hidden}
@@ -2136,11 +2121,7 @@ dialog.dialog.n76Dialog>.dcontent{padding:0;width:100%;height:100%;overflow:hidd
 .n76Sky i:nth-child(3n){width:2px;height:2px;animation-duration:7.2s}
 .n76Sky i:nth-child(4n):after{content:'✦';position:absolute;top:-7px;left:-5px;font-size:12px;line-height:16px;text-shadow:0 0 7px #fffacb}
 @keyframes nGlow{from{opacity:.46}to{opacity:1}}
-@keyframes nSpark{0%,100${opacity:.1;transform:translateY(4px)}45${opacity:.92}74${opacity:.45;transform:translateY(-5px)}}
-.n76Pic{overflow:hidden;z-index:-2;pointer-events:none}
-.n76Pic #vnHeroStage{inset:0;overflow:visible;pointer-events:none;filter:brightness(.96) saturate(.88) drop-shadow(2px 5px 10px #1014324a)}
-.n76Pic #vnHeroStage .wcFigure{height:143%;height:min(151dvh,289vw);top:max(11%,calc(var(--top) + 41px));left:64%;transform:translateX(-50%);pointer-events:none}
-.n76Pic .wcLoader{display:none}
+@keyframes nSpark{0%,100%{opacity:.1;transform:translateY(4px)}45%{opacity:.92}74%{opacity:.45;transform:translateY(-5px)}}
 .n76Top,.n76Time,.n76Dock{position:relative;flex:none;width:100%;padding-inline:var(--safe) max(var(--pad),env(safe-area-inset-right))}
 .n76Top,.n76Day,.n76Meters,.n76Meters span,.n76Nav,.n76Foot,.n76Question,.n76Tag,.n76Time small{display:flex;align-items:center}
 .n76Top{padding-top:var(--top);height:auto;justify-content:space-between;text-shadow:0 1px 4px #132041}
@@ -2238,7 +2219,6 @@ dialog.dialog.n76Dialog>.dcontent{padding:0;width:100%;height:100%;overflow:hidd
  .n76Stage{--pad:clamp(26px,6vw,120px);--top:max(4dvh,env(safe-area-inset-top));--foot:max(4dvh,env(safe-area-inset-bottom));background-position:50% 43%;background-size:cover}
  .n76Stage:before{background:linear-gradient(90deg,#060f30c9, #11204f4d 55%,transparent 90%),linear-gradient(#04093262,transparent 30%)}
  .n76Stage:after{background:linear-gradient(0deg,#090f2cb8,transparent 36%)}
- .n76Pic #vnHeroStage .wcFigure{height:min(164dvh,121vw);left:73%;top:7%}
  .n76Dock{padding-top:25px;width:calc(min(44vw,512px) + var(--safe));padding-right:0}
  .n76Dock:before{display:none}
  .n76Time{padding-top:min(5dvh,65px)}
@@ -2254,7 +2234,6 @@ dialog.dialog.n76Dialog>.dcontent{padding:0;width:100%;height:100%;overflow:hidd
 }
 @media(min-width:560px) and (max-width:929px) and (orientation:landscape){
  .n76Dock{width:calc(min(55vw,412px) + var(--safe))}
- .n76Pic #vnHeroStage .wcFigure{left:79%}
  .n76Act b{font-size:14px}
  .n76Stage .n76Act{gap:5px;padding-inline:7px}
 }
@@ -2276,14 +2255,153 @@ dialog.dialog.n76Dialog>.dcontent{padding:0;width:100%;height:100%;overflow:hidd
 
 .n76End .n76Sky{background:linear-gradient(#080f3473,#0b164238);transition:background .6s}
 .n76End .n76Sky:after{opacity:.32}
-.n76End .n76Pic{filter:brightness(.94)}
 .n76Stage{scrollbar-width:none}
 .n76Stage::-webkit-scrollbar{display:none}
 @media(max-width:380px) and (max-height:640px){
  .n76End .n76Dock{padding-top:22px}
- .n76End .n76Pic #vnHeroStage .wcFigure{top:10%;height:129%}
  .n76End .n76Result{padding:10px 12px}
  .n76End .n76Link{padding:4px 0;margin-top:1px}
+}
+
+.vnStrip{border:0;border-top:1px solid #e9e9f2;padding:1px 0 0}
+.vnStrip .storyEntry78{min-height:42px;color:#494a68;padding-inline:0;gap:2px}
+.storyEntry78 b{font-weight:550}
+.storyEntry78 em{font-size:12px;color:#686b87;font-style:normal;font-variant-numeric:tabular-nums}
+.storyEntry78 span:last-child{font-weight:600;color:#6454ba;gap:2px}
+.guide78{display:grid;gap:10px;text-align:left}
+.guide78 .lead78{background:linear-gradient(118deg,#f0eeff,#f1f6ff);padding:14px 15px;border-radius:15px;color:#373761}
+.guide78 h3{font-size:17px;font-weight:650;letter-spacing:.015em;line-height:1.45;margin:0}
+.guide78 p{font-size:14px;line-height:1.6;color:#4d506b;margin:5px 0 0;white-space:normal}
+.lead78 small,.label78,.storyEntry78 span,.guide78 summary,.routeBook78,.tests78 span,.vnTry.trial78{display:flex;align-items:center}
+.lead78 small{font-size:12px;gap:5px;margin-top:10px;color:#594ca2;font-weight:500}
+.path78{display:grid;grid-template-columns:auto 1fr;gap:4px 11px;margin-top:10px;font-size:13px;line-height:1.5}
+.path78 b{font-weight:600;color:#6158a0}
+.label78{justify-content:space-between;font-size:15px;margin:5px 1px 0}
+.label78 small{color:#72738b;font-size:12px}
+.cards78{display:grid;gap:8px}
+.guide78 details{background:white;padding:0;border-radius:14px;border-color:#e5e6f1;min-width:0}
+.guide78 summary{gap:10px;list-style:none;padding:12px}
+.guide78 summary:before,.guide78 summary::-webkit-details-marker{display:none}
+.guide78 summary:before{content:none!important}
+.guide78 details[open]>summary{margin:0}
+.guide78 summary>.icon{color:#73769b;flex:none;margin-left:-5px}
+.guide78 [open]>summary>.icon{transform:rotate(180deg)}
+.route78 summary>.phFace{width:39px;height:39px;border-radius:12px;background-color:#f1efff}
+.route78 summary>span:nth-child(2){display:grid;flex:1;gap:2px;min-width:0;line-height:1.4}
+.route78 summary b{font-size:15px;font-weight:600}
+.route78 summary small{font-size:12px;color:#61667f;font-weight:400}
+.route78 summary strong{font-size:12px;line-height:1.55;border-radius:7px;padding:3px 6px;background:#edf8f4;color:#287362;font-weight:550}
+.route78.need summary strong{color:#925321;background:#fff5e5}
+.route78.chosen summary strong{color:#594aab;background:#efecff}
+.guide78 .route78.chosen,.guide78 .route78[open]{border-color:#cfc9f3}
+.routeBody78{margin:0 12px;padding:11px 0 14px;border-top:1px solid #efedf6}
+.routeBody78 h4{font-size:13px;margin:12px 0 4px;font-weight:600}
+.routeBook78{font-size:14px;color:#6151bd;gap:3px}
+.routeBook78 b,.tests78 i{margin-left:auto;font-style:normal}
+.tests78{display:grid;gap:3px}
+.tests78 span{font-size:13px;gap:6px;color:#646881}
+.tests78 span.met{color:#207764}
+.break78{display:flex;justify-content:space-around;text-align:center;background:#f6f6fc;padding:9px 1px;font-size:12px;border-radius:10px;margin-top:9px;color:#686e85}
+.break78 b{display:block;color:#333658;font-size:14px;font-weight:550}
+.break78 i{font-weight:400;font-size:11px;color:#747996;font-style:normal}
+.guide78 .math78{border:0;background:#f7f7fc;padding-inline:12px}
+.guide78 .math78 summary{font-size:13px;padding-inline:0;justify-content:space-between;color:#54597b}
+.guide78 .math78 p{margin:0 0 10px;font-size:13px}
+.vnStrip .vnTry.trial78,.vnTry.trial78{width:100%;background:#f1edff;border-radius:12px;padding:11px 12px;color:#554592;gap:4px;justify-content:space-between}
+.vnTry.trial78>span{display:grid;gap:3px;text-align:left}
+.vnTry.trial78 small{color:#5c6086;font-weight:400;font-size:12px}
+.trial78 strong{padding:7px 10px;border-radius:10px;background:#6958c6;color:#fff;font-weight:550;font-size:13px}
+.trial78[aria-pressed=true] strong{color:#6156a0;background:white}
+@media(max-width:380px){
+ .guide78 summary{padding:10px 8px;gap:7px}
+ .route78 summary>.phFace{width:33px;height:35px;border-radius:10px}
+ .route78 summary small{font-size:11.5px}
+ .guide78 .lead78{padding:12px}
+ .path78{font-size:12px;gap:4px 6px}
+ .guide78 summary>.icon{margin-left:-4px}
+ .vnStrip .storyEntry78 span{gap:4px}
+}
+@media(max-width:345px){.route78 summary>.phFace{display:none}.vnStrip .storyEntry78 span:last-child{font-size:12px;gap:0}.trial78 strong{padding:6px;font-size:12px}}
+.trial78 strong{white-space:nowrap}
+.n76Stage .n76Act.n76A4{background:linear-gradient(123deg,#294561c9,#2d3b64ca),#13224080;border-color:#abd4fa47}
+.n76Stage .n76Act.n76A4[aria-pressed=true]{border-color:#fadd9d}
+.n76Stage .n76Act.n76A4 i{display:grid;place-items:center;background:none;filter:none}
+.n76Stage .n76A4 i .icon{width:33px;height:33px;border-radius:50%;padding:7px;color:#c7f6eb;background:#66caaa42;border:1px solid #94e2d53f;stroke-width:1.9}
+.n76Stage .n76Choices .n76A4:last-child:nth-child(odd){grid-column:1/-1;min-height:47px;gap:2px;justify-content:center;padding-block:6px}
+.n76Stage .n76Choices .n76A4:last-child:nth-child(odd) span{display:flex;align-items:center;gap:14px}
+.n76Stage .n76Choices .n76A4:last-child:nth-child(odd) small{margin-top:0;color:#c4d9f2}
+.n76Stage .n76Act[aria-pressed=true]>.icon{top:4px;right:4px;width:13px;height:13px}
+.n76Stage .n76Act small{color:#d4d9ef}
+.t78Head,.t78Sub,.t78List,.t78Conversation{display:grid}
+.t78Head{grid-template-columns:1fr auto 1fr;align-items:center;color:#fff8e9}
+.t78Head h2{margin:0;font:600 20px/1.4 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.05em;color:#fff9f0;text-shadow:0 1px 6px #0006}
+.n76Stage .t78Head>.n76Back{color:#e0dcff;justify-content:flex-start;justify-self:start;padding:0 10px 0 0;gap:3px}
+.t78Sub{grid-template-columns:auto auto;justify-content:space-between;font-size:12px;color:#e7e8fa;gap:5px;align-items:center}
+.n76Stage .t78Sub b{font-weight:500;color:#f9dfa9;font-size:13px}
+.t78List{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.n76Stage .t78Person{display:flex;min-width:0;align-items:center;justify-content:flex-start;gap:8px;background:linear-gradient(105deg,#353e6bdc,#232c56d4);border:1px solid #d2ddff40;border-radius:15px;min-height:69px;padding:9px 10px;backdrop-filter:blur(10px);text-align:left;box-shadow:0 4px 9px #050c281a}
+.t78Person:only-child{grid-column:1/-1}
+.t78Person .phFace,.t78Other .phFace{display:block;height:38px;width:38px;border-radius:50%;box-shadow:0 0 0 1px #ffeedd55}
+.t78Person>span+span{display:grid;align-items:center;justify-content:start;gap:3px;line-height:1.38}
+.n76Stage .t78Person b{font-size:14px;white-space:nowrap;font-weight:550}
+.n76Stage .t78Person strong{font-size:15px;color:#99eedb;font-weight:630}
+.n76Stage .t78Person small{color:#d0d8f5;font-size:11px;display:flex;align-items:center;gap:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t78Person small .icon{color:#ffb9cf}
+.t78Person>span:nth-child(3){margin-left:auto;text-align:right}
+.t78Person>.icon{display:none}
+.t78Info{background:#0b143263;color:#d3d6eb;font-size:12px;line-height:1.65;letter-spacing:.01em;padding:7px 9px;border-radius:9px}
+.t78Conversation{gap:10px;padding:12px 0 4px;font-size:14px;line-height:1.58;letter-spacing:.01em}
+.t78Mine,.t78Other>span:last-child{border-radius:13px;padding:8px 12px}
+.t78Mine{justify-self:end;background:#d5d5ff;color:#28284d;border-bottom-right-radius:4px;max-width:86%}
+.t78Other{display:flex;align-items:flex-start;gap:8px;max-width:95%}
+.t78Other .phFace{width:32px;height:32px;border-radius:12px}
+.t78Other>span:last-child{color:white;background:#48517a;border-top-left-radius:4px}
+.n76Stage.choosing78 .n76Dock{padding-top:26px}
+.n76Stage.choosing78 .n76Deck{gap:10px}
+.n76Stage.choosing78 .n76Dock:before{background:linear-gradient(transparent,#0c1430bd 15%,#0b1230e0 60%,#0c142f)}
+@media(max-width:389px),(min-width:740px) and (max-width:840px) and (orientation:portrait){
+ .n76Stage .t78Person{padding:7px;gap:6px}
+ .t78Person .phFace{height:31px;width:31px}
+ .n76Stage .t78Person b{font-size:13px}
+ .t78List{gap:7px}
+ .n76Stage .t78Person small{font-size:10.5px}
+}
+@media(max-height:690px){
+ .n76Stage .t78Person{min-height:56px}
+ .n76Stage.choosing78 .n76Deck{gap:7px}
+ .t78Conversation{padding:6px 0 1px;gap:7px}
+ .t78Info{font-size:11.5px;line-height:1.5}
+ .n76Stage .n76Choices .n76A4:last-child:nth-child(odd){min-height:43px;padding-block:3px}
+}
+@media(max-width:344px){
+ .n76Stage .t78Person{padding:5px;gap:4px}
+ .t78Person .phFace{width:29px;height:29px}
+ .n76Stage .t78Person small{font-size:10px}
+ .t78Sub{font-size:11px}
+ .n76Stage .t78Sub b{font-size:12px}
+}
+@media (orientation:landscape) and (max-height:535px){
+ .n76Stage .n76Dock{padding-top:0}
+ .n76Stage .n76Choices .n76A4:last-child:nth-child(odd){min-height:36px;padding-block:2px}
+ .n76Stage .n76A4 i .icon{width:27px;height:27px;padding:5px}
+ .n76Stage.choosing78 .n76Time,.n76Stage.choosing78 .n76Meters{display:none}
+ .n76Stage.choosing78 .n76Dock{padding-top:0}
+ .n76Stage.choosing78 .n76Deck,.t78List{gap:5px}
+ .n76Stage .t78Person{min-height:45px;padding:4px 8px}
+ .t78Person>span+span{gap:0}
+ .t78Info{font-size:11px;line-height:1.4;padding:2px 5px}
+ .n76Stage .t78Head>.n76Back{min-height:30px}
+ .t78Head h2{font-size:17px}
+ .t78Conversation{gap:5px;font-size:13px}
+ .t78Mine,.t78Other>span:last-child{padding-block:5px}
+}
+.dialog.vnStage .vnSelect button:hover:not(:disabled),.vnSelect button:hover:not(:disabled){color:white}
+
+@media(max-height:600px) and (orientation:portrait){
+ .n76Stage.n76End .n76Time small{display:none}
+ .n76Stage.n76End .n76Dock{padding-top:12px}
+ .n76Stage.n76End .n76Time div{font-size:31px}
+ .n76Stage.n76End .t78Conversation{font-size:13px}
 }
 </style></head>
 <body><header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
@@ -3364,7 +3482,7 @@ async function updateShape(kg,ids){
 
 function sync(){
  if(typeof HTMLCanvasElement==='undefined')return;
- const next=document.querySelector?.('dialog[open] #vnHeroStage')||document.querySelector?.('#root .n76Stage #vnHeroStage')||document.getElementById('closetStage');
+ const next=document.querySelector?.('dialog[open] #vnHeroStage')||document.getElementById('closetStage');
  if(!next||next.classList.contains("vnPainted")){detach();return}
  if(stage!==next){
   detach();stage=next;visible=true;
@@ -6850,17 +6968,23 @@ function vnLabel(e){
  let list=vnShared.filter(k=>!!k.chat===!!e.chat);
  return (e.chat?'微信':'共通线')+'  '+String(list.findIndex(x=>x.id===e.id)+1).padStart(2,'0')+' / 0'+list.length
 }
+const routes78={
+ A:{name:'美食探店',person:'ke',event:'和可可一起拍探店视频',tip:'晚上吃点夜宵，周末约可可探店，或去甜品店尝当日甜点。',friends:'唐可可、周予安'},
+ B:{name:'模特试镜',person:'su',event:'去雨桐的影棚试镜',tip:'练习妆容或口播，周末到服装店试穿新品、去影棚看布光。',friends:'苏雨桐、许清妍'},
+ C:{name:'田径接力',person:'ruo',event:'跟若曦一起练接力',tip:'睡前做拉伸，也可以约若曦散步，周末体验器械训练。',friends:'林若曦'},
+ D:{name:'新闻采访',person:'wang',event:'跟王老师去老街采访',tip:'白天去图书馆自习，晚上复习功课，周末采集市井声音。',friends:'陈雨眠、王老师'}
+};
 function vnStrip(){
- const v=s.vn;
- if(!v)return '';
- 
- const progress=v.book.filter(o=>vnShared.find(e=>e.id===o.id)).length;
- return `<div class="vnStrip"><button onclick="vnLibrary()"><span>${icon('book',16)} ${v.route?esc(vnTitles[v.route]):'九月 · 共通线'}</span><span>${v.route?'故事回顾':progress+' / 15　查看邀请'} ${icon('right',15)}</span></button>${vnTryButton()}${wxResumeEntry()}</div>`
+ const v=s.vn;if(!v)return '';
+ const count=v.book.filter(o=>vnShared.some(e=>e.id===o.id)).length;
+ const label=v.route?vnTitles[v.route]:'九月共通线';
+ const next=v.route?'故事回顾':v.snapshot?'查看已收邀请':v.tryKey&&!v.trial&&vnTryButton()?'查看体验安排':'主线怎么选？';
+ return `<div class="vnStrip"><button class="storyEntry78" onclick="vnLibrary()"><span>${icon('book',16)} <b>${esc(label)}</b>${!v.route?'<em>'+count+'/'+vnShared.length+'</em>':''}</span><span>${next} ${icon('right',15)}</span></button>${vnTryButton()}${wxResumeEntry()}</div>`
 }
 function vnTryButton(){
  const v=s.vn;
  if(!v?.tryKey||s.date>'2026-09-23'||v.trial||!Number.isInteger(v.slot)||s.date==='2026-09-23'&&s.flow?.i>v.slot)return '';
- return `<button class="vnTry" onclick="vnBookTrial(this)" aria-pressed="${!!v.booked}">${v.booked?'已预约':'可预约'} · 9 月 23 日 ${clock[v.slot]} ${vnDays[v.tryKey]}<span>${v.booked?'取消':'占用一格 ›'}</span></button>`
+ return `<button class="vnTry trial78" onclick="vnBookTrial(this)" aria-pressed="${!!v.booked}"><span><b>${vnDays[v.tryKey]}</b><small>9 月 23 日 ${clock[v.slot]} · 占 1 个时段</small></span><strong>${v.booked?'取消预约':'预约体验'}</strong></button>`
 }
 function vnBookTrial(el){
  if(!vnTryButton()||s.flow?.offer)return;
@@ -6881,23 +7005,47 @@ function vnLook(i){
  const a=s.vn.album[i];if(!a)return;
  modal(md(a.date)+' · '+a.weight.toFixed(1)+' kg',`<div class="vnLook">${vnHero(a,0)}</div>`);wardrobeMirror.sync()
 }
+function routeRow78(k,a,top,offers){
+ const r=routes78[k],v=s.vn,got=offers.includes(k),locked=!!v.snapshot||!!v.route,chosen=v.route===k;
+ const status=chosen?'已选择':v.route?got?'曾获邀':'未获邀':v.trial===k?'已保留':locked?got?'已收到':'未获邀':got?'预计获邀':'还差 '+precise(top-30-a.total)+' 分';
+ const names=[...new Set(vnActions[k].split(' ').map(id=>kind76(id)>=0?nightTitles76[kind76(id)]:acts[id][0]))].join('、');
+ return `<details class="route78 ${chosen?'chosen':got?'can':'need'}">
+ <summary>${phFace(r.person)}<span><b>${r.name}</b><small>${r.event}</small></span><strong>${status}</strong>${icon('down',15)}</summary>
+ <div class="routeBody78">
+ <div class="routeBook78">${icon('book',15)}《${vnTitles[k]}》<b>${a.total} 分</b></div>
+ ${!locked?'<p>'+r.tip+' 和'+r.friends.replace('、','或')+'增进关系也有帮助。</p>':''}
+ <div class="break78">${[['行动',a.actions,30],['属性',a.stats,20],['关系',a.friends,10],['选择',a.choice,10]].map(([label,n,max])=>`<span>${label}<b>${n}<i>/${max}</i></b></span>`).join('')}</div>
+ <h4>属性条件 · 每满足一项加 5 分</h4>
+ <div class="tests78">${a.tests.map(([key,n,z,ok])=>`<span class="${ok?'met':''}">${icon(ok?'check':'minus',14)}${statLabels[key]} ${z} ${key==='stress'?'≤':'≥'} ${n}<i>${ok?'达标':'未达标'}</i></span>`).join('')}</div>
+ <h4>相关行动</h4><p>${names}</p>${locked?'<h4>相关人物</h4><p>'+r.friends+'</p>':''}
+ </div></details>`
+}
 function vnDetails(){
- const scores=vnScore(s),offers=vnOffers(s);
- return `<div class="vnInfo"><h3>${s.vn.route?'九月二十四日 · '+vnTitles[s.vn.route]:'九月二十四日，谁会邀请我？'}</h3>
- <p>${s.vn.route?'方向已经确定。下面是邀请发出前的记录。':'日常安排、当前属性、朋友关系和聊天选择都会算在内。9 月 23 日结束时确定邀请名单。'}</p>
- ${vnRank(s).map(k=>{
-  const a=scores[k];
-  return `<details><summary>${vnTitles[k]}　${a.total} 分 <span>${s.vn.route===k?'已选择':s.vn.trial===k?'体验邀请':offers.includes(k)?s.vn.snapshot?'已收到':'有机会':'待争取'}</span></summary><p>日常 ${a.actions}/30　属性 ${a.stats}/20　关系 ${a.friends}/10　抉择 ${a.choice}/10</p>
-  <p>${a.tests.map(([key,n,z,ok])=>(ok?'✓ ':'○ ')+statLabels[key]+' '+z+(key==='stress'?' ≤ ':' ≥ ')+n).join('　')}</p>
-  <p>相关行动　${[...new Set(vnActions[k].split(' ').map(a=>kind76(a)>=0?nightTitles76[kind76(a)]:acts[a][0]))].join('、')}</p></details>`
- }).join('')}
- <p>${s.vn.snapshot?'邀请已发出，分数以当时的记录为准。':'日常分按实际完成的行动计算。手选 1 分，周模板 0.6 分，自动安排 0.2 分，熬夜追加 0.5 分。每个方向每天最多 3 分。'}</p>
- <p>距最高分 30 分以内可获邀。赴约完成 9 月 23 日的体验，可额外保留该方向。最终答复加 30 分，同分和体验邀请都尊重你的选择。</p></div>`
+ const v=s.vn,rank=vnRank(s),scores=vnScore(s),offers=vnOffers(s),best=scores[rank[0]].total;
+ const chosen=v.route,locked=!!v.snapshot,ready=!!vnTryButton(),guess=offers.length;
+ const lead=chosen?routes78[chosen].name+' · '+vnTitles[chosen]:locked?'已收到 '+guess+' 份邀请':v.trial?'已保留「'+routes78[v.trial].name+'」邀请':ready?'想参加'+vnDays[v.tryKey]+'吗？':'9 月 24 日，选一条主线';
+ const copy=chosen?'你在九月做出的选择决定了接下来的故事。回看剧情不会改变选择。':
+ locked?'继续推进到 9 月 24 日中午，在剧情中回复一份邀请，就会进入对应主线。':
+ v.trial?'9 月 24 日中午再决定走哪条主线。你也可以选其他收到的邀请。':
+ ready?'预约并参加体验，就能保留这条主线的邀请。9 月 24 日仍可选其他邀请。':
+ '九月是四条主线共同的开篇。平时的行动和剧情选择会影响你收到的邀请。24 日中午，在剧情里回复一份邀请，进入对应主线。';
+ return `<section class="guide78">
+ <div class="lead78"><h3>${lead}</h3><p>${copy}</p>
+ ${!chosen&&!locked&&!v.trial&&!ready&&s.date<='2026-09-22'?'<div class="path78"><b>9 月 22 日</b><span>晚上选一项体验，记得预约。</span><b>9 月 23 日</b><span>参加体验，保证收到对应邀请。</span></div>':''}
+ ${!chosen?'<small>'+icon('fast',13)+'想自己选主线，快进时请用「剧情暂停」。</small>':''}</div>
+ ${ready?vnTryButton():''}
+ <div class="label78"><b>${chosen?'当时的邀请':locked?'收到的邀请':'四条主线'}</b><small>${chosen?'点开查看记录':locked?'点开查看详情':'点开看怎样获邀'}</small></div>
+ <div class="cards78">${rank.map(k=>routeRow78(k,scores[k],best,offers)).join('')}</div>
+ <details class="math78"><summary>邀请怎么算？${icon('down',16)}</summary>
+ <p>9 月 23 日结束时，最高分的主线一定会邀请你，其他主线只要与它相差不超过 30 分，也会邀请你。参加过体验的那条一定保留。</p>
+ <p>${locked?'当时':'当前'}最高 ${best} 分，达到 ${Math.max(0,precise(best-30))} 分就${locked?'能收到邀请':'有望收到邀请'}。${!locked?'每天结束后更新，分数线也会跟着变。':''}</p>
+ <p>只计算已完成的相关行动。亲自安排每次 1 分，重复模板 0.6 分，自动安排 0.2 分，熬夜追加 0.5 分。每条主线每天最多获得 3 点行动分。</p>
+ <p>手动回复哪份邀请，就进入哪条主线。全托管会代选排名第一的主线。</p></details></section>`
 }
 function vnLibrary(chat=false){
  const v=s.vn;if(!v)return;
  const list=v.book.map((o,i)=>[byId(o.id,s),i]).filter(([e])=>e&&(!chat||e.chat)).reverse();
- modal(chat?'九月聊天记录':'我的南川故事',`<div class="stack">${chat?'':vnDetails()+vnTryButton()}
+ modal(chat?'九月聊天记录':v.route?'我的南川故事':v.snapshot?'主线邀请':'主线怎么选？',`<div class="stack">${chat?'':vnDetails()}
  ${list.length?'<h3>回看记录</h3>':''}
  ${list.map(([e,i])=>`<button class="tile" onclick="vnReplay(${i},${chat})"><small>${md(e.date)} · ${e.chat?esc(e.chat):'视觉小说'}</small><b>${esc(e.title)}</b><small>${esc(heroLine(s,v.book[i].pick||e.choices[v.book[i].i][0]))}</small></button>`).join('')}</div>`)
 }
@@ -7907,9 +8055,9 @@ function vnChoose(r){
  if(vnSession!==r||r.state!==s||s.pending!==r.e.id)return;
  r.choices=true;
  const e=r.e,chat=e.chat,offers=e.num===15,el=vnPanel(r);
- el.innerHTML=`<div class="vnSelect"><div>${chat?'选择回复':offers?'我的下午，留给谁？':'我的选择'}</div>${visibleChoices(s,e).map(({c,i},j)=>{
+ el.innerHTML=`<div class="vnSelect"><div>${chat?'选择回复':offers?'选一份邀请，进入对应主线':e.num===14?'选择想体验的活动，稍后可预约':'我的选择'}</div>${visibleChoices(s,e).map(({c,i},j)=>{
   const low=c[2]?.cash<0&&-c[2].cash>s.cash;
-  return `<button onclick="vnSelect(${i})" ${low?'disabled':''}><i>${chat?'':offers?vnAxes[i]:String.fromCharCode(65+j)}</i><span>${offers?'<small>'+vnTitles[vnAxes[i]]+' · '+s.vn.snapshot[vnAxes[i]].total+' 分'+(s.vn.trial===vnAxes[i]?' · 体验邀约':'')+'</small>':''}${esc(heroLine(s,c[0]))}${low?'（余额不足）':c[2]?.cash<0?'　'+yuan(-c[2].cash):''}</span>${icon(chat?'send':'right',16)}</button>`
+  return `<button onclick="vnSelect(${i})" ${low?'disabled':''}><i>${chat?'':offers?vnAxes[i]:String.fromCharCode(65+j)}</i><span>${offers?'<small>'+routes78[vnAxes[i]].name+' · '+vnTitles[vnAxes[i]]+(s.vn.trial===vnAxes[i]?' · 体验邀约':'')+'</small>':''}${esc(heroLine(s,c[0]))}${low?'（余额不足）':c[2]?.cash<0?'　'+yuan(-c[2].cash):''}</span>${icon(chat?'send':'right',16)}</button>`
  }).join('')}</div>`
  if(chat)vnBottom()
 }
@@ -8143,6 +8291,11 @@ function action(s,p,i,log){
  if(i<=1&&s.discipline<35&&s.lazy>70&&s.energy<48&&k!=='rest'&&random(s)<.24){log.notes.push('闹钟响了三次，上午的安排落空。');k=restPlan(s,i);s.month.missed++}
  const [name,,cost,,g]=acts[k],m=s.month;
  log.actions.push(p.trip&&p.text&&requested===k?p.text:p.text&&requested===k?p.text+'〔'+name+'〕':name);
+ // A one-to-one night conversation has its own result. Daytime visits
+ // and fixed appointments still use the existing group effects.
+ if(i===5&&kind76(k)===0&&kind76(requested)===0&&!p.meet&&!p.fixed){
+  m.count[g]=(m.count[g]||0)+1;s.habit[k]=(s.habit[k]||0)+1;return k
+ }
  const {values,notes}=freeEffects(s,k,i,log.keys);
  const chance=performanceChance(s,k,log.keys),good=()=>random(s)<chance;
  if(!['sunrise','pause','dusk'].includes(k)){
@@ -8217,7 +8370,7 @@ function updateBody(s,log){
  study:campusTerm(s.date)?-Math.max(0,(s.study-60)*.009):0,
  social:Math.min(0,(72-s.social)*.009)-(log.keys.includes('home')?.06:0),
  mood:(70-s.mood)*.12+(s.energy<20?-5:0),looks:((88+s.style*.38+(s.energy-50)*.03-clamp(Math.abs(s.weight-49)*.42,0,15))-s.looks)*.028});
- if(s.flags.dating)fx(s,{spark:-.21,trust:meetsWish77('pair',log)?.14:-.12});
+ if(s.flags.dating)fx(s,{spark:-.21,trust:spentTimeWithZhou78(log)?.14:-.12});
 }
 function settle(s,log){
  let m=s.month,j=jobs(s),out=[];
@@ -8278,7 +8431,7 @@ function finishDay(s){
  }
  let monthEnd=last(s.date)===s.date;
  chatDay(s,log);socialDay(s,log);
- if(monthEnd){growthEnd(s,log);settle(s,log)}
+ if(monthEnd)settle(s,log)
  finishPaths(s,log);
  log.after=sample(s);log.delta=s.cash-old.cash+already;log.afterEnergy=s.energy;
  s.logs.push(log);s.logs=s.logs.slice(-400);
@@ -9413,7 +9566,7 @@ function scheduleFrame(s,f){
     nightSettle(s,{...p,id:k},log);
     if(kind76(k)>=0&&kind76(p.id)>=0&&!p.meet&&!p.fixed){
      log.preFood76=consumed;
-     story76(s,k,log,before);
+     story76(s,k,log,before,false,p.who78);
      delete log.preFood76;
      place=homeLabel(s)
     }
@@ -9686,26 +9839,7 @@ function growthMeasure(s,log,replay=false){
   if(!replay&&g.active[id]&&hits)fx(s,Object.fromEntries(Object.entries(t.bonus).map(([k,v])=>[k,skillGain(s,k,v*.65)])));
  }
 }
-// Each wish counts distinct qualifying days, even if several actions match.
-// A second story beat is delivered days after a wish has been kept.
-const growthWishes={
- window:['把傍晚留给自己','home',6,['rest','home','partner'],'回笼觉、沙发追剧或两人电影之夜，给自己留一点空。','好久没看天色一点点变黑了。','六点半的光扫过杯沿，知晴头一次没去拿手机。','她给窗边留了个空位，连那盆总被挪来挪去的薄荷也定居了。'],
- sugar:['找回旧蛋糕的味道','sweet',4,['cafe'],'和可可探店，吃巧克力、曲奇、奶茶、小蛋糕、冰淇淋，或点焦糖布丁、桂花奶茶、草莓小蛋糕外卖。','小时候那一口，有一点点咸。','原来想念的是奶油里那点盐。知晴把发现发给了妈妈。','妈妈翻出旧配方，背面还有她小时候画的歪歪扭扭的奶牛。'],
- taste:['画一张南川美食地图','food',7,['cafe','dinner','club','shoot'],'和可可探店、室友聚餐、美食社试吃或拍美食视频。','听说南门那条巷子会在天黑后长出十家小店。','最后一个圆圈落在了学校门口，地图上多出一条好吃的回家路。','有人照着图找去，回来补了一行小字。下雨天，走后门有檐。'],
- chef:['冰箱门上的小菜单','food',5,['solo','cook'],'自己做拿手菜，或和予安一起做晚饭。','以后再也不对着冰箱发呆了。','菜单写满了一张纸，连失败过的那盘番茄蛋都榜上有名。','可可按菜单试做了一遍，发来一张空盘照。'],
- sky:['收集同一片天','photo',6,['photo','travel','shoot'],'校园摄影、去海边或拍摄美食视频时，顺手拍一张天空。','想知道同一座城市到底有多少种蓝。','几张天空拼到一起，最蓝的那张竟然藏在一只汤勺里。','雨眠把几张照片做成了手机壁纸，每次解锁，天就亮一点。'],
- paper:['把问号一一划掉','study',8,['class','review','consult','night75Prep'],'夜间复习、图书馆自习、整理课堂笔记，或约辅导员谈谈。','上课听懂的那一刻，我还挺喜欢自己的。','最后一页只剩一个问号。翻到背面，那是之前画的猫尾巴。','王老师让她把笔记借给同学复印。第一页画的猫也没舍得删。'],
- pair:['把小事讲给予安听','love',5,['date','partner','cook'],'与予安约会、一起做饭、看电影或邀请他同行外出。每天记一次。','每天都有些讲给别人听会显得很傻的小事。','讲到最后一件小事，予安笑了。他也攒着一件想说。','口袋里摸出一张便签。予安写着「今天看见一朵长得像煎蛋的云」。'],
- room:['把 306 的椅子坐满','social',5,['friends','dinner','talk','cafe','walk','night75Call'],'夜里和室友聊天、回寝室、和室友聚餐、陪雨眠聊天、跟可可探店或和若曦散步。','我想知道她们熟起来以后，会怎么叫我。','四个人都知道了彼此的外卖备注，认领错餐的日子结束了。','寝室群里发起投票，问谁认识谁最久。四个人都投给了宿管阿姨。'],
- run:['沿着跑道等日出','sport',6,['walk','workout','travel'],'慢跑、陪若曦散步或坐车去海边。','不用计时，也想出门走一走。','太阳升起来时，知晴记住了风吹过树叶的声音。','若曦传来一张背影照。知晴正停在弯道上，仰头看天。'],
- frame:['把笑场剪进正片','work',6,['train','edit','shoot','live','model'],'练口播、剪片、拍视频、直播或参加服装试拍。','镜头里的我，能不能也稍微放松一点？','回放到她笑出声的地方，知晴把移到删除键上的手收了回来。','可可看完那段花絮，一口咬定自己听见的笑声比平时还响。'],
- night:['睡前的半小时','care',6,['spa','family','solo'],'夜里和室友聊天、复习功课、吃点夜宵或睡前拉伸，每晚记一次。敷面膜早睡、打给家人或自己做饭也算。','睡前不想再惦记明天的清单了。','枕边的小本子终于空了一页。知晴伸了个懒腰，关掉床头灯。','妈妈来电的第一句话变成了「是不是快到你关灯的时间了？」'],
- secret:['两个人的私人放映厅','love',4,['partner','cook'],'与予安一起做晚饭、在家看电影或结伴去电影院。每天记一次。','电影随便挑，旁边的座位我留给他。','电影散场，予安还攥着那张手绘的票，问能不能办张月卡。','茶几抽屉里放着两张硬纸板会员卡，座号分别是左边和右边。'],
- table:['给家常菜拍一组肖像','photo',5,['solo','shoot','cook'],'自己做一道菜、一起做晚饭或拍美食视频。','菜单上见不到的东西，我想好好拍一次。','最后一张照片里，汤面映着窗棂。相册封面就选它了。','妈妈认出了那只碗，说下次回家，配套的另一只也带走吧。'],
- slow:['给休息日录一期节目','home',5,['home','edit','train'],'窝在沙发追剧、练口播或剪辑。','想试试躺着录节目，主题就叫「今天歇业」。','录音结尾混进一声很长的哈欠。知晴把它留作片尾。','雨眠听完小样，特意问她要了一个没有背景声的版本，好当睡前电台。'],
- letter:['把日常寄回家','social',6,['family','photo','solo'],'给家人打电话、校园摄影或做一道拿手菜。','他们总问我过得怎么样。想给他们看点具体的。','知晴把热气腾腾的三餐和校门口的雨装进一封长信。','家里寄来一把旧伞。收件人一栏写着「下雨常忘带伞的小夏」。'],
- coast:['放一次没有攻略的假','sport',6,['travel','photo','walk'],'去海边、扫街摄影或跟若曦散步。','我想沿着一条没走过的路，一直走到想回头。','日落时她在地图上标了个小点，名字就叫「迷路的地方」。','若曦看了路线图，把下一次散步的终点改到了那个小点。']
-};
+
 function completedNight77(log,k,rec){
    if(kind76(k)<0||rec?.id==='empty')return false;
    if(k!=='night75Snack'||rec)return true;
@@ -9724,81 +9858,14 @@ function withZhou77(log,i){
  return Object.values(outing75.spots).some(a=>a.actions.includes(key)&&
   label===a.name+' · '+acts[key][0].replace(a.name,'')+' · 予安');
 }
-function meetsWish77(id,log){
- const keys=log.keys||[];
- if(keys.some(k=>growthWishes[id][3].includes(k)))return true;
- if(id==='sugar')return isGrowthSweet(log);
- if(id==='night'){
-  return completedNight77(log,keys[5],log.night76)||completedNight77(log,log.late75,log.late76);
- }
- if(id==='pair'||id==='secret')return keys.some((k,i)=>(id==='pair'||k==='go75Film')&&withZhou77(log,i));
- return false;
-}
-const changedWishes77=['night','pair','secret'];
-function migrateWish77(s,g){
- const w=g.wish;
- if(!changedWishes77.includes(w.id)||w.rules77||w.done)return;
- const def=growthWishes[w.id];
- w.detail=def[4];w.rules77=true;
- if(w.paused||!Array.isArray(s.logs))return;
- const added=new Set();
- for(const log of s.logs){
-  if(typeof log?.date!=='string'||!log.date.startsWith(g.month+'-')||log.date>=s.date||!Array.isArray(log.keys))continue;
-  // The old counter already handled days containing one of the original keys.
-  if(!log.keys.some(k=>def[3].includes(k))&&meetsWish77(w.id,log))added.add(log.date);
- }
- const prior=Math.max(w.n||0,g.counts[w.id]||0);
- if(!added.size||prior>=w.target)return;
- w.n=g.counts[w.id]=Math.min(w.target,prior+added.size);
- if(w.n===w.target){
-  // Keep loading read-only with respect to stats, history and previously settled days.
-  // The next daily close pays this award through the regular path exactly once.
-  w.done=true;w.ending=heroLine(s,def[6]);w.payout77=true;
- }
-}
-function growthWish(s,id){
- const [title,trait,target,,detail,voice]=growthWishes[id],g=s.growth;
- return {id,title,trait,goal:traitDefs[trait].goal,detail,voice,...(changedWishes77.includes(id)?{rules77:true}:{}),n:g.counts[id]||0,target:Math.min(g.span,target),done:false,paused:false,ending:''};
-}
-function growthOptions(s){
- const g=s.growth,month=+s.date.slice(5,7),season={1:'letter',2:'letter',3:'room',4:'sky',5:'frame',6:'paper',7:'coast',8:'coast',9:'room',10:'taste',11:'run',12:'night'}[month];
- const pool=Object.keys(growthWishes).filter(id=>{
-  if(id==='pair')return s.flags.met;
-  if(id==='secret')return s.flags.dating;
-  if(id==='slow')return g.active.home||s.lazy>=65;
-  if(id==='table')return g.active.photo||s.photo>=3;
-  return true;
- });
- const score=id=>{
-  let t=growthWishes[id][1],recency=(g.recent||[]).indexOf(id);
-  return g.levels[t]+(g.active[t]?12:0)+10*inclinationBonus(s,traitDefs[t].goal)+(id===season?118:0)
-   +(t==='love'&&s.flags.dating&&s.trust>65?16:0)+(id==='sugar'?s.greed*.25:0)+(id==='window'?s.lazy*.36:0)
-   +(id==='table'&&g.active.food?25:0)+(id==='slow'&&g.active.work?24:0)
-   +(id==='paper'&&s.study<60?25:0)+(id.charCodeAt(0)*month+id.length)%13-([210,150,105,65,40][recency]||0);
- };
- pool.sort((a,b)=>score(b)-score(a));
- const result=g.wish?[copy(g.wish)]:[];
- for(const id of pool){
-  if(result.length>=5)break;
-  if(result.some(o=>o.trait===growthWishes[id][1]))continue;
-  result.push(growthWish(s,id));
- }
- return result;
-}
-function chooseWish(s,id){
- const g=s.growth,w=g.wish;
- if(!w||w.done)return false;
- if(!id){w.paused=true;return true}
- if(w.id===id){w.paused=false;return true}
- if(!Object.hasOwn(growthWishes,id)||!growthOptions(s).some(o=>o.id===id))return false;
- g.wish=growthWish(s,id);
- return true;
+function spentTimeWithZhou78(log){
+ return (log.keys||[]).some((k,i)=>['date','partner','cook'].includes(k)||withZhou77(log,i))
 }
 function ensureGrowth(s){
  ensureInclination(s);
  let g=s.growth;
- if(!g||!g.levels||!g.active||!Array.isArray(g.history)||!g.stories||!g.counts){
-  g=s.growth={levels:{},active:{},history:[],stories:{},counts:{},auto:true,month:'',wish:null,recent:[],later:null,day:''};
+ if(!g||!g.levels||!g.active||!Array.isArray(g.history)||!g.stories){
+  g=s.growth={levels:{},active:{},history:[],stories:{},counts:{},auto:true,day:''};
   const start=s.id==='june'?{home:83,sweet:70,food:73,photo:45,work:42,love:49,social:33}:{social:15,study:16,photo:14};
   for(const id of growthIds){
    g.levels[id]=start[id]||0;
@@ -9806,12 +9873,8 @@ function ensureGrowth(s){
   }
   for(const log of (s.logs||[]).slice(-35))growthMeasure(s,log,true);
  }
- const month=s.date.slice(0,7);
- if(g.month!==month||!g.wish||!Object.hasOwn(growthWishes,g.wish.id)){
-  g.recent=[g.wish?.id,...(g.recent||[])].filter(Boolean).slice(0,5);g.wish=null;g.month=month;g.counts={};
-  g.span=1+(utc(last(s.date))-utc(s.date))/DAY;
-  g.wish=growthOptions(s)[0];
- }else migrateWish77(s,g);
+ // 7.7 and older check this field to identify an initialized habit record.
+ g.counts??={};
  return g;
 }
 function growthLeading(s){
@@ -9827,12 +9890,9 @@ function growthGoal(s){
 function growthPlan(s,a){
  const g=s.growth;
  if(!g||g.auto===false)return;
- const d=utc(s.date)/DAY,w=g.wish,leading=growthLeading(s);
- if(d%3!==0)return;
- let keys;
- if(!w.done&&!w.paused&&(d%4===0||!leading.length))keys=growthWishes[w.id][3];
- else if(leading.length)keys=traitDefs[leading[(d/3)%Math.min(3,leading.length)]].keys;
- else return;
+ const d=utc(s.date)/DAY,leading=growthLeading(s);
+ if(d%3!==0||!leading.length)return;
+ const keys=traitDefs[leading[(d/3)%Math.min(3,leading.length)]].keys;
  if(a.some(k=>keys.includes(k)))return;
  for(let j=0;j<keys.length;j++){
   const k=keys[(Math.floor(d/5)+j)%keys.length];
@@ -9858,55 +9918,21 @@ function growthDay(s,log){
  if(g.day===s.date)return;
  g.day=s.date;
  growthMeasure(s,log);
- if(g.later&&s.date>=g.later.date){
-  if(Object.hasOwn(growthWishes,g.later.id))growthRemember(s,heroLine(s,growthWishes[g.later.id][7]),log);
-  g.later=null;
- }
+
  for(const [a,b,name,text,effect] of growthScenes){
   if(g.stories[a+b]||!g.active[a]||!g.active[b])continue;
   if(!log.keys.some(k=>traitDefs[a].keys.includes(k)||traitDefs[b].keys.includes(k)))continue;
   fx(s,effect);g.stories[a+b]=s.date;
   growthRemember(s,'《'+name+'》'+heroLine(s,text),log);break;
  }
- const w=g.wish,pending=w.payout77;
- if(!pending&&(w.done||w.paused))return;
- const def=growthWishes[w.id];
- if(pending||meetsWish77(w.id,log)){
-  if(pending)delete w.payout77;else g.counts[w.id]=++w.n;
-  if(w.n>=w.target){
-   w.done=true;w.ending=heroLine(s,def[6]);
-   fx(s,{mood:5,energy:4});
-   growthRemember(s,'心愿成真「'+w.title+'」 '+w.ending,log);
-   g.later={id:w.id,date:shift(s.date,3)};
-  }else if(w.n===Math.ceil(w.target/2))log.notes.push('「'+w.title+'」已经过半，手帐里画了 '+w.n+' 颗星。');
+ // Honor only a reward already earned but not yet paid in a 7.7 save.
+ const legacy=g.wish;
+ if(legacy?.payout77===true&&legacy.done===true&&legacy.n>=legacy.target){
+  delete legacy.payout77;
+  fx(s,{mood:5,energy:4})
  }
 }
-const growthUnfinished={
- window:'月末那晚才发现，她给所有人都回了消息，唯独忘了回复自己。她把明天的闹钟往后拨了十分钟。',
- sugar:'试过的味道都差一点。妈妈听完笑了，说那年蛋糕是爸爸趁她睡着自己烤的，配方得问他。',
- taste:'地图还有一块空白。可可在上面画了个小人，举着一块「下次再来」的牌子。',
- chef:'菜单还没填满，最后一行先写上了「冰箱里有什么就吃什么」。',
- sky:'没拍够的那几格，她用几段天气预报补了上去。有一天相机没带，天空却记得特别清楚。',
- paper:'笔记还有一页没看懂。她把问号和页码一起抄进了想问老师的问题里。',
- pair:'有件事一直没等到机会开口。她录了一条语音，先存在草稿里。',
- room:'总有人赶不上。最后她把四张分别吃饭的照片拼成一桌，丢进寝室群。',
- run:'没有等到想象中的日出，倒是和每天在操场遛狗的奶奶混熟了。',
- frame:'那段笑场来不及剪进正片，暂时住进了一个叫「千万别删」的文件夹。',
- night:'她发现睡前那半小时总被挤掉，索性把喜欢做的事挪到了午后。',
- secret:'两个人的空闲总错开，予安把选好的电影写在了购物小票背面，夹在茶几下。',
- table:'菜凉之前，她好几次都忘了拍照。翻相册时才发现，拍得最多的竟然是空盘子。',
- slow:'小样只录了开头。她把文件名改成了「今天真的歇业」。',
- letter:'那封长信还没写完，家里先发来了新鲜事。妈妈学会用手机拍全景了。',
- coast:'没能走很远。她在校门口拐错了一个弯，意外找到一家只在下午开门的旧书店。'
-};
-function growthEnd(s,log){
- const w=s.growth.wish;
- const text=w.done?w.ending:w.paused?heroNick(s)+'把这页折了个角，暂时留白。':w.n?growthUnfinished[w.id]:'月底收拾书桌时，'+heroNick(s)+'翻出了月初的纸条。她在背面写下「也许，我想要的已经变了」。';
- s.month.wishText='「'+w.title+'」'+w.n+'/'+w.target+' 天 · '+(w.done?'已实现':w.paused?'已搁置':'未完成')+'。'+text;
- if(!w.done)growthRemember(s,'「'+w.title+'」'+text,log);
-}
 
-;
 // Fixed dialogue branches. Idle chats use a local rotation, never the simulation RNG.
 // Each answer has the player's line, immediate text, a change, and an optional next-day echo.
 const chatTopics = {
@@ -10095,10 +10121,7 @@ function chatMenu(s,key){
     replies=base.slice();
     if(t.times[key]%2)replies.reverse();
   }
-  const wish=s.growth?.wish;
-  if(key==='dorm'&&wish?.title&&!wish.done&&!wish.paused&&t.shared!==s.date.slice(0,7)){
-    replies.push(['我这个月想试试「'+wish.title+'」。','好，听见了。给你留一格，等你讲过程。',{mood:2},'我在日历上画了一颗小星星。哪天想聊了，随时来找我们。','mian'])
-  }
+
   const extra=chatHabit(s,key);
   if(extra)replies.push(extra);
   return replies
@@ -10116,10 +10139,7 @@ function chatSend(s,key,index){
   const [text,answer,delta,echo,speaker]=a[index],from=speaker||key;
   t.sent[key]=s.date;t.times[key]++;
   if(a[index].trait)(t.sharedTraits??={})[a[index].trait]=s.date.slice(0,7);
-  if(key==='dorm'&&index===2){
-    t.shared=s.date.slice(0,7);
-    t.sharedWish=s.growth.wish.id;
-  }
+
   chatPush(s,key,text,'me',s.date);
   chatPush(s,key,answer,from,s.date);
   for(const m of t.threads[key])m.read=true;
@@ -10183,14 +10203,12 @@ function chatDay(s,log){
       chatPrompt(s,key,s.date)
     }
   }
-  if(s.growth?.wish?.done&&t.celebrated!==s.date.slice(0,7)){
-    t.celebrated=s.date.slice(0,7);
-    if(t.shared===t.celebrated&&t.sharedWish===s.growth.wish.id)chatPush(s,'dorm','还记得那颗星星吗？今天给它涂满了。恭喜知晴！','mian',s.date)
-  }
+
   for(const key of chatKeys){
     const next=t.later[key];
     if(next&&next.date<=tomorrow){
-      chatPush(s,key,next.text,next.from,tomorrow);
+      const retired=key==='dorm'&&next.from==='mian'&&next.text==='我在日历上画了一颗小星星。哪天想聊了，随时来找我们。';
+      if(!retired)chatPush(s,key,next.text,next.from,tomorrow);
       delete t.later[key]
     }
   }
@@ -10330,12 +10348,12 @@ function snsComment(x,p,t,isForum){
  return true
 }
 function snsCompose(){
- const last=s.logs.at(-1),wish=s.growth?.wish;
+ const last=s.logs.at(-1);
  const ideas=['今天穿了'+wearText(s)+'。'];
  if(s.mobile?.ordered===s.date&&s.mobile.orders[0])ideas.push('刚收到的'+s.mobile.orders[0].name+'，舍不得一口吃完。');
  if(last?.meals?.length)ideas.push(md(last.date)+'，想再吃一次'+last.meals.at(-1).split(' · ')[0]+'。');
  if(last?.posted)ideas.push('昨天又剪完了一条视频。这次舍不得剪掉片尾的声音。');
- if(wish&&!wish.paused)ideas.push((wish.done?'实现了一个心愿，':'这个月想做的事，')+wish.title+'。');
+
  modal('发朋友圈',`<div class="stack"><label><textarea rows="4" class="form" id="snsText" maxlength="120" aria-label="朋友圈正文" placeholder="记录此刻，或从下方选一句…"></textarea></label>
  <div class="snsIdeas">${ideas.map((v,i)=>`<button class="btn" onclick="$('snsText').value=this.textContent">${esc(v.slice(0,120))}</button>`).join('')}</div>
  <label>谁可以看<select class="form" id="snsScope">${snsCircle.map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></label>
@@ -10506,6 +10524,7 @@ function mobileDay(s,log){
 
 ;
 const paths={
+ call78:'M6 3h2l2 5-2 2c1 3 3 5 6 6l2-2 5 2v2c0 2-1 3-3 3C10 21 3 14 3 6q0-3 3-3Z',
  phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 5h4M11 19h2',
  album:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M3 17l6-6 5 5 3-3 4 4M17 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
  bubble:'M8 15a7.5 6 0 1 1 5.5-10.6M8 15l-4 2 1-3M20 18l1 3-4-1.5C7 21 6 9 16 9c6 0 8 6 4 9Z',
@@ -11217,7 +11236,7 @@ function dayHTML(log){
  ${jrSlotChanges(log)}
  ${log.sportRest77?'<small>今天没有运动，日终运动属性减少 '+log.sportRest77+'。</small>':''}
  ${log.night?'<small>睡醒后　精力 '+esc(deltaText({key:'energy',delta:log.night.energy}))+'　压力 '+esc(deltaText({key:'stress',delta:log.night.stress}))+'（另计）</small>':''}
- ${log.notes.map(x=>`<div>${esc(x)}</div>`).join('')}
+ ${log.notes.map(pastNote78).filter(Boolean).map(x=>`<div>${esc(x)}</div>`).join('')}
  ${log.memo?`<div class="msg">随手记 · ${esc(log.memo)}</div>`:''}
  ${jrDelta({...log.before,cash:log.after.cash-log.delta},log.after)}</div>`
 }
@@ -11248,7 +11267,7 @@ function monthHTML(r){
  const lines=r.ledger.map(([d,n,name])=>`<tr><td>${esc(md(d))}</td><td>${esc(name)}</td><td class="${n>0?'up':'down'}">${jrMoney(n)}</td></tr>`).join('');
  return `<div class="stack" style="overflow-wrap:anywhere">
  <div class="row"><h3>${esc(r.date.slice(0,4))} 年 ${+r.date.slice(5,7)} 月 · ${+r.days} 天</h3><span class="pill">${esc(goalLabel(r.goal))}</span></div>
- <div class="msg">${esc(r.outcome)}</div>${r.wishText?`<div class="grReview"><b>本月心愿</b>　${esc(r.wishText)}</div>`:""}${jrSummary(r.finish)}
+ <div class="msg">${esc(r.outcome)}</div>${jrSummary(r.finish)}
  ${jrTraits(r)}${jrLearning(r.start,r.finish)}
  <div class="wrap">${Object.entries(r.count).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<small>${esc(activityNames[k]||k)} ${+v} 次</small>`).join('')}</div>
  <div class="row"><b>出勤 ${+r.attend} 次</b><small>错过安排或点名 ${+r.missed} 次</small></div>
@@ -11278,7 +11297,7 @@ function journalPage(){
   let x=list[i],d=jrTab===4?x[0]:x.date;
   if(jrTab===4){rows.push(`<div class="agenda"><time>★</time><span><b>${esc(x[1])}</b><small>${esc(yd(d))} 达成</small></span></div>`);continue}
   let title=jrTab===0?(x.events[0]?.title||x.actions.join(' · ')):jrTab===1?x.msg:jrTab===2?(goalLabel(x.goal))+' · '+x.days+' 天':x.title;
-  let sub=jrTab===0?(x.memo||x.notes[0]||''):jrTab===1?'体重 '+round(x.finish.weight)+' kg · 余额 '+jrMoney(x.finish.cash):jrTab===2?x.outcome:x.pick;
+  let sub=jrTab===0?(x.memo||x.notes.map(pastNote78).find(Boolean)||''):jrTab===1?'体重 '+round(x.finish.weight)+' kg · 余额 '+jrMoney(x.finish.cash):jrTab===2?x.outcome:x.pick;
   rows.push(`<button class="agenda" onclick="jrOpen(${i})"><time>${esc(d.slice(0,4))}<br>${esc(jrTab===2?+d.slice(5,7)+' 月':d.slice(5).replace('-','/'))}</time><span style="overflow-wrap:anywhere;min-width:0"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span aria-hidden="true" style="flex:none;color:var(--v);font-size:21px">›</span></button>`);
  }
  const nav=pages<2?'':`<div class="row"><button class="btn" ${jrPage?'':'disabled'} onclick="jrChange(${jrTab},${jrPage-1})">较新</button><small>${jrPage+1} / ${pages}</small><button class="btn" ${jrPage+1>=pages?'disabled':''} onclick="jrChange(${jrTab},${jrPage+1})">更早</button></div>`;
@@ -11361,11 +11380,7 @@ function iosIcon(id){
     line('M11.4 36Q14.7 31.3 18.2 35Q21.7 38.7 25.1 35Q28.6 31.3 32 35Q35.5 38.7 38.9 35Q42.4 31.3 45.8 35Q49.3 38.7 52.6 34',black,5)+
     line('M21 21L23 19.5M30 17.5L32 18M39.5 20L41.5 21','#ffdf2c',2.4);
    break;
-  case 'wish':
-   bg=gradient('rose',['#ff9aaf','#ff4b82','#f32d6e']);
-   art=path('M29.6 12Q32 7 34.4 12L39.8 23.5L52.5 25Q58 25.7 54.1 29.6L44.8 38.2L47.3 50.5Q48.2 56 43.4 53.1L32 46.9L20.6 53.1Q15.8 56 16.7 50.5L19.2 38.2L9.9 29.6Q6 25.7 11.5 25L24.2 23.5Z',white)+
-    path('M48 7Q49 13.5 54.5 14.5Q49 15.5 48 22Q47 15.5 41.5 14.5Q47 13.5 48 7M15 11Q15.6 15 19.5 16Q15.6 17 15 21Q14.4 17 10.5 16Q14.4 15 15 11','#ffe776');
-   break;
+
   case 'wallet':
    bg='#1b1b1e';
    ['#f1a431','#27b7ef','#54d7ad','#ff5758'].forEach((color,i)=>{
@@ -11403,8 +11418,8 @@ function iosIcon(id){
 }
 
 // Navigation belongs to the phone, never to the saved simulation.
-const phoneNames={calendar:'日历',clock:'时钟',memo:'备忘录',business:'经营',forum:'校园论坛',reels:'短视频',shop:'购物',delivery:'外卖',journal:'手帐',wish:'心愿',health:'健康',settings:'设置',inbox:'微信',contacts:'通讯录',album:'相册',wallet:'钱包'};
-const phoneGrid=Object.keys(phoneNames).slice(0,12),phoneDock=['inbox','contacts','album','wallet'];
+const phoneNames={calendar:'日历',clock:'时钟',memo:'备忘录',business:'经营',forum:'校园论坛',reels:'短视频',shop:'购物',delivery:'外卖',journal:'手帐',health:'健康',settings:'设置',inbox:'微信',contacts:'通讯录',album:'相册',wallet:'钱包'};
+const phoneDock=['inbox','contacts','album','wallet'],phoneGrid=Object.keys(phoneNames).filter(k=>!phoneDock.includes(k));
 const wxTabs=['inbox','contacts','discover','wxme'];
 const wxNames={inbox:'微信',contacts:'通讯录',discover:'发现',wxme:'我',moments:'朋友圈'};
 const phPlanners=['calendar','business','journal'];
@@ -11418,7 +11433,6 @@ function phFace(k){
  return `<span class="phFace wxPortrait" style="background-position:${(i%3)*50}% ${i<3?0:100}%" aria-hidden="true"></span>`
 }
 function phOpen(view,k){
- if(view==='wish')return wishOpen();
  if(view==='health')return gotoPage(1);
  if(view==='thread'&&!phKeys().includes(k))return;
  phExpanded=page!==7&&phPlanners.includes(view);
@@ -11553,7 +11567,7 @@ function wxMe(){
  return `<div class="wxRows">
  <button class="wxID" onclick="gotoPage(1)">${heroFace('','wxSelf')}<span><b>${heroName(s)}</b><small>南川大学 · 新闻传播系</small></span>${icon('right',18)}</button>
  ${wxJump('wallet','钱包',icon('wallet',24))}
- <div>${wxJump('moments','我的朋友圈',wxWheel(),'','mine')}${wxJump('album','相册',phoneGlyph('camera'))}${wxJump('wish','心愿',icon('star',23))}</div>
+ <div>${wxJump('moments','我的朋友圈',wxWheel(),'','mine')}${wxJump('album','相册',phoneGlyph('camera'))}</div>
  ${wxJump('settings','设置',icon('list',24))}</div>`
 }
 function phonePage(){
@@ -11726,20 +11740,15 @@ function phSaveNote(){s.memo=$('phNote').value.trim().replace(/[<>]/g,'').slice(
 
 
 ;
-// A compact wish on the play screen; detailed growth lives under Attributes.
+// Long-term habits live under Attributes.
 const grSymbols={home:'home',sweet:'cup',food:'food',photo:'album',study:'book',love:'heart',social:'people',sport:'zap',work:'film',care:'star'};
-function wishCount(w){return w.done?'已实现':w.paused?'已搁置':w.n+' / '+w.target+' 天'}
-function wishStrip(){
- const w=s.growth.wish;
- return `<button class="grStrip" onclick="wishOpen()" aria-label="本月心愿 · ${esc(w.title)}"><span class="line">${icon(w.done?'check':'star',17)}<span>${w.done?'心愿达成':'本月心愿'}</span></span><b>${esc(w.title)}</b><span>${wishCount(w)}</span></button>`
-}
+
 function growthPanel(){
  const g=s.growth;
  const ids=growthIds.slice().sort((x,y)=>Number(!!g.active[y])-Number(!!g.active[x])||g.levels[y]-g.levels[x]);
  return `<section class="panel stack grPanel">
  <div class="row">${title('star','自主成长')}<button class="btn light" onclick="growthRecord()">成长记录</button></div>
  ${inclinationRow()}
- ${wishStrip()}
  <div class="grTraits">${ids.map(id=>{
  const t=traitDefs[id],on=g.active[id];
  return `<button class="grOne ${on?'formed':''}" onclick="traitOpen('${id}')"><span>${icon(grSymbols[id],16)}<b>${t.name}</b></span><span>${on?'已养成':g.levels[id]?'养成中':'未养成'}<strong>${Math.round(g.levels[id])}</strong></span><progress value="${g.levels[id]}" max="100" aria-label="${t.name}"></progress></button>`}).join('')}</div>
@@ -11757,32 +11766,15 @@ function traitOpen(id){
  <p>${t.desc}</p><div class="wrap">${t.keys.map(k=>`<span class="pill">${acts[k][0]}</span>`).join('')}${id==='sweet'?'<span class="pill">甜品加餐</span>':''}</div>
  <small>按实际完成的行动积累。达到 60 养成，低于 30 才会淡出。</small></div>`)
 }
+function pastNote78(text){
+ if(typeof text!=='string')return '';
+ if(/^「[^」]+」已经过半，手帐里画了 \d+ 颗星。$/.test(text))return '';
+ return text.replace(/^心愿成真「[^」]+」 /,'')
+}
 function growthRecord(){
- modal('成长记录',`<div class="stack">${s.growth.history.map(h=>`<div class="grRecord"><small>${yd(h.date)}</small><div>${esc(h.text)}</div></div>`).join('')||'<p>从第一天开始，手帐会记下新养成的习惯与心愿的后续。</p>'}</div>`)
-}
-function wishOpen(){
- const w=s.growth.wish;
- modal('本月心愿',`<div class="stack grPopup">
- <div class="grLetter"><small>${md(s.date)}　·　${heroName(s)}</small><h2>${esc(w.title)}</h2><div>「${esc(w.voice)}」</div></div>
- <div class="row"><b>${wishCount(w)}</b><small>${md(last(s.date))} 结束</small></div>
- <progress max="${w.target}" value="${w.n}" aria-label="心愿进度"></progress>
- ${w.done?`<div class="msg">${esc(w.ending)}</div>`:`<div>${esc(w.detail)}</div><small>一天最多记录一次。${w.paused?'恢复后才会继续记录。':'月底会把这个月的故事收进手帐。'}</small>
- <div class="wrap"><button class="btn main" onclick="wishChange()">换个心愿</button><button class="btn" onclick="wishSelect(${w.paused?`'${w.id}'`:'null'})">${w.paused?'继续心愿':'先搁置'}</button></div>`}
- <button class="btn" onclick="gotoPage(1)">查看自主成长</button></div>`)
-}
-function wishChange(){
- const w=s.growth.wish;
- modal('换个心愿',`<div class="stack"><small>按${heroNick(s)}现在的经历与喜好列出，每月只完成一项。</small>
- ${growthOptions(s).map(a=>`<button class="tile ${w.id===a.id?'on':''}" onclick="wishSelect('${a.id}')"><b>${esc(a.title)} · ${a.target} 天${w.id===a.id?'　当前':''}</b><small>${esc(a.detail)}</small></button>`).join('')}
- <button class="btn" onclick="wishOpen()">保留原心愿</button></div>`)
-}
-function wishSelect(id){
- const change=()=>{chooseWish(s,id);draw();wishOpen()};
- if(id&&id!==s.growth.wish.id&&s.growth.wish.n)return ask('换一个心愿？','当前进度会保留。这个月重新选回时，可以接着完成。',change);
- change()
+ modal('成长记录',`<div class="stack">${s.growth.history.map(h=>`<div class="grRecord"><small>${yd(h.date)}</small><div>${esc(pastNote78(h.text))}</div></div>`).join('')||'<p>养成新习惯后，可以在这里回顾它带来的变化。</p>'}</div>`)
 }
 
-;
 // A read-only viewer. Only the new-game confirmation supplies an onFinish callback.
 let introActive=null;
 const openingScenes=[
@@ -11930,7 +11922,10 @@ function planName(p,i){
  if(s.vn?.booked&&s.date==='2026-09-23'&&p===s.plan[i]&&s.vn.slot===i)return vnDays[s.vn.tryKey];
  if(!p)return '自由行动';
  if(!p.fixed&&i===5&&p.id==='idle75')return '夜间安排';
- if(i===5&&!p.fixed&&!p.text&&kind76(p.id)>=0)return nightTitles76[kind76(p.id)];
+ if(i===5&&!p.fixed&&!p.text&&kind76(p.id)>=0){
+  if(kind76(p.id)===0&&Object.hasOwn(people,p.who78))return (p.id==='night75Call'?'致电':'夜聊')+' · '+people[p.who78];
+  return p.id==='night75Call'?'打电话':nightTitles76[kind76(p.id)]
+ }
  if(!p.fixed&&(p.infill||p.id==='sunrise'||p.id==='pause')&&(i===0||i===2))return i===0?'起床与早餐':'午餐与午休';
  if(p.fixed&&!['skip','leave'].includes(p.mode))return p.fixed.name;
  return p.text||acts[p.id]?.[0]||'新生报到'
@@ -12514,7 +12509,7 @@ ${!need&&!guide&&!s.pending&&!offer?slots75(s.date):''}
    </div>
    <div class="actions"><button class="btn main" onclick="${primary}">${icon('play',18)}${button}</button>
    <button class="btn light" onclick="fastDialog()">${icon('fast',18)}快进模拟</button></div>
-    ${vnStrip()}${wishStrip()}
+    ${vnStrip()}
   </div>
  </section>`
 }
@@ -12636,7 +12631,7 @@ const storageKey='nanchuan.life.v4.',dlg=$('dlg');
  vnBind();
 let inMemory=false,timer,page=0,cal=null,filter='全部',result=null;
 function get(key){if(vnSample||preview75)return null;try{return JSON.parse(localStorage.getItem(storageKey+key)||'null')}catch{return null}}
-function put(key,obj){if(vnSample||preview75)return true;try{if(key==='auto'&&pre77&&preState77==='pending')fallback77();localStorage.setItem(storageKey+key,JSON.stringify(obj));if(key==='auto'&&!get('saved77'))put('saved77',true);return true}catch{return false}}
+function put(key,obj){if(vnSample||preview75)return true;try{if(key==='auto'&&pre78&&preState78==='pending')fallback78();localStorage.setItem(storageKey+key,JSON.stringify(obj));if(key==='auto'&&!get('saved78'))put('saved78',true);return true}catch{return false}}
 function valid(v){return v&&v.v===4&&(!v.identity||(cleanName(v.identity.name)&&validBirthday(v.identity.birthday)))&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&isFinite(utc(v.date))&&Number.isFinite(v.cash)&&['energy','weight','fans',...Object.keys(names),...Object.keys(skills),...Object.keys(people)].every(k=>Number.isFinite(v[k]))&&(v.goal==='neutral'||Object.hasOwn(goals,v.goal))&&Array.isArray(v.plan)&&[3,6].includes(v.plan.length)&&v.plan.every(x=>x&&typeof x.id==='string'&&(x.id==='checkin'||Object.hasOwn(acts,x.id)))&&Array.isArray(v.closet)&&v.closet.every(a=>a&&Number.isInteger(a.i)&&clothes[a.i]&&(cat(a.i)==='鞋子'?a.size==='36':sizes.includes(a.size)||(starterOutfits.includes(a.i)&&a.size==='均码')))&&v.stock.length===items.length&&v.month?.ledger&&v.seen&&v.flags&&Array.isArray(v.decisions)&&(!v.pending||byId(v.pending,v))}
 // UI state is transient. Keep the 4.0 namespace and the simulation format.
 // The six underlying slots remain stable for 4.x-7.4 journals, story triggers and old saves.
@@ -13127,7 +13122,7 @@ const nightActs75={
  night75Snack:['吃点夜宵','住处',0,2,'enjoy',-3,{mood:1},'从背包里取一份零食。'],
  night75Porridge:['点一碗热粥','住处',12,3,'enjoy',-3,{full:15,mood:2},'夜宵单独记入账本。'],
  night75Care:['护肤保养','住处',0,5,'fit',-5,{looks:.15,mood:1},'做完简单的睡前护理，再收拾一下梳妆台。'],
- night75Call:['和室友通话','住处',0,5,'friends',-4,{ke:.9,mian:.9,ruo:.9,mood:1,social:.18},'给 306 的老朋友们打个视频电话。'],
+ night75Call:['打电话','住处',0,5,'friends',-4,{},'选一位联系人，聊聊今天发生的事。'],
  night75Early:['提前睡觉','住处',0,20,'fit',-9,{mood:1,discipline:.2},'放下手机，今晚不再熬夜。']
 };
 Object.assign(acts,nightActs75);
@@ -13168,7 +13163,7 @@ function nightSettle(s,p,log){
 // Late activities stay indoors, cannot duplicate the main choice, and
 // cannot trigger an extra outing, meal or appearance at an event.
 function nightCategory75(k){
- return ({review:'notes',night75Prep:'notes',edit:'cut',night75Cut:'cut',night75Snack:'snack',night75Porridge:'snack',friends:'chat',night75Call:'chat',talk:'chat'})[k]||k
+ return ({review:'notes',night75Prep:'notes',edit:'cut',night75Cut:'cut',night75Snack:'snack',night75Porridge:'snack',friends:'chat',night75Call:'phone',talk:'chat'})[k]||k
 }
 function nightLateOK75(s,k,log){
  return nightCanStay(s,log)&&
@@ -13176,7 +13171,11 @@ function nightLateOK75(s,k,log){
   nightCategory75(k)!==nightCategory75(log.keys[5])&&allowed(s,k,5)&&
   (k!=='night75Snack'||nightFood75(s))&&(!acts[k][2]||s.cash>=acts[k][2])
 }
-function nightExtra(s,k,log){
+function nightExtra(s,k,log,who78){
+ if(kind76(k)===0){
+  const people=talkPeople78(s,k==='friends'?'in':'call',true);
+  if(!people.length||who78&&!people.includes(who78))return false
+ }
  if(!nightLateOK75(s,k,log))return false;
  const before=sample(s);
  // action() appends to actions, while the schedule owns keys and intent.
@@ -13186,16 +13185,16 @@ function nightExtra(s,k,log){
  if(extra.posted)log.posted=true;
  log.preFood76=log.snacks.length;
  nightSettle(s,{id:actual},log);
- story76(s,actual,log,before,true);
+ story76(s,actual,log,before,true,who78);
  delete log.preFood76;
  log.late75=actual;
  const effects=changesSince(before,s).map(e=>e.label+' '+deltaText(e));
- log.notes.push('熬夜 · '+acts[actual][0]+(effects.length?'（'+effects.join('，')+'）':'')+'。今晚精力少恢复 18，压力多 8。');
+ log.notes.push('熬夜 · '+(log.late76?.mode78?log.late76.title:acts[actual][0])+(effects.length?'（'+effects.join('，')+'）':'')+'。今晚精力少恢复 18，压力多 8。');
  return true
 }
 // Night actions reuse 7.5 activity ids for saves, attendance and the four routes.
 const nightKinds76={friends:0,night75Call:0,review:1,night75Prep:1,night75Snack:2,night75Porridge:2,stretch:3};
-const nightTitles76=['和室友聊天','复习功课','吃点夜宵','睡前拉伸'];
+const nightTitles76=['当面聊天','复习功课','吃点夜宵','睡前拉伸'];
 const kind76=k=>Object.hasOwn(nightKinds76,k)?nightKinds76[k]:-1;
 function keys76(x){
  return [x.flags.together||x.flags.newHome?'night75Call':'friends',allowed(x,'review',5)?'review':'night75Prep',nightFood75(x)?'night75Snack':'night75Porridge','stretch']
@@ -13203,6 +13202,7 @@ function keys76(x){
 function nightAction76(x,p){
  const group=kind76(p.id);
  if(group<0||p.fixed||p.meet||p.text&&!p.n76)return p;
+ if(group===0)return resolveChat78(x,p);
  // Recheck inventory at 20:00. A prepaid plan never silently turns a free snack into a purchase.
  const key=keys76(x)[group];
  if(group===2&&key==='night75Porridge'&&p.id==='night75Snack')return {...p,id:'night75Snack'};
@@ -13217,31 +13217,188 @@ function dice76(x,rows,previous){
  return pool.at(-1)
 }
 // Story odds use the state before the action. No preview or render consumes random numbers.
-function story76(x,k,log,before,late=false){
+const talkLines78={
+ ke:{
+  in:[
+   ['最后一块','这块饼干咱俩怎么分才公平？','你掰我挑！哎，掉的那一小块归裁判，也就是我。','掰开吧，我拿小的就行。','你拿走吧。我说了好几遍，今晚真吃不下了。'],
+   ['表情包','可可，我刚学会你那个瞪眼的表情了。','再来一遍！等我把前置打开，咱俩拍个双人版。','有点像。嘴再圆一点。','原来我生气的时候，你都在看这个啊。'],
+   ['小卖部','要是咱俩开个小卖部，你管什么？','进货！你管收钱，顺便管住我别拆包装。','算账吧，我找零还挺快的。','今天一对账，我连小卖部这三个字都不想听了。'],
+   ['绕口令','刚才那句绕口令，你敢不敢再说一遍？','葡萄皮不吐葡萄……等下，给我一次复活的机会！','我就记得头两个字了。','不说了，刚才你笑得我脸都烫了。'],
+   ['枕边电台','要是现在能点歌，你想听我唱哪首？','就你洗头时哼的那首！我终于能听到副歌了。','随便哼两句吧，轻一点。','我头疼了一下午，今晚能不能安静点？'],
+   ['手心里的字','手伸过来，猜猜我写了个什么字。','是糖！你写错一笔我都认得。换我给你写。','好像是个名字？没猜出来。','好痒呀，别挠了。我真的不喜欢这个。']
+  ],
+  call:[
+   ['神秘脆响','听得见吗？猜猜我在吃什么。','第一口像薯片，第二口像苹果。你不会左右手各拿了一样吧？','有点脆，米饼？','你先嚼完再说，耳机里这声儿也太响了。'],
+   ['取餐名字','你点单时给自己取过什么名字？','本来叫漂亮姐姐。店员喊了三遍，站起来七个人。','就留个唐字，省事。','别提了，上回那张小票被人拍下来传了一圈。'],
+   ['来电铃声','我想把你的笑声设成来电铃声，行吗？','行！别用上次那个，我现在给你笑个立体声的。','只给我这个号码用就行。','不行。那段录音你还留着啊？'],
+   ['梦里开席','昨晚梦见你请客，我还没点菜就醒了。','怪不得我也没吃上！快说店名，咱俩今晚接着梦。','估计是你睡前看吃播看饿了。','怎么连做梦都要我请呀，我这月快见底了。'],
+   ['第一句话','你拿起电话怎么知道是我？我都没出声。','你开口前会先偷偷笑一声。喏，又来了！','屏幕上写着你的名字嘛。','我都喂了好几声了，还以为耳机又坏了。'],
+   ['没讲完的事','你白天说的那件好笑的事，后来呢？','后来我才发现，跟我挥手的是橱窗里的我自己。','后来就各走各的了，没什么啦。','我那会儿正想讲，你打断我两回。现在忘光了。']
+  ]
+ },
+ ruo:{
+  in:[
+   ['单脚挑战','咱俩单脚站，先晃的人去关灯？','行。你可以扶我一下，就一下啊。','关个灯而已，我去吧。','今天腿已经够酸了，别什么都拿来比。'],
+   ['松掉的鞋带','你看，我这样系是不是就不会散了？','就差一下。来，最后绕两圈。好了，明早咱俩试试？','差不多。多出来的塞到两边。','你踩着我的鞋了，先抬一下脚。'],
+   ['五分钟','你手表怎么每隔五分钟就响一下？','提醒我抬头。正好，你也歇一下，一起去窗边看看。','我设错了，本来想定五十分钟。','我知道响了。哪儿关啊，越按越响。'],
+   ['比赛前夜','比赛前紧张的时候，你都怎么睡着的？','跟人说一声我害怕。挺管用。你今晚也有事？','闭眼数呼吸，数到哪儿算哪儿。','今晚不想聊比赛，刚把那点事忘了。'],
+   ['反方向','你散步也习惯逆时针走吗？','你发现了？下次你带路，我试试反着来。','大概吧，跑道上走惯了。','随便走走也要被人盯着看啊？'],
+   ['红笔画圈','这几天怎么都让你用红笔圈起来了？','我休息的日子。以前总忘，得跟训练一样认真排。','是我的私人安排。','先把本子合上吧，这页我不想给别人看。']
+  ],
+  call:[
+   ['听脚步','你在走路吧？我好像听到脚步声了。','对。等会儿，我把耳机戴上，陪你走到路口。','刚上完楼，已经到门口了。','正赶车，气都喘不匀，先挂了。'],
+   ['第一公里','我一开始跑得挺快，后面就跑不动了。','下回试试看，跑着还能跟我拌嘴，就差不多了。','第一公里放慢点，别急。','你每次都跟着最快的人冲出去，我说了也没用。'],
+   ['奖牌背面','你的第一块奖牌还留着吗？','在我妈那儿。背面歪歪扭扭刻着她给我写的名字。','留着，在一个旧鞋盒里。','搬家时弄丢了。算了，想起来就心烦。'],
+   ['不用计时','给你一个完全不用看表的早上，你会干嘛？','睡到自然醒，去买两份豆浆。另一份给你。','可能还是那个点就醒了。','我今天就想早点睡，明早的事明早再说吧。'],
+   ['终点那边','要是我去给你加油，站在哪儿你能看见？','最后一个弯道。你一喊，我就知道快到了。','看台哪儿都行，我跑的时候不抬头。','千万别喊我的名字。上次一分神，节奏全乱了。'],
+   ['慢下来的歌','你跑步的歌单，最后怎么有首慢歌？','提醒我该走回去了。你还真从头听到尾了啊。','随机放进去的，懒得删了。','你也觉得不搭？我都听人念叨一整天了。']
+  ]
+ },
+ mian:{
+  in:[
+   ['窗上的倒影','你看玻璃里，咱俩好像坐在云上。','别动。等那朵云过来，给你拍一张靠着月亮的。','把灯关一盏，能看得更清楚。','先别拉窗帘，对面看得见这边。'],
+   ['借一只耳朵','耳机分我一边？我听听你在剪什么。','左边给你。听到那声笑了吗？你笑到一半，还打了个嗝。','还在对声音，你听到的都是风。','这段还没问过人家能不能给别人听。'],
+   ['不许眨眼','我模仿你拍照时的样子，像不像？','像。尤其是拍完假装很满意，偷偷又补一张。','拿相机那只手反了。','别学了。我也知道自己眯眼睛不好看。'],
+   ['静音片段','这一段怎么突然没声音了？','我想让人看她的手。你看，她把票攥皱了。','还没配好，先空着。','啊，轨道被我关了。刚才那一遍白导了。'],
+   ['画里的猫','你在纸角画的这只猫，怎么只有半截？','你把下一页翻过来。嗯，尾巴在你手里。','画到这儿就没地方了。','那是只狐狸。我擦了三次，还是像猫。'],
+   ['三秒钟','刚才我说完话，你怎么一直没接？','想记住你刚才的表情。好了，你接着说。','我以为你还没说完。','你已经替我把答案说完了，我还能说什么呢？']
+  ],
+  call:[
+   ['电话里的海','你听，我这边像不像海浪？','像。先别告诉我是什么，让我再听一会儿。','像风，也有点像水。','有点刺耳。把手机拿远一点好吗？'],
+   ['留一张','如果相册只能留一张照片，你会选哪张？','一张拍糊的全家福。那天连拍照的人都跑进来了。','先按日期排一下吧，太多了。','今晚别问这个。刚弄丢一张存储卡。'],
+   ['片尾字幕','你看电影为什么总等字幕走完才起身？','我在找跟我同名的人。昨天找到了，管烟火的。','听完最后那支曲子。','一个人坐会儿。我不太想一散场就聊感想。'],
+   ['口袋误拨','刚才我打过去那通电话，你听见什么了？','你跟自动门说了声谢谢。放心，我没录。','一阵布料摩擦的声音。','我喊了你半天，还以为你出什么事了。'],
+   ['声音的颜色','闭上眼，你觉得我的声音是什么颜色？','橘子剥开的那一下。比橙色浅一点。','得看你在说什么。','我今天听了一天人声，耳朵想休息了。'],
+   ['消失的月亮','我刚要拍月亮，它就被云挡住了。','那先别挂。等它出来，咱俩一起按快门。','我这边也阴了。','你刚刚有在听我说话吗？']
+  ]
+ },
+ zhou:{
+  in:[
+   ['两只杯子','咱俩的杯子又弄混了，怎么办？','你看底下。我画了两张脸，笑得特别开心的那只是你的。','明天在杯底写个字吧。','我刚洗完一对，你怎么又拿了两只出来？'],
+   ['冰箱留言','冰箱上这张空白便签，是留给我的吗？','嗯。上半张写你想吃的，下半张我给你回信。','买东西用的，缺什么就记上。','本来写了几行，想想还是撕了。今晚先不说了。'],
+   ['厨房伴奏','你切菜的时候是不是偷偷跟着歌打拍子？','听出来了？你敲两下碗，咱俩把这段接上。','嗯，这首听习惯了。','先别逗我，手里还拿着刀呢。'],
+   ['沙发中间','我把靠垫挪走一点，给你腾个位置？','我坐这儿正好。毯子一人一半，脚伸过来吧。','你坐吧，我还有点东西要收。','我想一个人安静会儿，今天店里太吵了。'],
+   ['谁来洗碗','我洗碗你擦干，比猜拳快吧？','成交。你洗多久，我就在这儿陪你聊多久。','行，抹布在水池边。','昨天也是我擦的。说好轮着来，你忘啦？'],
+   ['钥匙的声音','我在屋里一听开门声就知道是你。','我也能听出来。你每次都得在包里翻半天。','这把锁确实有点响。','又吵到你了？我已经很小心了。']
+  ],
+  call:[
+   ['小馆的门铃','刚才那声叮，是有人进店了吗？','是我拿勺子敲的。你在电话那头也听得出来啊。','嗯，刚来一桌。','一下来了好几桌，我得去帮忙了。'],
+   ['夜里的菜单','如果只能留一道家常菜，你选哪道？','番茄炒蛋。小时候我妈忙，就把锅铲递给我。你呢？','蛋炒饭吧，做得快。','今天报了一天菜名，咱们换个话题好吗？'],
+   ['没响的闹钟','你早起开店，靠几个闹钟？','一个。我妈在楼下喊我全名，比什么都管用。','两个，隔五分钟。','今天一个都没听见。被念了一早上，别笑我了。'],
+   ['甜还是咸','豆花要甜的还是咸的？想听听你的理由。','先咸后甜。这样我就有理由点两碗，分你一半。','看哪口锅先开吧。','我刚劝完两个争这个的客人，饶了我吧。'],
+   ['这口锅','电话里怎么咣当一声，没事吧？','没事，锅盖掉了。它比我着急接你电话。','我在收拾灶台，碰了一下。','先挂一下，东西撒了一地，我得收拾。'],
+   ['打烊以后','一天忙完，你最喜欢哪一会儿？','灯关了一半，坐在门口吹风。要是还有人打来电话，就像现在。','换下围裙的那一下。','今天还没忙完，账对了三次都不对。']
+  ]
+ },
+ su:{
+  call:[
+   ['校服口袋','你还记得高中校服里那个小暗袋吗？','记得！我替你藏过刘海夹，毕业那天才翻出来。','缝在左边的，大小刚好放饭卡。','我那件没缝好，饭卡掉进夹层，拆了半天。'],
+   ['蓝色的名字','灰里透点蓝的颜色，你会给它起什么名？','快下雨。够直白吧？咱俩以前一看这颜色就往家跑。','先发张自然光下的照片我看看。','我刚给八种白色起完名字，脑子已经空了。'],
+   ['衣架在响','你那边叮叮当当的，又在整理衣服呀？','给衣架排队呢。天哪，这件衬衫还是你陪我挑的！','嗯，在按颜色分。','整排衣架倒了。先不聊了，我得把它们扶起来。'],
+   ['毕业照','我翻到毕业照了，你猜我先看见了谁？','我！你偷偷在我头顶比了个兔耳朵，别以为我不知道。','咱俩班主任吧，站在正中间。','千万别发群里。那天的刘海我到现在都不想看。'],
+   ['一颗纽扣','衬衫少了颗扣子，找不到一样的怎么办？','把最上面那颗也换了。挑两颗你喜欢的，看着就像特意配的。','先翻翻洗标后面，常有备用的。','电话里我看不到呀。你把照片发来，等我忙完再看。'],
+   ['换个角色','要是咱俩互相搭一身衣服，你敢穿出门吗？','敢。你负责挑，我负责找一面能拍下两个人的镜子。','鞋得我自己选，别的都行。','先说好，别拿我试你那些奇怪的搭配。']
+  ]
+ },
+ wang:{
+  call:[
+   ['采访的开头','老师，我一拿出录音笔，对方就不说话了。','你观察到了，这就很好。先收起来，问问他愿不愿意只聊聊天。','先问对方，做笔记方不方便。','他不愿意就停。别为了填满提纲一直追问。'],
+   ['迟到的快门','老师，总是人走了，我才想起按快门。','那就看看他留下了什么。椅子还在晃吗？','下回先把相机拿在手里。','你总盯着屏幕看上一张，当然赶不上下一张。'],
+   ['改了五遍的开头','老师，我的开头改了五遍，总觉得太长。','给我念一遍。你第一次想换气的地方，咱们停一停。','先放一晚，明早再读。','我今晚没法逐句帮你改。先把事情讲明白。'],
+   ['空镜头','老师，拍了半天，最喜欢的镜头里一个人也没有。','有意思。那你告诉我，谁刚刚离开了画面？','空镜头也可以用，看前后怎么接。','先别急着挑好看的。你原本想拍的事呢？'],
+   ['笔记本的边角','老师，您采访时为什么只写半页纸？','留半页给回来的路上。好问题常常在公交车上才想起来。','右边要补时间和地名。','我在赶稿。这个问题，咱们找个白天聊吧。'],
+   ['一张旧照片','老师，没有拍摄日期的老照片还能用吗？','可以从店招和街名查起。查清楚的过程也值得写。','先找照片的主人核实一下。','别凭印象填日期。没核实的东西，先别往外发。']
+  ]
+ }
+};
+// The eligibility list is shared by the planner, live choices and late actions.
+function talkPeople78(x,mode,late=false){
+ if(!['in','call'].includes(mode))return [];
+ const past=late?x.flow?.log?.night76:null;
+ const home=x.flags.together||x.flags.newHome;
+ const candidates=mode==='call'?['ke','ruo','mian','zhou','su','wang']:home?['zhou']:['ke','ruo','mian'];
+ return candidates.filter(k=>chatAllowed(x,k)&&past?.who!==k)
+}
+function resolveChat78(x,p){
+ const target=p.who78;
+ if(!target){
+  // A 7.7 save could ask for a group chat without identifying the person.
+  return {...p,id:p.id==='night75Call'||x.flags.together||x.flags.newHome?'night75Call':'friends'}
+ }
+ if(p.id==='friends'&&talkPeople78(x,'in').includes(target))return p;
+ if(talkPeople78(x,'call').includes(target))return {...p,id:'night75Call'};
+ return {id:'idle75',fallback:true}
+}
+function talkRecent78(x,who){
+ let n=0;
+ for(const day of (x.logs||[]).slice(-3)){
+  if(day.night76?.who===who||day.late76?.who===who)n++
+ }
+ return n
+}
+function talkOdds78(x,who,mode,late=false){
+ const closeness=clamp((x[who]-30)/60,-.5,1),skill=clamp((x.social-75)/25,-1,1);
+ const strain=clamp((x.stress-35)/55,0,1),tired=clamp((50-x.energy)/40,0,1);
+ const weary=clamp((50-x.mood)/45,0,1);
+ const pressure=Math.round(strain*13+tired*10+weary*6)+(late?9:0)+(mode==='call'?5:0);
+ const recent=talkRecent78(x,who);
+ const bad=clamp(Math.round(15+pressure+recent*3-closeness*7-skill*3),5,55);
+ const good=clamp(Math.round(50-pressure+closeness*12+skill*5-recent*5),10,Math.min(72,80-bad));
+ return [good,100-good-bad,bad]
+}
+function talkStory78(x,k,log,before,late,target){
+ const slot=late?'late76':'night76',mode=k==='night75Call'?'call':'in';
+ const list=talkPeople78(x,mode,late);
+ const room=list.filter(w=>wxRoommates.includes(w));
+ const who=target||pick(x,room.length?room:list);
+ if(!list.includes(who))return null;
+ const odds=talkOdds78(x,who,mode,late),roll=random(x)*100;
+ const outcome=roll<odds[0]?0:roll<100-odds[2]?1:2;
+ const topics=talkLines78[who][mode];
+ if(!x.chatTopics78||typeof x.chatTopics78!=='object'||Array.isArray(x.chatTopics78))x.chatTopics78={};
+ const recent=x.chatTopics78[who+mode],last=Array.isArray(recent)?recent.slice(-3):[];
+ const index=pick(x,topics.map((_,i)=>i).filter(i=>!last.includes(i)));
+ const [topic,me,...replies]=topics[index],reply=replies[outcome];
+ const person=people[who],title=(mode==='call'?'通话':'夜聊')+' · '+person;
+ const line='我「'+me+'」 '+person+'「'+reply+'」';
+ const scale=1-.15*talkRecent78(x,who);
+ const delta=precise(outcome===2?-(.55+.5*random(x)):scale*(outcome===0?1.2+random(x)*.6:.35+random(x)*.3));
+ const changes=[
+  {mood:2,stress:-4,energy:2,social:.10},
+  {mood:1,stress:-1,energy:1,social:.04},
+  {mood:-2,stress:3,energy:-2}
+ ][outcome];
+ fx(x,{...changes,[who]:delta});
+ const invite=outcome===0&&room.includes(who)&&random(x)<.18;
+ if(invite)chatPush(x,who,'周末一起出去走走吧？点「约见面」，我们一起挑个地方。',who,x.date);
+ const hint=invite?'收到了'+person.slice(1)+'的微信邀约':['聊得投缘','聊了几句','气氛有点僵'][outcome];
+ const id=invite?'invite':['chatter','quiet','misread'][outcome];
+ x.chatTopics78[who+mode]=[...last,index].slice(-3);
+ (x.lastNight76??={})[0]=id;
+ if(!late)log.actions[5]=title;
+ return log[slot]={id,family:0,mode78:mode,who,outcome78:outcome,topic78:index,title,line,hint,
+  delta:Object.fromEntries(changesSince(before,x).map(c=>[c.key,c.delta]))}
+}
+function talkBubble78(rec){
+ const topic=talkLines78[rec.who]?.[rec.mode78]?.[rec.topic78];
+ if(!topic||!Number.isInteger(rec.outcome78)||rec.outcome78<0||rec.outcome78>2)return '<p>'+esc(rec.line)+'</p>';
+ return `<div class="t78Conversation">
+  <div class="t78Mine">${esc(topic[1])}</div>
+  <div class="t78Other">${phFace(rec.who)}<span>${esc(topic[2+rec.outcome78])}</span></div>
+ </div>`
+}
+function story76(x,k,log,before,late=false,who78){
  const family=kind76(k); if(family<0)return null;
  const slot=late?'late76':'night76';if(log[slot])return log[slot];
+ if(family===0)return talkStory78(x,k,log,before,late,who78);
  const {stress,energy,discipline,lazy,greed,full,mood,ke,mian,ruo}=before;
  const tired=clamp((60-energy)/48,0,1),strain=clamp(stress/75,0,1),focus=discipline/100;
  const close=(ke+mian+ruo)/300,hungry=1-full/100;
  const distant=!!(x.flags.together||x.flags.newHome);
  const prior=x.lastNight76?.[family];
- let rows=[],who='',food='';
+ let rows=[],food='';
  const option=(id,w,title,lines,change,note='')=>rows.push([id,w,title,lines,change,note]);
- if(family===0){
-  const a=['ke','mian','ruo'];
-  who=pick(x,a);
-  const name=people[who].slice(1);
-  const friends={
-   ke:['「我有个秘密。开学那天我把你认成了学姐，差点问你宿舍怎么走。」','可可模仿起食堂阿姨的语气。第三声「同学，卡！」出来，谁也没憋住。'],
-   mian:['「有些话，白天一开口就想改成玩笑。你能再听我说一会儿吗？」','雨眠把一段录音放了两遍。第二遍我才听出来，合唱里最响的居然是楼下那只猫。'],
-   ruo:['「我妈每次问我习不习惯，我都说挺好。其实有那么几天，我很想回家。」','若曦说只讲一件事。等她说到「最后一点」的时候，可可已经数到第六点了。']
-  };
-  option('chatter',31,'笑声传得很远',[friends[who][1], '「如果明早集体睡过头，谁去叫醒第一个人？」若曦认真想了半天，最后定了四个闹钟。','可可给每个人的手机闹铃都配了一句台词。轮到我的时候，连雨眠都笑出了声。'],{mood:1,stress:-1,[who]:.35});
-  option('confide',5+close*37+(mood<45?8:0),'有句话，只想跟你说',[friends[who][0]+' 我把手机调成静音，听'+name+'慢慢讲完。',name+'难得开口说起家里的事。我们都没急着给建议，偶尔应一声，让她知道有人在听。'],{[who]:1.45,stress:-3,social:.07,mood:1},close>.55?'熟悉了，话也深了些':'说出了平时藏着的心事');
-  option('invite',chatAllowed(x,who)?6+close*24:0,'周末，留点时间给我', ['「这周要不要一起出去走走？」'+name+'把两个小脚印发到了微信上，等我来挑地方。','聊天快结束时，'+name+'突然说：「下次我们单独出去玩吧，时间你定。」'],{[who]:.7,mood:2,social:.04},'收到'+name+'的微信邀约');
-  option('misread',1+strain*18+tired*9+(mood<40?4:0),'说快了半句',['「我没说你不认真。」我停了一下，把刚才那句重新说了一遍。'+name+'点点头，气氛还是有点僵。','我以为她在开玩笑，笑了一声才发现'+name+'很认真。临睡前，我又私下说了声抱歉。'],{[who]:-1.65,stress:6,mood:-3,energy:-3,social:-.08},stress>=60?'压力有点大，没顾上语气':'有一点小误会');
-  option('quiet',8+tired*24,'晚安说了三遍',[distant?'通话里传来一个哈欠，接着又一个。谁都不想先挂，直到可可把手机掉在枕头上。':'我们把声音压得很低。灯还没熄，隔壁床的呼吸已经均匀了。','可可刚问完「大家都困吗」，就自己打了个哈欠。我们默契地把明天再讲的事留了下来。'],{energy:3,stress:-2,social:-.05});
- }else if(family===1){
+ if(family===1){
   const classToday=log.keys.includes('class'),tried=log.keys.includes('review')||log.keys.includes('night75Prep');
   const focused=focus*(1-.67*tired)*(1-.48*strain);
   option('tidy',30,'给这一页折个角',['我用一张便签把今晚的内容压缩成三行。明天翻开书，第一眼就能看见。','把两页笔记对齐，才发现自己把同一个日期写错了两次。还好今晚翻了书。','我把最难记的那个词写在书签上，夹在明天第一节课要用的那页。'],{study:.02,major:.01,energy:1});
@@ -13276,16 +13433,12 @@ function story76(x,k,log,before,late=false){
    const gain=precise(x[key]-before[key]);
    if(gain>0)changes[key]=precise(clamp(gain*(.9+random(x)*.2)+(changes[key]||0),.01,2)-gain)
   }
- }else if(family===0){
-  changes[who]=precise((changes[who]||0)+(random(x)-.5)*.42)
  }
  if(id==='shareFood'){log.snacks.push('可可的小饼干');x.month.extra++}
- if(id==='invite')chatPush(x,who,'周末的空档留一个给我好不好？点「约见面」，我们一起挑个地方。',who,x.date);
  fx(x,changes);
  (x.lastNight76??={})[family]=id;
  const line=heroLine(x,pick(x,lines));
  const rec={id,family,title,line,hint,delta:Object.fromEntries(changesSince(before,x).map(c=>[c.key,c.delta]))};
- if(id==='invite')rec.who=who;
  if(family===2&&id!=='empty')rec.food=food;
  if(id==='delivery')rec.offer=0;
  log[slot]=rec;
@@ -13329,10 +13482,10 @@ function nightPick76(el,key){
  if(active&&(acts[key][2]>0&&s.cash<acts[key][2]||s.energy<12&&acts[key][3]<0))return;
  save75(d,5,{id:key,manual:true,n76:true})
 }
-function nightDo76(k){
+function nightDo76(k,who78){
  const f=s.flow;
- if(!liveNight76()||f.i!==6||!nightCanStay(s,f.log)||!keys76(s).includes(k)||!nightLateOK75(s,k,f.log))return;
- if(nightExtra(s,k,f.log)===false||!f.log.late75)return;
+ if(!liveNight76()||f.i!==6||!nightCanStay(s,f.log)||(kind76(k)!==0&&!keys76(s).includes(k))||!nightLateOK75(s,k,f.log))return;
+ if(nightExtra(s,k,f.log,who78)===false||!f.log.late75)return;
  f.wait75=6;draw()
 }
 function nightOrder76(){
@@ -13352,17 +13505,63 @@ function nightOrder76(){
 function nightMenu76(ctx,mode){
  const late=mode==='late',live=mode!=='plan',log=ctx.flow?.log;
  const current=live?null:weekPlan(ctx.date)?.[5];
- const notes=[ctx.flags.together||ctx.flags.newHome?'视频通话':ctx.stress>=60?'聊聊心事':'增进感情',
- (live?log?.keys:ctx.projectedKeys)?.includes('class')?'课后巩固':'巩固学业',
- nightFood75(ctx)?'背包零食 × 1':'热粥 · ¥12',
- ctx.energy<40?'缓解疲劳':'放松身心'];
- return `<div class="n76Choices">${keys76(ctx).map((k,j)=>{
-   const picked=current&&kind76(current.id)===j;
-   const reason=late&&nightCategory75(k)===nightCategory75(log.keys[5])?'今晚已做过':live&&acts[k][2]>0&&ctx.cash<acts[k][2]?'余额不足':live&&ctx.energy<12&&acts[k][3]<0?'精力不足':!allowed(ctx,k,5)||late&&!nightLateOK75(ctx,k,log)?'暂不可用':'';
-   if(late&&reason)return '';
-   return `<button class="n76Act n76A${j}" type="button" ${reason?'disabled':''} ${picked?'aria-pressed="true"':''} onclick="${late?'nightDo76(':'nightPick76(this,'}'${k}')">
-    <i aria-hidden="true"></i><span><b>${nightTitles76[j]}</b><small>${reason||notes[j]}</small></span>${picked?icon('check',15):''}</button>`
- }).join('')}</div>`
+ const notes=['选择聊天对象',(live?log?.keys:ctx.projectedKeys)?.includes('class')?'课后巩固':'巩固学业',nightFood75(ctx)?'背包零食 × 1':'热粥 · ¥12',ctx.energy<40?'缓解疲劳':'放松身心','选择联系人'];
+ const buttons=['friends',...keys76(ctx).slice(1),'night75Call'].map((k,j)=>{
+  const chat=j===0||j===4,how=j===0?'in':'call',available=chat?talkPeople78(ctx,how,late):[];
+  const picked=current&&(chat?current.id===k:kind76(current.id)===j);
+  const reason=late&&nightCategory75(k)===nightCategory75(log.keys[5])?'今晚已做过':chat&&!available.length?'暂无对象':live&&acts[k][2]>0&&ctx.cash<acts[k][2]?'余额不足':live&&ctx.energy<12&&acts[k][3]<0?'精力不足':!allowed(ctx,k,5)||late&&!nightLateOK75(ctx,k,log)?'暂不可用':'';
+  if(late&&reason)return '';
+  const click=chat?`openTalk78(this,'${how}',${late})`:late?`nightDo76('${k}')`:`nightPick76(this,'${k}')`;
+  const label=j===4?'打电话':j===0?'当面聊天':nightTitles76[j];
+  const sub=chat&&picked&&Object.hasOwn(people,current.who78)?people[current.who78]:notes[j];
+  return `<button class="n76Act n76A${j}" type="button" ${reason?'disabled':''} ${picked?'aria-pressed="true"':''} onclick="${click}">
+  ${j===4?'<i>'+icon('call78',23)+'</i>':'<i aria-hidden="true"></i>'}<span><b>${label}</b><small>${reason||sub}</small></span>${picked?icon('check',15):''}</button>`
+ });
+ return `<div class="n76Choices">${buttons.join('')}</div>`
+}
+function context78(el,mode,late){
+ const node=el.closest('.n76Stage');
+ if(!node?.isConnected||node.dataset.origin!==s.date||!['in','call'].includes(mode))return null;
+ const live=node.dataset.mode==='play',d=node.dataset.day,k=mode==='in'?'friends':'night75Call';
+ if(live&&(!liveNight76()||page!==0||d!==s.date||s.flow.i!==(late?6:5)))return null;
+ if(!live&&(late||!dlg.open||d<s.date||d>weekLimit()||d===s.date&&liveNight76()))return null;
+ const x=live?s:pickerState(d);
+ if(!allowed(x,k,5)||late&&!nightLateOK75(s,k,s.flow.log))return null;
+ return {node,x,live,d,k,people78:talkPeople78(x,mode,late)}
+}
+function openTalk78(el,mode,late){
+ const info=context78(el,mode,late);
+ if(!info||!info.people78.length)return;
+ const {node,live,x,people78}=info;
+ const deck=node.querySelector('.n76Deck');
+ if(node.classList.contains('choosing78'))return;
+ deck.talkMenu78=Array.from(deck.childNodes);
+ node.classList.add('choosing78');
+ const title=mode==='in'?'想和谁聊聊？':'打给谁？';
+ const desc=live?'点名字开始':'点名字预排，到时结算';
+ deck.innerHTML=`<div class="t78Head"><button class="n76Back" onclick="closeTalk78(this)">${icon('left',18)} 返回</button><h2>${title}</h2><span></span></div>
+ <div class="t78Sub"><b>${desc}</b><span>${late?'23:00 · 熬夜':'20:00 · 占用一次夜间行动'}</span></div>
+ <div class="t78List">${people78.map(who=>{
+  const [,,bad]=talkOdds78(x,who,mode,late);
+  return `<button type="button" class="t78Person" onclick="pickTalk78(this,'${mode}',${late},'${who}')">
+   ${phFace(who)}<span><b>${people[who]}</b><small>${icon('heart',12)} ${precise(x[who])}</small></span>
+   <span><strong>${100-bad}%</strong><small>${precise(x[who])>=100?'维持满值':'好感上升'}</small></span>${icon('right',15)}</button>`
+ }).join('')}</div>
+ <div class="t78Info">聊得投缘会多加好感，闲聊少量增加，冷场会降低。${live?'':'预排概率按当前状态估算。'}压力大、太累、熬夜或连续找同一个人，冷场概率会上升。</div>`;
+ node.scrollTop=0;deck.querySelector('button')?.focus({preventScroll:true})
+}
+function closeTalk78(el){
+ const node=el.closest('.n76Stage'),deck=node?.querySelector('.n76Deck');
+ if(!node?.isConnected||!deck?.talkMenu78)return;
+ deck.replaceChildren(...deck.talkMenu78);delete deck.talkMenu78;
+ node.classList.remove('choosing78');node.scrollTop=0
+}
+function pickTalk78(el,mode,late,who){
+ const info=context78(el,mode,late);
+ if(!info||!info.node.classList.contains('choosing78')||!info.people78.includes(who))return;
+ const {d,k}=info;
+ if(late)return nightDo76(k,who);
+ save75(d,5,{id:k,who78:who,manual:true,n76:true})
 }
 function nightDeltas76(rec){
  return `<div class="n76Delta">${Object.entries(rec.delta||{}).filter(([key,n])=>n&&Object.hasOwn(statLabels,key)).map(([key,n])=>`<span class="${(key==='stress'?n>0:n<0)?'down':'up'}">${statLabels[key]} <b>${esc(deltaText({key,delta:n}))}</b></span>`).join('')}</div>`
@@ -13371,12 +13570,12 @@ function nightResult76(x){
  const f=x.flow,log=f.log,rec=log.late76||log.night76;
  const extra=nightCanStay(x,log);
  let follow='';
- if(rec?.who&&['ruo','mian','ke'].includes(rec.who))follow=`<button class="n76Link" onclick="invite('${rec.who}')">${icon('calendar',15)}约${people[rec.who].slice(1)}出门 ${icon('right',14)}</button>`;
+ if(rec?.id==='invite'&&['ruo','mian','ke'].includes(rec.who))follow=`<button class="n76Link" onclick="invite('${rec.who}')">${icon('calendar',15)}约${people[rec.who].slice(1)}出门 ${icon('right',14)}</button>`;
  if(rec?.id==='delivery'&&!rec.ordered&&x.mobile?.ordered!==x.date&&x.cash>=16&&x.full<100)follow='<button class="n76Link" onclick="nightOrder76()">加点焦糖布丁 · ¥16 '+icon('right',14)+'</button>';
  return `<div class="n76Result" aria-live="polite">
- <div class="n76Tag">${icon('star',14)} ${log.late76?'夜深了':rec?nightTitles76[rec.family]:'睡前时光'}</div>
+ <div class="n76Tag">${icon('star',14)} ${rec?.mode78?esc(talkLines78[rec.who]?.[rec.mode78]?.[rec.topic78]?.[0]||'夜谈'):log.late76?'夜深了':rec?nightTitles76[rec.family]:'睡前时光'}</div>
  <h2>${esc(rec?.title||'要关灯了吗？')}</h2>
- <p>${esc(rec?.line||log.actions[5]||'窗外的灯渐渐暗了。')}</p>
+ ${rec?.mode78?talkBubble78(rec):'<p>'+esc(rec?.line||log.actions[5]||'窗外的灯渐渐暗了。')+'</p>'}
  ${rec?nightDeltas76(rec):''}
  ${rec?.hint||rec?.food?`<div class="n76Hint">${esc([rec?.food,rec?.hint].filter(Boolean).join(' · '))}</div>`:''}
  ${follow}</div>
@@ -13408,7 +13607,6 @@ function nightScreen76(d,live){
  const sky=Array.from({length:14},(_,i)=>`<i style="--x:${9+(i*37)%82}%;--y:${6+(i*17)%43}%;--t:${-.82*i}s"></i>`).join('');
  return `<section class="n76Stage ${live?'':'n76Plan'} ${result?'n76End':''}" data-day="${d}" data-origin="${s.date}" data-mode="${live?'play':'plan'}" aria-label="夜间安排">
  <div class="n76Sky" aria-hidden="true">${sky}</div>
- <div class="n76Pic" aria-hidden="true">${vnHero(null,0)}</div>
  <div class="n76Top"><div class="n76Day">${icon('n75Moon',19)} <b>${md(d)}</b><span>${week(d)}</span>${preview75?'<em>试玩</em>':''}</div>
  ${live?`<button class="n76Tool" onclick="${preview75?'returnTitle()':'saves()'}">${icon(preview75?'x':'save',17)}${preview75?'退出试玩':'存档'}</button>`:`<button class="n76Tool" aria-label="关闭" onclick="closeModal()">${icon('x',21)}</button>`}</div>
  <div class="n76Time"><div><b>${hours}</b><span>:</span>00</div><small>${icon('pin',15)} ${homeLabel(ctx)}</small>
@@ -13453,13 +13651,24 @@ function preRow77(){
  <button class="btn" onclick="exportSave(pre77,'_7.7升级前')">导出</button>
  <button class="btn" onclick="restore(copy(pre77))">读取</button></div></div>`
 }
+let pre78=null,preState78='';
+function preRow78(){
+ const el=document.getElementById('pre78row');
+ if(!el)return;
+ el.hidden=!pre78;
+ if(!pre78)return;
+ const label=['saved','local'].includes(preState78)?'升级前备份':preState78==='pending'?'正在备份':'临时副本，请先导出';
+ el.innerHTML=`<div class="row"><div><b>7.8 ${label}</b><small style="display:block">${esc(heroName(pre78))} · ${esc(yd(pre78.date))}</small></div><div class="line">
+ <button class="btn" onclick="exportSave(pre78,'_7.8升级前')">导出</button>
+ <button class="btn" onclick="restore(copy(pre78))">读取</button></div></div>`
+}
 // If the database is unavailable or an action arrives before its transaction
 // commits, keep a recovery copy with room for subsequent autosaves.
-function fallback77(){
- if(!pre77||preState77==='saved'||preState77==='local')return;
- preState77='memory';
+function fallback78(){
+ if(!pre78||preState78==='saved'||preState78==='local')return;
+ preState78='memory';
  try{
-  const raw=JSON.stringify(pre77),key=storageKey+'beforeBalance77';
+  const raw=JSON.stringify(pre78),key=storageKey+'beforeUpdate78';
   if(!localStorage.getItem(key)){
    let used=0;
    for(let i=0;i<localStorage.length;i++){
@@ -13469,17 +13678,25 @@ function fallback77(){
    }
    if(used+raw.length<2000000)localStorage.setItem(key,raw)
   }
-  if(localStorage.getItem(key)===raw)preState77='local'
+  if(localStorage.getItem(key)===raw)preState78='local'
  }catch{}
- preRow77()
+ preRow78()
 }
-function backup77(old){
+function readLegacy77(profile,state){
+ try{
+  if(profile&&valid(profile)){
+   pre77=profile;preState77=state;preRow77()
+  }
+ }catch{}
+}
+function backup78(old){
  if(vnSample||preview75)return;
- const retained=get('beforeBalance77');
+ readLegacy77(get('beforeBalance77'),'local');
+ const retained=get('beforeUpdate78');
  try{if(retained&&valid(retained))old=retained}catch{}
  const original=old?JSON.stringify(old):null;
- if(original){pre77=JSON.parse(original);preState77='pending'}
- const fallback=fallback77;
+ if(original){pre78=JSON.parse(original);preState78='pending'}
+ const fallback=fallback78;
  try{
   if(!window.indexedDB)return fallback();
   const open=window.indexedDB.open(storageKey+'rollback',1);
@@ -13489,24 +13706,31 @@ function backup77(old){
    const db=open.result;
    try{
     const tx=db.transaction('archives',original?'readwrite':'readonly');
-    const records=tx.objectStore('archives'),query=records.get('before77');
+    const records=tx.objectStore('archives'),query=records.get('before78');
+    // Never replace or migrate the earlier archive.
+    const legacy=records.get('before77');
+    legacy.onsuccess=()=>{
+     if(legacy.result!==undefined){
+      try{readLegacy77(JSON.parse(legacy.result),'saved')}catch{}
+     }
+    };
     tx.onabort=fallback;
     query.onsuccess=()=>{
      if(query.result===undefined){
-      if(original)records.add(original,'before77')
+      if(original)records.add(original,'before78')
      }else{
       const prior=JSON.parse(query.result);
       if(!valid(prior))return tx.abort();
-      pre77=prior
+      pre78=prior
      }
     };
     tx.oncomplete=()=>{
-     preState77='saved';
+     preState78='saved';
      try{
-      const key=storageKey+'beforeBalance77';
-      if(pre77&&localStorage.getItem(key)===JSON.stringify(pre77))localStorage.removeItem(key)
+      const key=storageKey+'beforeUpdate78';
+      if(pre78&&localStorage.getItem(key)===JSON.stringify(pre78))localStorage.removeItem(key)
      }catch{}
-     preRow77()
+     preRow78()
     };
    }catch{fallback()}finally{db.close()}
   }
@@ -13515,7 +13739,7 @@ function backup77(old){
 let autoData=get('auto'),hasProgress=false;
 try{hasProgress=!!valid(autoData)}catch{}
 let s=hasProgress?autoData:init(false),onTitle=true;
-backup77(hasProgress&&!get('saved77')?s:null);
+backup78(hasProgress&&!get('saved78')?s:null);
 if(hasProgress){
  if(s.wardrobeVersion!==2&&!get('beforeWardrobe55'))put('beforeWardrobe55',s);
  ensureLife(s)
@@ -13534,10 +13758,10 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 7.7</small></section>`
+ <small class="version">Ver. 7.8</small></section>`
 }
-function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=7.7');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
-function continueGame(){if(!hasProgress)return starts();if(pre77&&preState77==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre77,'_7.7升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
+function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=7.8');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
+function continueGame(){if(!hasProgress)return starts();if(pre78&&preState78==='pending')fallback78();if(pre78&&preState78==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre78,'_7.8升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
 function gotoPage(i){
  if(i===3&&page!==3)wardFrom=onTitle?0:page;
  onTitle=false;
@@ -13629,7 +13853,7 @@ function calendarPage(){
  let list=[...schedule,...events].sort((a,b)=>a.date.localeCompare(b.date));
  return `<div class="duo calPage"><div class="stack">
  <div class="panel calendar">${renderCal()}<div class="divider"></div><div class="row"><small>选未来日期排日程，选过去日期看手帐。</small>${isThisMonth?'':'<button class="text" onclick="cal=null;draw()">回到本月</button>'}</div></div>
- <div class="panel stack">${timetableEntry()}${wishStrip()}${inclinationRow()}<button class="row" onclick="routineDialog()">${title('reload','日程模板')}<span class="line">${s.routine?'每日重复':'自由行动'} ${icon('edit',16)}</span></button></div></div>
+ <div class="panel stack">${timetableEntry()}${inclinationRow()}<button class="row" onclick="routineDialog()">${title('reload','日程模板')}<span class="line">${s.routine?'每日重复':'自由行动'} ${icon('edit',16)}</span></button></div></div>
  <section class="panel"><div class="row">${title('clock',+month.slice(5)+' 月安排')}<button class="text" onclick="allDates()">全部日程</button></div>
  ${list.map(agendaRow).join('')||'<p class="muted">这个月没有待办安排。</p>'}
  </section></div>`
@@ -13713,8 +13937,8 @@ function goalDialog(){
  ${trace?`<small class="incTrace">${esc(trace)}</small>`:''}
  <small>倾向随实际行动和剧情选择慢慢形成，可以同时拥有多种。亲自安排的影响最大，托管的影响很小。</small>
  <details class="incInfo"><summary>倾向怎么变化？</summary>
- <small>至少经历 7 天，强度达到 30% 后形成，低于 18% 才会淡去。另一项已形成的倾向领先 8 个百分点后，才会取代当前主要倾向。<br>日历预排和亲自安排同等计入。重复模板影响较小。符合主要倾向的行动额外增加 2 点心情，其他已形成的倾向增加 1 点。倾向也会影响心愿、智能日程和托管抉择。</small></details>
- ${wishStrip()}</div>`)
+ <small>至少经历 7 天，强度达到 30% 后形成，低于 18% 才会淡去。另一项已形成的倾向领先 8 个百分点后，才会取代当前主要倾向。<br>日历预排和亲自安排同等计入。重复模板影响较小。符合主要倾向的行动额外增加 2 点心情，其他已形成的倾向增加 1 点。倾向也会影响智能日程和托管抉择。</small></details>
+ </div>`)
 }
 function ideaCard(){
  const idea=inclinationIdea(s);
@@ -13754,7 +13978,7 @@ function fastDialog(d=last(s.date)){
  <input type="date" class="form" id="toDate" min="${s.date}" max="${end}" value="${d>end?end:d}">
  <div class="msg">生活倾向 · ${goalLabel(s.goal)}<br>${s.routine?'重复保存的日程模板':'未安排的时间保留为自由行动'}，逐日记录三餐、收支和关系。日历预排优先。快进时跳过外出与夜间菜单，不会自行熬夜。</div>
  <button class="tile on" onclick="doFast(false)"><b>剧情暂停</b><small>遇到选课、生日、考试、主线或临时抉择时停下，决定之后继续。</small></button>
- <button class="tile" onclick="doFast(true)"><b>全托管</b><small>含合约与恋爱等重大抉择，${heroNick(s)}会自己决定。新学期会自动选课及社团，决定会记入手帐。</small></button><small>快进前自动备份，可在「存档」恢复。</small></div>`)
+ <button class="tile" onclick="doFast(true)"><b>全托管</b><small>含主线、合约与恋爱等重大抉择，${heroNick(s)}会自己决定。新学期会自动选课及社团，决定会记入手帐。</small></button><small>快进前自动备份，可在「存档」恢复。</small></div>`)
 }
 function doFast(auto){
  let e=$('toDate');if(!e.reportValidity()||!e.value)return;
@@ -13766,7 +13990,7 @@ function summary(from){
  let recent=s.decisions.filter(x=>x.date>=from&&x.date<=d);
  modal(win?'大一学年结算':monthly?md(d)+' · 月度结算':(many?md(from)+' 至 ':'')+md(d)+' · '+(many?'模拟回顾':'日结算'),`<div class="stack">
  ${win?annualHTML():''}${termNotice(from,d)}
- ${many&&s.growth.history.some(x=>x.date>=from)?`<details><summary>这段时间的成长</summary>${s.growth.history.filter(x=>x.date>=from).map(x=>`<p>${md(x.date)}　${esc(x.text)}</p>`).join('')}</details>`:''}
+ ${many&&s.growth.history.some(x=>x.date>=from)?`<details><summary>这段时间的成长</summary>${s.growth.history.filter(x=>x.date>=from).map(x=>`<p>${md(x.date)}　${esc(pastNote78(x.text))}</p>`).join('')}</details>`:''}
  ${phCount()?`<button class="text" onclick="closeModal();phOpen('inbox')">${icon('bubble',18)} 微信有 ${phCount()} 条未读消息</button>`:''}${monthly?(win?'<details><summary>八月结算</summary>'+monthHTML(r)+'</details>':monthHTML(r)):''}
  ${many?jrPastMonths(from,d):''}
  ${many?`<div class="msg">本次模拟 ${1+(utc(d)-utc(from))/DAY} 天，完成 ${recent.length} 次抉择。${recent.length?'最近一次 · '+esc(recent.at(-1).pick):''}</div>`:''}
@@ -13794,11 +14018,12 @@ function saves(readOnly=false){
  modal(readOnly?'读取存档':'我的存档',`<div class="stack">
  ${hasProgress?`<div class="msg"><div class="row"><div>${inMemory?'本局仅临时保存':'自动存档'}<br><small>${esc(heroName(s))} · ${yd(s.date)} · ${chapterLabel()}</small></div>${readOnly?'<button class="btn" onclick="continueGame()">继续</button>':''}</div></div>`:'<small>还没有自动存档。可以导入已有进度。</small>'}
  ${[1,2,3,'previous'].map(k=>{const key=k==='previous'?k:'slot'+k,a=get(key);return `<div class="row"><div><b>${k==='previous'?'上次备份':'存档 '+k}</b><small style="display:block">${a?esc(heroName(a))+' · '+esc(yd(a.date))+' · '+yuan(a.cash):'空'}</small></div><div class="line">${readOnly||k==='previous'?'':`<button class="btn" onclick="saveSlot(${k})">保存</button>`}<button class="btn" ${a?'':'disabled'} onclick="loadSlot('${key}')">读取</button></div></div>`}).join('')}
+ <div id="pre78row" hidden></div>
  <div id="pre77row" hidden></div>
  ${get('beforeWardrobe55')?'<div class="row"><small>衣柜升级前备份</small><button class="btn" onclick="exportSave(get(\'beforeWardrobe55\'))">导出旧档</button></div>':''}
  <div class="divider"></div><div class="wrap">${hasProgress?'<button class="btn" onclick="exportSave()">导出 JSON</button>':''}<button class="btn" onclick="$('importer').click()">导入存档</button></div><small>进度保存在本机浏览器。换设备或切换到离线版时，请先导出，再导入。</small>
  ${readOnly?'':'<button class="btn light" onclick="returnTitle()">返回开始界面</button>'}</div>`);
- preRow77()
+ preRow78();preRow77()
 }
 
 function saveSlot(i){const save=()=>{if(!put('slot'+i,s)){closeModal();return toast('存档空间不足，请导出存档')}saves()};if(get('slot'+i))ask('覆盖存档 '+i+'？','原先的手动进度会被替换。',save);else save()}
@@ -13819,18 +14044,19 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>入学登记</b>选择开局后填写名字和生日。生日每年触发，遇上考试或其他故事会按顺序进行。旧档可在「属性」补填一次。
  <b>上课日</b>上午、下午、傍晚按课表和社团安排。点自由时段选择学习、休闲或工作。没有安排就按自由行动度过，稍作休息，不花钱、不计分线。起床、三餐和午休自动进行。餐费不够时先用背包里的泡面，没有泡面就改吃 6 元简餐，余额不足 6 元时可领免费校园助餐。
  <b>周末与假期</b>每天 09:00、14:00、17:00 各有一次行动。点地图选校内或校外地点，独自前往或邀请朋友，也可休息。微信里的「约见面」可提前约好同行。预约只占对应一格，不额外消耗次数。错过的时间不顺延。
- <b>夜间安排</b>20:00 回到住处，选和室友聊天、复习功课、吃点夜宵或睡前拉伸。精力、压力、当天课程和人际关系都会影响结果。收下的故事可在手机手帐回看。打开手机和衣柜不消耗次数。23:00 可以关灯，精力充足时也能熬夜再做一件事。熬夜后次日精力少 18、压力多 8。早睡或精力不足时直接休息。
+ <b>夜间安排</b>20:00 回到住处，可以当面聊天、打电话、复习功课、吃点夜宵或睡前拉伸。聊天只会改变所选对象的好感，互动越频繁，收益越小。同晚第二次聊天要换个人和聊天方式。精力、压力、当天课程和人际关系都会影响结果。收下的故事可在手机手帐回看。打开手机和衣柜不消耗次数。23:00 可以关灯，精力充足时也能熬夜再做一件事。熬夜后次日精力少 18、压力多 8。早睡或精力不足时直接休息。
  <b>预排与解锁</b>「日程」可以提前安排空档，点自由行动撤销单次安排。新活动会随经历逐步解锁。略过演出仍会停在未选的外出和夜间时段，快进模拟只执行已排的日程。
  <b>两类属性</b>普通属性随行动变化，播放时可暂停核对前后值。自律、懒惰、贪食和食量属于长期属性，每月最后一天结束后统一更新。在「手机」的「手帐」里打开月报，可以看到四项变化。
  <b>培养与压力</b>压力达到 60 会降低效率，85 起兼职收入也会减少。自由行动会稍微恢复精力，低于 40 时多恢复一些。按时睡觉缓解 5 点压力，越累恢复的精力越多。睡前拉伸计入当天运动。专业能力越高，可选的研讨和有偿工作越多。
  <b>选课与社团</b>九月新生会先和 306 室友见面、加微信，再一起选课和安排下午。九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
  <b>从哪里开始</b>开始游戏时可选「九月新生」或「六月续篇」。九月开局会播放漫画片头，也可在标题页点「回看片头」，不影响存档。点击左上角的南川日记或右上角的小屋回到标题，继续游戏会接着上次的进度。
+ <b>九月选主线</b>在「今日」点「主线怎么选？」查看四条主线。9 月 22 日晚上可预约一项体验，23 日参加就能保留对应邀请。24 日中午，在剧情里选择一份邀请进入主线。想亲自决定时，快进请选择「剧情暂停」。
  <b>日历与快进</b>在「手机」打开「日历」，点未来日期可预排日程，选择过去日期可翻看日记。快进可选择全托管，或每逢选择暂停。学年在 2027 年 8 月 31 日结算，之后可自由生活，沿用日常活动和偶遇。
- <b>生活与经营</b>「属性」看身体、技能和习惯。手机底栏左侧是微信，在「发现」里打开朋友圈。点「设置」更换墙纸。主屏左上角的「今日」可以收起手机。点「今日」的日期能打开日历，点余额能查看经营账本。通讯录里可以看好感、恋爱状态和约见面。进入「衣柜」后，点右侧分类打开选衣菜单。在「我的」或「选购」里点衣物试穿，手机上可左右滑动。点左下角眼睛可隐藏菜单看全身，再点一次恢复。点「穿上」保存搭配并收起菜单。今日插画随时段和体型阶段变化，头像也会随体型更新。实际穿搭可在衣柜查看。标题、片头和开学照保留故事发生时的造型。穿搭加成随换装切换，属性页显示加成后的数值。点左下角体重数字可预览 38～150 kg 的体型变化，不会改变存档。衣柜显示每件衣物的尺码和松紧度。超码会自动换下，衣物仍保留，可点「选购」买合适的尺码。「背包」使用物品和补货。账号发布和模特交付按月结算，请到「手机」的「经营」查看工作量。兼职能临时补贴开支。余额可因房租和基本伙食变为负数。
+ <b>生活与经营</b>「属性」看身体、技能和习惯。手机底栏左侧是微信，在「发现」里打开朋友圈。点「设置」更换墙纸。主屏左上角的「今日」可以收起手机。点「今日」的日期能打开日历，点余额能查看经营账本。通讯录里可以看好感、恋爱状态和约见面。进入「衣柜」后，点右侧分类打开选衣菜单。在「我的」或「选购」里点衣物试穿，手机上可左右滑动。点左下角眼睛可隐藏菜单看全身，再点一次恢复。点「穿上」保存搭配并收起菜单。今日插画随时段和体型阶段变化，头像也会随体型更新。实际穿搭可在衣柜查看。标题、片头和开学照保留故事发生时的造型。穿搭加成随换装切换，属性页显示加成后的数值。点左下角体重数字可预览 38～150 kg 的体型变化，不会改变存档。衣柜显示每件衣物的尺码和松紧度。超码会自动换下，衣物仍保留，可点「选购」买合适的尺码。「背包」使用物品和补货。账号发布和模特交付按月结算，请到「手机」的「经营」查看工作量。兼职能临时补贴开支。三餐有校园助餐兜底，房租等固定支出仍可能产生欠款。
  <b>生活倾向</b>点「今日」状态栏右侧或「属性」里的生活倾向，查看${heroNick(s)}的想法和六项强度。倾向由长期行动和剧情选择形成。多种倾向可以共存，改变习惯后也会慢慢转变。读入旧存档时，会根据已有手帐估算。
- <b>${heroNick(s)}的心愿</b>每天的实际行动会养成或淡化习惯。点「今日」的心愿可更换、暂停或查看进度。心愿和习惯会影响行动建议，是否加入日程由你决定。可以在属性页关闭自主建议。
+ <b>日常习惯</b>经常做的事会逐渐成为习惯，做得少了也会慢慢淡去。在「属性」的「自主成长」里可以查看习惯带来的变化，也可以关闭自主建议。
  <b>手机消息</b>点手机进入消息与宿舍群。回复采用剧情选项，每个会话每天一次，部分对话次日有下文。外卖、网购、发动态和邀约都只影响游戏内的角色和账本。
- <b>记录和备份</b>存档保存在当前浏览器。首次用 7.7 打开旧自动档时会留一份副本，可在「读取存档」中读取或导出。手机里的手帐保留最近 400 天的日记、48 期月报。换设备前导出 JSON。所有故事与数值均为虚构。
+ <b>记录和备份</b>存档保存在当前浏览器。首次用 7.8 打开旧自动档时会留一份副本，可在「读取存档」中读取或导出。已有的 7.7 升级前备份也会保留。手机里的手帐保留最近 400 天的日记、48 期月报。换设备前导出 JSON。所有故事与数值均为虚构。
  <button class="btn main" onclick="closeModal()">知道了</button></div>`)}
 draw();
 
