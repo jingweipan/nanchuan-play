@@ -1146,7 +1146,7 @@ body.inCloset{overflow:hidden;overscroll-behavior:none}
 .wcRoom button:active:not(:disabled){filter:brightness(.96)}
 .wcRoom [hidden]{display:none!important}
 .wcScene{position:absolute;inset:env(safe-area-inset-top) 0 calc(var(--reserve) + env(safe-area-inset-bottom));container-type:size}
-#closetStage{position:absolute;inset:1.2% calc(var(--dock) + var(--rail) + var(--safeR)) 1.3% calc(var(--safeL) + var(--tap));overflow:hidden;container-type:size}
+#closetStage,#vnHeroStage{position:absolute;inset:1.2% calc(var(--dock) + var(--rail) + var(--safeR)) 1.3% calc(var(--safeL) + var(--tap));overflow:hidden;container-type:size}
 .wcFigure{position:absolute;top:50%;left:50%;height:100%;height:min(100%,var(--fit));aspect-ratio:941/1672;min-width:0;transform:translate(-50%,-50%) scale(var(--zoom,1));transform-origin:50% 0;transition:transform .48s cubic-bezier(.2,.8,.21,1);pointer-events:auto}
 .wcFigure canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:pointer;touch-action:manipulation}
 .wcShadow{position:absolute;bottom:-.25%;left:50%;height:4.6%;aspect-ratio:6.5;transform:translateX(-50%);background:radial-gradient(ellipse,#5438195c,#89543130 43%,transparent 70%);opacity:0}
@@ -1764,10 +1764,10 @@ dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:1
 #vnCast{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:drop-shadow(5px 10px 14px #25181130)}
 .vnEnter{animation:vnIn .24s ease-out}
 @keyframes vnIn{from{opacity:.2;translate:0 4px}to{opacity:1;translate:0 0}}
-#vnCast #closetStage{inset:6% 0 0;overflow:visible;pointer-events:none;visibility:hidden}
-#vnCast.vnSelf #closetStage{visibility:visible}
+#vnCast #vnHeroStage{inset:6% 0 0;overflow:visible;pointer-events:none;visibility:hidden}
+#vnCast.vnSelf #vnHeroStage{visibility:visible}
 #vnCast.vnSelf #vnOther{display:none}
-#vnCast #closetStage .wcFigure{height:202%;top:0;transform:translateX(-50%);pointer-events:none}
+#vnCast #vnHeroStage .wcFigure{height:202%;top:0;transform:translateX(-50%);pointer-events:none}
 #vnCast .wcLoader:not(.error){display:none}
 #vnCast .wcLoader.error{pointer-events:auto}
 #vnOther{position:absolute;inset:5% 0 0;display:flex;justify-content:center;align-items:flex-start}
@@ -1845,14 +1845,14 @@ dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:1
 .vnInfo details{border-bottom:1px solid #e8e7dd}
 .vnTry[aria-pressed=true]{font-weight:650}
 .vnLook{height:64dvh;position:relative;background:#faf4ee;border-radius:15px}
-.vnLook #closetStage{inset:0}
+.vnLook #vnHeroStage{inset:0}
 @media(max-width:720px){
  .vnRibbon{top:calc(16px + var(--safeT));left:16px;right:13px;gap:4px}
  .vnRibbon>div{gap:1px}.vnRibbon small,.vnRibbon span{font-size:11.5px;letter-spacing:.01em}.vnRibbon strong{font-size:15px;letter-spacing:.035em;line-height:1.5}
  .vnRibbon nav{padding:1px;flex-shrink:0}
  .vnRibbon button{font-size:12px;padding:0 7px;min-width:31px;min-height:35px}
- #vnCast #closetStage{inset:12% 0 0}
- #vnCast #closetStage .wcFigure{height:187%}
+ #vnCast #vnHeroStage{inset:12% 0 0}
+ #vnCast #vnHeroStage .wcFigure{height:187%}
  #vnOther{top:11%}#vnOther canvas{height:99%}
  .vnVeil{background:linear-gradient(#1216259c,transparent 23%,transparent 47%,#1f263354 59%,#0e172af2 94%)}
  #vnPane{padding:52px 20px calc(9px + var(--safeB))}
@@ -1871,7 +1871,7 @@ dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:1
  .vnRibbon small,.vnRibbon span{font-size:11px}.vnRibbon button{font-size:12px;padding:0 6px}
  .vnPhone.phone.ipGlass{width:min(93vw,500px);height:calc(100dvh - 24px);border-radius:22px}
  .vnPhone .ipStatus,.vnBar{display:none}
- #vnCast #closetStage{inset:3% 0 0}.vnSelect{gap:5px}.vnSelect button{padding:7px 10px;font-size:14px;min-height:34px}
+ #vnCast #vnHeroStage{inset:3% 0 0}.vnSelect{gap:5px}.vnSelect button{padding:7px 10px;font-size:14px;min-height:34px}
 }
 @media(prefers-reduced-motion:reduce){.vnScreen *{animation:none!important;transition:none!important}}
 
@@ -1937,7 +1937,8 @@ const surface=(width,height)=>Object.assign(document.createElement('canvas'),{wi
 function artwork(img,slot){
  const c=surface(W,H),ctx=c.getContext('2d',{willReadFrequently:true});
  ctx.drawImage(img,0,0,W,H);
- const d=ctx.getImageData(0,0,W,H),p=d.data,n=W*H,q=new Int32Array(n),mask=new Uint8Array(n);
+ const d=ctx.getImageData(0,0,W,H);c.width=c.height=1;
+ const p=d.data,n=W*H,q=new Int32Array(n),mask=new Uint8Array(n);
  let count=0,front=0;
  function check(i){
    if(i<0||i>=n||mask[i])return;
@@ -1948,14 +1949,45 @@ function artwork(img,slot){
  check(0);check(1312*W+468);check(215*W+594);
  if(slot===1){check(556*W+340);check(561*W+345);check(526*W+317)}
  if(slot<2){check(1132*W+468);check(1450*W+464)}
- while(front<count){
-   let i=q[front++];check(i+1);check(i-1);check(i+W);check(i-W)
+ // Each watercolour has a few pockets of unpainted paper enclosed by ink.
+ // Key the gaps before interpolating the poses. Do not colour-key white cloth.
+ const pose=slot>>1,shoulder=[321,306,289][pose];
+ const withinHair=(x,y)=>y<shoulder&&(y<76||x<388||x>559&&y<250);
+ const underBag=(x,y)=>(slot===1||slot===3)&&y>865&&y<940&&x>175&&x<252;
+ const between=(x,y)=>pose&&y>=1288&&y<1610&&Math.abs(x-(pose===1?458+(y-1320)*.021:452))<6.7;
+ function paper(x,y){
+  const i=y*W+x,j=i*4;
+  if(Math.min(p[j],p[j+1],p[j+2])>=243)check(i)
  }
- for(let i=0,j=0;i<n;i++,j+=4){
+ for(let y=0;y<shoulder;y++){
+  for(let x=253;x<=684;x++)if(withinHair(x,y))paper(x,y)
+ }
+ if(!slot)check(333*W+597);
+ if(slot===1||slot===3)for(let y=878;y<916;y++)for(let x=183;x<242;x++)paper(x,y);
+ if(pose)for(let y=1290;y<1610;y++)for(let x=444;x<471;x++)if(between(x,y))paper(x,y);
+ while(front<count){
+   const i=q[front++];check(i+1);check(i-1);check(i+W);check(i-W)
+ }
+ // Recover fractional coverage directly from white paper. Subtracting
+ // white in premultiplied space keeps thin curls brown against night skies.
+ for(let y=0,i=0,j=0;y<H;y++)for(let x=0;x<W;x++,i++,j+=4){
    if(mask[i]===2){p[j]=p[j+1]=p[j+2]=p[j+3]=0;continue}
-   if(mask[i]||mask[i+1]||mask[i-1]||mask[i+W]||mask[i-W]){
-     let m=Math.min(p[j],p[j+1],p[j+2]),white=Math.max(0,Math.min(245,Math.round((m-175)*3.28)));
-     if(white){p[j]=Math.max(0,p[j]-white);p[j+1]=Math.max(0,p[j+1]-white);p[j+2]=Math.max(0,p[j+2]-white);p[j+3]=255-white}
+   const edge=mask[i]||mask[i+1]||mask[i-1]||mask[i+W]||mask[i-W];
+   const hair=withinHair(x,y),gap=underBag(x,y)||between(x,y);
+   if(!edge&&!hair&&!gap)continue;
+   const m=Math.min(p[j],p[j+1],p[j+2]);
+   const skin=y>=158&&x>=545&&(x<Math.min(pose===2?610:592,568+(y-185)*.74+(pose===2?11:0))||
+    x>(pose===2?619:606)-.28*Math.max(0,y-209)||y>=[241,236,233][pose]);
+   let paper=0;
+   if(hair){
+    // Protect the fingertips and the highlights on the cheeks.
+    if(skin&&!edge)continue;
+    const ink=skin?190:144;
+    paper=Math.max(0,Math.min(255,Math.round(255*(m-ink)/(239-ink))));
+   }else if(gap&&m>224)paper=Math.min(255,Math.round((m-224)*14));
+   else if(edge)paper=Math.max(0,Math.min(255,Math.round((m-174)*3.86)));
+   if(paper){
+    p[j]-=paper;p[j+1]-=paper;p[j+2]-=paper;p[j+3]=255-paper
    }
  }
  return new Uint32Array(p.buffer)
@@ -2461,6 +2493,149 @@ function dressFigure(base,ids,kg,shape){
 // The game's portrait rig uses normalized texture coordinates. The original
 // two paintings and the new, directly illustrated 540x960 costume layers
 // share the same skeleton, eye positions, height and two weight intervals.
+// Remap only partial coverage. Keep the ink colour premultiplied when
+ // changing coverage, as required by both the CPU and WebGL draw paths.
+ function coverage(c,a){
+  if(!a||!(c>>>24))return 0;
+  const k=a/(c>>>24);
+  return a<<24|Math.round((c&255)*k)|Math.round((c>>>8&255)*k)<<8|Math.round((c>>>16&255)*k)<<16
+ }
+ // Fractional coverage at intermediate poses represents a moving edge.
+ // Use its area to locate the edge instead of showing two overlapping outlines.
+ function settleEdges(p,w,h){
+  const first=Math.round(.232*h),rows=new Float32Array(h);
+  for(const dir of [1,-1]){
+   const start=y=>y*w+(dir===1?0:w-1);
+   for(let y=first;y<h;y++){
+    let x=0,pos=start(y);
+    while(x<w&&(p[pos]>>>24)<10){x++;pos+=dir}
+    let cover=0;
+    for(;x<w;x++,pos+=dir){
+     const a=p[pos]>>>24;if(a>249)break;
+     cover+=a/255
+    }
+    rows[y]=x-cover
+   }
+   for(let y=first+2;y<h-2;y++){
+    const x=rows[y],i=start(y);
+    if(x>=w-3)continue;
+    let edge=x,weight=1;
+    for(let j=-2;j<=2;j++)if(j){
+     const d=rows[y+j]-x,amount=(Math.abs(j)===1?.8:.4)*(1-ease(6,18,Math.abs(d)));
+     edge+=amount*rows[y+j];weight+=amount
+    }
+    edge/=weight;
+    const from=Math.max(0,Math.floor(x)-44);
+    let pos=i+dir*from;
+    for(let k=from;k<x+45;k++,pos+=dir){
+     const a=p[pos]>>>24;if(a>=250)break;
+     if(!a)continue;
+     p[pos]=coverage(p[pos],Math.round(255*clamp(.5+(k+.5-edge)*.62)))
+    }
+   }
+  }
+  // Where the legs meet, the heavier key already contains the painted
+  // contact line. Close the negative space as that ink takes over.
+  for(let y=Math.round(h*.535);y<h*.89;y++){
+   const end=y*w+Math.round(.575*w);
+   for(let i=y*w+Math.round(.415*w);i<end;i++){
+    const a=p[i]>>>24;
+    if(a<=1||a>=254)continue;
+    let j=i+1;
+    for(;j<end;j++){
+     const t=p[j]>>>24;
+     if(t<=1||t>=254)break;
+    }
+    const len=j-i;
+    if(len>=5&&(p[i-1]>>>24)>245&&(p[j]>>>24)>245){
+     const t=(p[i+(len>>1)]>>>24)/255;
+     const gap=len*(1-ease(.01,.55,t));
+     for(let k=0;k<len;k++){
+      const d=Math.abs(k-(len-1)*.5);
+      const target=255*(gap<1?1-gap*(1-clamp(.58*d)):clamp(.5+(d-gap*.5)*.58));
+      p[i+k]=coverage(p[i+k],Math.round(mix(p[i+k]>>>24,target,ease(4,9,len))))
+     }
+    }
+    i=j-1
+   }
+  }
+ }
+ // Connected scanlines keep even a one-pixel flyaway when it is attached
+ // to the hair. Only tiny disconnected flecks are dropped, never the skirt.
+ function cleanSpecks(p,w,h){
+  // Fade only near-transparent paper dust. Do not outline the white clothing.
+  for(let i=0;i<w*headRows;i++){
+   const a=p[i]>>>24;
+   if(a&&a<106)p[i]=coverage(p[i],Math.round(a*ease(18,106,a)))
+  }
+  const runs=[],sets=[],sizes=[];
+  const root=a=>{while(sets[a]!==a){sets[a]=sets[sets[a]];a=sets[a]}return a};
+  let prev=0;
+  for(let row=0;row<w*h;row+=w){
+   let m=prev;prev=runs.length;
+   for(let i=row;i<row+w;i++){
+    if((p[i]>>>24)<48)continue;
+    let j=i;
+    while(j+1<row+w&&(p[j+1]>>>24)>=48)j++;
+    const id=sets.length;
+    sets.push(id);sizes.push(j+1-i);runs.push(i,j);
+    while(m<prev&&runs[m+1]<i-w-1)m+=2;
+    for(let k=m;k<prev&&runs[k]<=j-w+1;k+=2){
+     const a=root(k>>1),b=root(id);
+     if(a!==b){sets[b]=a;sizes[a]+=sizes[b]}
+    }
+    i=j
+   }
+  }
+  for(let i=0;i<runs.length;i+=2)if(sizes[root(i>>1)]<110)p.fill(0,runs[i],runs[i+1]+1)
+ }
+// The wardrobe packs use the same landmarks but smaller fabric textures.
+ // Keep lashes, eyes, fine hair and hand on the original 941px grid. Sample
+ // the same two watercolours as the active pose, never a previous outfit.
+ const headRows=326;
+ let headKey='',headPixels;
+ async function headFor({segment,amount:t},current){
+  const k=segment+1,key=k+':'+t;
+  if(headKey===key)return headPixels;
+  const [a,b]=await Promise.all(t===0||t===1?[painting(k+t*2)]:[painting(k),painting(k+2)]);
+  if(!current())return;
+  if(!headPixels)headPixels=new Uint32Array(W*headRows);
+  if(b)registerShape(meshes[k],a,b,t,headPixels,false,segment===2,W,headRows);
+  else headPixels.set(a.subarray(0,headPixels.length));
+  headKey=key;
+  return headPixels
+ }
+ // Blend inside the painted hair and neck. The neckline, shoulder and cuff
+ // must be taken entirely from the selected garment, even on high collars.
+ function detailLook(dst,head,form,w,h){
+  const scaled=w!==W;
+  const neck=284+form.face*2+form.upper*6;
+  const shoulder=320-16*form.face-17*form.upper;
+  const yMax=scaled?H:headRows,step=w/W;
+  if(scaled){
+   if(!layerBuffer)layerBuffer=new Uint32Array(w*h);
+   layerBuffer.set(dst.subarray(0,w*h));
+  }
+  for(let y=0;y<yMax;y++){
+   const start=y*W;
+   if(y<239){dst.set(head.subarray(start,start+W),start);continue}
+   const v=clamp((y+.5)*h/H-.5,0,h-1.001);
+   for(let x=0,j=start;x<W;x++,j++){
+    let c=scaled?texel(layerBuffer,w,clamp((x+.5)*step-.5,0,w-1.001),v):dst[j];
+    if(y>=headRows){dst[j]=c;continue}
+    if(scaled&&y>277&&((x>303-28*form.face-17*form.upper&&x<350-26*form.face-11*form.upper&&y<shoulder)||(x>563&&x<604&&y<322-18*form.face))){
+     const a=c>>>24,white=Math.min(c&255,c>>>8&255,c>>>16&255);
+     if(white>a*.733){
+      const r=Math.min(a,Math.round((white-.733*a)*4.62*(1-ease(shoulder-9,shoulder,y))));
+      c=(a-r)<<24|Math.max(0,(c&255)-r)|Math.max(0,(c>>>8&255)-r)<<8|Math.max(0,(c>>>16&255)-r)<<16
+     }
+    }
+    const end=x<395?mix(shoulder,neck,ease(333,395,x)):x>535?mix(neck,320,ease(535,607,x)):neck;
+    const f=ease(end-23,end,y);
+    dst[j]=f===1?c:f===0?head[j]:blend(head[j],c,Math.round(f*256))
+   }
+  }
+ }
 const artW=540,artH=960;
 const packCache=new Map(),frameCache=new Map(),shoeCache=new Map();
 let layerBuffer,textureWidth=W,textureHeight=H,reducedArt=false;
@@ -2734,6 +2909,7 @@ function tick(now){
  const t=clock-greeting,hello=ease(0,.45,t)*(1-ease(.62,1.6,t));
  eyes(live,base,textureWidth,closed,gx,gy);
  display.draw(avatar.pose(animated,gx,gy,hello,shape.face,shape.upper,shape.lean,shape.ids),live,textureWidth,textureHeight,view);
+ if(portrait.style.visibility)portrait.style.visibility='';
  stage.classList.add('ready');
  loader.hidden=!reducedArt;
 }
@@ -2750,9 +2926,10 @@ async function composeLook(kg,ids,form,dst,current,simple=false){
  }
  if(!simple)try{
   const plan=planArt(ids);
-  const [parts,shoes,socks]=await Promise.all([
+  const [parts,shoes,socks,head]=await Promise.all([
    Promise.all(plan.map(id=>layerAt(id,form,current))),shoeLayer(ids),
-   needAnkle(ids)?layerAt(0,form,current):null
+   needAnkle(ids)?layerAt(0,form,current):null,
+   plan.length||!outfit?headFor(form,current).catch(()=>null):null
   ]);
   if(!current())return;
   const w=parts.length?artW:W,h=parts.length?artH:H;
@@ -2764,7 +2941,8 @@ async function composeLook(kg,ids,form,dst,current,simple=false){
    if(!current())return
   }
   putShoes(dst,w,h,shoes,form,ids);
-  return {w,h,reduced:false}
+  if(head)detailLook(dst,head,form,w,h);
+  return {w:head?W:w,h:head?H:h,reduced:false}
  }catch{
   if(!current())return
  }
@@ -2785,7 +2963,7 @@ async function updateShape(kg,ids){
   loader.classList.remove('error');
   loader.classList.toggle('waiting',!!prior);
   loader.textContent=prior?'正在换装…':'正在载入立绘…';
-  if(!prior)portrait.style.visibility='hidden';
+  if(!prior||prior.split(':')[2]!==ids.join(',')||stage.closest?.('#vnCast,.vnLook'))portrait.style.visibility='hidden';
   for(const i of paintings.keys())if(i<shape.segment||i>shape.segment+3)paintings.delete(i);
   try{
    const result=await composeLook(kg,ids,shape,base,()=>token===revision);
@@ -2795,6 +2973,8 @@ async function updateShape(kg,ids){
     loader.classList.add('waiting','error');
     loader.textContent='简版预览 · 点此重试加载原画'
    }
+   if(shape.amount>0&&shape.amount<1)settleEdges(base,textureWidth,textureHeight);
+   cleanSpecks(base,textureWidth,textureHeight);
    live.set(base.subarray(0,textureWidth*textureHeight));
    if(playing&&prior&&prior.split(':')[2]!==ids.join(',')){
     greeting=clock;
@@ -2811,14 +2991,14 @@ async function updateShape(kg,ids){
   }
  }
  if(upload){display.upload(base,textureWidth,textureHeight);display.hasBase=true}
- portrait.style.visibility='';
+ if(!reducedArt){loader.classList.remove('error');loader.hidden=true}
  pending=false;
  queueFrame()
 }
 
 function sync(){
  if(typeof HTMLCanvasElement==='undefined')return;
- const next=document.getElementById('closetStage');
+ const next=document.querySelector?.('dialog[open] #vnHeroStage')||document.getElementById('closetStage');
  if(!next){detach();return}
  if(stage!==next){
   detach();stage=next;visible=true;
@@ -6213,7 +6393,8 @@ function vnReplay(i,chat){
  if(e)vnPlay(e,s.date,memory,chat)
 }
 function vnHero(a,view=1){
- return `<div id="closetStage" data-name="${esc(heroName(s))}" data-ids="${a.ids.join(',')}" data-kg="${a.kg??a.weight}" data-view="${view}" data-paused="${+matchMedia('(prefers-reduced-motion: reduce)').matches}">
+ const ids=Array.isArray(a?.ids)&&a.ids.length&&a.ids.every(i=>Number.isInteger(i)&&clothes[i])?a.ids:wornIds(s);
+ return `<div id="vnHeroStage" data-name="${esc(heroName(s))}" data-ids="${ids.join(',')}" data-kg="${a?.kg??a?.weight??s.weight}" data-view="${view}" data-paused="${+matchMedia('(prefers-reduced-motion: reduce)').matches}">
  <div class="wcFigure"></div><button class="wcLoader" hidden>载入立绘</button></div>`
 }
 function vnDispose(){
@@ -6252,7 +6433,7 @@ function vnActor(r,who,speak){
  r.actor=key;cancelAnimationFrame(r.raf);
  stage.classList.toggle('vnSelf',key==='me');
  stage.classList.remove('vnEnter');void stage.offsetWidth;stage.classList.add('vnEnter');
- const self=$('closetStage');self.dataset.paused=key==='me'&&!r.reduced?'0':'1';wardrobeMirror.sync();
+ const self=$('vnHeroStage');self.dataset.paused=key==='me'&&!r.reduced?'0':'1';wardrobeMirror.sync();
  const host=$('vnOther');
  if(key==='me'){host.replaceChildren();return}
  const [w,h,x1,y1,x2,y2,mx,my,eye]=vnMarks[key],pic=new Image();
@@ -6330,7 +6511,7 @@ function vnPlay(e,d,memory=null,chatReturn=false){
  }
 }
 function vnSpeak(r,value){
- r.talk=value&&!!vnCast(r.lines[r.at]?.[0]);const stage=$('closetStage');if(stage)stage.dataset.speaking=r.talk&&r.actor==='me'?'1':'0'
+ r.talk=value&&!!vnCast(r.lines[r.at]?.[0]);const stage=$('vnHeroStage');if(stage)stage.dataset.speaking=r.talk&&r.actor==='me'?'1':'0'
 }
 function vnLine(){
  const r=vnSession;if(!r||r.e.chat)return;
@@ -11107,7 +11288,7 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 7.1</small></section>`
+ <small class="version">Ver. 7.2</small></section>`
 }
 function returnTitle(){closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
