@@ -1876,6 +1876,49 @@ dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:1
 @media(prefers-reduced-motion:reduce){.vnScreen *{animation:none!important;transition:none!important}}
 
 
+/* First meeting */
+.wxFriendBody,.wxFrReply{overflow:auto;min-height:0;overscroll-behavior:contain}
+.wxFriendBody{flex:1}
+.wxLesson{margin:14px;padding:15px 16px;background:#fbfffd;border:1px solid #dce8df;border-radius:14px;line-height:1.5}
+.wxLesson b,.wxFrLine b,.wxFrLine small,.wxLesson small{display:block}
+.wxLesson b{font-size:18px;color:#172c22;margin:4px 0}
+.wxLesson small{color:#138456;font-size:13px;font-weight:600}
+.wxLesson p{margin:2px 0;font-size:14px;color:#465b53;line-height:1.55}
+.wxFrLabel{color:#707675;padding:6px 17px;font-size:13px}
+.wxFrLine{display:flex;align-items:center;gap:11px;background:white;color:#1d2123;border-bottom:1px solid #00000010;padding:15px 14px}
+.wxFrLine b{font-size:16px;font-weight:580}
+.wxFrLine>span:nth-child(2){flex:1;min-width:0}
+.wxFrLine small{font-size:13px;color:#6e7375;line-height:1.5;margin-top:3px}
+.wxFrLine .phFace,.wxFrGroup .phFace.wxGroup{width:45px;height:45px;flex:none;border-radius:7px}
+.wxFrLine em,.wxFrLine button{font-size:14px;text-align:center;padding:8px 0;min-width:58px;color:#777;font-style:normal}
+.wxFrLine button,.wxTeach .wxFrGo{color:#fff;background:#07894e;border-radius:7px;border:0}
+.wxFrGroup.vnNotice{gap:14px;padding:15px 14px;background:#fff;border-block:1px solid #d1ded2;color:#1b2c21}
+.wxFrGroup b{font-size:16px}
+.wxFrGroup small{color:#717b78;font-size:13px;line-height:1.45;margin-top:3px}
+.wxFrContact small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxTeach .wxFrGo{display:block;width:calc(100% - 36px);min-height:44px;margin:17px auto;padding:10px 6px;font-size:16px;font-weight:550}
+.wxFrReply{max-height:45%;flex:none;background:#f7f7f7;border-top:1px solid #ddd}
+.wxFrReply .wxLesson{margin:8px 12px;border:0;padding:7px 10px;background:none}
+.wxFrReply .wxLesson b{font-size:16px}
+.wxFrReply .wxFrGo{margin:5px auto 12px}
+.wxTeach .ipBar h1{font-size:16px;white-space:nowrap}
+.wxTeach .ipBar>button:not(.ipBack){font-size:13px;color:#5e6565}
+.wxFrGroup .wxAvatar{position:relative}
+.wxFrGroup .phDot{position:absolute;right:-7px;top:-6px}
+.vnStrip .vnNotice{gap:12px;text-align:left;padding-left:6px}
+@media(max-height:705px){
+ .wxLesson{padding:10px 12px;margin:9px 12px}
+ .wxFrLine{padding:9px 12px;gap:9px}
+ .wxFrLine small,.wxLesson p{font-size:12.5px}
+ .wxTeach .wxFrGo{margin:9px auto}
+ .wxFrReply{max-height:49%}
+}
+.wxTeach #wxTeachLog .phMsg{margin:10px 0;gap:9px}
+.wxTeach #wxTeachLog .phMsg>div>div{padding:7px 11px;line-height:1.45}
+.wxTeach #wxTeachLog .phDay{padding:3px 0}
+.wxTeach button.wxFrGo,.wxTeach .wxFrLine button,.wxTeach button.wxFrGo:hover,.wxTeach .wxFrLine button:hover{color:#fff!important}
+.wxTeach .wxFrReply .vnSelect button:hover{background:#e4f1ea;color:#153223}
+
 </style></head>
 <body><header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
 <script>const lakePortrait="art/v6/lake.webp";
@@ -4217,26 +4260,30 @@ function commonStories(){
   ['','我第一次听见雨眠笑。她笑得要靠着桌子，耳机都挂到了下巴底下。'],
   ['mian','等一下，照片能发我一张吗？还有……能不能别把我的脸发到网上？']
  ],[
-  ['好，这张只留给我们四个。','雨眠把这张乱糟糟的照片设成了群聊背景。',{flags:['foursome','privatePic'],ke:5,mian:6,mood:3},'friends',{A:2},[
-   ['me','群名叫什么好？'],
-   ['mian','306 全员到齐。'],
-   ['ke','雨眠，你换背景的速度也太快了吧。'],
-   ['mian','嗯。刚好把聊天框放到可可嘴上，就像那半块饼干在说话。']]],
+  ['好，这张只留给我们四个。','雨眠挑中了未来的聊天背景。可可提议建个四人寝室群。',{flags:['foursome','privatePic'],ke:5,mian:6,mood:3},'friends',{A:2},[
+   ['mian','我想拿它当聊天背景。你们看，把气泡放到可可嘴边……'],
+   ['me','就像那半块饼干在说话。'],
+   ['','可可低头看了看自己的手机，又抬头看了看我们。'],
+   ['ke','哎，饼干都说上话了，咱们还没加微信呢！来，建个寝室群，照片只传给咱们四个。']]],
   ['再拍一张，你来掌镜，发之前先给大家看。','雨眠让我们三个人重演了一次抢救手机的现场。',{flags:['foursome','groupPic'],social:2,mian:3,fame:2},'career',{B:2},[
    ['mian','那……能听我指挥吗？知晴，你再往左边挪一点点。'],
    ['ke','饼干还要吗？我能再贡献一块。'],
    ['','这回箱子没动，倒是我们三个笑得东倒西歪。'],
-   ['','雨眠把成片发进群。等到第四个「可以」冒出来，我按下了发布。']]],
+   ['','雨眠举起手机，我们三个脑袋挤在她肩膀上，谁也看不全。'],
+   ['ke','别挤啦，咱们先加个微信，建个群传照片吧。等四个人都说可以，咱们再往外发。']]],
   ['用拍立得留四份，四年后咱们再换个姿势。','四张相纸背面都写上了同一个日期，四年后的今天。',{flags:['foursome','paperPic'],ruo:5,ke:3,mood:4},'friends',{C:2},[
    ['ruo','别甩。平放，等它自己显出来。'],
    ['','四张脸在白纸上一点点浮起来。我们轮流在相纸背面写下自己的第一印象。'],
    ['me','谁在我这张背后写的「笑点很低」？'],
-   ['ruo','我。你现在又在笑。']]],
-  ['把脸都裁掉，只投四只手去新生相册，行吗？','雨眠替我调平画面。相册编辑想知道我们到底在抢什么。',{flags:['foursome','handsPic'],photo:.5,mian:5,major:1},'study',{D:2},[
+   ['ruo','我。你现在又在笑。'],
+   ['ke','等等，我也想看你们那三张背面写了什么！'],
+   ['ke','咱们加个微信，建个群，把正反面都拍下来互相传一下吧。']]],
+  ['把脸都裁掉，只投四只手去新生相册，行吗？','雨眠替我调平画面。可可想把原图留给我们四个。',{flags:['foursome','handsPic'],photo:.5,mian:5,major:1},'study',{D:2},[
    ['mian','可以。右边多留一点，可可手里的饼干要留住。'],
-   ['','投稿才过了五分钟，新生相册的编辑就回了信。'],
-   ['phone','同学你好，想请教一下，这四个人究竟在抢什么？'],
-   ['ke','咱们的大学生活第一笔共同财产。我的手机。']]]
+   ['ruo','要是编辑问这四个人在抢什么呢？'],
+   ['ke','抢救咱们寝室第一笔共同财产。我的手机。'],
+   ['','她把原图和裁好的照片来回划了两遍。'],
+   ['ke','咱们加个微信，建个群传照片吧。原图留给自己，投稿就用四只手那张。']]]
  ]),
  chapter(1,5,'common03','今天不用算了吧','大学路甜品店','新生第二份半价。可可已经把菜单发进了群里。',s=>[
   ['ke','[照片] 新生凭录取通知书，甜品第二份半价！'],
@@ -5391,6 +5438,9 @@ function vnInit(s){
  if(!s.vn&&s.id==='sep'&&s.date==='2026-09-01'&&!s.flow&&!s.pending&&!s.decisions?.length&&!s.seen?.firstTable)s.vn={v:1};
  if(!s.vn)return;
  s.qing??=0;
+ if(s.date==='2026-09-01'&&!s.seen.firstTable&&!s.vn.wx&&!s.chat?.sent?.dorm&&!wxRoommates.some(k=>s.chat?.sent?.[k])){
+  s.vn.wx={phase:'before',friends:[],joined:false};
+ }
  const v=s.vn;v.picks??={};v.points??={A:0,B:0,C:0,D:0};v.route??='';v.book??=[];v.album??=[];
 }
 function vnScore(s){
@@ -5525,6 +5575,7 @@ function vnAfter(s,e,c,item,auto){
  }
  if(e.id==='channelStart'){chatAdd(s,'dorm',({A:'今晚 23:47 定时发布！到时候谁替我看一眼？',B:'试镜那天我帮你带包，回来的时候记得给我们讲讲。',C:'接力赛哪天？我去占个好位置！',D:'录音笔放你桌上了，出去采访别忘了带。'})[s.vn.route],'ke');return}
  if(e.id==='ferryDate'){chatAdd(s,'zhou','船票收好了。下次不用跑，我等你。');return}
+ if(e.id==='firstTable'&&s.vn.wx)return wxMeet(s,auto);
  if(e.id==='firstTable'||e.id==='oldFinish')chatStory(s,e,c)
 }
 
@@ -5971,6 +6022,126 @@ function vnLegacy(e,s){
 }
 
 ;
+
+// The first group conversation is a tutorial, not a sixteenth decision or a daily action.
+const wxRoommates=['ke','mian','ruo'];
+const wxGreetings={
+ ke:'我是刚才那只粉拖鞋的主人。备注写唐可可就行！',
+ mian:'陈雨眠，靠窗那张床。照片可以直接发我原图吗？',
+ ruo:'林若曦。你箱子那个轮子，我有把小螺丝刀，晚点试试。'
+};
+function wxReady(x,k){
+ const t=x.vn?.wx;
+ if(!t||t.phase==='done')return true;
+ if(k==='dorm')return t.joined;
+ if(wxRoommates.includes(k))return t.friends.includes(k);
+ return true
+}
+function wxWaiting(x){
+ const phase=x.vn?.wx?.phase;
+ return !!phase&&phase!=='before'&&phase!=='done'
+}
+function wxMeet(x,auto){
+ const t=x.vn?.wx;if(!t||t.phase!=='before')return;
+ t.phase='friends';if(auto)wxShortcut(x,true)
+}
+function wxFriend(x,k){
+ const t=x.vn?.wx;
+ if(t?.phase!=='friends'||!wxRoommates.includes(k)||t.friends.includes(k))return;
+ t.friends.push(k);ensureChat(x);
+ chatPush(x,k,wxGreetings[k],k,x.date);x.chat.threads[k].at(-1).read=true;
+ if(t.friends.length===3)t.phase='join'
+}
+function wxJoin(x){
+ const t=x.vn?.wx;
+ if(t?.phase!=='join'||t.joined||t.friends.length!==3)return;
+ t.joined=true;t.phase='inbox';ensureChat(x);
+ const f=x.flags;
+ const text=f.privatePic?'原图收到了。只留在群里，我设成聊天背景啦。':
+ f.groupPic?'第二张我发上来啦。大家都看一眼，四个人都同意再发出去。':
+ f.paperPic?'拍立得一人一张。我把今天的日期也记在群公告里了。':
+ '只投四只手那张。可可，你手上的半块饼干也入镜了。';
+ for(const [from,line] of [['ke','一、二、三……群里怎么才三个人？'],['ruo','你数漏了你自己。'],['mian',text],['ke','好，四个人这次真齐了。新室友们，今晚一起去吃饭吗？']]){
+  chatPush(x,'dorm',line,from,x.date)
+ }
+ t.start=x.chat.serial-3
+}
+function wxOpenGroup(x){
+ const t=x.vn?.wx;
+ if(t?.phase!=='inbox')return;
+ t.phase='reply';for(const m of x.chat.threads.dorm)m.read=true
+}
+const wxAnswers=[
+ ['好啊！听说二食堂的糖醋小排特别好吃。','ke','收到，四人桌！下楼前我先把拖鞋穿好。'],
+ ['先等若曦收完鞋，我们四个一起走。','ruo','好了。谢谢你等我，我给大家带了伞。'],
+ ['好。吃完去拍一张不会倒的合照？','mian','我带三脚架。行李箱老师今天可以下班了。']
+];
+function wxRespond(x,i){
+ const t=x.vn?.wx;if(t?.phase!=='reply'||!wxAnswers[i])return;
+ const [line,who,answer]=wxAnswers[i];t.reply=i;
+ chatPush(x,'dorm',line,'me',x.date);chatPush(x,'dorm',answer,who,x.date);
+ for(const m of x.chat.threads.dorm)m.read=true;
+ t.phase='sent'
+}
+function wxShortcut(x,auto=false){
+ const t=x.vn?.wx;if(!wxWaiting(x))return;
+ wxRoommates.forEach(k=>wxFriend(x,k));wxJoin(x);
+ if(auto){wxOpenGroup(x);wxRespond(x,0)}
+ t.phase='done'
+}
+function wxStep(action,key){
+ if(!wxWaiting(s))return;
+ const t=s.vn.wx;
+ if(action==='add')wxFriend(s,key);
+ if(action==='join')wxJoin(s);
+ if(action==='open')wxOpenGroup(s);
+ if(action==='send')wxRespond(s,key);
+ if((action==='finish'&&t.phase==='sent')||action==='skip'){
+  wxShortcut(s);draw();if(vnSample)return vnSampleScene(2);return goDay()
+ }
+ draw();wxTutorial()
+}
+function wxTutorial(){
+ if(!wxWaiting(s))return;
+ vnDispose();
+ const t=s.vn.wx,p=t.phase;
+ const names={friends:'新的朋友',join:'新的朋友',inbox:'微信',reply:'306 全员到齐 (4)',sent:'306 全员到齐 (4)'};
+ const join=p==='join',friends=join||p==='friends',sent=p==='sent';
+ const badge=(n,head,text)=>`<div class="wxLesson"><small>微信初体验　${n} / 3</small><b>${head}</b><p>${text}</p></div>`;
+ const more=vnSample?'去看晚上的群消息':'继续今天';
+ let content;
+ if(friends){
+  content=`<div class="wxFriendBody">${badge(1,join?'三个室友都加好啦':'先加上三位新室友',join?'可可创建了「306 全员到齐」，邀请你加入群聊。':'可可把手机递过来。三条好友申请一前一后跳了出来。')}
+   <div class="wxFrLabel">来自 306 寝室　${t.friends.length} / 3</div>
+   ${wxRoommates.map(k=>`<div class="wxFrLine">${phFace(k)}<span><b>${people[k]}</b><small>${esc(wxGreetings[k])}</small></span>${t.friends.includes(k)?'<em>已添加</em>':`<button aria-label="接受${people[k]}的好友申请" onclick="wxStep('add','${k}')">接受</button>`}</div>`).join('')}
+   ${join?`<button class="wxFrGo" onclick="wxStep('join')">加入群聊 · 306 全员到齐</button>`:''}
+   </div>`
+ }else if(p==='inbox'){
+  content=`<div class="wxFriendBody">${badge(2,'找到有红点的会话','群里有人说话了。点开「306 全员到齐」，看看她们发了什么。')}
+   <button class="vnNotice wxFrGroup" onclick="wxStep('open')"><span class="wxAvatar">${phFace('dorm')}<strong class="phDot">${phUnseen('dorm')}</strong></span><b>306 全员到齐 (4)<small>唐可可 · 新室友们，今晚一起去吃饭吗？</small></b>${icon('right',17)}</button>
+   ${wxRoommates.map(k=>`<div class="wxFrLine wxFrContact">${phFace(k)}<span><b>${people[k]}</b><small>${esc(wxGreetings[k])}</small></span></div>`).join('')}</div>`
+ }else{
+  const bubbles=phThread('dorm').filter(m=>m.seq>=t.start).map(m=>`<div class="phMsg ${m.from==='me'?'mine':''}">${phFace(m.from)}<div>${m.from==='me'?'':'<small>'+esc(people[m.from])+'</small>'}<div>${esc(m.text)}</div></div></div>`).join('');
+  content=`<div class="phChatLog" id="wxTeachLog"><small class="phDay">唐可可邀请你加入了群聊</small>${bubbles}</div>
+  <div class="wxFrReply">${sent?`${badge(3,'消息已发送','以后从「手机 → 微信」就能找到她们。日常聊天每天每个会话一次，剧情回复另算，今天这条不占次数。')}<button class="wxFrGo" onclick="wxStep('finish')">${more}</button>`:
+  `<div class="vnSelect"><div>3 / 3　选一句发到群里 · 不消耗行动</div>${wxAnswers.map(([text],i)=>`<button onclick="wxStep('send',${i})"><span>${text}</span>${icon('send',16)}</button>`).join('')}</div>`}</div>`
+ }
+ dlg.className='vnDlg';
+ dlg.innerHTML=`<section class="vnScreen vnWX" style="--plate:url('art/vn/bg1.webp')" aria-label="微信初次教学"><div class="vnBG"></div>
+ <section class="phone ipGlass ip-thread isWx vnPhone wxTeach">${phoneStatus().replace(/<time>[^<]+/,'<time>14:16')}
+ <div class="ipBar"><button class="ipBack" onclick="${vnSample?'vnSampleExit()':'closeModal()'}">${icon('left',21)}${vnSample?'退出':'稍后'}</button>
+ <h1>${names[p]}</h1>${!friends&&!sent?`<button onclick="wxStep('skip')">跳过</button>`:''}</div>${content}<div class="vnBar"></div></section></section>`;
+ if(!dlg.open)dlg.showModal();
+ const log=$('wxTeachLog');if(log)log.scrollTop=log.scrollHeight;
+ if(join)dlg.querySelector('.wxFrGo')?.scrollIntoView({block:'nearest'})
+}
+function wxResumeEntry(){
+ if(!wxWaiting(s))return '';
+ const phase=s.vn.wx.phase;
+ return `<button class="vnNotice" onclick="wxTutorial()">${phFace('dorm')}<b>微信初体验<small>${{friends:'接受室友的好友申请',join:'加入 306 群聊',inbox:'打开新消息',reply:'回复室友',sent:'查看回复'}[phase]}</small></b>${icon('right',15)}</button>`
+}
+
+;
 const vnSample=typeof location!=='undefined'&&(location.hash==='#september'||/(?:^|[?&])sample=1(?:&|$)/.test(location.search||''));
 const vnMarks={"qing":[446,887,224,191,291,185,262,261,41],"zhou":[453,887,216,161,286,154,260,226,38],"su":[445,887,204,201,270,188,250,263,36],"wang":[448,887,183,172,251,159,232,242,33],"ke":[510,1024,246,219,323,208,294,291,45],"mian":[524,1024,253,214,329,203,303,286,45],"ruo":[502,1024,266,215,340,212,309,289,44]};
 let vnSession=null;
@@ -5992,7 +6163,7 @@ function vnStrip(){
  if(!v)return '';
  
  const progress=v.book.filter(o=>vnShared.find(e=>e.id===o.id)).length;
- return `<div class="vnStrip"><button onclick="vnLibrary()"><span>${icon('book',16)} ${v.route?esc(vnTitles[v.route]):'九月 · 共通线'}</span><span>${v.route?'故事回顾':progress+' / 15　查看邀请'} ${icon('right',15)}</span></button>${vnTryButton()}</div>`
+ return `<div class="vnStrip"><button onclick="vnLibrary()"><span>${icon('book',16)} ${v.route?esc(vnTitles[v.route]):'九月 · 共通线'}</span><span>${v.route?'故事回顾':progress+' / 15　查看邀请'} ${icon('right',15)}</span></button>${vnTryButton()}${wxResumeEntry()}</div>`
 }
 function vnTryButton(){
  const v=s.vn;
@@ -6005,6 +6176,7 @@ function vnBookTrial(el){
 }
 function vnInbox(){
  if(!s.vn)return '';
+ if(wxWaiting(s))return wxResumeEntry();
  const p=byId(s.pending,s),n=s.vn.book.filter(item=>byId(item.id,s)?.chat).length;
  return (p?.chat?`<button class="vnNotice" onclick="goDay()">${phFace(p.contact==='306'?'dorm':p.contact)}<b>${esc(p.chat)}<small>${esc(p.title)}</small></b><em>待回复</em></button>`:'')+
  (n?`<button class="vnArchive" onclick="vnLibrary(true)">九月聊天记录 <span>${n} 段　›</span></button>`:'')
@@ -6248,6 +6420,7 @@ function vnSelect(i){
 function vnContinue(plan=false){
  const r=vnSession;if(!r?.end||r.state!==s)return;
  if(r.replay)return vnClose();
+ if(r.e.num===2&&wxWaiting(s))return wxTutorial();
  if(vnSample){if(r.e.num===3)return vnSampleExit();return vnSampleScene(r.e.num)}
  vnDispose();if(plan)gotoPage(8);else goDay()
 }
@@ -6256,7 +6429,7 @@ function vnEnd(r){
  r.end=true;const el=vnPanel(r),v=s.vn;
  let route=r.e.num===15&&v?.route?'<h3>进入主线 · '+esc(vnTitles[v.route])+'</h3>':'';
  el.innerHTML=`<div class="vnResult">${r.replay?'':route+(r.e.chat||r.e.num?'<p>'+esc(r.summary||'')+'</p>':'<p>已记入手帐 · '+esc(r.e.title)+'</p>')+sceneChanges(r.changes)+(r.e.num===14?vnTryButton():'')}
- <div><button onclick="vnContinue()">${vnSample?(['','下一场 · 306','下一段 · 微信','结束试玩'][r.e.num]):r.replay?'返回记录':s.date===r.d?'按日程继续':'继续至 '+md(r.d)} ${icon('right',16)}</button>${r.replay||vnSample?'':'<button onclick="vnContinue(true)">调整日程</button>'}</div></div>`
+ <div><button onclick="vnContinue()">${!r.replay&&r.e.num===2&&wxWaiting(s)?'和室友加微信':vnSample?(['','下一场 · 306','下一段 · 微信','结束试玩'][r.e.num]):r.replay?'返回记录':s.date===r.d?'按日程继续':'继续至 '+md(r.d)} ${icon('right',16)}</button>${r.replay||vnSample||wxWaiting(s)?'':'<button onclick="vnContinue(true)">调整日程</button>'}</div></div>`
  if(r.e.chat)vnBottom()
 }
 function vnBottom(){const feed=$('vnFeed');feed.scrollTop=feed.scrollHeight}
@@ -7822,11 +7995,13 @@ function stepSchedule(s,auto,animate){
  return {log:finishDay(s)}
 }
 function advance(s){
+ if(wxWaiting(s))wxShortcut(s,true);
  if(s.pending)throw Error('请先处理剧情');
  if(campusNeeds(s))campusEnrollDefault(s);
  return stepSchedule(s,true,false).log
 }
 function simulate(s,until,auto,animate=false){
+ if(wxWaiting(s)){if(auto)wxShortcut(s,true);else return {tutorial:true,done:0}}
  let done=0;
  while(s.date<=until&&done<370){
   if(campusNeeds(s)){
@@ -8303,7 +8478,7 @@ function chatHabit(s,key){
 }
 const chatKeys=['dorm',...Object.keys(people)];
 function chatAllowed(s,key){
-  return chatKeys.includes(key)&&(key!=='zhou'||!!s.flags.met)
+  return wxReady(s,key)&&chatKeys.includes(key)&&(key!=='zhou'||!!s.flags.met)
 }
 function chatPush(s,key,text,from,date,topic=null){
   if(!chatAllowed(s,key)||typeof text!=='string'||!text.trim())return;
@@ -8320,6 +8495,7 @@ function ensureChat(s){
   if(!Number.isSafeInteger(t.serial))t.serial=0;
   for(const k of chatKeys){
     if(!Array.isArray(t.threads[k]))t.threads[k]=[];
+    if(!wxReady(s,k))continue;
     if(!chatAllowed(s,k)){t.threads[k]=[];delete t.later[k];continue}
     if(!Number.isSafeInteger(t.turn[k]))t.turn[k]=0;
     if(!Number.isSafeInteger(t.times[k]))t.times[k]=0;
@@ -8529,6 +8705,7 @@ function snsRecent(x,log){
   if(story.id==='firstTable'&&f.handsPic)return ['mian','新生相册里那四只手，我居然一眼就能分清谁是谁。','指尖离手机最近的是可可。'];
   if(story.id==='namePhoto'&&f.startLine)return ['ruo','看见一张自己起跑前的照片。我喜欢发令枪响之前的自己。','我打算把它放进训练日记。'];
   if(story.id==='firstKey'&&f.together)return ['zhou','家务表重写了两遍，最后只用了两行。','第三行空着，留给补充条款。'];
+  if(x.vn&&story.id==='channelStart'&&f.channel)return ['ke','今晚十一点四十七分，第一条片子。刚发现自己紧张得把筷子拿反了。','谢谢你等着首播。'];
   if(story.id==='channelStart'&&f.channel)return ['ke','《可可与晴天》开张！第一位观众已经在给我推荐第二家店了。','是馄饨摊老板，真的很会挑。'];
   if(story.id==='augBus'&&f.mianSpeaks)return ['mian','今天站在台上说完第一句，才发现自己一直捏着话筒线。','那个瞬间，谢谢你在。'];
  }
@@ -8659,7 +8836,7 @@ function momentsPage(){
  const z=s.sns,mine=snsFilterState.owner===s&&snsFilterState.mine;
  const cards=z.feed.map((p,i)=>{
   const me=p.author==='me',name=me?heroName(s):people[p.author],id=Object.keys(people).indexOf(p.author);
-  if(mine&&!me||!me&&id<0||p.author==='zhou'&&!s.flags.met)return '';
+  if(!wxReady(s,p.author)||mine&&!me||!me&&id<0||p.author==='zhou'&&!s.flags.met)return '';
   return `<article class="snsStory"><div class="snsAuthor">${me?heroFace():`<button class="snsFace snsA${id}" aria-label="与${esc(name)}聊天" onclick="phOpen('thread','${Object.keys(people)[id]}')">${phFace(p.author)}</button>`}
   <div><strong>${esc(name)}</strong><small>${p.date===s.date?'今天':esc(md(p.date))}${me?' · '+esc(snsCircle[p.scope]):''}</small></div></div>
   <p>${esc(p.text)}</p>${snsFoot(p,0,i)}</article>`
@@ -9670,7 +9847,7 @@ const wxNames={inbox:'微信',contacts:'通讯录',discover:'发现',wxme:'我',
 const phPlanners=['calendar','business','journal'];
 let phExpanded=false,phView='home',phKey='dorm',phQuantity=1,phLimit=7,phHistory=[];
 function phReset(){phExpanded=false;phView='home';phKey='dorm';phQuantity=1;phLimit=7;phHistory=[]}
-function phName(k){return k==='dorm'?'306 寝室群':people[k]}
+function phName(k){return k==='dorm'?(s.vn?.wx?.joined?'306 全员到齐':'306 寝室群'):people[k]}
 function phFace(k){
  if(k==='me')return heroFace(heroNick(s),'phFace');
  if(k==='dorm')return `<span class="phFace wxGroup" aria-hidden="true">${['ke','mian','me','ruo'].map(phFace).join('')}</span>`;
@@ -9767,7 +9944,7 @@ function phoneClock(){
  return `<section class="ipSchedule"><strong>${phoneTime()}</strong>${md(s.date)}　${week(s.date)}<div>${slots.map((name,i)=>`<div class="${i===now?'ipNow':''}"><time>${clock[i]}</time><b>${name}</b><span>${esc(lockedStory(s,s.date,i)||planName(s.plan[i],i))}</span></div>`).join('')}</div><button class="btn" onclick="gotoPage(8)">查看日程${icon('right')}</button></section>`
 }
 
-function phKeys(){return ['dorm',...Object.keys(people).filter(k=>k!=='zhou'||s.flags.met)]}
+function phKeys(){return chatKeys.filter(k=>chatAllowed(s,k))}
 function phThread(k){return s.chat.threads[k]||[]}
 function phUnseen(k){return phThread(k).filter(m=>!m.read&&m.from!=='me').length}
 function phCount(){return total(phKeys().map(phUnseen))}
@@ -9885,7 +10062,7 @@ function phContacts(){
  const rel={zhou:f.dating?'恋爱第 '+days+' 天 · '+(f.together?'同居中':'交往中'):f.met?'美食社学长':'还未认识 · 去美食社',ke:'室友 · '+(f.channel?'共同主创':'美食搭子'),mian:f.outsource?'实习中 · 已离开团队':f.fair?'内容策划 · 分成 30%':'室友 · 视频后期',ruo:'室友 · 田径队',su:f.brand?'品牌合伙人':'高中同学 · 服装店主',wang:'新闻摄影课老师'};
  return `<div class="stack"><section class="phWhite">
  <div class="row"><b>人际关系</b><small>好感 / 100</small></div>
- ${Object.entries(people).map(([k,name])=>{
+ ${Object.entries(people).filter(([k])=>wxReady(s,k)).map(([k,name])=>{
  const stranger=k==='zhou'&&!f.met;
  return `<div class="phContact">
  <button onclick="${stranger?`invite('zhou')`:`phOpen('thread','${k}')`}">${phFace(k)}<span><b>${name}</b><small>${rel[k]}</small></span></button>
@@ -10217,6 +10394,7 @@ function customSlot(i,mode='',g=''){
 }
 function availableFor(k,i){return canEditSlot(s,i)&&!s.plan[i].fixed&&allowed(s,k,i)}
 function invite(k){
+ if(!wxReady(s,k))return toast('加上室友微信后就可以约见了');
  if(!Object.hasOwn(people,k))return;
  const a={zhou:s.flags.met?'date':'club',ke:'cafe',mian:'talk',ruo:'walk',su:'model',wang:'class'}[k];
  const indexes=[3,4,5,1,2,0].filter(i=>availableFor(a,i));
@@ -10324,6 +10502,7 @@ function runTo(d,auto,animate=d===s.date&&!auto){
  if(s.journey?.start==null||s.journey.until!==d)s.journey={start:s.date,until:d};
  s.journey.fast=!animate;
  const start=s.journey.start,r=simulate(s,d,auto,animate);cal=null;
+ if(r.tutorial){draw();return wxTutorial()}
  if(r.enroll){draw();gate5={state:s,date:s.date,until:d,animate,resume:d>s.date};campusPanel();return}
  if(r.event){draw();story(d);return}
  if(r.offer){draw();askMoment5();return}
@@ -10731,7 +10910,7 @@ function todayPage(){
   p?.fixed&&!['skip','leave'].includes(p.mode)?p.fixed.place:acts[p?.id]?.[1];
  const here=where&&where!=='住处'?where:homeLabel(s);
  const primary=need&&!journey?'scheduleCampus()':'goDay()';
- let button=need?'选课与社团':offer?'回应临时事件':s.pending?(e?.chat?'回复微信':'继续剧情'):finished?'查看日结算':journey?'继续快进':f||resolved?'继续今天':'开始今天';
+ let button=need?'选课与社团':wxWaiting(s)?'继续微信教学':offer?'回应临时事件':s.pending?(e?.chat?'回复微信':'继续剧情'):finished?'查看日结算':journey?'继续快进':f||resolved?'继续今天':'开始今天';
  let tag='今日一刻',heading=name,copy='',open='',symbol='sun';
  if(need){
   tag='今日 · '+campusLabel(s);heading='新学期的第一张课表';symbol='book';
@@ -10928,7 +11107,7 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 7.0</small></section>`
+ <small class="version">Ver. 7.1</small></section>`
 }
 function returnTitle(){closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
