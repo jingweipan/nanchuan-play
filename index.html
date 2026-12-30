@@ -562,9 +562,9 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
 .caResult{margin:9px 0;font-size:14px}
 .caPanel summary{line-height:1.7}
 .caGains,.caBudget{display:flex;flex-wrap:wrap;align-items:center;gap:3px 11px;font-variant-numeric:tabular-nums;font-size:13px;font-weight:550;line-height:1.45;color:#584ca6}
-.caGains span,.caBudget span,.caBudget strong{white-space:nowrap}
+.caGains span,.caBudget span{white-space:nowrap}
 .caGains{margin-top:5px}
-.caRequired .caGains{justify-content:center;gap:2px 10px}
+.caRequired .caGains{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:3px clamp(5px,2vw,12px);margin-top:7px}
 .caOption .caGains{padding-top:7px;margin-top:auto;width:100%;align-items:flex-start}
 .caOption.club .caGains{color:#2b6a72}
 .caGains .caStrain,.caBudget .caStrain{color:#a45618}
@@ -576,8 +576,8 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
 .caOption:disabled .caGains span{color:#74768e}
 @media(max-width:560px){
  .caRequired .caGains,.caOption .caGains{font-size:12px}
+ .caOption .caGains:has(>span:nth-child(4):last-child){display:grid;grid-template-columns:repeat(2,max-content);column-gap:15px}
  .caBudget{font-size:13px;gap:5px;justify-content:space-between}
- .caBudget small{flex-basis:100%}
  .caPanel{gap:11px}.caHead{padding:11px 12px}.caHead strong{font-size:14px}
  .caCards{gap:8px}.caOption{padding:10px}.caOption strong{font-size:14px}.caOption small,.caRequired small{font-size:12px}
  .caPick{right:7px;top:10px;width:18px;height:18px;font-size:14px}
@@ -587,6 +587,7 @@ body.opShowing{overflow:hidden;overscroll-behavior:none}
  .caPanel .caLegend small{font-size:12px}.caFoot{padding-bottom:max(9px,env(safe-area-inset-bottom))}
 }
 @media(max-width:360px){
+ .caHead strong{font-size:13px;gap:6px}
  .caRequired>span{font-size:12px;padding:0 1px}.caOption{padding:8px}
  .caRow{gap:6px}.caLegend span{padding:2px 6px}.caPanel summary{font-size:14px}
  .caCell{font-size:12px;padding:5px 1px}
@@ -1758,6 +1759,11 @@ dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:1
 .vnRibbon span{display:flex;align-items:center;gap:5px;opacity:.94}
 .vnRibbon nav{display:flex;pointer-events:auto;gap:1px;background:#11192576;border:1px solid #fff5;border-radius:32px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:2px}
 .vnRibbon button,.vnFoot button,#vnLog button{font-size:14px;background:none;color:white;line-height:1.2;min-height:38px;display:inline-flex;align-items:center;justify-content:center;min-width:42px;border:0;padding:0 12px;border-radius:22px}
+.vnRibbon time{white-space:nowrap;display:inline-block}
+@media(max-width:340px){.vnRibbon:has(#vnMusic802) strong{font-size:13px;letter-spacing:0}}
+#vnMusic802[aria-pressed=true] .musicOff,#vnMusic802[aria-pressed=false] .musicOn{display:none}
+#vnMusic802[aria-pressed=true]{color:var(--gold);background:transparent}
+@media(max-width:360px){.vnRibbon:has(#vnMusic802) button{min-width:30px;padding:0 5px}}
 .vnRibbon button[aria-pressed=true],.vnRibbon button:hover{background:#fcf3d939}
 #vnPane{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,transparent,#10192896 20%,#101828b8 100%);padding:46px var(--gutter) calc(16px + var(--safeB));color:white}
 #vnWords{display:flex;max-width:1000px;margin:auto;flex-direction:column;cursor:pointer}
@@ -3629,7 +3635,7 @@ const chapters=[
 const chapter=d=>d>='2027-09-01'?12:(+d.slice(5,7)+3)%12;
 const goals={enjoy:'享受生活',love:'甜蜜恋爱',study:'用心读书',career:'经营事业',friends:'珍惜友情',fit:'规律作息'};
 const names={looks:'颜值',aura:'气质',study:'智力',sport:'运动',social:'社交',discipline:'自律',greed:'贪食',lazy:'懒惰',appetite:'食量',fame:'人气',mood:'心情',full:'饱腹'};
-const skills={photo:'摄影',makeup:'化妆',style:'穿搭',cook:'厨艺',edit:'视频制作',taste:'美食品鉴',camera:'镜头表现',biz:'商业谈判',model:'服装模特',live:'直播'};
+const skills={photo:'摄影',makeup:'化妆',style:'穿搭',cook:'厨艺',edit:'剪辑',taste:'品鉴',camera:'上镜',biz:'谈判',model:'模特',live:'直播'};
 const people={zhou:'周予安',ke:'唐可可',mian:'陈雨眠',ruo:'林若曦',su:'苏雨桐',wang:'王老师'};
 const bodyLabels=['体重 kg','胸围 cm','腰围 cm','臀围 cm','大腿围 cm','小腿围 cm','上臂围 cm'];
 const items=['矿泉水','巧克力','薯片','面膜','曲奇','可乐','奶茶','小蛋糕','冰淇淋','泡面','混合坚果','水果'];
@@ -3814,7 +3820,7 @@ const acts={
  job:['咖啡店轮班','咖啡店',0,null,'career',9,{biz:.04,discipline:.17,social:.09},'基础时薪稳定，沟通与谈判能力影响小费。'],
  tutor:['一对一家教','自习室',0,null,'career',8,{study:.18,major:.19,live:.08},'智力和采编水平越高，家教报酬越高。'],
  assist:['影棚助理','摄影棚',0,null,'career',7,{photo:.08,style:.06,model:.03},'学习灯光与造型，摄影能力影响日薪。'],
- column:['专栏约稿','编辑部',0,null,'career',13,{major:.36,edit:.13,fame:.26},'凭新闻采编和剪辑经验接稿，稿酬随水平提高。'],
+ column:['专栏约稿','编辑部',0,null,'career',13,{major:.36,edit:.13,fame:.26},'用采访和剪辑经验接稿，稿酬随水平提高。'],
  business:['接拍本地商单','摄影棚',0,null,'career',13,{biz:.12,photo:.06,major:.1},'摄影和谈判决定报价，客户验收后才结尾款。'],
  meeting:['和团队开会','工作室',0,null,'career',6,{biz:.14,mian:1.3,ke:1.3,trust:.22},'和可可、雨眠对齐下一支视频的分工。'],
  brand:['选款和样衣打版','设计室',36,null,'career',10,{style:.16,biz:.12,su:1},'和雨桐挑选样衣，验收后收取尾款。'],
@@ -3851,7 +3857,7 @@ function heroLine(x,t){
 
 ;
 // Daily decisions and previews share one simulation. Nothing here reads the DOM or draws RNG.
-const statLabels={major:'新闻采编',...skills,study:'智力',sport:'运动',social:'社交',discipline:'自律',looks:'颜值',aura:'气质',fame:'人气',...people,
+const statLabels={major:'新闻',...skills,study:'智力',sport:'运动',social:'社交',discipline:'自律',looks:'颜值',aura:'气质',fame:'人气',...people,
  trust:'信任',bond:'默契',spark:'心动',fans:'粉丝',mood:'心情',greed:'贪食',lazy:'懒惰',appetite:'食量',
  stress:'压力',cash:'余额',full:'饱腹',weight:'体重'};
 const statKeys=Object.keys(statLabels);
@@ -4147,10 +4153,10 @@ const routes={
  shop:['在家追剧或探店两次',(s,n)=>n('home','cafe')>=2],
  spa:['追剧两次，或给家里打两次电话',(s,n)=>n('home')>=2||n('family')>=2],
  train:['参加两次课堂学习或自习',(s,n)=>n('class')>=2],
- press:['整理两次课堂笔记，或新闻采编达到 18',(s,n)=>n('review')>=2||s.major>=18],
+ press:['整理两次课堂笔记，或「新闻」达到 18',(s,n)=>n('review')>=2||s.major>=18],
  practice:['出门拍过两次照片',(s,n)=>n('photo')>=2],
  shoot:['摄影两次、摄影达到 1.5 或开通账号',(s,n)=>n('photo')>=2||precise(s.photo)>=1.5||s.flags.channel],
- edit:['拍一次美食视频、视频制作达到 1.5 或开通账号',(s,n)=>n('shoot')||precise(s.edit)>=1.5||s.flags.channel],
+ edit:['拍一次美食视频、剪辑达到 1.5 或开通账号',(s,n)=>n('shoot')||precise(s.edit)>=1.5||s.flags.channel],
  job:['在校园度过三天，或余额低于 260 元',s=>s.paths.days>=3||s.cash<260],
  volunteer:['串门两次或跟雨眠聊过三次',(s,n)=>n('friends')>=2||n('talk')>=3],
  garden:['和若曦散步三次',(s,n)=>n('walk')>=3],
@@ -4161,7 +4167,7 @@ const routes={
  danceFit:['慢跑三次或参加舞蹈社活动',(s,n)=>n('workout')>=3||s.campus?.current?.records?.dance?.attend],
  swim:['慢跑或排练舞步累计五次',(s,n)=>n('workout','danceFit')>=5],
  thrift:['练习两次妆容或穿搭达到 2',(s,n)=>n('practice')>=2||precise(s.style)>=2],
- improv:['练习三次口播或镜头表现达到 2',(s,n)=>n('train')>=3||precise(s.camera)>=2],
+ improv:['练习三次口播或「上镜」达到 2',(s,n)=>n('train')>=3||precise(s.camera)>=2],
  model:['练习三次妆容，或收到拍摄邀请',(s,n)=>n('practice')>=3||s.flags.modelJob||s.mobile?.offers?.some(o=>phCampaigns[o.i]?.[3]==='model')],
  travel:['校园摄影、探店或室友聚餐累计五次',(s,n)=>n('photo','cafe','dinner')>=5],
  meeting:['和可可开通账号',s=>s.flags.channel],
@@ -7202,8 +7208,70 @@ function vnHero(a,view=1){
  return `<div id="vnHeroStage" data-name="${esc(heroName(s))}" data-ids="${ids.join(',')}" data-kg="${a?.kg??a?.weight??s.weight}" data-view="${view}" data-paused="${+matchMedia('(prefers-reduced-motion: reduce)').matches}">
  <div class="wcFigure"></div><button class="wcLoader" hidden>载入立绘</button></div>`
 }
+// One shared media element. Scene boundaries, rather than individual lines, control playback.
+const chapterMusic802=(()=>{
+ let track=null,scene=null,enabled=true,away=false;
+ const eligible=e=>!!e.main&&!e.chat&&e.date?.startsWith('2026-09-');
+ function paint(){
+  if(!scene)return;
+  const button=$('vnMusic802');if(!button)return;
+  const playing=!!track&&!track.paused&&!track.error;
+  button.setAttribute('aria-pressed',String(playing));
+  button.title=track?.error?'重试播放音乐':playing?'暂停音乐':'播放音乐';
+  button.setAttribute('aria-label',button.title);
+ }
+ function audio(){
+  if(track)return track;
+  if(typeof Audio!=='function')return null;
+  const a=new Audio();
+  a.id='storyTrack802';a.hidden=true;a.loop=true;a.preload='auto';
+  for(const event of ['playing','pause','error'])a.addEventListener(event,paint);
+  a.src='audio/chapter01.mp3';document.body.appendChild(a);
+  track=a;return a
+ }
+ function sync(){
+  if(!scene||!enabled||document.hidden||away){
+   if(track&&!track.paused)track.pause();
+  }else{
+   const a=audio();
+   if(a?.paused&&!a.error){
+    try{a.play()?.then(paint,paint)}catch{paint()}
+   }
+  }
+  paint()
+ }
+ function toggle(){
+  if(!scene)return;
+  enabled=!track||track.paused||!!track.error;
+  if(enabled&&track?.error)track.load();
+  sync()
+ }
+ function prepare(){
+  if(!enabled)return;
+  const a=audio();if(!a)return;
+  // Register the element on the admission gesture. Pause in the same task, before the silent lead-in.
+  try{a.currentTime=0;a.play()?.catch(()=>{});a.pause()}catch{}
+ }
+ function enter(r){
+  if(!eligible(r.e))return;
+  scene=r;
+  if(r.e.id==='common01'&&r.at===0&&track)track.currentTime=0;
+  // Browsers can refuse sound after a timed intro. Retry on the next story gesture.
+  r.node.addEventListener('click',ev=>{
+   if(scene===r&&enabled&&track?.paused&&!ev.target.closest('#vnMusic802'))sync()
+  },true);
+  sync()
+ }
+ function leave(r){if(scene===r){scene=null;sync()}}
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('pagehide',()=>{away=true;sync()});
+ window.addEventListener('pageshow',()=>{away=false;sync()});
+ return {eligible,prepare,enter,leave,toggle}
+})();
+
 function vnDispose(){
  const r=vnSession;if(!r)return;
+ chapterMusic802.leave(r);
  vnSession=null;r.performance?.release();r.room?.release();clearTimeout(r.timer);clearTimeout(r.next);cancelAnimationFrame(r.raf);
  if(!r.replay&&!r.done&&s===r.state&&s.pending===r.e.id&&s.vn){
   s.vn.cursor={id:r.e.id,at:r.at};put('auto',s)
@@ -8117,8 +8185,8 @@ function vnPlay(e,d,memory=null,chatReturn=false){
   auto:false,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,stage:vnBG(e)};
  dlg.className='vnDlg';dlg.innerHTML=`<section class="vnScreen scene${r.stage} ${e.chat?'vnWX':''}" style="--plate:url('art/vn/bg${r.stage}.webp')" aria-label="${esc(e.title)}">
  <div class="vnBG"></div>${e.chat?vnPhone(e):`<div id="vnCast" aria-hidden="true">${vnHero(memory||{ids:wornIds(s),kg:s.weight})}<div id="vnOther"></div></div>
- <div class="vnVeil"></div><div class="vnRibbon"><div><small>${vnSample?'试玩 · ':r.replay?'回看 · ':''}${esc(vnLabel(e))}　 ${md(e.date)}　${clock[storyHour(e)]}</small><strong>${esc(e.title)}</strong><span>${icon('pin',14)} ${esc(e.where)}</span></div>
- <nav><button id="vnBacklog" onclick="vnLog()">回看</button><button id="vnAuto" onclick="vnAuto()">自动</button><button onclick="vnSkip()" id="vnSkip">快进</button><button onclick="vnClose()" aria-label="暂时退出">${icon('x',17)}</button></nav></div>
+ <div class="vnVeil"></div><div class="vnRibbon"><div><small>${vnSample?'试玩 · ':r.replay?'回看 · ':''}${esc(vnLabel(e))}　 <time>${md(e.date)}　${clock[storyHour(e)]}</time></small><strong>${esc(e.title)}</strong><span>${icon('pin',14)} ${esc(e.where)}</span></div>
+ <nav>${chapterMusic802.eligible(e)?`<button type="button" id="vnMusic802" aria-label="播放音乐" aria-pressed="false" onclick="chapterMusic802.toggle()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="musicOn" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="musicOff" d="m16 10 5 5m0-5-5 5"/></svg></button>`:''}<button id="vnBacklog" onclick="vnLog()">回看</button><button id="vnAuto" onclick="vnAuto()">自动</button><button onclick="vnSkip()" id="vnSkip">快进</button><button onclick="vnClose()" aria-label="暂时退出">${icon('x',17)}</button></nav></div>
  <div id="vnPane"><div id="vnWords"><div class="vnWho"><b id="vnSpk"></b><i></i></div><p id="vnLine" aria-live="polite"></p>
  <div class="vnFoot"><span id="vnCount"></span><i></i><button onclick="vnNext()" id="vnNext">继续　▾</button></div></div><div id="vnAnswers" hidden></div></div>
  <div id="vnLog" hidden></div>`}</section>`;
@@ -8130,6 +8198,7 @@ function vnPlay(e,d,memory=null,chatReturn=false){
   if(!replay)vnChatTick(r);else{vnEnd(r);$('vnFeed').scrollTop=0}
  }else{
   r.node.addEventListener('click',ev=>{if(!ev.target.closest('button,#vnAnswers,#vnLog,.wcLoader'))vnNext()});
+  chapterMusic802.enter(r);
   vnLine();portrait73.preloadRoom(r)
  }
 }
@@ -9093,7 +9162,7 @@ function personalActions80(x,log){
 function editorial80(x){
  if(x.id!=='sep'||x.annual||x.date>'2027-08-31')return '';
  const n=personalActions80(x).count('press','column');
- return '<div class="caNotice"><b>校报头版 · 采写与约稿 '+n+' / 6 次</b><br>大一两学期各修满 10 学分、必修全过、课程均分至少 75，新闻采编达到 65。亲自安排或用模板完成校报采写、专栏约稿共 6 次，八月底结算。</div>'
+ return '<div class="caNotice"><b>校报头版 · 采写与约稿 '+n+' / 6 次</b><br>大一两学期各修满 10 学分、必修全过、课程均分至少 75，「新闻」达到 65。亲自安排或用模板完成校报采写、专栏约稿共 6 次，八月底结算。</div>'
 }
 function campusGrade(s,t,id){
  const e=campusCatalog[id],r=campusRecord(t,id),went=r.attend+r.late+r.early;
@@ -9190,22 +9259,23 @@ function campusResign(id){
   if(campusDrop(s,id))campusChanged();
  });
 }
-// Show a typical full session, not a prediction of next week's state.
+// Course cards describe the direction of practice. Reports keep exact results.
+function campusDirection(key,value){
+ if(!Number.isFinite(value)||!value)return '';
+ const tone=key==='stress'?(value>0?' class="caStrain"':' class="caRelief"'):'';
+ return '<span'+tone+'>'+statLabels[key]+(value>0?'↑':'↓')+'</span>'
+}
 function campusGains(e,details=false){
- const main=Object.keys(e.effect).filter(k=>Object.hasOwn(skills,k));
- const basic=e.kind==='club'?Object.keys(e.effect).slice(0,2):['major',...main.slice(0,details?2:1)];
+ const keys=Object.keys(e.effect);
+ const focus=e.kind==='club'?keys.slice(0,2):['major',...keys.filter(k=>Object.hasOwn(skills,k)).slice(0,details?2:1)];
  const quote=classEffects(s,e);
- const gains=basic.filter(k=>!isSlow(k)).map(k=>'<span>'+(k==='major'?'新闻采编':skills[k]||names[k])+' +'+quote[k]+'</span>');
- const practice=practice79(quote);
- if(practice)gains.push('<span>'+esc(practice)+' · 月末结算</span>');
- const {stress}=e.effect;
- return '<span class="caGains">'+gains.join('')+
-  '<span class="'+(stress>0?'caStrain':'caRelief')+'">压力 '+(stress>0?'+':'')+stress+'</span></span>';
+ const shown=[...focus.filter(k=>!isSlow(k)),...training79,'stress'];
+ return '<span class="caGains">'+shown.map(k=>campusDirection(k,quote[k])).join('')+'</span>'
 }
 function campusWorkload(ids){
- const sum=k=>precise(total(ids.map(id=>classEffects(s,campusCatalog[id])[k]||0)));
- const stress=sum('stress');
- return '<div class="caBudget"><small>每周满勤预估</small><strong>新闻采编 +'+sum('major')+'</strong><span class="'+(stress>0?'caStrain':'caRelief')+'">压力 '+(stress>0?'+':'')+stress+'</span></div>';
+ const effects=ids.map(id=>classEffects(s,campusCatalog[id]));
+ const sum=k=>precise(total(effects.map(x=>x[k]||0)));
+ return '<div class="caBudget"><small>每周满勤</small>'+campusDirection('major',sum('major'))+campusDirection('stress',sum('stress'))+'</div>'
 }
 function campusRow(id,progress=false){
  const e=campusCatalog[id],r=progress?campusRecord(s.campus.current,id):null;
@@ -9245,7 +9315,7 @@ function campusReport(h,open){
 function campusTranscript(c){
  return '<div class="caSub"><b>累计取得 '+c.credits+' 学分</b><small>每学期目标 '+campusMin+' 学分</small></div>'+
  (c.history.length?c.history.slice().reverse().map((h,i)=>campusReport(h,i===0)).join(''):'<div class="caNotice">本学期还没有成绩单。秋季在 1 月 15 日结算，春季在 6 月 30 日结算。</div>')+
- editorial80(s)+'<small>每门课满分 100 分，出勤 48 分、智力 18 分、自律 7 分、新闻采编 11 分、对应技能 16 分。60 分及格。出勤折算后不足一半，最高 59 分。迟到、早退按 65% 出勤计算，请假按 25% 计算。只考核选课后实际开过的课。社团单独评价。</small>';
+ editorial80(s)+'<small>每门课满分 100 分，出勤 48 分、智力 18 分、自律 7 分、新闻 11 分、对应技能 16 分。60 分及格。出勤折算后不足一半，最高 59 分。迟到、早退按 65% 出勤计算，请假按 25% 计算。只考核选课后实际开过的课。社团单独评价。</small>';
 }
 function campusRender(keep=false){
  const d=campusDraft,c=s.campus,t=d.term,ids=[...campusRequired,...d.electives,...d.clubs],credits=campusCredits(ids);
@@ -9259,11 +9329,11 @@ function campusRender(keep=false){
  let body='',footer='';
  if(d.view==='courses'){
   body='<div class="caSub"><b>专业必修 · 6 学分</b><button class="text" onclick="campusSuggest()">推荐搭配 '+icon('right',15)+'</button></div>'+
-  '<small>以下按当前状态估算一次准时到课的收获，实际提升受基础水平、压力和心情影响。</small><div class="caRequired">'+campusRequired.map(id=>'<span>'+campusCatalog[id].name+'<small>'+campusWhen(campusCatalog[id])+'</small>'+campusGains(campusCatalog[id])+'</span>').join('')+'</div>'+
+  '<small>智力和气质在月末结算。</small><div class="caRequired">'+campusRequired.map(id=>'<span>'+campusCatalog[id].name+'<small>'+campusWhen(campusCatalog[id])+'</small>'+campusGains(campusCatalog[id])+'</span>').join('')+'</div>'+
   '<div class="caSub"><b>选修课 · 至少两门</b><small>点已选课程可取消</small></div>'+campusCards(campusElectives,d);
  }else if(d.view==='clubs'){
   body='<div class="caSub"><b>'+(reg?'学年社团招新':'延续秋季社团')+'</b><small>已选 '+d.clubs.length+' 个</small></div>'+
-  '<small>'+(reg?'可以多选或不参加。练习效果受压力和心情影响。':'九月统一招新。可以取消已有社团，确认后本学年无法重新加入。')+'</small>'+campusCards(campusClubs,d);
+  '<small>'+(reg?'可以多选或不参加。运动和气质在月末结算。':'九月统一招新。退社后本学年无法重新加入。运动和气质在月末结算。')+'</small>'+campusCards(campusClubs,d);
  }else if(d.view==='week'){
   body=campusGrid(ids)+campusWorkload(ids);
   if(d.edit){
@@ -9904,8 +9974,8 @@ function scheduleFrame(s,f){
  const changes=changesSince(before,s);
  recordSlot(log,i,changes);
  if(i===5&&log.night76)log.night76.delta={...log.changes[i]};
- if(before.major<30&&s.major>=30)log.notes.push('新闻采编达到 30，解锁专题研讨。');
- if(before.major<60&&s.major>=60)log.notes.push('新闻采编达到 60。完成三次校报采写、视频制作达到 3，就能接专栏约稿。');
+ if(before.major<30&&s.major>=30)log.notes.push('「新闻」达到 30，解锁专题研讨。');
+ if(before.major<60&&s.major>=60)log.notes.push('「新闻」达到 60。完成三次校报采写、「剪辑」达到 3，就能接专栏约稿。');
  if(before.major<85&&s.major>=85)log.notes.push('成为主笔，在专题研讨中还能练习口播。');
  if(before.stress<85&&s.stress>=85)log.notes.push('压力过载 · 兼职报酬下调，休息后再接下一单吧。');
  else if(before.stress<60&&s.stress>=60)log.notes.push('开始紧绷 · 练习效率下降，可以在日程里筛选减压活动。');
@@ -10125,7 +10195,7 @@ const traitDefs={
  love:{name:'两人时光',goal:'love',keys:['date','cook','partner','letter'],desc:'散步、下厨或一起看电影时，两人更有默契。',voice:'有件小事想当面讲给予安听。',bonus:{bond:.32,trust:.15}},
  social:{name:'朋友的集合点',goal:'friends',keys:['friends','cafe','talk','walk','dinner','meeting','volunteer','garden'],desc:'朋友相聚时更放得开，社交能力提升更快。',voice:'有四把椅子就够了，地点随你们挑。',bonus:{social:.19,mood:1}},
  sport:{name:'追风的人',goal:'fit',keys:['walk','workout','travel','swim','danceFit'],desc:'散步、跑步或出游时，运动能力积累更快。',voice:'今天跑到树荫那头，再想要不要继续。',bonus:{sport:.22,stress:-1}},
- work:{name:'镜头搭档',goal:'career',keys:['model','edit','shoot','train','live','business','brand','improv','assist','column'],desc:'拍摄、制作和出镜时，镜头表现与剪辑更熟练。',voice:'我想把刚才那段笑场也剪进去。',bonus:{camera:.035,edit:.035}},
+ work:{name:'镜头搭档',goal:'career',keys:['model','edit','shoot','train','live','business','brand','improv','assist','column'],desc:'参与拍摄和制作时，上镜和剪辑能力提升更快。',voice:'我想把刚才那段笑场也剪进去。',bonus:{camera:.035,edit:.035}},
  care:{name:'睡前仪式',goal:'fit',keys:['spa','family','solo','practice','thrift'],desc:'做饭、打给家人或敷面膜时，能多放松一会儿。',voice:'洗好杯子，关掉通知，今晚就到这里。',bonus:{stress:-1,mood:1}}
 };
 for(const [name,keys] of Object.entries({sport:['go75Rivers','go75Gym','go75Arcade','stretch'],home:['night75Early'],study:['night75Prep','go75Read','go75Desk'],care:['night75Care'],work:['night75Cut','go75Collab'],social:['night75Call'],food:['go75Soup','go75Taste'],sweet:['go75Cake','go75Taster']}))traitDefs[name].keys.push(...keys);
@@ -12277,10 +12347,12 @@ function traitOpen(id){
  const t=traitDefs[id];
  modal(t.name,`<div class="stack"><div class="msg">「${t.voice}」</div><p>${t.desc}</p></div>`)
 }
+const oldStatKeys802={专业能力:'major',新闻采编:'major',视频制作:'edit',美食品鉴:'taste',镜头表现:'camera',商业谈判:'biz',服装模特:'model'};
+const oldStatPattern802=new RegExp(Object.keys(oldStatKeys802).join('|'),'g');
 function pastNote78(text){
  if(typeof text!=='string')return '';
  if(/^「[^」]+」已经过半，手帐里画了 \d+ 颗星。$/.test(text))return '';
- return text.replace(/精力[ +−\-0-9.]+[， ]?/g,'').replace(/，?今晚精力少恢复 18，压力多 8。/g,'').replace(/，精力少恢复 \d+ 点/g,'').replace(/专业能力/g,'新闻采编').replace(/学业(?= [0-9+−])/g,'智力').replace(/^心愿成真「[^」]+」 /,'')
+ return text.replace(/精力[ +−\-0-9.]+[， ]?/g,'').replace(/，?今晚精力少恢复 18，压力多 8。/g,'').replace(/，精力少恢复 \d+ 点/g,'').replace(oldStatPattern802,name=>statLabels[oldStatKeys802[name]]).replace(/学业(?= [0-9+−])/g,'智力').replace(/^心愿成真「[^」]+」 /,'')
 }
 function growthRecord(){
  modal('成长记录',`<div class="stack">${s.growth.history.map(h=>`<div class="grRecord"><small>${yd(h.date)}</small><div>${esc(pastNote78(h.text))}</div></div>`).join('')||'<p>养成新习惯后，可以在这里回顾它带来的变化。</p>'}</div>`)
@@ -13055,20 +13127,20 @@ function forecastDetails79(){
 }
 function trainingPanel(){
  const next=['tutor','seminar','column'].find(k=>lockHint(s,k));
- const message=next?'下一项 · '+acts[next][0]+'，'+lockHint(s,next):s.major<85?'新闻采编达到 85 后，专题研讨还能锻炼直播表达。':'你已经能独立完成一整期专栏。';
+ const message=next?'下一项 · '+acts[next][0]+'，'+lockHint(s,next):s.major<85?'「新闻」达到 85 后，专题研讨还能锻炼直播表达。':'你已经能独立完成一整期专栏。';
  return `<div class="panel trPanel major79">
- <div class="row"><h2 class="section">${icon('book',19)} 新闻采编</h2><button class="text" onclick="trainingHelp()">成长规则 ${icon('right',15)}</button></div>
+ <div class="row"><h2 class="section">${icon('book',19)} 新闻</h2><button class="text" onclick="trainingHelp()">成长规则 ${icon('right',15)}</button></div>
  <div class="trValue"><span>${majorTitle(s.major)}</span><strong>${precise(s.major)} <small>/ 100</small></strong></div>
  <div class="trTrack"><i style="width:${clamp(s.major)}%"></i>${[20,30,60,85].map(n=>`<b style="left:${n}%"></b>`).join('')}</div>
- <small>上课、采访和写稿能提升采编水平，影响课程成绩和稿酬。</small>
+ <small>「新闻」反映采访和写稿的水平，会影响课程成绩和稿酬。</small>
  <small class="next79">${esc(message)}</small>
  </div>`
 }
 function trainingHelp(){
- modal('新闻采编与练习效率',`<div class="stack trHelp">
+ modal('新闻与练习效率',`<div class="stack trHelp">
  <div class="msg"><b>压力 ${precise(s.stress)} · ${stressLabel(s.stress)}　练习效率 ${Math.round(effortFactor(s)*100)}%</b><br>${stressAdvice(s)}</div>
  <h3>安排学习和工作</h3>
- <div>课程会提升新闻采编水平，也能练习摄影、视频制作等专项能力。智力在月末结算，采编水平随练习即时提升，影响成绩、兼职机会和稿酬。</div>
+ <div>上课能提升「新闻」，也能练习摄影、剪辑等专项能力。「新闻」随练习即时提升，影响成绩、兼职机会和稿酬。智力在月末结算。</div>
  <div class="trUnlock">${Object.entries(prerequisites).map(([k,req])=>{
   const need=lockHint(s,k),met=Object.entries(req).every(([id,n])=>precise(s[id])>=n);
   return `<div><b>${acts[k][0]}</b><small>${Object.entries(req).map(([id,n])=>statLabels[id]+' '+n).join(' · ')}</small><span class="${need?'wait':''}">${need?'未达标':'已达标'}</span>
@@ -13160,7 +13232,7 @@ const storageKey='nanchuan.life.v4.',dlg=$('dlg');
  vnBind();
 let inMemory=false,timer,page=0,cal=null,filter='全部',result=null;
 function get(key){if(vnSample||preview75)return null;try{return JSON.parse(localStorage.getItem(storageKey+key)||'null')}catch{return null}}
-function put(key,obj){if(vnSample||preview75)return true;try{if(key==='auto'&&pre80&&preState80==='pending')fallback80();localStorage.setItem(storageKey+key,JSON.stringify(obj));if(key==='auto'&&!get('saved80'))put('saved80',true);return true}catch{return false}}
+function put(key,obj){if(clearing802)return false;if(vnSample||preview75)return true;try{if(key==='auto'&&pre80&&preState80==='pending')fallback80();localStorage.setItem(storageKey+key,JSON.stringify(obj));if(key==='auto'&&!get('saved80'))put('saved80',true);return true}catch{return false}}
 function valid(v){return v&&v.v===4&&(!v.identity||(cleanName(v.identity.name)&&validBirthday(v.identity.birthday)))&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&isFinite(utc(v.date))&&Number.isFinite(v.cash)&&['weight','fans',...Object.keys(names),...Object.keys(skills),...Object.keys(people)].every(k=>Number.isFinite(v[k]))&&(v.goal==='neutral'||Object.hasOwn(goals,v.goal))&&Array.isArray(v.plan)&&[3,6].includes(v.plan.length)&&v.plan.every(x=>x&&typeof x.id==='string'&&(x.id==='checkin'||Object.hasOwn(acts,x.id)))&&Array.isArray(v.closet)&&v.closet.every(a=>a&&Number.isInteger(a.i)&&clothes[a.i]&&(cat(a.i)==='鞋子'?a.size==='36':sizes.includes(a.size)||(starterOutfits.includes(a.i)&&a.size==='均码')))&&v.stock.length===items.length&&v.month?.ledger&&v.seen&&v.flags&&Array.isArray(v.decisions)&&(!v.pending||byId(v.pending,v))}
 // UI state is transient. Keep the 4.0 namespace and the simulation format.
 // The six underlying slots remain stable for 4.x-7.4 journals, story triggers and old saves.
@@ -14233,7 +14305,9 @@ function preRow80(){
 }
 // If the database is unavailable or an action arrives before its transaction
 // commits, keep a recovery copy with room for subsequent autosaves.
+let clearing802=false;
 function fallback80(){
+ if(clearing802)return;
  if(!pre80||preState80==='saved'||preState80==='local')return;
  preState80='memory';
  try{
@@ -14341,9 +14415,9 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 8.0.1</small></section>`
+ <small class="version">Ver. 8.0.2</small></section>`
 }
-function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=8.0.1');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
+function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=8.0.2');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();if(pre80&&preState80==='pending')fallback80();if(pre80&&preState80==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre80,'_8.0升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
 function gotoPage(i){
  if(i===3&&page!==3)wardFrom=onTitle?0:page;
@@ -14379,7 +14453,7 @@ function modal(title,html,wide=false){
  dlg.removeAttribute('aria-label');dlg.className='dialog'+(wide?' wide':'');
  dlg.innerHTML=`<div class="dhead row"><h2>${esc(title)}</h2><button class="square" aria-label="${vnSample?'退出试玩':'关闭'}" onclick="closeModal()">${icon('x')}</button></div><div class="dcontent">${html}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
-function closeModal(){vnDispose();dlg.close()}
+function closeModal(){if(clearing802)return;vnDispose();dlg.close()}
 dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal()}})
 function ask(title,body,fn){modal(title,`<p>${esc(body)}</p><div class="actions"><button class="btn main" id="okBtn">确认</button><button class="btn" onclick="closeModal()">取消</button></div>`);$('okBtn').onclick=()=>{closeModal();fn()}}
 const title=(k,t)=>`<h2 class="section">${icon(k,21)}${t}</h2>`;
@@ -14577,7 +14651,7 @@ function starts(){
 function newRun(j,identity={name:"夏知晴",birthday:"06-16"}){
  if(!cleanName(identity?.name)||!validBirthday(identity?.birthday))return admission(j);
  const begin=()=>{s=init(j,identity);if(!j)guideInit(s);jrTab=jrPage=0;gotoPage(0);if(guidePhase(s))goDay();else if(campusNeeds(s))scheduleCampus()};
- const start=()=>j?begin():playIntro(false,begin,identity);
+ const start=()=>{if(j)return begin();chapterMusic802.prepare();playIntro(false,begin,identity)};
  if(!hasProgress)return start();
  ask('确认开启新游戏？','当前自动档将移至「上次备份」，替换之前的备份。三个手动档都会保留。',()=>{
  if(!put('previous',s))return ask('仅本次运行有效','本机无法备份。未导出的进度将丢失，确定切换吗？',start);
@@ -14594,7 +14668,7 @@ function saves(readOnly=false){
  <div id="pre77row" hidden></div>
  ${get('beforeWardrobe55')?'<div class="row"><small>衣柜升级前备份</small><button class="btn" onclick="exportSave(get(\'beforeWardrobe55\'))">导出旧档</button></div>':''}
  <div class="divider"></div><div class="wrap">${hasProgress?'<button class="btn" onclick="exportSave()">导出 JSON</button>':''}<button class="btn" onclick="$('importer').click()">导入存档</button></div><small>进度保存在本机浏览器。换设备或切换到离线版时，请先导出，再导入。</small>
- ${readOnly?'':'<button class="btn light" onclick="returnTitle()">返回开始界面</button>'}</div>`);
+ ${readOnly&&onTitle?'<button class="btn" style="color:#ad3045" onclick="resetPrompt802()">清除本机存档</button>':readOnly?'':'<button class="btn light" onclick="returnTitle()">返回开始界面</button>'}</div>`);
  preRow80();preRow79();preRow78();preRow77()
 }
 
@@ -14619,7 +14693,7 @@ function help(){modal('南川日记 · 玩法',`<div class="stack">
  <b>夜间安排</b>20:00 回到住处，可以当面聊天、打电话、复习功课、吃点夜宵或睡前拉伸。聊天只会改变所选对象的好感，互动越频繁，收益越小。同晚第二次聊天要换个人和聊天方式。心情、压力、当天课程和人际关系都会影响结果。收下的故事可在手机手帐回看。打开手机和衣柜不消耗次数。23:00 可以关灯，压力低于 85 时还能再做一件事。熬夜后压力增加 6，失去当晚的减压效果。
  <b>预排与解锁</b>「日程」可以提前安排空档，点自由行动撤销单次安排。新活动会随经历逐步解锁。略过演出仍会停在未选的外出和夜间时段，快进模拟只执行已排的日程。
  <b>基础属性与长期属性</b>饱腹、社交、心情和压力随行动变化。智力、颜值、气质、运动、自律、懒惰、贪食和食量在月末统一结算。点「查看本月积累」看预计变化，手机手帐里可以回顾月报。
- <b>专项能力与新闻采编</b>第一次练出新能力时，它会出现在属性页。继续练习可提高熟练度，上限为 10。达到 3、5、7、9 时依次升为熟练、专长、专业、顶尖。上课和采写还能提高新闻采编水平，解锁专题研讨和约稿。
+ <b>专项能力与新闻</b>第一次练出新能力时，它会出现在属性页。继续练习可提高熟练度，上限为 10。达到 3、5、7、9 时依次升为熟练、专长、专业、顶尖。上课和采写还能提升「新闻」，解锁专题研讨和约稿。
  <b>培养与压力</b>压力达到 60 会降低练习效率，达到 85 时兼职报酬也会减少。留出自由时间、听歌或睡前拉伸都能减压。按时睡觉会减压。压力低于 30 减 2 点，达到 30 减 6 点，达到 60 减 9 点。上课日清晨准备功课会增加 4 点压力，期末复习期间增加 7 点。
  <b>选课与社团</b>九月新生会先和 306 室友见面、加微信，再一起选课和安排下午。九月和三月确认课表，每学年招新。必修课已排入，可选两门以上选修，社团可以不参加。点固定时段能调整出勤或改作其他安排。准时到课计 100%，迟到或早退计 65%，请假计 25%。单科折算出勤不足一半无法及格，英语或体测补考不抵课表学分。点击「日程」的课表与社团可查看周课表和成绩单。旧存档在学期中途接入时从当天开始记出勤。
  <b>从哪里开始</b>开始游戏时可选「九月新生」或「六月续篇」。九月开局会播放漫画片头，也可在标题页点「回看片头」，不影响存档。点击左上角的南川日记或右上角的小屋回到标题，继续游戏会接着上次的进度。
@@ -14642,6 +14716,67 @@ function viewIntroLink(){
  try{window.history?.replaceState(null,'',window.location.pathname+window.location.search)}catch{}
  playIntro(true)
 }
+
+// Local reset is opt-in. The URL and the load screen only open the prompt.
+const saveKeys802=['auto','slot1','slot2','slot3','previous','beforeWardrobe55',
+ 'beforeBalance77','beforeUpdate78','beforeUpdate79','beforeUpdate80','saved77','saved78','saved79','saved80'];
+function resetPrompt802(){
+ if(!onTitle||preview75||vnSample||introActive||clearing802)return;
+ modal('清除本机存档？',`<div class="stack">
+ <p>将永久删除当前浏览器中的《南川日记》自动档、三个手动档、上次备份和升级备份。其他设备和已导出的文件不受影响。</p>
+ <small>请先关闭其他游戏页面，避免旧进度写回。清除后可从九月新生重新开始。</small>
+ <div class="actions"><button class="btn" onclick="closeModal()">取消</button>
+ <button class="btn" id="erase802" style="color:#fff;background:#b13448;border-color:#b13448">确认清除</button></div></div>`);
+ $('erase802').onclick=clearSaves802
+}
+function clearArchives802(){
+ if(!window.indexedDB)return;
+ return new Promise((resolve,reject)=>{
+  // Queue after the startup backup, touching only the game's own archive records.
+  const open=window.indexedDB.open(storageKey+'rollback',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('archives');
+  open.onerror=open.onblocked=()=>{open.onsuccess=()=>open.result.close();reject()};
+  open.onsuccess=()=>{
+   const db=open.result;
+   try{
+    const tx=db.transaction('archives','readwrite'),store=tx.objectStore('archives');
+    for(const key of ['before77','before78','before79','before80'])store.delete(key);
+    tx.oncomplete=()=>resolve();
+    tx.onabort=()=>reject()
+   }catch(e){reject(e)}finally{db.close()}
+  }
+ })
+}
+async function clearSaves802(){
+ if(!onTitle||preview75||vnSample||introActive||clearing802||!dlg.open)return;
+ clearing802=true;
+ const buttons=dlg.querySelectorAll('button');
+ buttons.forEach(b=>b.disabled=true);
+ $('erase802').textContent='清除中…';
+ try{
+  // Check access before removing either set of saves.
+  const storage=window.localStorage;
+  storage.getItem(storageKey+'auto');
+  await clearArchives802();
+  for(const key of saveKeys802)storage.removeItem(storageKey+key);
+  window.location.reload()
+ }catch{
+  clearing802=false;
+  modal('清除未完成','<p>请允许此网站使用本地存储，关闭其他游戏页面后重新打开「读取存档」再试。</p>')
+ }
+}
+function resetLink802(){
+ if(window.location?.hash!=='#reset-saves')return;
+ try{window.history.replaceState(null,'',window.location.pathname+window.location.search)}catch{}
+ resetPrompt802()
+}
+dlg.addEventListener('cancel',e=>{if(clearing802)e.preventDefault()});
+window.addEventListener('hashchange',resetLink802);
+// A reset in another tab must not let an old session autosave over a fresh start.
+window.addEventListener('storage',e=>{
+ if(!vnSample&&!preview75&&!clearing802&&e.key===storageKey+'auto'&&e.newValue===null)window.location.reload()
+});
+resetLink802();
 window.addEventListener('hashchange',viewIntroLink);
 viewIntroLink();
 if(vnSample){guideInit(s);vnSampleScene(0)}else if(preview76)demo76();else if(preview75)demo75()
