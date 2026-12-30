@@ -1649,6 +1649,84 @@ function eyes(buffer,base,w,shut,look,lookY){
 'use strict';
 // Project a skinned relief surface. The soles stay planted. The rib cage,
 // neck, hand, skirt and hair respond with different pivots and damping.
+// Additional rest pose, in the same 540 × 960 registration as the clothes.
+// Bind once per outfit. The animated mesh and UVs are shared with the other poses.
+function bindLean(points,ids){
+ const has=(...keys)=>keys.some(i=>ids.includes(i));
+ const coat=ids.find(i=>cat(i)==='外套'), outer=coat!=null;
+ const lower=ids.find(i=>cat(i)==='下装'||cat(i)==='套装')??4;
+ const top=coat??ids.find(i=>cat(i)==='上衣')??lower;
+ const bag=!outer&&has(39,40), plaid=bag&&has(39), blue=bag&&has(40);
+ // Stiff and lined fabrics keep more of their volume. The waistband and the
+ // edge of the skirt respond independently. Positions are from the painted hems.
+ const drape=({0:.89,2:.86,5:.62,6:.45,7:.61,9:.87,10:.70,13:.69,14:.78,16:.76,18:.94,
+  19:.65,20:.81,21:1,22:.92,26:.94,27:.95,28:1,30:.69,31:1,32:.96,33:.90,35:.75,36:.92,
+  38:.66,39:.95,40:.97})[top]?? .86;
+ const hem=({0:704,3:538,4:561,5:486,8:630,11:421,12:421,15:421,18:643,23:540,24:532,
+  25:593,26:704,27:583,28:852,31:534,32:542,34:462,36:918,38:452,39:542,40:577})[lower]??563;
+ const cuff=({6:448,7:660,14:566,16:426,30:440,35:481})[coat]||0;
+ const pant=has(5,11,12,15,34,38), wide=has(34);
+ const jeans=has(3,24,25), fitted=has(11,12,31), socks=has(39,40,24,25,38);
+ const hemPull=pant? .135:jeans? .145:has(28,36)? .048:has(8,0,18,26,27,32,40)? .066:.087;
+ const belt=blue?332:has(0,18,26,27,31,32,36,28)?343:361;
+ const covered=outer||has(5,9,10,13,17,18,20,33,38);
+ const cut=has(6,7,10,13,19,30,38)? .60:1;
+ for(const p of points){
+  const x=p.x*540/W,y=p.y*960/H;
+  const rise=(a,b)=>ease(a,b,y),band=(a,b,c,d)=>rise(a,b)*(1-rise(c,d));
+  const taper=(a,b,d)=>1-ease(a,b,Math.abs(d));
+  // Follow the tilt of the jaw. The eye line, nose, lips and the raised
+  // fingers need to remain stable while the cheeks and neck narrow.
+  const jaw=x-(277-.165*(y-104)),z=Math.abs(jaw);
+  const cheek=band(94,123,145,167)*ease(9,32,z)*taper(38,62,jaw);
+  const chin=band(135,154,158,170)*taper(16,43,jaw);
+  let dx=-jaw*.145*cheek-(x-261)*.102*band(148,166,185,207)*taper(23,45,x-261);
+  const dy=-1.35*chin-.48*cheek;
+  // Torso / waist. Avoid scaling the shoulder span or the drop of the skirt.
+  const cx=blue?258+8*rise(330,528):plaid?272:270;
+  const c=x-cx;
+  const shoulder=rise(168,220);
+  const waist=band(265,belt,belt+10,442);
+  const fullness=(.055+.094*rise(211,290)+.055*waist)*drape;
+  const flare=rise(belt+10,Math.max(hem-12,belt+64));
+  let pull=mix(fullness,hemPull,flare);
+  if(outer)pull=mix(.138*drape+.032*waist*drape,pull,rise(cuff-42,cuff+10))*mix(.46,1,rise(208,286));
+  const half=65+23*(1-rise(231,334))+34*rise(belt+10,492);
+  let fabric=-clamp(c,-half,half)*pull*shoulder;
+  // The hanging arm has its own centre line. Keep hands and bag hardware rigid.
+  const left=plaid?166-55*rise(215,519):blue?181-61*rise(245,516):179-43*rise(264,520);
+  const dl=x-left;
+  const armIn=(plaid?10:blue?7:9)*rise(174,301)-1.8*band(280,331,349,410);
+  const sleeve=(covered? .137*cut:.216)*band(208,279,448,494);
+  const arm=armIn-clamp(dl,-24,24)*sleeve;
+  const armMask=(1-ease(12,46,dl))*band(173,234,493,553);
+  fabric=mix(fabric,arm,armMask);
+  if(bag)fabric=mix(fabric,armIn,band(296,353,503,531)*ease(-4,23,dl)*(1-ease(205,232,x)));
+  // The bent arm pivots near the elbow, with very little motion at the wrist.
+  const right=352+(blue?26:35)*rise(176,278),dr=x-right;
+  const bend=-6.4*rise(174,273)-clamp(dr,-23,23)*(covered? .127*cut:.186)*band(173,232,278,335);
+  const bent=ease(315,359,x)*band(174,211,309,356);
+  fabric=mix(fabric,bend,bent);
+  // Use separate leg axes. A changing centre line keeps the knees and ankles
+  // aligned, even with asymmetric socks or a wide hem over the knees.
+  const mid=270-2*rise(616,717)+1.5*rise(747,867),d=x-mid;
+  const limb=clamp(d/10,-1,1),knee=rise(536,640),calf=rise(647,698);
+  const axis=28-3*knee+6*calf-5*rise(721,818);
+  const bare=.257-.086*knee+.044*calf-.086*rise(737,823);
+  const trouser=wide? .062:fitted? .132:.094;
+  let strength=pant?trouser:mix(bare,.047,socks?rise(730,767):0);
+  if(lower===18)strength=mix(strength,.057,rise(788,830));
+  const leg=-clamp(d-limb*axis,-57,57)*strength;
+  const hemY=Math.max(hem,cuff);
+  // Start the bend just behind the hem, so the leg is already tapered
+  // as it emerges. At the outer edge, preserve the fall of the fabric.
+  const behind=(1-ease(79,111,Math.abs(d)))*rise(hemY-62,hemY+3);
+  const split=pant?rise(hemY-20,hemY+100):mix(behind,1,rise(hemY-6,hemY+27));
+  dx+=mix(fabric,leg,split)*(1-rise(wide?830:832,878));
+  p.slimX=dx*W/540;p.slimY=dy*H/960;
+ }
+}
+
 function rig(){
  const nx=52,ny=100,vs=[],ix=[];
  for(let row=0;row<=ny;row++)for(let col=0;col<=nx;col++){
@@ -1670,7 +1748,12 @@ function rig(){
    if(col&&row){const a=n-nx-2;ix.push(a,a+1,n,a,n-1,n)}
  }
  const coords=new Float32Array(vs.length*4);
- function pose(t,gx,gy,greet,mass,upper=0){
+ let restKey=null;
+ function pose(t,gx,gy,greet,mass,upper=0,lean=0,ids=[]){
+   if(lean>0){
+     const key=ids.join(',');
+     if(key!==restKey){bindLean(vs,ids);restKey=key}
+   }
    const s=Math.sin,pulse=s(1.69*t-.24)+.15*s(3.38*t-.4),lift=4.6*pulse,
     weightShift=6.6*s(1.15*t)+2.5*s(.63*t),sway=4.2*s(1.15*t-.74),
     yaw=.082*gx+.032*s(1.05*t),pitch=.044*gy+.014*s(1.58*t),
@@ -1704,6 +1787,11 @@ function rig(){
        const edge=1-ease(28,214,x);
        u=x+(u-x)*(1-.72*upper*edge)+(469-x)*shape+upper*(12*chest+3*foot);
        v-=upper*9*foot;
+     }
+     if(lean>0){
+       const sx=lean*p.slimX,sy0=lean*p.slimY;
+       u+=sx+head*((cy*ct-1)*sx-st*sy0);
+       v+=sy0+head*(st*sx+(ct-1)*sy0)
      }
      coords[i++]=u;coords[i++]=v;coords[i++]=x/W;coords[i++]=y/H;
    }
@@ -2113,9 +2201,11 @@ function needAnkle(ids){return ids.includes(18)&&ids.some(id=>cat(id)==='鞋子'
 // All mutable rendering state stays outside the player's save.
 const layerFiles=['plaid','daisy','plaid-full','daisy-full','plaid-108','daisy-108'];
 function shapeAt(kg){
- const level=clamp((kg-44)/106)*64;
+ // 50, 81.25 and 150 reproduce the three original painted keys exactly.
+ const level=clamp((kg-50)/100)*64;
+ const r=clamp((50-kg)/12),lean=r*(1+.16*(1-r));
  const lower=clamp(level/20),upper=clamp((level-20)/44);
- return {face:lower,upper,segment:level>20?2:0,amount:level>20?upper:lower};
+ return {face:lower,upper,lean,segment:level>20?2:0,amount:level>20?upper:lower};
 }
 const paintings=new Map();
 function painting(index){
@@ -2215,7 +2305,7 @@ function tick(now){
  const age=clock-wink,closed=ease(0,.095,age)*(1-ease(.14,.254,age));
  const t=clock-greeting,hello=ease(0,.45,t)*(1-ease(.62,1.6,t));
  eyes(live,base,textureWidth,closed,gx,gy);
- display.draw(avatar.pose(animated,gx,gy,hello,shape.face,shape.upper),live,textureWidth,textureHeight,view);
+ display.draw(avatar.pose(animated,gx,gy,hello,shape.face,shape.upper,shape.lean,shape.ids),live,textureWidth,textureHeight,view);
  stage.classList.add('ready');
  loader.hidden=!reducedArt;
 }
@@ -2228,8 +2318,11 @@ async function baseLook(outfit,k,t,token,segment){
  else registerShape(meshes[k],a,b,t,base,false,segment===2)
 }
 async function updateShape(outfit,kg,ids){
- const token=++revision,key=outfit+':'+kg+':'+ids.join(',');
- shape=shapeAt(kg);
+ // From 38 to 50 the texture does not change. Reuse its GPU upload when
+ // scrubbing the slider and only animate the vertices and blinking eyes.
+ const token=++revision,key=outfit+':'+Math.max(kg,50)+':'+ids.join(',');
+ shape=shapeAt(kg);shape.ids=ids;
+ const upload=shapeKey!==key||!display.hasBase;
  const {segment,amount:t}=shape,k=segment+outfit;
  pending=true;
  if(shapeKey!==key){
@@ -2280,7 +2373,7 @@ async function updateShape(outfit,kg,ids){
    return;
   }
  }
- display.upload(base,textureWidth,textureHeight);
+ if(upload){display.upload(base,textureWidth,textureHeight);display.hasBase=true}
  portrait.style.visibility='';
  pending=false;
  queueFrame();
@@ -2317,7 +2410,7 @@ function sync(){
  playing=paused!=='1';
  if(!playing){wink=-3;greeting=-5}
  cancelFrame();
- updateShape(outfit,Number.isFinite(+kg)?+kg:44,ids);
+ updateShape(outfit,Number.isFinite(+kg)?+kg:50,ids);
  frameSize();
 }
 return {sync};
@@ -6413,7 +6506,7 @@ function wardBodyText(at){
 }
 function wardFitStage(kg){
  // Cap the wider drawings by available width without stretching the texture.
- return (270-57*Math.max(0,Math.min(1,(kg-44)/33.125))-31*Math.max(0,(kg-77.125)/72.875)).toFixed(1)+'cqw'
+ return (270-57*Math.max(0,Math.min(1,(kg-50)/31.25))-31*Math.max(0,(kg-81.25)/68.75)).toFixed(1)+'cqw'
 }
 function wardTestWeight(v){
  wardKg=round(clamp(+v,38,150));
@@ -8019,7 +8112,7 @@ function menuPage(){
  <button class="menuBtn" onclick="starts()">${icon('plus',19)}新游戏</button>`:`<button class="startAction" onclick="starts()">${icon('play',20)}开始游戏</button>`}
  <button class="menuBtn" onclick="saves(true)">${icon('book',19)}读取存档</button>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 5.7.1</small></section>`
+ <small class="version">Ver. 5.8</small></section>`
 }
 function returnTitle(){closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
