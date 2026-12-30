@@ -1749,6 +1749,133 @@ img.phZoom{display:block;margin:auto;max-width:100%;height:auto}
 .ipGlass.ip-home.wall0:after{content:"";position:absolute;inset:75% 0 0;background:linear-gradient(transparent,#683e56 51%);z-index:-1}
 .ipGlass.ip-home:is(.wall1,.wall0) .ipStatus{filter:drop-shadow(0 1px 3px #24253a66)}
 
+</style><style>
+
+/* Story theatre */
+body:has(.vnDlg[open]){overflow:hidden;overscroll-behavior:none}
+dialog.vnDlg[open]{display:block;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;position:fixed;inset:0;padding:0;margin:0;border:0;border-radius:0;background:#151b2b;overflow:hidden;color:#fffaf0;outline:0;contain:layout paint;box-shadow:none;animation:none}
+.vnDlg::backdrop{background:#111822}
+.vnDlg [hidden]{display:none!important}
+.vnScreen{position:absolute;inset:0;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:manipulation;--gutter:clamp(18px,5.2vw,80px);--gold:#f4dcab;--ink:#141c2b;--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px)}
+.vnBG,.vnVeil{position:absolute;inset:0;pointer-events:none;z-index:-2}
+.vnBG{background:var(--plate) center center/cover no-repeat;transform:scale(1.02);filter:blur(1px) saturate(.87);animation:vnIn .36s ease-out}
+.vnVeil{z-index:0;background:linear-gradient(#141c2b8a 0%,transparent 22%,transparent 51%,#19182844 65%,#0e172af2 94%),radial-gradient(ellipse at 52% 43%,transparent 35%,#1819284a 100%)}
+.vnScreen button{touch-action:manipulation;letter-spacing:inherit}
+#vnCast{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:drop-shadow(5px 10px 14px #25181130)}
+.vnEnter{animation:vnIn .24s ease-out}
+@keyframes vnIn{from{opacity:.2;translate:0 4px}to{opacity:1;translate:0 0}}
+#vnCast #closetStage{inset:6% 0 0;overflow:visible;pointer-events:none;visibility:hidden}
+#vnCast.vnSelf #closetStage{visibility:visible}
+#vnCast.vnSelf #vnOther{display:none}
+#vnCast #closetStage .wcFigure{height:202%;top:0;transform:translateX(-50%);pointer-events:none}
+#vnCast .wcLoader:not(.error){display:none}
+#vnCast .wcLoader.error{pointer-events:auto}
+#vnOther{position:absolute;inset:5% 0 0;display:flex;justify-content:center;align-items:flex-start}
+#vnOther canvas{height:110%;max-width:none;width:auto;flex-shrink:0;transform:translateX(-4%)}
+.scene5 #vnCast,.scene2 #vnCast{filter:brightness(.92) saturate(.87) drop-shadow(-6px 0 14px #ffcd944a)}
+.vnRibbon{position:absolute;top:calc(24px + var(--safeT));left:var(--gutter);right:var(--gutter);display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;text-shadow:0 1px 6px #141924dc;letter-spacing:.06em;gap:12px}
+.vnRibbon>div{display:grid;justify-items:start;gap:4px}
+.vnRibbon small,.vnRibbon span{color:#fffbf0;line-height:1.6;font-size:14px;font-weight:550}
+.vnRibbon strong{font:600 clamp(20px,2.1vw,32px)/1.6 'Songti SC','STSong','Noto Serif SC',serif;letter-spacing:.14em}
+.vnRibbon span{display:flex;align-items:center;gap:5px;opacity:.94}
+.vnRibbon nav{display:flex;pointer-events:auto;gap:1px;background:#11192576;border:1px solid #fff5;border-radius:32px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:2px}
+.vnRibbon button,.vnFoot button,#vnLog button{font-size:14px;background:none;color:white;line-height:1.2;min-height:38px;display:inline-flex;align-items:center;justify-content:center;min-width:42px;border:0;padding:0 12px;border-radius:22px}
+.vnRibbon button[aria-pressed=true],.vnRibbon button:hover{background:#fcf3d939}
+#vnPane{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,transparent,#10192896 20%,#101828b8 100%);padding:46px var(--gutter) calc(16px + var(--safeB));color:white}
+#vnWords{display:flex;max-width:1000px;margin:auto;flex-direction:column;cursor:pointer}
+.vnWho{display:flex;align-items:center;gap:18px;line-height:1.6}
+.vnWho b{font:600 clamp(21px,1.65vw,27px)/1.6 'Songti SC','STSong','Noto Serif SC',serif;color:var(--gold);letter-spacing:.16em;text-shadow:0 2px 10px #0006}
+.vnWho i,.vnFoot i{flex:1;height:1px;position:relative;background:linear-gradient(90deg,#f4dcab94,transparent)}
+.vnWho i:before,.vnFoot i:after{content:"";position:absolute;left:0;top:-2px;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+#vnLine{margin:9px 0 12px;min-height:5.4em;max-height:28dvh;overflow-y:auto;overscroll-behavior:contain;line-height:1.8;font-size:clamp(18px,1.56vw,24px);letter-spacing:.051em;text-shadow:0 1px 7px #060b13;white-space:pre-wrap;text-align:left}
+.vnFoot{display:flex;align-items:center;gap:17px;color:#fff9e4c9;font:12px/1.5 Georgia,serif;letter-spacing:.14em}
+.vnFoot i{background:linear-gradient(90deg,#f4dcab26,#f4dcab54)}
+.vnFoot i:after{right:0;left:auto}
+.vnFoot button{padding:0;font:500 14px/1.6 inherit;letter-spacing:.09em;color:var(--gold)}
+#vnPane #vnAnswers{width:min(750px,100%);margin:auto;max-height:70dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 3px 10px}
+.vnSelect{display:grid;gap:10px}
+.vnSelect>div{font-size:16px;color:var(--gold);text-align:center;letter-spacing:.16em;text-shadow:0 1px 4px #000c;margin-bottom:3px}
+.vnSelect button,.vnResult button{min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;border-radius:8px;color:white;border:1px solid #eadfc490;line-height:1.55;background:#1b243bd6;text-align:left;font-size:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.vnSelect button:hover,.vnResult button:hover{border-color:#ebd7a8;background:#354055ee}
+.vnSelect i{color:var(--gold);font:italic 18px Georgia,serif}
+.vnSelect button span{flex:1}
+.vnSelect button small{display:block;color:var(--gold);margin:0;font-size:13px}
+.vnResult{display:grid;gap:14px;background:#172033e6;border:1px solid #e2d7b680;padding:19px;border-radius:14px}
+.vnResult h3,.vnResult p{margin:0;line-height:1.7;font-size:17px;color:white}
+.vnResult h3{color:var(--gold)}
+.vnResult>div{display:flex;gap:10px}
+.vnResult>div button:first-child{flex:1;justify-content:center;background:#feeed0;color:#483724;font-weight:650}
+.vnResult .scChanges{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+#vnLog{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--safeT) var(--gutter) calc(18px + var(--safeB));background:#141a2aed;backdrop-filter:blur(12px);z-index:5}
+#vnLog>div{max-width:730px;margin:auto}
+#vnLog header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid #fffb;background:#191f2e}
+#vnLog b{color:var(--gold);display:block;padding:4px 0;font-size:15px}
+#vnLog p{margin:18px auto;line-height:1.7;color:#fff}
+.vnWX{display:grid;place-items:center}
+.vnWX .vnBG{filter:brightness(.75) blur(2px)}
+.vnPhone.phone.ipGlass{overflow:hidden;margin:0;background:#ededed;color:#141414}
+.vnPhone #vnAnswers{flex:none;max-height:42%;overflow-y:auto;overscroll-behavior:contain;background:#f7f7f7;border-top:1px solid #0001;scrollbar-width:thin}
+.vnPhone .phChatLog{overflow-y:auto;overscroll-behavior:contain;min-height:0;max-height:none;flex:1;display:block;scrollbar-width:thin;padding:10px 14px 0;background:#ededed}
+.vnPhone .phMsg{display:flex;align-items:flex-start;animation:vnIn .22s ease-out}
+.vnPhone .phMsg>div>small{color:#747474;line-height:1.5}
+.vnPhone .phDay{display:block;text-align:center;padding:8px 0}
+.vnPhone .phMsg.mine{flex-direction:row-reverse}
+.vnPhone .vnSelect{gap:6px;padding:8px 12px 5px}
+.vnPhone .vnSelect>div{color:#69726f;line-height:1.7;font-size:13px;text-shadow:none;text-align:left;letter-spacing:.02em}
+.vnPhone .vnSelect i{display:none}
+.vnPhone .vnSelect button,.vnPhone .vnResult button,.vnAll{min-height:42px;padding:9px 12px;border:0;border-radius:8px;color:#181819;background:white;line-height:1.55;font-size:15px}
+.vnPhone .vnSelect button svg{color:#09804b}
+.vnPhone .vnResult{border:0;padding:12px;background:transparent;gap:11px}
+.vnPhone .vnResult p{color:#343c3b;font-size:15px}
+.vnPhone .vnResult>div button:first-child{color:#fff;background:#098452}
+.vnAll{width:100%;background:transparent;color:#157e54;text-align:center}
+.vnBar{flex:none;background:#191919;border-radius:10px;height:5px;width:34%;margin:9px auto max(7px,env(safe-area-inset-bottom))}
+.vnSnap{display:block;width:min(152px,43cqw);aspect-ratio:1;background-image:url(art/vn/snap.webp);background-size:400% 400%;margin:0 0 7px;cursor:zoom-in;border-radius:4px}
+.vnZoom{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#101319f5;border:0}
+.vnZoom .vnSnap{width:min(88vw,80dvh,500px);cursor:zoom-out}
+.vnStrip{border-block:1px solid #d7dfd7;padding:2px 0}
+.vnStrip button,.vnArchive,.vnNotice,.vnTry{width:100%;min-height:38px;background:none;display:flex;gap:6px;align-items:center;justify-content:space-between;color:#465f55;font-size:14px;text-align:left;padding:6px 3px;border:none}
+.vnStrip span{display:flex;align-items:center;gap:6px}
+.vnStrip button span:last-child{font-size:13px}
+.vnNotice,.vnArchive{padding:10px 16px;background:#fff;border-bottom:1px solid #0001;color:#374941}
+.vnNotice b{flex:1}.vnNotice em{font-style:normal;color:#17814b}.vnNotice small{display:block;font-weight:400}
+.vnInfo p{font-size:14px;line-height:1.7}
+.vnInfo summary{font-weight:600;padding:10px 0}
+.vnInfo summary span{float:right;font-size:13px;color:#62836a}
+.vnInfo details{border-bottom:1px solid #e8e7dd}
+.vnTry[aria-pressed=true]{font-weight:650}
+.vnLook{height:64dvh;position:relative;background:#faf4ee;border-radius:15px}
+.vnLook #closetStage{inset:0}
+@media(max-width:720px){
+ .vnRibbon{top:calc(16px + var(--safeT));left:16px;right:13px;gap:4px}
+ .vnRibbon>div{gap:1px}.vnRibbon small,.vnRibbon span{font-size:11.5px;letter-spacing:.01em}.vnRibbon strong{font-size:15px;letter-spacing:.035em;line-height:1.5}
+ .vnRibbon nav{padding:1px;flex-shrink:0}
+ .vnRibbon button{font-size:12px;padding:0 7px;min-width:31px;min-height:35px}
+ #vnCast #closetStage{inset:12% 0 0}
+ #vnCast #closetStage .wcFigure{height:187%}
+ #vnOther{top:11%}#vnOther canvas{height:99%}
+ .vnVeil{background:linear-gradient(#1216259c,transparent 23%,transparent 47%,#1f263354 59%,#0e172af2 94%)}
+ #vnPane{padding:52px 20px calc(9px + var(--safeB))}
+ #vnLine{min-height:7.3em;font-size:17.5px;line-height:1.82;letter-spacing:.035em;margin:7px 0 3px}
+ .vnWho b{font-size:21px}
+ .vnSelect{gap:8px}.vnSelect button,.vnResult button{padding:10px 13px;gap:10px;min-height:44px;font-size:15px}
+ .vnResult{padding:13px}.vnResult p{font-size:16px}
+ .vnPhone.phone.ipGlass{width:calc(100vw - 34px);max-width:438px;height:calc(100dvh - 46px - var(--safeT) - var(--safeB));border-radius:36px;box-shadow:0 0 0 6px #111113,0 0 0 8px #858385,0 0 0 9px #292829,0 8px 14px #1a161883}
+ .vnPhone .ipStatus{height:40px;padding-top:1px}
+ .vnPhone .ipBar>h1{font-size:16px}
+ .vnPhone .phMsg>div>div{font-size:15.5px}
+}
+@media(max-height:570px){
+ #vnPane{padding-top:14px;padding-bottom:4px}#vnLine{min-height:3.55em;font-size:16px;margin:2px 0;line-height:1.55}
+ .vnWho b{font-size:18px}.vnFoot button{min-height:30px}.vnRibbon{top:10px}.vnRibbon strong{font-size:16px}
+ .vnRibbon small,.vnRibbon span{font-size:11px}.vnRibbon button{font-size:12px;padding:0 6px}
+ .vnPhone.phone.ipGlass{width:min(93vw,500px);height:calc(100dvh - 24px);border-radius:22px}
+ .vnPhone .ipStatus,.vnBar{display:none}
+ #vnCast #closetStage{inset:3% 0 0}.vnSelect{gap:5px}.vnSelect button{padding:7px 10px;font-size:14px;min-height:34px}
+}
+@media(prefers-reduced-motion:reduce){.vnScreen *{animation:none!important;transition:none!important}}
+
+
 </style></head>
 <body><header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
 <script>const lakePortrait="art/v6/lake.webp";
@@ -2009,6 +2136,7 @@ function rig(){
      const key=ids.join(',');
      if(key!==restKey){bindLean(vs,ids);restKey=key}
    }
+   const talking=stage?.dataset?.speaking==='1'?(.6+.26*Math.sin(t*20)+.14*Math.sin(t*31)):0;
    const s=Math.sin,pulse=s(1.69*t-.24)+.15*s(3.38*t-.4),lift=4.6*pulse,
     weightShift=6.6*s(1.15*t)+2.5*s(.63*t),sway=4.2*s(1.15*t-.74),
     yaw=.082*gx+.032*s(1.05*t),pitch=.044*gy+.014*s(1.58*t),
@@ -2030,7 +2158,7 @@ function rig(){
      let v=y+y0-lift*(head+.93*shoulder+.53*torso+.38*bag)-
           hand*(greet*15+2.5*s(t*1.13-.9))+locks*2.2*s(1.64*t-.8)+
           bangs*s(t*1.65-.1)+hem*1.65*s(t*1.45-.6)+.8*pendulum*s(t*1.6-.1)
-          -head*dart -mouth*(Math.abs(c)*.17+.5)*greet+face*.6*s(1.55*t);
+          +mouth*talking*clamp((y-243-.17*c)/6,-1,1)*3 -head*dart -mouth*(Math.abs(c)*.17+.5)*greet+face*.6*s(1.55*t);
      const fullness=(mass+.54*upper)*ease(170,220,y)*(1-ease(252+9*upper,295+18*upper,y))*(1-ease(62,103+16*upper,Math.abs(c)));
      u+=c*.115*fullness*(1-ease(50,82,c));
      v+=6*fullness*ease(221,270,y);
@@ -4020,9 +4148,2165 @@ function memoryLine(s,log){
 
 
 ;
-const fixed=[...events1,...extra,...summer].sort((a,b)=>a.date.localeCompare(b.date));
+// 南川，九月。对白与玩家选项分开存放，回看时不会再执行 fx。
+function commonStories(){
+ const dorm='306 全员到齐';
+ function chapter(day,slot,id,title,where,body,lines,options,chat,contact){
+  const choices=options.map(([caption,result,effect,goal,points])=>[caption,result,effect,null,goal,points]);
+  return {date:'2026-09-'+String(day).padStart(2,'0'),slot,id,title,where,body,lines,choices,
+   answers(s,i){const a=options[i][5];return typeof a==='function'?a(s):a;},
+   ...(chat?{chat,contact}:{})};
+ }
+ return [
+ chapter(1,1,'common01','第一次走进南川','南川大学正门','报到才十分钟，就有人认出了高中那张照片。',s=>[
+  ['','九月一日，南川大学。我十八岁，一个人，带着一只在车站坏了半边轮子的行李箱。'],
+  ['','白衬衫贴着后背。每走三步，箱子就要往左拐一次，冲着树荫底下去。'],
+  ['me','早知道就少带两件衣服了。'],
+  ['mom','到学校了吗？记得先去宿舍收拾东西。中午好好吃饭，别嫌麻烦。'],
+  ['','我把格裙上坐出来的褶子抚平，正想拍张校门的照片报平安，一把小黄伞递到了头顶。'],
+  ['新生','学姐，女生宿舍怎么走呀？'],
+  ['me','啊？我也刚到。怎么就成学姐了？'],
+  ['新生','因为你看起来特别……'],
+  ['qing','漂亮？'],
+  ['','一个盘着低发髻的女生扶住了又要开溜的箱子。浅蓝色西装前，志愿者证还在晃。'],
+  ['qing','女生宿舍，顺着香樟路走到底。我是学生会的许清妍，来，先在这儿签个名。'],
+  ['me','新闻系，夏知晴。这个晴。'],
+  ['qing','夏知晴？等一下。'],
+  ['','她在手机里翻了一会儿。塑胶跑道，蓝天，我在接力区回过头，一只手还举在半空。'],
+  ['qing','去年高中运动会这张，传到我们班群里，好多人都拿来当过头像。原来你也来南川了。'],
+  ['','昨晚还在想，到了一个谁都不认识我的地方，第一句话要怎么介绍自己。'],
+  ['','进校门才十分钟，那张照片就又跑到了我前面。']
+ ],[
+  ['是我，不过那都是以前的事啦。','清妍翻过地图，在空白处给我画了一条通往食堂的小路。',{flag:'newStart',social:1,mood:2},'enjoy',{A:2},[
+   ['qing','好。那重新认识一下，夏同学，在南川的第一顿想吃什么？'],
+   ['me','这题我会。哪家最好吃？'],
+   ['','她把地图翻过来，从宿舍楼画了一条歪歪扭扭的线，一直画到二食堂的糖醋小排。'],
+   ['qing','近路。一般人我可不告诉她。']]],
+  ['本人和照片比起来怎么样？','清妍加了我的微信，发来的第一条是两秒的语音。',{flag:'qingFocus',aura:1,fame:2,qing:5},'career',{B:2},[
+   ['qing','大庭广众的，你确定要我在这儿说？'],
+   ['me','那私下说。扫我？'],
+   ['','人都走出好几步了，手机轻轻震了一下。我点开一条两秒的语音。'],
+   ['qing','本人更好看。这句话我只说一次。']]],
+  ['那场运动会我还拿过奖呢。','清妍替我圈出校田径队招新的日期。',{flag:'oldRunner',sport:1,discipline:.2},'fit',{C:2},[
+   ['qing','怎么没人把这个也写上去？跑的哪一棒？'],
+   ['me','最后一棒。回头是在等队友。我们那天破了校纪录。'],
+   ['','说到最后十米，我下意识攥紧了空出来的那只手。'],
+   ['qing','操场从东门进。校队招新，日期我帮你圈上了。']]],
+  ['我一直想知道，拍这张照片的人是谁。','清妍把旧帖地址传给了我。最早的那条转发没有署名。',{flag:'photoAuthor',photo:.2,major:1},'study',{D:2},[
+   ['qing','你也不知道？我以为是你们学校请的摄影师。'],
+   ['me','我问过老师。学校摄影队都站在终点，这张是从弯道外边拍的。'],
+   ['qing','旧帖发你了。找到了，替我问问那天还拍了谁。'],
+   ['','我把照片放到最大。画面左下角，露着半截很旧的红色相机带。']]]
+ ]),
+ chapter(1,3,'firstTable','四个人的第一张合照','女生宿舍 306','倒计时还剩三秒，行李箱自己跑了。',s=>[
+  ['','门牌上写着 306。我推开门，一只粉拖鞋迎面飞来。'],
+  ['ke','当心！'],
+  ['','拖鞋啪嗒一声落在行李箱上。一个穿着黄毛衣背心的女孩从床边探出头，两个小丸子跟着晃了晃。'],
+  ['ke','对不起对不起。我叫唐可可。我在研究一个不用弯腰就能把拖鞋穿上的办法。'],
+  ['mian','试了七次了。'],
+  ['ruo','八次。上次飞进我床底下，你没看见。'],
+  ['','绿开衫的女孩推推眼镜，摘下一边耳机。她叫陈雨眠。高马尾的女孩正挽起运动外套的袖子，往床底下捞另一只拖鞋。她叫林若曦。'],
+  ['','若曦的桌下摆着三双跑鞋、一副哑铃。可可的桌下，满满一箱吃的，也码得整整齐齐。'],
+  ['me','我是夏知晴。以后……开门之前，我会先敲一下。'],
+  ['ke','好，齐了！拍一张，四年后咱们在这儿再拍一张，一人一个位置，谁都别换。'],
+  ['','可可把手机靠在我的行李箱拉杆上。十秒倒计时。我刚挤进画面，想起一件特别要紧的事。'],
+  ['me','那个，我的箱子……'],
+  ['','三。箱子往左拐了。'],
+  ['ruo','手机！'],
+  ['','咔嚓。四只手从四个方向伸向镜头，可可嘴里还叼着半块没咽下去的饼干。'],
+  ['','我第一次听见雨眠笑。她笑得要靠着桌子，耳机都挂到了下巴底下。'],
+  ['mian','等一下，照片能发我一张吗？还有……能不能别把我的脸发到网上？']
+ ],[
+  ['好，这张只留给我们四个。','雨眠把这张乱糟糟的照片设成了群聊背景。',{flags:['foursome','privatePic'],ke:5,mian:6,mood:3},'friends',{A:2},[
+   ['me','群名叫什么好？'],
+   ['mian','306 全员到齐。'],
+   ['ke','雨眠，你换背景的速度也太快了吧。'],
+   ['mian','嗯。刚好把聊天框放到可可嘴上，就像那半块饼干在说话。']]],
+  ['再拍一张，你来掌镜，发之前先给大家看。','雨眠让我们三个人重演了一次抢救手机的现场。',{flags:['foursome','groupPic'],social:2,mian:3,fame:2},'career',{B:2},[
+   ['mian','那……能听我指挥吗？知晴，你再往左边挪一点点。'],
+   ['ke','饼干还要吗？我能再贡献一块。'],
+   ['','这回箱子没动，倒是我们三个笑得东倒西歪。'],
+   ['','雨眠把成片发进群。等到第四个「可以」冒出来，我按下了发布。']]],
+  ['用拍立得留四份，四年后咱们再换个姿势。','四张相纸背面都写上了同一个日期，四年后的今天。',{flags:['foursome','paperPic'],ruo:5,ke:3,mood:4},'friends',{C:2},[
+   ['ruo','别甩。平放，等它自己显出来。'],
+   ['','四张脸在白纸上一点点浮起来。我们轮流在相纸背面写下自己的第一印象。'],
+   ['me','谁在我这张背后写的「笑点很低」？'],
+   ['ruo','我。你现在又在笑。']]],
+  ['把脸都裁掉，只投四只手去新生相册，行吗？','雨眠替我调平画面。相册编辑想知道我们到底在抢什么。',{flags:['foursome','handsPic'],photo:.5,mian:5,major:1},'study',{D:2},[
+   ['mian','可以。右边多留一点，可可手里的饼干要留住。'],
+   ['','投稿才过了五分钟，新生相册的编辑就回了信。'],
+   ['phone','同学你好，想请教一下，这四个人究竟在抢什么？'],
+   ['ke','咱们的大学生活第一笔共同财产。我的手机。']]]
+ ]),
+ chapter(1,5,'common03','今天不用算了吧','大学路甜品店','新生第二份半价。可可已经把菜单发进了群里。',s=>[
+  ['ke','[照片] 新生凭录取通知书，甜品第二份半价！'],
+  ['ke','各位，咱们是不是刚好四个人？'],
+  ['ruo','你才吃完晚饭。'],
+  ['ke','所以才有资格吃饭后甜点啊。'],
+  ['me','菜单发全了吗？怎么没看到最后一页的热量表。'],
+  ['ruo','我比赛前才看那个。你也要比赛？'],
+  ['me','习惯了。高中老有活动要上镜，我妈就让我点单前翻翻。'],
+  ['mian','今天第一天。喜欢什么点什么吧。'],
+  ['ke','我在柜台啦，报名字！']
+ ],[
+  ['焦糖千层，我要一整块。','可可给我们俩起了个名字，甜品探索小组。',{flag:'sweetPair',cash:-32,mood:5,greed:.5,ke:5,full:15},'enjoy',{A:2},[
+   ['ke','[照片] 你的那块有个特别脆的角，我让她给你留了。'],
+   ['me','好吃……真的好好吃。'],
+   ['ke','我宣布，南川甜品探索小组今天成立！'],
+   ['mian','成员几人？'],['ke','目前两人，但前景广阔。']]],
+  ['点两份，咱们四个分着尝？','四把叉子在同一块千层蛋糕上划出了四片大小不一的地盘。',{flag:'sharedCake',cash:-16,social:2,mood:3,full:8},'friends',{A:1,B:1},[
+   ['ruo','同意。我拿四把叉子。'],['ke','[照片] 先说好，哪个人画的分界线这么歪？'],
+   ['mian','你。视频为证。']]],
+  ['帮我带杯果茶吧，明天想早起。','若曦把清晨开门的那家早餐店发给了我。',{flag:'earlyTea',cash:-12,discipline:.5,ruo:3},'fit',{C:2},[
+   ['ke','收到，果茶。'],['ruo','[位置] 东门豆浆铺。六点半就开。'],
+   ['ruo','要是起得来，给你占座。']]],
+  ['我也分半块。先别切，让我拍张照！','千层边上的糖壳在镜头里亮了起来。',{flag:'foodPhoto',cash:-16,photo:.3,taste:.2,full:8},'study',{D:2},[
+   ['ke','给你三十秒，我的叉子很难管住。'],
+   ['me','[照片] 糖壳透光，边上那把小叉子是可可的。'],
+   ['mian','等我存完这张，借我当壁纸。']]]
+ ],dorm,'306'),
+ chapter(2,4,'namePhoto','第一份摄影作业','新闻楼天台','王老师给出题目。天黑前只剩十分钟。',s=>[
+  ['wang','[照片] 今天的题目写在黑板上了。「有人在等你」。'],
+  ['wang','只交一张，不能摆拍，不写说明。拍人要先征得同意。'],
+  ['me','老师，我在新闻楼顶上。楼下有个端布丁的学长，每过来一个人他就抬一次头。'],
+  ['me','对面有个等朋友的女生，借橱窗整理了三次刘海。'],
+  ['me','操场上，室友在起跑线等发令。长椅上还有个阿姨，身边摆着两杯水。'],
+  ['wang','你这就已经拿了四张回来。'],
+  ['me','电池剩一格了，天也快黑了。哪张更切题呀？'],
+  ['wang','十分钟后就看不清了。你最舍不得错过哪一张？']
+ ],[
+  ['我想拍端布丁的学长听见有人叫他。','07 号布丁和周予安一起回了头。定时拍下的第二张叫《慢了半步》。',{flags:['met','photoPair'],zhou:15,photo:.5,taste:.2},'love',{A:2},[
+   ['me','[照片] 《听见名字》。美食社的周予安。那杯焦糖布丁上写着 07。'],
+   ['me','他说前六份都失败了。等我吃完才说是开玩笑的。'],
+   ['wang','他在看你？'],
+   ['me','嗯，他问我是不是眨眼了，还说要拿定时快门拍张合影。'],
+   ['me','结果慢了半步没坐稳，我去扶他，两个人都笑得低下了头。那张叫《慢了半步》，我们自己留着。']]],
+  ['我去问问橱窗边那个女生能不能拍。','朋友刚进画面，她就忘了整理刘海。',{flag:'portraitPic',camera:.3,aura:1,photo:.3},'career',{B:2},[
+   ['me','[照片] 《等到你了》。她朋友一来，她就把刘海全撩上去了。'],
+   ['wang','玻璃里还有半张笑脸。看见没？'],
+   ['me','啊，那是我。原来我按快门的时候也在笑。'],
+   ['me','她说她认识清妍学姐，问我愿不愿意去宣传部试试。']]],
+  ['我下去拍若曦。想赶在枪响之前。','照片里，若曦的指尖还抵着起跑线。',{flag:'startLine',ruo:9,sport:1,photo:.5},'fit',{C:2},[
+   ['me','[照片] 《预备》。她的指尖把跑道上的一小粒胶都压扁了。'],
+   ['wang','你也跑过？知道该看手。'],
+   ['me','跑过。其实等枪的那一小会儿，才最让人紧张。']]],
+  ['我想等一等，看第二杯水是给谁的。','阿姨挪开保温杯，给来接她下班的人腾了个位置。',{flag:'benchCups',photo:.7,major:2,study:1},'study',{D:2},[
+   ['me','[照片] 《长椅上的两杯水》。阿姨说每天收工，她爱人都来接她。'],
+   ['me','人还没出现，她就把杯子挪到旁边了。'],
+   ['wang','她怎么知道人到了？'],
+   ['me','听自行车的响儿。那辆车链条有点松。']]]
+ ],'王老师','wang'),
+ chapter(3,0,'breakfastNote','七点四十的消息','周家小馆','七点四十，一张早餐照片把寝室群叫醒了。',s=>[
+  ['ke','[照片] 厚蛋烧三明治两个，角落还有一杯写着 08 的布丁。'],
+  ...(s.flags.met?[
+   ['ke','知晴，看看私信！美食社的学长以为你还睡着，托我叫你。'],
+   ['me','[聊天记录] 周予安说他妈妈看了昨天的照片，非让他给我带两个三明治。'],
+   ['me','怎么已经做到 08 号了。'],
+   ['ke','你平时这个点醒来，表情可没这么好。']
+  ]:[
+   ['ke','美食社在东门周家小馆搞早餐试吃。免费！'],
+   ['ke','[名片] 周予安，大二。这家店就是他家开的。'],
+   ['mian','你昨晚是几点进的美食社？'],
+   ['ke','我还没进呢。群公告上的电话，我直接打了。']
+  ]),
+  ['ke','学长说可以去店里，也可以帮忙带。知晴怎么说？']
+ ],[
+  ['我自己去小馆，问问他要不要一起吃。','周妈妈听到铃响，脱口而出一句「回来啦」。',{flags:['met','bellStory'],zhou:10,cook:.3,mood:4},'love',{A:2},[
+   ['ke','他说靠窗的位子空着。'],
+   ['me','[语音转文字] 我刚一推门，铃叮咚一响，阿姨就喊回来啦。抬头一看，哎呀，认错人了。'],
+   ['me','周予安说妈这是我同学，阿姨就哦了好长一声，让他忙自己的去。'],
+   ['ke','他的事情具体指？'],
+   ['me','现在是教我怎么把蛋卷得四四方方。门铃是从他小学放学那会儿就挂着的。']]],
+  ['我加他微信，麻烦留一份，晚点自己去拿。','冰箱里有一杯写着我名字的 09 号布丁。',{flags:['met','savedBreakfast','pudding09'],zhou:5,social:1},'friends',{A:1,B:1},[
+   ['ke','报我的名字。'],['me','报完了。他说你那份已经给你装双倍了。'],
+   ['me','[照片] 他刚发来的，冰箱第二层。09 号布丁，便签上写着一个「晴」。'],
+   ['mian','我看看。怎么你的那份还有名字。']]],
+  ['不用留啦，我先跑一圈，回来吃食堂。','若曦在食堂靠窗的位置给我留了座。',{flag:'breakfastPlan',discipline:.5,sport:1,energy:-3},'fit',{C:2},[
+   ['ruo','我快跑完了。二食堂等你？'],['me','好，先帮我占个座。'],
+   ['ke','那你们也给我留个座。我可以带三明治去吃。']]],
+  ['帮我问问，能去拍他们店里的早晨吗？','从开门到第一盘三明治端上桌，刚好三分半钟。',{flags:['met','morningShop'],zhou:4,photo:.4,major:1},'study',{D:2},[
+   ['ke','他同意啦，说你快来，第一锅刚开火。'],
+   ['me','[照片] 周予安掀锅盖的那一秒，整块玻璃都白了。'],
+   ['mian','这张留好。空白那块刚好可以放片名。']]]
+ ],dorm,'306'),
+ chapter(4,5,'common06','新生群里的照片','南川校园论坛','开学第四天，一张报到照被转进了新生群。',s=>[
+  ['ke','知晴！你上学校论坛了！'],
+  ['me','我又干什么了？'],
+  ['ke','什么都没干，所以才离谱！'],
+  ['ke','[截图] 今年新闻系的新生也太漂亮了吧？  浏览 2,381  ·  回复 126'],
+  ['ke','[截图]「跟我一所高中，运动会那张就是她。」「跟许清妍比呢？」「又开始比了，人家知道吗？」'],
+  ['me','这张是我在校门口签字的时候拍的吧。怎么连我哪个系都写出来了。'],
+  ...(s.flags.privatePic?[['mian','说好了合影只留群里，我们都没往外发。']]:[]),
+  ['me','说实话，看见前两句有点高兴。往下划就有点不敢看了。'],
+  ['mian','要我帮你找版主吗？']
+ ],[
+  ['先不管它啦。可可，明天吃什么？','可可很快把论坛截图顶出了聊天窗口。',{flag:'snackChat',mood:3,ke:4,greed:.3},'enjoy',{A:2},[
+   ['ke','[图片] 鲜虾馄饨。'],['ke','[图片] 葱油拌面。'],['ke','[图片] 照烧鸡肉饭团，不放葱。我记得！'],
+   ['mian','谢谢。现在屏幕上已经看不到那张截图了。']]],
+  ['我自己发一张喜欢的吧，顺便介绍一下。','我发了张自己选的照片，收到了清妍的私信。',{flag:'forumPost',fame:6,aura:1,qing:4},'career',{B:2},[
+   ['me','[截图] 大家好，我是夏知晴。那天在研究行李箱怎么修。修好了，谢谢关心。'],
+   ['ke','我投行李箱一票。'],
+   ['me','清妍学姐给我发消息了。她问我有没有兴趣去宣传部拍迎新视频。']]],
+  ['帮我找下版主吧。我想请楼主把照片撤掉。','帖子撤了。雨眠把联系版主的方法置顶在群里。',{flag:'forumDown',discipline:.5,mian:4,social:1},'friends',{C:1,D:1},[
+   ['mian','[名片] 联系这个就行，不用解释理由。'],
+   ['me','撤掉了。楼主说没想过我能看见，跟我道歉了。'],
+   ['mian','好。下次谁遇到这种事，也可以来找我。']]],
+  ['雨眠，能帮我找找高中那张照片最早是谁发的吗？','一条旧帖里留下了老街冲印店的名字。',{flag:'firstAuthor',major:2,photo:.2,mian:3},'study',{D:2},s=>[
+   ['mian',s.flags.photoAuthor?'把清妍发给你的旧帖转我一下。':'你还有最早存的那个版本吗？发原图给我。'],
+   ['me','[图片] 左下角有截红带子的这张。'],
+   ['mian','找到了。最早那条写着「在老街冲印店看见的样片，谁认识这个女生？」'],
+   ['mian','奇怪，样片上的人是你，怎么没人提拍照的人。']]]
+ ],dorm,'306'),
+ chapter(5,5,'ferryDate','末班渡轮还剩八分钟','南川渡口','渡轮快开了。长椅上多出来一只温热的鸡肉饭团。',s=>[
+  ['','我举着相机追了半条江堤的晚霞。等我放下相机，上一班渡轮的尾灯已经小得像两粒盐。'],
+  ['','售票窗里啪地翻过一块小木牌。末班，还剩八分钟。'],
+  ...(s.flags.met?[
+   ['zhou','摄影师，这张票是你的吗？'],
+   ['','周予安一脚踩住被风吹走的船票，弯腰把它捡起来，拿围裙的边角蹭了蹭上面的灰。'],
+   ['me','谢谢。你怎么也在这儿？'],
+   ['zhou','替家里送餐。刚才看你跑那么快，以为你要赶船，跟着跑了半天。'],
+   ['me','那怎么不叫我？'],
+   ['zhou','你看起来快拍到了。']
+  ]:[
+   ['','江风把我的票吹到一个系着围裙的男生脚边。他蹲下去捡，胸前的美食社挂牌翻了过来。'],
+   ['me','周……予安？'],
+   ['zhou','嗯？'],
+   ['me','我是唐可可的室友，夏知晴。见过群里那张早餐照片，刚才看见你的名字了。'],
+   ['zhou','哦！替你问了三遍「试吃能不能吃饱」的那位说的就是你啊。'],
+   ['me','那三遍，我怀疑都是她替自己问的。'],
+   ['','他笑着把船票递还给我。第一次正式认识周予安，我手里攥着一张被他踩了半个鞋印的票。']
+  ]),
+  ['','肚子很不凑巧地响了一声。他把外卖包搁到长椅上，从最里面摸出两个纸包。'],
+  ['zhou','鸡肉饭团。照烧的，这个没放葱。'],
+  ['me','这也是要送的吗？'],
+  ['zhou','嗯，给明天早上的我。'],
+  ['me','那明天早上的你怎么办？'],
+  ['zhou','再做两个呗。'],
+  ['','饭团还有一点温度。我咬到里面那块煎得焦焦的鸡肉，忽然想起来。'],
+  ['me','你怎么知道我喜欢吃这个？'],
+  ['zhou',s.flags.bellStory?'那天在我家店里，你翻菜单，翻到这一页又翻回来两次。':s.flags.snackChat?'可可把菜单发给我了。她在这一行打了三个星，还标了个「晴」。':'可可问我照烧饭团能不能单做一份不放葱的。说她室友很喜欢。'],
+  ['','以前总有人记得我上台要穿多大的裙子，拍照时哪边脸好看。很少有人记得我爱吃什么。'],
+  ['','检票口的铁链哗啦一声拉开了。他把剩下那个饭团分成两半，较大的那半朝我递过来。']
+ ],[
+  ['以后还能尝尝你做的东西吗？','我收好了两张船票。晚上十点十六分，予安又发来一条消息。',{flags:['met','ferry','slowDate'],zhou:12,taste:.3,mood:5},'love',{A:2},[
+   ['zhou','可以。规矩就一条，不喜欢要说。'],
+   ['me','那我先说一句。这个我还想再吃半个。'],
+   ['','他把自己手里那半个也递了过来。船靠岸的时候，我把两张票夹进相机包。'],
+   ['','晚上十点十六分。'],
+   ['zhou','到寝室了吗？'],
+   ['zhou','还有，明天早餐想吃什么？']]],
+  ['下次换我请你。你喜欢吃什么？','我欠周予安一碗小馄饨，凭两张船票兑现。',{flags:['met','ferry','slowDate'],zhou:7,social:2},'friends',{A:1,B:1},[
+   ['zhou','校门口那家小馄饨。多放虾皮，少放醋。'],
+   ['me','就这？那可得给我开个收据。'],
+   ['','他把两张船票叠在一起，在背面写下「小馄饨一碗」。我小心地把它们夹进相机包。'],
+   ['','晚上十点十六分。'],
+   ['zhou','到寝室了吗？'],
+   ['zhou','刚才忘了问，你明天早餐想吃什么？']]],
+  ['下船以后，陪我沿江走一段吧。','从码头走回学校要三千八百步。我们走了四千一百步。',{flags:['met','ferry','riverWalk'],zhou:6,sport:1,energy:-3},'fit',{C:1,A:1},[
+   ['zhou','可以。上次我数过，三千八百步就能到。'],
+   ['','我们绕过夜跑的人群，沿着江岸走到学校。手机上是四千一百步。'],
+   ['me','你上次走的哪条路？'],
+   ['zhou','同一条。可能今天步子迈小了点。'],
+   ['','我把两张票夹进相机包。总觉得以后还会想起这多出来的三百步。']]],
+  ['先别说话。能让我录一会儿这里的声音吗？','船笛、江水和一声很轻的笑，我都留了下来。',{flags:['met','ferry','ferryAudio'],zhou:3,photo:.3,edit:.3},'study',{D:2},[
+   ['','他点点头，连剥饭团包装纸的动作都停在了半空。'],
+   ['','江水轻轻拍着船舷，背后有人拖着小车过跳板。一声长笛。接着，是我的肚子又响了一声。'],
+   ['zhou','噗。对不起，这段能剪掉吗？'],
+   ['me','不剪了。以后听到这里，我就知道那天是跟谁一起坐的船。'],
+   ['','我把两张票夹进相机包。文件名里写了两个名字。']]]
+ ]),
+ chapter(7,0,'common08','早晨六点的操场','田径场','若曦发来一张清晨的终点线。',s=>[
+  ['ruo','[照片] 六点整，今天的终点线。'],
+  ['ruo','我坚持到第六天，终于在操场上捡到一个室友。'],
+  ['me','我就是想看看每天这个点起来的人都在想什么。'],
+  ['ruo','所以最后一个直道你突然加速，把我超了？'],
+  ['me',s.flags.oldRunner?'接力赛跑最后一棒的毛病，前面有人就想追。':'以前练过接力。听见后面有脚步声，腿自己就动了。'],
+  ['ruo','后来怎么不练了？'],
+  ['me','主持、礼仪、拍宣传照，排着排着就把训练的时间排没了。'],
+  ['ruo','刚才你跑起来的时候，好像比照片里开心。'],
+  ['ruo','明早还来吗？']
+ ],[
+  ['偶尔来吧。现在先去吃早餐？','若曦把东门早餐铺的隐藏菜单告诉了我。',{flag:'morningRun',ruo:3,mood:3,taste:.1},'enjoy',{A:2},[
+   ['ruo','东门。跟老板说要刚出锅的咸豆花，加一勺脆萝卜。'],['ruo','跑慢点，这个不用抢。']]],
+  ['来呀，最近想让自己上镜时状态好一点。','若曦答应明天教我做肩背放松。',{flag:'keepFit',aura:1,discipline:.3,ruo:2},'career',{B:2},[
+   ['ruo','明天带条毛巾，我教你松松肩背。'],['me','有那么明显吗？'],['ruo','嗯。你拍照的时候总不自觉地耸肩。']]],
+  ['明天也叫上我。最后一百米再比一次？','我的手机里多了一个清晨五点五十的闹钟。',{flag:'trainingDate',ruo:10,sport:3,discipline:.8,energy:-8},'fit',{C:2},[
+   ['ruo','五点五十，楼下等。'],['ruo','先说好，明天我会认真跑。'],
+   ['me','[截图] 闹钟已设。名字叫赢林若曦。']]],
+  ['我想拍一组《清晨六点》，明天能跟着你吗？','若曦给我的取景清单补上了每天来画线的师傅。',{flag:'dawnPic',ruo:4,photo:.4,major:1},'study',{D:2},[
+   ['ruo','那你得再早一点。你看今天这条终点线。'],
+   ['ruo','五点半，师傅推着石灰车从这头走到那头。从来没人给他拍过照。']]]
+ ],'林若曦','ruo'),
+ chapter(9,3,'common09','这是你拍的吗','新闻楼摄影教室','王老师在作业里挑出了一张照片。',s=>[
+  ['wang','[图片] '+(s.flags.photoPair?'《听见名字》':s.flags.portraitPic?'《等到你了》':s.flags.startLine?'《预备》':'《长椅上的两杯水》')],
+  ['wang','这是你拍的吗？'],
+  ['me','嗯。老师，哪里要改吗？'],
+  ['wang',s.flags.photoPair?'很少有人拍得出听见自己名字那一刻的表情。眼神先动，嘴角晚了一点。':s.flags.portraitPic?'第一眼只觉得这姑娘漂亮。再看一眼，才发现玻璃里有人也在跟着她笑。':s.flags.startLine?'明明是张静止的照片，看着看着，耳朵里倒像响了一声枪。':'你肯等第二个人来，这张照片才有了意思。'],
+  ['wang','校刊摄影组还缺一个人。要不要试试？'],
+  ['me','我才上了几天课，也可以吗？'],
+  ['wang','又没说要招个有三年工作经验的应届毕业生。'],
+  ['wang','校园里好多人，做了四年的事也没一个观众。你会想把镜头对准谁？']
+ ],[
+  ['想做校园美食专栏，先拍每天给我们做饭的人。','王老师把一张食堂后厨的采访申请表发给了我。',{flag:'foodColumn',wang:3,taste:.3,photo:.2},'enjoy',{A:2},[
+   ['wang','[文件] 二食堂后厨采访申请表。'],['wang','问问做糖醋小排的师傅，每天第一块出锅的小排给谁尝。']]],
+  ['我想拍校园穿搭，也想试试自己站在镜头前。','第一次拍摄练习从交换相机开始。',{flag:'fashionColumn',camera:.3,style:.3,wang:2},'career',{B:2},[
+   ['wang','两人一组，拍到一半交换相机。'],
+   ['wang','站到那头，才知道摄影师说的「自然一点」有多难办。']]],
+  ['我能跟校队一段时间吗？想从训练开始拍。','若曦把一张被汗水洇开的训练表发给了我。',{flag:'teamPhoto',ruo:3,photo:.3,sport:1},'fit',{C:2},[
+   ['wang','可以。最要紧的是没比赛那几天，你还肯不肯去。'],
+   ['me','[照片] 已经找室友要到训练表啦。她说最上面那行糊掉的字是休息。']]],
+  ['老师，下次您出去采访，能带我一起吗？','校刊的实习采访证上，多了我的名字。',{flag:'traineePress',wang:9,photo:.5,major:3},'study',{D:2},[
+   ['wang','[图片] 实习采访证。核对下名字。'],
+   ['me','夏知晴，没写错。谢谢老师！'],
+   ['wang','先别谢。第一次去老街，得替我提一下午脚架。']]]
+ ],'王老师','wang'),
+ chapter(12,5,'common10','第一次没有人催我睡觉','女生宿舍 306','周六深夜，寝室群里闪出一张外卖拼单。',s=>[
+  ['ke','[拼单] 还有七分钟打烊。谁吃炸鸡？'],
+  ['ruo','没有人。'],
+  ['mian','什么口味？'],
+  ['ke','蒜香和蜂蜜芥末，双拼。'],
+  ['mian','那我要两块。'],
+  ['ruo','……'],
+  ['me','都十一点二十了。高中这个点，我妈已经进来关我三次灯了。'],
+  ['ke','我第一晚在这儿熬到两点，翻来覆去等人催我睡觉。'],
+  ['ke','后来想起来明天是星期天，后天才有课。那你呢，拼不拼？']
+ ],[
+  ['拼！再帮我加杯奶茶，少冰。','我第一次在深夜给自己点了一份外卖。',{flag:'firstDelivery',cash:-39,full:22,mood:5,greed:.8,lazy:.4,ke:6},'enjoy',{A:2},[
+   ['ke','已下单。等会儿来我这儿追剧，耳机分你一边。'],
+   ['me','只是吃个炸鸡，怎么感觉像明天要放暑假一样高兴。'],
+   ['ke','因为没人替我们规定下一件事该做什么了呀。']]],
+  ['我也尝两块吧。雨眠，还睡不着吗？','那一晚，我们在相隔不到两米的床上聊了很久。',{flag:'nightTalk',cash:-10,full:8,social:2,mian:4},'friends',{A:1,D:1},[
+   ['mian','嗯。家里窗户对着火车道。这个点会有一辆货车开过去。'],
+   ['mian','以前嫌它吵，来了这儿居然觉得太安静。'],
+   ['me','下次回去录一段吧。我还没听过夜里开过窗边的火车。']]],
+  ['我先睡啦。若曦，明早一起出门？','我把手机扣在枕边，听见对床的闹钟也调到了同一刻。',{flag:'nightRest',discipline:.8,ruo:4},'fit',{C:2},[
+   ['ruo','好，起得早的那个负责叫人。'],['ke','我开着小台灯等外卖，保证不出声。'],
+   ['ruo','你刚才那句已经念出来了。']]],
+  ['你们先吃。小台灯别关，我想拍张夜景。','一盏台灯，四张床，照片里还藏着一只举高的鸡翅。',{flag:'nightPic',photo:.3,fame:2,camera:.2},'career',{B:2},[
+   ['ke','需要模特吗？'],['me','需要一只手，帮我把灯举高点。别照到大家的脸。'],
+   ['mian','[照片] 拍夜景的人。给你发动态用。'],
+   ['ke','左下角那只鸡翅是我友情出镜。']]]
+ ],dorm,'306'),
+ chapter(15,3,'oldFinish','没有跑完的那一圈','田径场看台','若曦在最后一圈停了下来。跑道外侧留着一小片脱落的鞋底。',s=>[
+  ['','第四圈，若曦在弯道前突然停了。后面的人绕过她，一圈一圈跑远。'],
+  ['','我在看台第一排找到她。她正用拇指用力压着鞋尖，手指一松，那道口子就跟着张开。'],
+  ['me','脚疼？'],
+  ['ruo','脚没事。鞋可能有点。'],
+  ['','她想把鞋往座位底下藏。直到我挨着她坐下，才把手机递过来。'],
+  ['phone','田径队选拔时间调整至明日下午四时。请各位同学提前到场热身。'],
+  ['me','我记得你还有两双。'],
+  ['ruo','一双是旧钉鞋，小了。还有一双走路穿，跑弯道会打滑。新鞋周五才到。'],
+  ['','她低头把翘起来的鞋底又按了回去。'],
+  ['ruo','高二最后一次选拔，也是在这儿。脚踝扭了，我还想跑完最后一圈，结果让人抬出去了。'],
+  ['ruo','刚刚那一下，我自己停的。'],
+  ['me','嗯。我看见了。'],
+  ['ruo','来上大学之前，我爸把家里挂的奖牌全收进柜子了。说省得我每次进门都要想起那一圈。'],
+  ['ruo','可我每次一进门，只看见墙上空着那么大一块。'],
+  ...(s.flags.startLine?[
+   ['','我从书里抽出那张起跑照。照片里，若曦的手指紧紧抵在白线后面。'],
+   ['me','一直想给你。这张特别像你。'],
+   ['ruo','……那就别让它成为最后一张。']
+  ]:[]),
+  ...(s.flags.trainingDate?[['ruo','我还答应跟你比最后一百米。记着，我没赖账。']]:[]),
+  ['','她终于把手松开了。我摸了摸口袋里的手机。离明天下午四点，还有一整天。']
+ ],[
+  ['我问问予安。他给校队送过餐，应该认识人。','我们在器材室的最后一个箱子里找到了合脚的备用跑鞋。',{flags:['ruoPromise','shoeZhou'],zhou:4,ruo:5,social:1},'friends',{A:2},[
+   ['','电话接通的那一刻，听筒里的声音和看台底下的声音重在了一起。'],
+   ['zhou','抬头。左边。再左一点。别给我打电话了，我就站在你面前。'],
+   ['','周予安领我们找到了看器材室的师兄。最后一个箱子里，正好有一双合脚的。'],
+   ['ruo','明天跑完，我请你们吃饭。'],
+   ['zhou','好，几点？'],
+   ['ruo','等我跑完。多久都要等。']]],
+  ['我找清妍问问，学生会能调到备用鞋吗？','清妍借来三双样鞋，若曦在借用人一栏签了自己的名字。',{flags:['ruoPromise','shoeQing'],qing:5,biz:.3,ruo:4},'career',{B:2},[
+   ['qing','运动品牌上周来办过试穿活动，样鞋还没收走。尺码发我。'],
+   ['','二十分钟后，清妍拎着三只鞋盒出现在看台下，借用单上只空着最后一栏。'],
+   ['ruo','我自己来签。明天我也会自己拿去还。'],
+   ['','她写得很慢，最后那个「曦」字几乎占满了半张纸。']]],
+  ['去找教练借一双吧。借到了，我陪你跑。','我们一起越过了那条终点线。若曦说，明天她还要再来一次。',{flags:['ruoPromise','shoeCoach'],ruo:12,sport:2,discipline:.5,energy:-6},'fit',{C:2},[
+   ['ruo','见了教练让我自己说。你在门口等我一下。'],
+   ['','门开了。她把一双训练鞋抱在怀里，朝我挑了挑眉。'],
+   ['ruo','慢一点。今天就把剩下那圈补完。'],
+   ['','最后一个弯道，她看了我一眼。我们肩并肩跑过去，白线轻轻滑到了身后。'],
+   ['ruo','知晴，明天也来吧。我想冲过终点的时候，一抬头就能看见你。']]],
+  ['明天我来拍你。想从你去借鞋的这一刻开始，可以吗？','镜头里，若曦把开胶的旧鞋轻轻并拢，敲响了教练的门。',{flags:['ruoPromise','shoePhoto'],ruo:6,major:2,photo:.3},'study',{D:2},[
+   ['ruo','可以。万一明天没选上呢？'],
+   ['me','那也给你留一张。要不要给别人看，由你决定。'],
+   ['','若曦把旧鞋并排放好，赤着袜子去敲教练的门。不久，门缝里递出来一双鞋。'],
+   ['ruo','这一段也要留。好让我爸看看，这回我自己知道停，也知道去借。']]]
+ ]),
+ chapter(17,5,'common12','高中同学的来电','苏雨桐的工作间','老同学把镜头转向一屋子的纸箱。',s=>[
+  ['su','[照片] 粉衬衫的我，和我刚到的货。最后一排已经快比窗台高了。'],
+  ['me','你这是搬家，还是把快递站盘下来了？'],
+  ['su','创业。你别笑。'],
+  ['su','女装网店，进了第一批样衣。衣服倒是好看，我给它拍完照就像待处理的失物招领。'],
+  ['su','最近有空帮我试拍一下吗？先拍一组，发不发等你看过再定。'],
+  ['me','怎么想起找我了？'],
+  ['su','高中学校每次有活动，都给你安排特别端正的衣服。'],
+  ['su','我一直想看看，要是衣架推到你面前，让你自己挑，你会挑哪件。']
+ ],[
+  ['行，拍完请我吃饭。我来挑店。','雨桐在试拍预算里郑重加了一项晚饭。',{flag:'mealShoot',su:5,mood:3,style:.2},'enjoy',{A:1,B:1},[
+   ['su','[截图] 模特费用，晚饭一顿。'],['su','你看一下，这个小数点后面我应该留几位？'],
+   ['me','你把甜点单独列一行就行。']]],
+  ['把样衣和拍摄要求发我吧。我想认真试一次。','第一份试镜邀请进了我的收藏夹。',{flag:'modelInvite',su:12,camera:.5,style:.5},'career',{B:2},[
+   ['su','[文件] 秋季样衣试镜邀请。'],
+   ['me','你连邀请函都准备好了？'],
+   ['su','嗯。写了一个礼拜，怕你觉得我在开玩笑。']]],
+  ['有运动系列吗？我想穿着跑一跑再拍。','雨桐特意留了一套带口袋的运动服。',{flag:'sportShoot',su:5,sport:1,style:.2},'fit',{C:2},[
+   ['su','[照片] 这套。口袋是有拉链的，放得下手机。'],
+   ['su','你高中跑接力前找人替你拿手机那回，我举着手追了你半个操场。']]],
+  ['先让我拍一组产品图？想看看你那屋的光。','照片上，雨桐用胶带在地板上标出了下午的光。',{flag:'productPhoto',su:6,photo:.4,biz:.2},'study',{D:2},[
+   ['su','[照片] 昨天下午四点，床脚到衣架这一条都是太阳。'],
+   ['me','拿胶带贴一下光落在哪儿，明天同一时间再看。'],
+   ['su','贴好了。夏老师，现在我那个房间看着像个正经工作室了。']]]
+ ],'苏雨桐','su'),
+ chapter(20,3,'common13','衣柜里的那套衣服','女生宿舍 306','清妍想补拍报到那天的画面。我翻出了那条学院格裙。',s=>{
+  const item=s.closet.find(a=>a.i===39);
+  const fit=item?fitInfo(s,item).label:'已收起',d=Math.round((s.weight-45.2)*10)/10;
+  return [
+   ['me','[转发] 许清妍「迎新视频还差一个镜头。知晴，能穿报到那天的衣服，拖着箱子再走一次吗？」'],
+   ['ke','那条学院格裙！我还记得你的箱子往左拐。'],
+   ['me','[照片] 报到那天和今天。学院格裙 · '+fit+'。'],
+   ...(!item?[['me','那套已经收起来了。我问问清妍换一套行不行。']]:
+     fit==='穿不上'?[['me','原来这个尺码现在穿不上了。'],['mian','可以问问清妍有没有能借的，或者换一套你现在喜欢穿的。']]:
+     fit==='偏紧'?[['me','扣得上。坐下来腰那儿有点紧。']]:
+     fit==='宽松'?[['me','裙腰还有一点空，走起来会跟着晃。']]:[['me','这套现在穿着还挺合身。']]),
+   ...(d<=-1?[
+    ['ruo','你最近好像清瘦了些。昨天一口气上六楼，气都没怎么喘。'],
+    ['me','是谁每次说再跑一圈，过了弯道又说再来一圈的？'],
+    ['ruo','……我。']
+   ]:d<1?[
+    ['me','翻了半天照片，怎么觉得这二十天，我好像没变多少。'],
+    ['ke','你看看你的桌子。'],
+    ['ke','[照片] 零食、相机、电影票，还有不知道谁喝剩的半杯奶茶。第一天可就只有一串钥匙。']
+   ]:d<=3?[
+    ['me','和报到那天比，脸好像圆了一点。'],
+    ['ke','还有嘴角。跟我一起去吃东西的时候，总是翘着的。'],
+    ['me','嗯。最近跟你出去吃饭，确实挺开心的。']
+   ]:[
+    ['me','两张放一块才发现，脸和身形变化都挺明显。'],
+    ['me','我妈刚刚还问，在学校有没有好好吃饭。'],
+    ['ke','你怎么回的？'],['me','我说，这个倒是不用担心。']
+   ]),
+   ['mian','我给这两张建了个成长相册。以后翻回今天，你想在底下看见一句什么话？']
+  ];
+ },[
+  ['「现在这样，我挺喜欢的。」','可可在相册旁边添了一张我们一起吃饭的照片。',{flags:['growthAlbum','todayMe'],mood:5,ke:4},'enjoy',{A:2},[
+   ['ke','[照片] 那我投这张。你在笑，我在努力接住筷子上这颗丸子。'],['me','好，就它了。']]],
+  ['「今天这身，很适合现在的我。」','我把今天的照片发给了雨桐，请她替我看看配色。',{flags:['growthAlbum','newStyle'],style:.5,aura:1,su:3},'career',{B:2},[
+   ['mian','拍摄那天也可以跟清妍商量一下，让你自己挑。'],
+   ['me','我给雨桐发过去了。她正在给我配一柜子的颜色。']]],
+  ['「从今天起，重新排排作息。」','若曦和我把一周的作息表贴到了门后。',{flags:['growthAlbum','newPlan'],discipline:1,ruo:4},'fit',{C:2},[
+   ['ruo','我有空白表格。起床时间给你填几点？'],
+   ['me','先把睡觉时间填了吧。剩下的咱俩商量。']]],
+  ['「每个月拍一张，等毕业了连起来看。」','雨眠在窗边贴了一小段胶带，用来记住相机的位置。',{flags:['growthAlbum','monthPic'],photo:.5,major:1,mian:3},'study',{D:2},[
+   ['mian','[照片] 窗边地上这个小十字别揭。我拿它对机位。'],
+   ['mian','四年，四十八张。到时候我帮你剪。']]]
+ ],dorm,'306'),
+ chapter(22,5,'common14','如果不用考虑别人','306 的阳台','雨眠递来一只耳机。里面是来南川以后，我们每天发出的声音。',(s,leader)=>{
+  const f=s.flags,lead=leader||['A','B','C','D'].sort((a,b)=>(s.vn?.points?.[b]||0)-(s.vn?.points?.[a]||0))[0];
+  return [
+   ['','晾衣绳上挂着刚洗好的床单，风一吹，阳台就成了一间只坐得下两个人的小放映厅。'],
+   ['mian','过来。耳机分你一边。'],
+   ['','沙，沙，咯噔。沙，沙，咯噔。接着传来「啪」的一声。'],
+   ['me','我的箱子？最后那声是……'],
+   ['mian','唐可可的拖鞋。报到那天我在试录音笔，刚好录进去了。'],
+   ['','接着是食堂窗口刷卡的嘀嘀声，清晨楼道里跑鞋落地的声音，晚自习散场时隔壁教室拖椅子的声音。'],
+   ...(f.ferryAudio?[['','江水轻轻拍了两下船舷。我听见一声很轻的笑。'],['me','你把渡口那一段也放进去了？'],['mian','嗯。你说过，听到这里，就知道那天跟谁一起坐的船。']]:[]),
+   ...(f.nightTalk?[['','录音里响起一声火车汽笛。'],['mian','我妈在家里窗边录的。你看，隔着耳机听，也没那么吵。']]:[]),
+   ['me','你什么时候攒了这么多？'],
+   ['mian','想剪一部四年的纪录片。今天刚好缺一段采访。夏知晴同学，能占用你一分钟吗？'],
+   ['me','好。要不要坐直一点？'],
+   ['mian','别动。就现在这样。'],
+   ['','她把录音笔放在我们中间。小红灯亮起来。'],
+   ['mian','假如这里没有人认识你。没有人知道你以前是校花，也没有人会评价你现在过得好不好。'],
+   ['mian','你最想做什么？'],
+   ['me','等一下。这题……有选项吗？'],
+   ['mian',{
+    A:'我发现，一张桌子坐满了人，大家分着吃东西的时候，你最高兴。最后那口总要问一句，还有谁想吃。',
+    B:'别人喊你看镜头，你总说等一下。可只要轮到你自己挑地方、挑衣服，你站到镜头前面，比谁都快。',
+    C:'从食堂回寝室，走西门要多绕五分钟。你每次都走那边，因为能从铁丝网外头看一眼操场。',
+    D:'你给我看过你的相册。翻到最后，才想起来里面好像没几张你自己。可南川的好多人，我都已经认得了。'
+   }[lead]],
+   ['me','……你怎么连这个都知道。'],
+   ['mian','我猜的。还有半分钟，想说什么都行。'],
+   ['','一阵风把床单吹了起来。对面宿舍楼的灯一盏盏亮着。我忽然很想知道，四年后的我会怎么回答。']
+  ];
+ },[
+  ['我想跟喜欢的人坐在一起，把每天过得很幸福。','雨眠存下了我的答案。明天，可可想拉我一起试拍。',{flag:'lastTape',mood:5,ke:3,zhou:3},'enjoy',{A:2},[
+   ['me','像今天这样。饭都吃完了，可谁也不想第一个站起来收盘子。'],
+   ['mian','那我明天带上相机？可可挑了家馄饨摊，想试着拍一段。'],
+   ['me','刚才那句，也录进去了？'],
+   ['mian','嗯，录下来了。毕业那天，再放给你听。']]],
+  ['我想站到更大的舞台上，让人看见我自己选的样子。','录音笔亮着红灯。我点开了雨桐发来的线上试镜时间。',{flag:'lastTape',aura:2,camera:.3},'career',{B:2},[
+   ['me','以前我站上台，只能念别人写好的稿子。下次第一句话，我要自己说。'],
+   ['mian','明天雨桐要线上试镜吧？你要是去，我帮你看着光。'],
+   ['me','刚才那句听起来会不会有点狂？'],
+   ['mian','我挺喜欢。录下来了，毕业那天再放给你听。']]],
+  ['我想把一件喜欢的事坚持下去，看看自己能跑到哪。','明天田径场有接力试训。录音笔里留下了我说这句话时的呼吸。',{flag:'lastTape',discipline:1,sport:1},'fit',{C:2},[
+   ['me','高中最后一场，我一直在回头看队友。现在想试试，把棒接到自己手里以后，能跑多远。'],
+   ['mian','明天有接力试训。若曦替你留了个位置。'],
+   ['me','我刚才说这句话，好像有点喘。'],
+   ['mian','听出来了。录下来了，毕业那天再放给你听。']]],
+  ['我想拍那些平时没人注意的人，看看他们是怎么生活的。','明天王老师去老街采访。雨眠给我留了一张空白的存储卡。',{flag:'lastTape',mian:8,major:2},'study',{D:2},[
+   ['me','说起来，我还没好好拍过你呢。连拖鞋都出场了，摄影师藏哪儿去了？'],
+   ['mian','那等毕业的时候，你替我拍最后一个镜头。'],
+   ['','她从口袋里摸出一张新的存储卡，塞进我的手心。'],
+   ['mian','明天王老师去老街，你想跟就带上。今天这段我另存，毕业那天再放给你听。']]]
+ ]),
+ chapter(24,2,'channelStart','写在收据背面的未来','第二食堂','一张写满店名的收据，几条等待回复的消息。今天下午，我要去哪儿？',s=>{
+  const offers=vnOffers(s),trial=s.vn?.trial;
+  return [
+   ['','太阳晒到第二食堂靠窗的长桌上。唐可可把一张卷了边的收据摊开，用四只筷子压住。'],
+   ['ke','先说好，不许笑我字丑。那会儿老板已经在赶人了。'],
+   ['','收据背面，十家小店。店名、价格、开门时间，有两家还画了手写的路线图。'],
+   ['me','你今天早上六点半出门，就为了去问豆浆铺几点开门？'],
+   ['ke','还问了他们家油条几点炸第二锅。第一锅我没赶上。'],
+   ['mian','耳机戴一下。十五秒就好。'],
+   ['','清晨的大学路。面包房推开第一扇窗，白汽从馄饨锅里冒出来。画面最后，两个背影挤在一张窄板凳上。'],
+   ['','片名从两个人的肩膀之间升起来。《可可与晴天》。'],
+   ['ke','我负责介绍，雨眠剪辑，你来拍，也跟我一起出镜。要是没人看，就当给自己留本菜单。'],
+   ...(offers.includes('A')?[
+    ['ke',trial==='A'?'就从昨天你把馄饨掉回碗里那一条开始。下午有空吗？咱们再去拍一家。':'下午一起去拍第一期吧？第十一家留给你挑。']
+   ]:[
+    ['ke','我知道你最近忙。片头先给你看，今天我跟雨眠去踩点。等你有空了，咱们再约一顿。']
+   ]),
+   ['','桌上的手机震了一下。接着，又是一下。'],
+   ...(offers.includes('B')?[
+    ['su',trial==='B'?'昨天撤了提词板那段，我看了好多遍。今天下午四点，来影棚正式试一次吧。':'今天下午四点，影棚空出来了。样衣带了两箱，你来挑。我想拍你。'],
+    ['qing','我把迎新视频的机位图发给雨桐了。现场我去帮忙，你只管来。']
+   ]:[]),
+   ...(offers.includes('C')?[
+    ['ruo',trial==='C'?'昨天你说接稳了，我听见了。教练也听见了。':'我跟教练提过你。他问你愿不愿意跟我们一起练。'],
+    ['ruo','今天下午四点，接力组集合。17 号给你留着。']
+   ]:[]),
+   ...(offers.includes('D')?[
+    ['wang',trial==='D'?'昨天采访完卖藕的阿婆，你还问过街口那家冲印店。店主刚回了电话。':'老街口的冲印店要关门了。老板答应在收摊前，做最后一次采访。'],
+    ['wang','下午四点，新闻楼门口。想去的话，这回换你来提问。']
+   ]:[]),
+   ['','我翻过收据，正面是报到那天的日期。底下写着，四位。'],
+   ['me','原来第一天吃饭的单子，你一直留着？'],
+   ['ke','嗯。那天你说改天再约，我还想，刚认识的人说改天，一般都是哪天啊。'],
+   ['mian','然后第二天，第三天，第四天，她都来了。'],
+   ['','雨眠伸手，替我把手机翻到正面。'],
+   ['mian','你下午想去哪里？自己选。晚饭还坐这儿，给你留位置。'],
+   ['','靠窗那排树的影子慢慢移过桌面。我把收据又翻了回来，在第十家店后面，还剩一行空白。']
+  ];
+ },[
+  ['在收据上签下名字。「第十一家，周家小馆。」','《可可与晴天》第一期在深夜发了出去。',{flag:'channel',ke:12,mian:8,mood:8,taste:.5,edit:.3},'enjoy',{A:30},[
+   ['ke','等一下！你签这么靠边，给谁留这么大块地方？'],
+   ['me','给你和雨眠呀。签一个人的名字算怎么回事。'],
+   ['','下午四点，周家小馆门口。门铃卡了一下，画面里伸来一只手，轻轻替它补了一声叮。'],
+   ['zhou','今天想吃什么？'],
+   ['me','今天想请你教教大家，那个 07 号到底是怎么做的。'],
+   ['','晚上十一点四十七分，我们三个人一起按下了发布。'],
+   ['','雨眠把桌面上那个叫「试试看」的文件夹，改成了「第一期」。']]],
+  ['回复雨桐。「把影棚地址发我吧。」','第一张试镜照里，我刚刚抬起眼睛。',{su:12,qing:5,camera:.8,style:.5,aura:2},'career',{B:30},[
+   ['su','给你发了！我到楼下接你。'],
+   ['','下午四点。更衣帘外，两只衣架轻轻碰在一起。没人把规定好的衣服塞到我手里。'],
+   ['qing','紧张？'],
+   ['me','有点。以前站在哪儿，怎么笑，都有人事先告诉我。'],
+   ['su','那今天就一句。知晴，看着我。'],
+   ['','我循着声音抬起眼睛。快门响了。'],
+   ['','回去的路上，雨桐发来第一张试镜照。照片里我还没来得及笑。我点了保存。']]],
+  ['拎起运动包。「若曦，17 号给我。」','17 号贴在我的背上。发令枪响，我迎着风跑了出去。',{ruo:15,sport:3,discipline:1,mood:5,energy:-8},'fit',{C:30},[
+   ['ruo','收到。别跑过来，热身留到操场做。'],
+   ['','下午四点差五分。若曦早就等在看台下。她把号码布最后一枚别针扣好，退后一步。'],
+   ['me','你怎么每次都来这么早。'],
+   ['ruo','总得有人等你啊。'],
+   ['','这一次，我从观众席走到了起跑线。跑道尽头，有人高高举起了一只手。'],
+   ['ruo','夏知晴！看前面！'],
+   ['','发令枪响。我迈出第一步的时候，背后那块薄薄的号码布轻轻响了一下。']]],
+  ['背上相机。「王老师，我现在去新闻楼。」','老街冲印店最后一只没人认领的纸袋上，写着我高中的校名。',{wang:12,mian:6,photo:.8,major:4},'study',{D:30},s=>[
+   ['mian','等我一下。我替你收音。'],
+   ['','下午四点，王老师摘下眼镜，拿衬衫下摆擦了擦，把采访本递给我。'],
+   ['wang','进去先别急着开机。人家今天要跟这间店告别，咱们得等他准备好。'],
+   ['','老街的尽头，冲印店只剩下半面照片墙。老师傅正按年份清点没人来取的纸袋。'],
+   ['冲印店老板','小姑娘，这个校名你认识吗？好些年了，留的电话打不通。'],
+   ['','纸袋上写着我高中的名字。袋口滑出一角相纸，蓝天，红色跑道，一只举到半空的手。'],
+   ['me',s.flags.firstAuthor||s.flags.photoAuthor?'师傅，我找这张照片的摄影师，找了很久了。':'师傅，照片里这个人，好像是我。'],
+   ['','我把采访本翻到第一页。准备了一路的问题，一个也没用上。']]]
+ ])
+ ];
+}
+
+;
+// Branch chapters run in the regular calendar. Flags are stored by the game's
+// normal choice resolver, so rendering or replaying a scene has no side effects.
+function vnBranches(){
+ const list=[];
+ const add=(key,md,slot,title,where,body,script,choices,condition)=>{
+  const id='vn'+key;
+  list.push({id,date:(md<'09'?'2027-':'2026-')+md,slot,title,where,body,
+   when:s=>s.vn?.route===key[0]&&(!condition||condition(s)),
+   lines:s=>script.map(([who,line])=>[who,typeof line==='function'?line(s):line]),
+   choices:choices.map(([caption,result,fx,axis],i)=>{
+    const {flag,flags,...rest}=fx;
+    return [caption,result,{...rest,flags:[...(flags||[]),...(flag?[flag]:[]),id+'abc'[i]]},null,axis];
+   })
+  });
+ };
+ // One carry-over line for each earlier choice. An explicit fallback keeps
+ // imported saves without the chapter readable, without inventing a choice.
+ const echo=(key,a,b,c,other)=>s=>{
+  const f=s.flags,k='vn'+key;
+  return f[k+'a']?a:f[k+'b']?b:f[k+'c']?c:other;
+ };
+
+ // A · 一桌人间烟火
+ add('A01','09-25',0,'第一位粉丝','女生宿舍 306','醒来时，第一条视频下多了条留言。',[
+  ['','我的手机贴着脸震了一下。上铺垂下一只手，手里也拿着手机。'],
+  ['ke','别划走。看看他几点发的。'],
+  ['','昨晚 23:47，视频刚发出去。三次播放，一个赞。那只焦糖布丁点了关注。'],
+  ['forum','摄影师推荐的那家店，明天早餐也营业吗？'],
+  ['me','他家自己开不开门，他问我？'],
+  ['ke','嚯，你光看一只布丁就知道是谁了。'],
+  ['mian','还有三分钟七点半。咱们要让第一位观众空着肚子等多久？']
+ ],[
+  ['用账号认真回一遍营业时间','「七点半。靠窗第二桌不晒。」十分钟后，他回了张照片。那张桌子上摆着三副碗筷。',{ke:3,biz:.3,social:1},'career'],
+  ['私聊问他，07 号还能预订吗','周予安发了段语音。开头传来一声锅盖响，接着他压低声音说，「给你留好了。」',{zhou:5,trust:3},'friends'],
+  ['去店里拍一段开门的声音','门铃响了一半就卡住了。周予安踮脚拨了一下，替它补上一个迟到的「叮」。',{photo:.3,mian:3,major:1},'study']
+ ]);
+ add('A02','09-28',2,'第一次有人记住我的口味','周家小馆 · 收银台','一本被酱油洇湿的点单簿，翻到了写着我名字的那页。',[
+  ['',echo('A01','靠窗第二桌今天真没晒到太阳。','冰柜里的小陶盅上，用胶布贴着一个「07」。','门铃修好了。周予安说那天的录音能当维修前的证据。','一阵风把桌上的点单簿翻了几页。')],
+  ['zhou','帮我压一下那本子，别又掉汤里。'],
+  ['me','夏知晴。不太喜欢香菜。奶茶喜欢少冰。比起巧克力，更喜欢焦糖。'],
+  ['zhou','等一下。下面那行……'],
+  ['me','说自己吃不下的时候，通常还会问有没有甜点。'],
+  ['me','最后一句可以删掉。'],
+  ['zhou','那今天的布丁呢？'],
+  ['me','……布丁留下。']
+ ],[
+  ['把他的口味也记一页','他想了半天才说，「我喜欢锅底那层焦饭。」我在下面加了一句，「要趁热给他。」',{zhou:5,taste:.3},'friends'],
+  ['借一把勺，尝尝今天的焦糖','第一口比上次苦。厨房里探出一颗脑袋，「你也觉得火关晚了？」我们一起把定时器往前拨了十秒。',{cook:.3,taste:.4,mood:3},'enjoy'],
+  ['在最后一行补上「下次记得再问」','他照着新规矩又问了一次。我说下回想试咸的。周予安愣了两秒，认真记了下来。',{trust:4,discipline:1,zhou:3},'friends']
+ ]);
+ add('A04','10-12',5,'第一条破万的视频','新闻楼剪辑室','可可怕错过一万的瞬间，守着刷新键，最后只截到了 10003。',[
+  ['ke','九千九百九十七……欸？刚刚谁又看了六遍！'],
+  ['mian','你关掉自动循环再问。'],
+  ['','可可的尖叫声穿过两层玻璃。楼下保安也上来分了半包饼干。'],
+  ['mian',s=>s.vn.trial==='A'?'那天试拍的时候，可可不肯让我剪掉的那条，这回可派上用场了。':'馄饨摊那天连拍了三碗，老板还以为我们没吃饱。'],
+  ['me',s=>s.flags.foodColumn?'九月选栏目时，我还以为给自己留一份校报就够高兴了。':'从前别人转发我的照片，我好像从来没有这么高兴过。'],
+  ['ke','评论最多的是你第一口咬空，馄饨从勺子里溜掉那儿。'],
+  ['mian','第二多的，问一个人去吃，老板会不会让拼桌。'],
+  ['me','一万个人里面，有个问题我也想知道。']
+ ],[
+  ['我一个人去坐一次，拍给她看','老板递来一只书架，「上回有个同学边吃边背单词，两本书都泡坏了。」第一集《一个人坐哪儿》有了开头。',{fans:480,camera:.5,photo:.3},'career'],
+  ['在花絮里留下那颗逃跑的馄饨','视频最后放慢四倍，可可给馄饨配了一声「再见」。连保安叔叔都用它做了表情包。',{fans:850,fame:2,ke:5},'enjoy'],
+  ['回去问老板，画一张座位图','老板特地标了东边的桌脚不平。图交给雨眠时，她已经画好了十一个店铺的空白页。',{edit:.4,major:2,mian:5},'study']
+ ]);
+ add('A06','10-24',4,'两个人的日常','南川市场 · 两元小铺','为了凑满十元，两个人站在货架前选最后一样东西。',[
+  ['zhou',s=>s.flags.dating?'今天约会的预算还剩两块。你男朋友能送你一只漏勺。':'社团报销还差两块。咱俩再凑个什么？'],
+  ['me','大哥，你家厨房里至少有八个漏勺。'],
+  ['zhou','那就……两只筷架？你拍菜的时候总得扶着筷子。'],
+  ['',echo('A02','他弯腰挑筷架时，我闻见隔壁锅巴摊出锅了。','他手里还攥着一只精确到秒的厨房定时器。','他拿起一包咸味饼干，想想，先递给我看了一眼。','小铺门外的热气漫到了玻璃上。')],
+  ['me','予安。你挑东西的时候，会想着自己用吗？'],
+  ['zhou','会啊。我想要这个。'],
+  ['','他指着一只捏起来会叫的小黄鸭。']
+ ],[
+  ['把鸭子买下，负责叫大家开饭','第一声吓得整条巷子的猫都跑了。第二声，可可端着碗就来了。',{mood:5,ke:3,zhou:4},'enjoy'],
+  ['拿筷架，给他试拍第一张菜单照','他用筷子把一块鱼肉翻来翻去。拍到第十九次才发现，漂亮的那面早就让我吃了。',{photo:.4,cook:.3,zhou:4},'career'],
+  ['先不凑单，问问他今天累不累','他说从早上到现在还没坐下过。我们坐在店门口，两块钱买的车票一直捏在手里，错过了三班车。',{trust:6,energy:4,zhou:3},'friends']
+ ]);
+ add('A10','11-20',3,'最近的照片','新闻楼 · 校样台','入学照和新照片摊在同一张桌上。做封面的人想在中间加一道箭头。',[
+  ['mian',s=>s.flags.monthPic?'你九月挑的那张月度照，我也洗了一份。':'你入学第一天的照片在这儿。边角卷了，我找本书压一压。'],
+  ['',s=>{const d=Math.round((s.weight-45.2)*10)/10;return Math.abs(d)<.5?'从报到到今天，我的体重几乎没变。看得最明显的是后来剪短的刘海。':'报到那天是 45.2 公斤。今天的记录比那时'+(d>0?'多':'少')+Math.abs(d).toFixed(1)+' 公斤。我把两张纸对齐。'}],
+  ['me','第一张，我在看摄影师让不让我动。第二张，我在看可可偷偷往汤里倒了什么。'],
+  ['ke','白胡椒！你都问我三回了。'],
+  ['mian','编辑想写「探店两个月，她变了多少」。他说有箭头的封面，点开的人多一倍。'],
+  ['me','那我得想想，我想让别人点进来看什么。']
+ ],[
+  ['自己写一封近况，保留两张原照','第一句写「最近，我能分清白胡椒和盐了」。可可把那句圈了出来，批了四个字，「有待考察」。',{camera:.4,fame:1,trust:3},'career'],
+  ['用三个人的合照，问她们愿不愿意','雨眠挑了一张只有三双沾了面粉的手的照片。「这个可以。我那天还做了指甲。」',{ke:5,mian:5,photo:.3},'friends'],
+  ['把对照照收回相册，重拍一碗汤','白气把镜头熏成一片雾。等它慢慢散开，桌子另一头的可可正把胡椒瓶塞进书包。',{discipline:2,photo:.5,mood:3},'study']
+ ]);
+ add('A12','12-03',5,'搬进来一起住吧','晴川公寓 502','予安在水电单背后，重写了一遍过冬的预算。',[
+  ['zhou','楼下那家店开始卖双人份的砂锅了。我已经一个人吃了两回。'],
+  ['me','所以你准备请我吃第三回？'],
+  ['zhou','嗯。还有……搬进来一起住吧。每月房租，你那份九百五。'],
+  ['zhou',s=>s.flags.spareKey?'钥匙你已经有了。可拿着钥匙跟搬进来是两回事，我得再问一遍。':s.flags.sundayDinner?'以前说好的周日晚饭照旧。搬不搬都照旧。':'要是你喜欢现在这样，今天就当我请你吃顿饭。'],
+  ['','他把铅笔放在账单边上。家务表后留了一大片空白，标题叫「想自己待着的时候」。'],
+  ['me','那块空白，我有好多想写的。']
+ ],[
+  ['写好各自的时间，搬来一起住','周予安把柜子腾出一半。我搬进去的第一件东西，是一块写着「剪片中，请发消息」的小黑板。',{flag:'together',bond:8,trust:5,zhou:5},'love'],
+  ['继续住宿舍，每周一起买一次菜','他把下周的购物单发给我。最后一行写着「别让她一个人拎米」。',{zhou:5,trust:4,cook:.3},'love'],
+  ['先攒钱，各自留一个晚上做喜欢的事','我去暗房，他试新汤。出来时各自发了张照片，黑漆漆的两张图居然分不清谁是谁。',{discipline:2,photo:.3,trust:4},'study']
+ ],s=>s.flags.dating&&!s.flags.together);
+ add('A12x','12-03',5,'留一把空椅子','周家小馆 · 后厨','关店前多出一份砂锅。桌子只够放两张凳子。',[
+  ['zhou',s=>s.flags.together?'你那件外套忘在家里了。我出门时给你拿了。':'今天社团试菜只剩咱们两个，够吃吧？'],
+  ['','玻璃门外有个穿工服的姑娘，抬头看了看营业时间，又把手收了回去。'],
+  ['me','她是不是刚下班？'],
+  ['zhou','这三天她都这个点儿来。每次都差五分钟。'],
+  ['me','她来不及坐的话，端走也可以啊。'],
+  ['zhou','你帮我问。我一开口招呼人，听着像催人点菜。']
+ ],[
+  ['请她进来，三人分一锅','她把倒扣的空米桶拖来坐下。「我在对面装柜子，坐这个习惯了。」饭后，摇摇晃晃的桌腿被她顺手修好了。',{social:2,cook:.3,zhou:5},'friends'],
+  ['问她想不想打包回去','她接过砂锅，留下了自己的保温桶作抵押。第二天还锅时，锅里盛着热腾腾的红豆汤。',{taste:.4,mood:4,zhou:3},'enjoy'],
+  ['商量一个能提前留饭的办法','姑娘拿铅笔写下明天要留的份数。她走后我们才看到，背面还画了一张能伸缩的小餐桌。',{biz:.4,zhou:3,major:1},'career']
+ ],s=>!s.flags.dating||s.flags.together);
+ add('A15','12-30',5,'去年的那件衣服','女生宿舍 306','整理换季衣物，学院格裙的口袋里藏着一张褪色的收据。',[
+  ['ke','这条裙子你去年就有了吧？我在你高中照片里见过。'],
+  ['me','嗯。报到那天，我妈怕我穿错了，还打电话来问领结在哪边。'],
+  ['',s=>{const item=s.closet?.find(a=>a.i===39);if(!item||typeof fitInfo!=='function')return '我把入学照里的格裙放大。右边口袋鼓着，好像塞了什么。';const fit=fitInfo(s,item);return !fit.ok?'我试了试，裙腰已经扣不上了。我松开手，让它平平整整地铺在膝盖上。':fit.label==='偏紧'?'站着还好，坐下时裙腰有点紧。我起身把口袋翻出来。':fit.label==='宽松'?'裙腰空出了一截。我提着两侧抖了抖，一张纸飘了出来。':'格裙还合身。我随手往口袋里一摸，碰到一张折成小方块的纸。';}],
+  ['','一角薄纸从口袋里露了出来。可可凑得太近，发梢在我鼻尖上扫了两下。'],
+  ['ke','啊！我写的那十家店！'],
+  ['me','还有第十一家。周家小馆快看不清了。'],
+  ['mian','热敏纸怕热。要留的话，得快点。']
+ ],[
+  ['摊平收据，连格裙一起拍下来','快门响之前，可可又伸手在旁边摆了两枚硬币。她说那天付完饭钱，兜里真的只剩这么多。',{photo:.5,mian:3},'study'],
+  ['请可可照原样再写一张','她记得所有店名，唯独写错了第一家。对着褪色的原件看了很久，她忽然说，「咱们回去一趟吧。」',{ke:6,mood:4},'friends'],
+  ['把第十一家的招牌绣在口袋里','我绣歪了「家」字的最后一笔。拍给予安看，他说他爸当年写招牌也是这么歪的。',{style:.4,zhou:5,mood:2},'enjoy']
+ ]);
+ add('A16','01-09',0,'摊子换了方向','校门口 · 人行天桥','寒假前去找收据上的第一家店，招牌却朝向了另一条街。',[
+  ['',echo('A15','我对着格裙上的收据照片，把街角的电线杆认了出来。','可可拿着亲手重写的名单，转了三圈。','绣线勾住了收据的一角。纸上第一行，只剩一个「晨」字。','名单上第一行已经褪色了。')],
+  ['ke','我们平时从学校出来，难怪看不到他。'],
+  ['摊主','学生放假，得跟着早班车走。你俩七点来，我这都快收了。'],
+  ['me','那头一锅是给谁吃的？'],
+  ['摊主','你看那辆车。白班往医院去，夜班从医院来。新来的头一回下车，都找不着热的。']
+ ],[
+  ['替夜班客人写份指路单','第一条，别顺着人流上桥。第二条，往有葱花味的方向拐。老板说第二条还得看风向。',{major:2,ke:3},'study'],
+  ['问老板要不要拍一集特别篇','他答应了，只提一个条件，「别让人以为我天天都在，周三我要送孙子去画画。」',{camera:.3,biz:.3,ke:3},'career'],
+  ['买两碗，坐下来听客人聊一会儿','刚下夜班的姐姐掰开筷子，说她最怕吃到一半，有人过来把旁边的凳子翻上桌。',{social:2,mood:3,taste:.3},'friends']
+ ]);
+ add('A17','02-15',4,'妈妈下班以后','家里 · 厨房','我打算在夜班早餐地图上补上家乡那一格。妈妈看了很久。',[
+  ['mom','这家店还在？我刚上班那会儿也去。'],
+  ['me','招牌写的「家的味道」，像吗？'],
+  ['mom','傻孩子。那时候我下班一回家就得洗菜做饭，只有在店里才有人端到我眼前。'],
+  ['','她把水龙头关小了些。'],
+  ['mom','我想吃完了，坐一会儿再走。你做的地图能看出哪家让人坐一会儿吗？']
+ ],[
+  ['添一栏「吃完还能坐多久」','妈妈给旧同事打了三个电话。第一家答案很精确，「够你听完一整段评书」。',{major:2,biz:.3},'study'],
+  ['录下这番话，请她做第一位向导','试录时她一本正经地报了菜价。正式录的时候，她先告诉大家哪张椅子有靠背。',{camera:.4,trust:2,mood:3},'career'],
+  ['接过围裙，今天换我端给她','她吃完又坐了二十分钟。最后问我能不能再煎个蛋，边要脆一点。',{cook:.5,mood:4},'enjoy']
+ ]);
+ add('A18','03-10',0,'六点四十的空桌','附院后街','地图上的第一张空桌，放在一家还没开灯的小店门外。',[
+  ['ke',echo('A16','指路单第二条得改。今天吹的是北风，闻着全是消毒水。','老板说的周三，就是今天吧？我还真差点跑空。','就是这条街。那个怕人收凳子的姐姐，在这儿下车。','我看见夜班车进站了。')],
+  ['',echo('A17','我把笔尖落在「吃完还能坐多久」那一栏。','我点开妈妈的录音。她说挑个有靠背的位置，我还没看见椅子呢。','早晨吃的煎蛋边缘焦脆，跟那天给妈妈做的一样。','对街有人伸长胳膊冲我们招手。')],
+  ['','一位护士拎着保温袋，走到门口，熟练地转过凳子坐下。'],
+  ['me','请问，这家几点开门？'],
+  ['护士','七点半。老板留给我们等车的。下雨还能避一避。'],
+  ['ke','一口吃的也没有。咱们的早餐地图收不收？']
+ ],[
+  ['给这张桌子画个小屋顶','雨眠在图例里添了一行「不用点单」。当天就有两家花店发来门前长凳的照片。',{edit:.4,mian:4,social:1},'friends'],
+  ['只收开门的店，逐家核实第一锅时间','十家店，四家的开门时间和出餐时间差了半个钟头。我把笔记本的格子重新画了一遍。',{discipline:2,major:3,energy:-3},'study'],
+  ['找老板做一回清早的试营业','老板说可以试十份。可可一转身，兴奋地在保温袋上写下了一个巨大的「十」。',{biz:.5,ke:4},'career']
+ ]);
+ add('A19','04-15',2,'照片里的箭头','新闻楼 · 楼梯间','一家赞助商想印一千份早餐地图，封底的示意图却有些眼熟。',[
+  ['mian',echo('A10','他们找到了你写白胡椒那篇。想把原来的两张照片拆出来。','他们说那三双手不够醒目。想补两张你的全身照。','你收起来的那组照片，他们还在问能不能补拍。','他们想用一组前后对照照。')],
+  ['',echo('A18','我在封底找了两遍，没找着那几个能避雨的小屋顶。','我在封底找了两遍，没找着第一锅出餐的时间。','我在封底找了两遍，没找着每天只卖十份的那家店。','我把样稿翻到背面。')],
+  ['ke','封面是你，封底也是你。翻过来的时候，中间有道箭头。'],
+  ['me','他们想拿我这一年的样子做广告。可我连那家店都没去过。'],
+  ['mian','我还没把文件给人家。我只想先告诉你，校印刷室也能印，最多五十份。'],
+  ['ke','我知道你担心我那一千份。老实说，是挺想要的。可我更怕你不想跟我拍下一集。']
+ ],[
+  ['谈一个新封面，拍我等第一班车','我发去一段车窗起雾的样片。对方回信说可以试印三百份，署名旁边得写清赞助。',{biz:.6,camera:.3},'career'],
+  ['用校印刷室，先印五十份','我和可可一人折一半。最后一份纸卡在机器里，变成一架像模像样的小飞机。',{ke:5,major:2},'friends'],
+  ['改做手机地图，把更新权留给自己','雨眠用一只手试了十遍，把入口挪到底下。「另一只手留给早餐。」',{edit:.6,discipline:2,mian:3},'study']
+ ]);
+ add('A20','05-22',0,'明明写着开门','附院后街 · 雨棚','第一条差评只有六个字。明明写着开门。',[
+  ['',echo('A19','三百份试印图发出去的第二天，下起了雨。','第一张退回的折页，已经被水泡软了。','手机地图上，有人把门牌号圈了出来。','有人给地图留了条差评。')],
+  ['forum','明明写着开门。'],
+  ['','我们到的时候卷闸门落着，隔壁告诉我，老板昨晚陪孩子去急诊了。'],
+  ['me','他也不能每天早上专门给我们报个到。'],
+  ['ke','可我刚才在这儿站了十分钟，已经有四个人白跑一趟了。'],
+  ['me','咱们先管今天。这四个人，往哪儿去？']
+ ],[
+  ['我去街口指路，可可去找替代店','最后一位客人坐下来时，我鞋里都是水。她从包里掏出一双崭新的袜子，硬要我收下。',{social:2,energy:-4,ke:5},'friends'],
+  ['把出餐消息改成当天确认才亮灯','第一盏灯是卖烧饼的阿姨按亮的。她按了又按，给我打电话，「你看见没有呀？」',{biz:.5,discipline:2},'career'],
+  ['补上备用路线和最后核实日期','我跑了一遍备用路线，发现换班时过街要等两轮红灯。原来的五分钟，被我改成了八分钟。',{major:3,sport:1},'study']
+ ]);
+ add('A21','06-10',4,'半勺葱油','周家小馆 · 灶边','周家小馆愿意试做一份能带上早班车的早餐。',[
+  ['zhou',s=>s.flags.dating?'来得正好。今天你先当试吃员，等我关了火再当我女朋友。':'试吃员，麻烦先把意见写下来。别让可可偷看到。'],
+  ['me','好香。这个得趁热吃吧？'],
+  ['zhou','可你刚拿到手就得追车。等到下一站，再吃一口试试。'],
+  ['','我攥着纸袋沿街走完一站路。米饭还热，袋底却洇出一个油亮的圆。'],
+  ['me','我知道了。你想让我回来替你洗包。']
+ ],[
+  ['把葱油减半，试试用脆锅巴垫底','他咬了一口，安静了两秒。「我小时候偷吃锅底的事，谁告诉你的？」',{cook:.6,taste:.3,zhou:4},'enjoy'],
+  ['给纸袋折一只托底，留下原来的味道','试到第五张，予安的手指和我的拇指同时按住最后一道折痕。这次拆开，桌上一滴油也没有。',{style:.4,biz:.3,zhou:4},'career'],
+  ['请开早班车的司机一起试吃','司机师傅只提了一个要求，「包装能不能单手打开？停站那会儿，我还得扶着茶杯。」',{social:2,zhou:4,major:1},'friends']
+ ]);
+ add('A22','07-18',0,'今天谁来开门','附院后街 · 食堂窗口','医院愿意借出一扇早间窗口，第一周的排班表上只有我的名字。',[
+  ['',echo('A21','早餐单第一行是葱油锅巴饭团。予安在旁边标了个小火苗，提醒大家趁热吃。','柜台上摆着十只叠了双层底的纸袋。予安记得把折痕压平。','司机师傅试过的单手拉口纸袋，今天刚好到货。','菜单贴好了，只剩排班还没定。')],
+  ['ke','你七天全来？那你的片子谁剪，你几点睡？'],
+  ['me','我就怕哪天又有人白跑。'],
+  ['ke',echo('A20','你鞋里灌满水那天，我也在啊。','那个按亮第一盏灯的阿姨，昨天还来问我能不能帮忙。','走备用路线那天你数过，有三家店比我们近。','再怕也不能指望你天天都在。')],
+  ['','她拿走了我的笔，第一次没在下面填上她自己的名字。'],
+  ['ke','我愿意来一天。还有六天，你得去问。']
+ ],[
+  ['找街坊轮值，每家只排愿意来的那天','第一轮排出了四天。剩下三格，我老老实实写上「休息」。贴出去以后，居然有人拿着笔来认领。',{biz:.5,social:2,ke:5},'career'],
+  ['每周只开一个早晨，拍下换班的人','可可挑了周五。「我周五自己也想来吃。你别每次都把我的份卖了。」',{photo:.5,ke:5,mood:2},'friends'],
+  ['把窗口交给食堂，自己只做地图','食堂师傅拿走了排班表。我在群里删掉七个闹钟，剩下一个叫「记得去买早饭」。',{discipline:3,energy:5,major:1},'study']
+ ]);
+ add('AEnd','08-27',0,'第十二家','南川大学 · 迎新站','又一辆载着新生的车开进了南川。有人在地图边缘写了个小小的十二。',[
+  ['',echo('A22','早餐窗口今天轮到烧饼阿姨。她远远扬起夹子，当是跟我打招呼。','今天周五，窗口只开一天。可可老早就把自己那份藏在了台面底下。','窗口交给食堂后，我头一回也成了排队的人。','早餐窗口已经亮了灯。')],
+  ['新生','学姐，第十二家店叫什么？这里空着。'],
+  ['me','你坐下吃一顿，喜欢哪家就填哪家。'],
+  ['ke','你自己呢？九月那段录音里问，要是这里没人认识你，最想干什么？'],
+  ['','我的手机又震了一下。一只眼熟的焦糖布丁在第一条视频下面回复了自己。'],
+  ['forum','摄影师推荐的那家店，明天早餐也营业吗？'],
+  ['me','这回我知道要怎么回了。']
+ ],[
+  ['「营业。来看看我们新画的地图吧。」','第二版地图的封面，画着一盏刚刚亮起的小灯。我在第一张清样上签下了自己的名字。',{flag:'breakfastGuide',major:3,fans:950,biz:.5},'career'],
+  ['「明天我也休息，给我留个座。」','我把机器留在了包里。店门一响，桌子旁边的椅子被人轻轻拉开，面前是一份还冒着热气的早饭。',{flag:'breakfastSeat',zhou:6,mood:6,energy:4},'enjoy'],
+  ['「等我们一下，还有个新同学。」','可可把笔递过去。新生一边问能不能写家乡的小店，一边把「十二」写得又重又黑。',{flag:'breakfastRelay',ke:7,mian:4,social:2},'friends']
+ ]);
+
+ // B · 镜头里的我
+ add('B01','09-26',3,'试镜照的右下角','雨桐穿搭研究所','雨桐把试拍的小样排成三行，右下角那张留了白边。',[
+  ['su','选一张给我。店里缺一张秋季招贴，这回有正经印刷费。'],
+  ['me','这张怎么还没裁？'],
+  ['su','你说鞋里有粒石子，一蹦一蹦往外倒。摄影师没松快门。'],
+  ['me','我倒出来了吗？'],
+  ['su','没。最后发现是袜子穿反了。'],
+  ['','九张照片。我习惯性地去找笑得最好看的那张，手指却停在了右下角。']
+ ],[
+  ['就用单脚蹦的那张','雨桐在白边写了一句「等我一下」。拿到样张时，我也想知道这个姑娘接下来要跑去哪儿。',{model:.4,aura:1,su:4},'career'],
+  ['挑一张正面照，自己写招贴文案','我在照片旁写「这双鞋我走了四站路」。雨桐打来电话，坚持让我把第四站的烤地瓜也写上去。',{biz:.3,style:.3,su:4},'study'],
+  ['先留作纪念，借她的机位试一次自拍','倒计时走完，我低头检查袜子的样子落在相纸上。原来连我自己也会抓到这一瞬间。',{photo:.5,camera:.3,mood:3},'enjoy']
+ ]);
+ add('B02','10-15',4,'校花的使用期限','学生会 · 宣传部','清妍拿着两本相同的招生册。她那本上的人是她，我这本上的人是我。',[
+  ['qing','封底是同一句话。「她在南川等你。」'],
+  ['me','一共印了多少？'],
+  ['qing','都还是样稿。上回我大一，他们在地铁站挂到我大三。我妈天天拍给我看，连哪颗痘都记得。'],
+  ['me',s=>s.flags.forumDown?'上回论坛里那张，好不容易才处理完。':'我高中那张照片，现在还有人转。'],
+  ['qing','我想换句台词。你先说说看，你在等谁？']
+ ],[
+  ['「我在等放学。」邀她合拍一张','宣传部收到了一张我和清妍盯着墙上挂钟的照片。老师问几点拍的，清妍说，「您开会拖堂那天。」',{qing:6,model:.4,social:1},'friends'],
+  ['商量只用一学期，春天再见','我第一次在样稿上写截止日期。清妍抽走我手里的笔，给她自己的那本也补了一行。',{biz:.5,discipline:2,qing:3},'career'],
+  ['把镜头转向校门口等人的家长','采访了六位家长，五个人说在等孩子。最后一位说，「我等这学校开门，给自己报个夜校。」',{photo:.5,major:2,qing:3},'study']
+ ]);
+ add('B03','11-12',2,'被风吹走的红围巾','南川路 · 橱窗外','街区冬季橱窗招募表演者，每场要在玻璃后面重复一个动作。',[
+  ['su',echo('B01','招募的人看见你那张单脚蹦的招贴了。','人家看了你写四站路的那张招贴，问你愿不愿意试试。','我还没给他们看你的试拍照。你想去，就当面试给他们看。','这家店十二月要做真人橱窗。')],
+  ['me','走进来，站定，围好围巾。然后呢？'],
+  ['su','十秒一轮。路人走过这块玻璃，平均只花十秒。'],
+  ['','中央空调启动，红围巾被吹落到地上。一个小姑娘隔着玻璃，着急地指给我看。'],
+  ['me','我想让她多看一会儿。']
+ ],[
+  ['把找围巾演成一出哑剧','小姑娘给我指了八次方向。到第九次，她妈妈也蹲下来，指着我背后笑。',{model:.6,fame:2},'career'],
+  ['请她教我一种系法','她把两根手指交叉，打出一对兔子耳朵。隔着玻璃，我俩各自顶着一只红兔子。',{aura:2,social:2},'friends'],
+  ['退到外面，掐表看谁停下来','停得最久的是个送水师傅。玻璃反光，他说靠近了看倒影，才发现自己帽子歪了。',{photo:.3,biz:.4,major:1},'study']
+ ]);
+ add('B04','12-14',5,'橱窗里下雪了','南川路 · 冬季橱窗','倒计时还剩九十秒，清妍的提词纸被假雪打湿了。',[
+  ['',echo('B03','上个月指挥我找围巾的小姑娘，今天又站到了最前面。','一对熟悉的红兔子耳朵出现在最前排。小姑娘认出了我。','上回照着玻璃扶正帽子的送水师傅，这次带着女儿一起看。','我把红围巾绕上脖子。')],
+  ['qing','你那边看得见第一行吗？我现在只能认出来一个「亲」。'],
+  ['me','亲爱的顾客朋友？'],
+  ['qing','亲爱的……去年把围巾忘在车上的人。我好像记得是封信。'],
+  ['','外面的观众已经举起手机。玻璃里只看得见我们俩，外加半截雪人。'],
+  ['qing','这下好了，连我要写给谁都不知道了。'],
+  ['me','要不我们自己挑个人写？']
+ ],[
+  ['写给上回停下来的小姑娘','我把围巾系成两只歪耳朵。刚刚还在念词的清妍转过头来，笑得雪全掉进领口。',{qing:6,model:.4,mood:2},'friends'],
+  ['让观众选，举起写有称呼的卡片','「今晚加班的人」得票最多。清妍念完最后一句，隔壁柜台的店员把两只手都举起来鼓掌。',{live:.5,fame:2,qing:3},'career'],
+  ['写给去年第一次接活动的自己','清妍朝玻璃哈了一口气，指尖写下「别穿新鞋」。散场她脱了鞋给我看，后跟贴了三层创可贴。',{aura:2,trust:3,qing:5},'enjoy']
+ ]);
+ add('B05','01-16',3,'把脸借给春天','新闻楼 · 资料室','活动方发来春季档补充协议，要把橱窗录像用到明年。',[
+  ['',echo('B04','文件名里还写着《给小姑娘的信》，点开却是另一段台词。','文件名里还写着《给今晚加班的人》，点开却是另一段台词。','文件名里还写着《给去年的自己》，点开却是另一段台词。','录像的开头被换掉了。')],
+  ['me','我记得只答应在街区播一个月。'],
+  ['qing',echo('B02','上回拍挂钟的时候你就说，这么长的会谁等得起。现在他们还要我们等一年。','幸好咱们在招生册上写过截止日期。照那份重新谈？','上回夜校那位家长都问了三回片子在哪儿放。咱们自己也得问。','咱俩得把这页看清楚。')],
+  ['','对方发来一张新海报。我的嘴边多出一行字，「这是我每天都穿的牌子」。'],
+  ['me','可我连它的名字都得翻领标才知道。'],
+  ['qing','我也没穿过。你要怎么回？']
+ ],[
+  ['退回文案，只许用当晚的实录','活动方同意重剪。清妍把签过字的那页拍了三遍，最后一张才记得把手指拿开。',{biz:.6,qing:4},'career'],
+  ['另约一次实测，穿过以后再写','三天后我的评语只有一句，「围巾洗完缩水，两只兔耳只能系出一只。」对方居然留了下来。',{style:.4,discipline:2,model:.3},'study'],
+  ['不续，和清妍去拆橱窗','我们各领回一袋假雪。清妍说她这辈子第一次亲手把自己的大头照卷成一根纸棍，心情很爽。',{mood:5,qing:6},'friends']
+ ]);
+ add('B06','02-17',4,'同一排，隔三个座位','高中门口 · 凉面店','雨桐带来一张旧合照。我的脸被翻得发白，她那边还像新的一样。',[
+  ['su','记得吗？运动会那天你被叫去主持，我替你扛了半天反光板。'],
+  ['me','你那会儿也报了主持？'],
+  ['su','报了。老师问我会不会拿板子，我说会。后来就一直是我。'],
+  ['','她把筷子往碗边一搁。'],
+  ['su','我现在也老跟别人说，往后站一点，别挡住模特。说完就想起那块板。']
+ ],[
+  ['把筷子递过去，请她主持一场凉面比赛','她站起来一口气念完六位调料的出场词。老板在后厨大喊，「漏了蒜泥！」',{su:7,mood:4,live:.3},'friends'],
+  ['问她愿不愿意当一次我镜头里的主角','她挑的地方就是这排塑料凳。拍完她没先看脸，先看旁边那张空凳，「你也坐进来。」',{photo:.5,su:6},'study'],
+  ['一起写一份轮换机位的试拍计划','第一条，凡是说「我都会」的人，可以优先选自己最想做的。雨桐抢走了主持。',{biz:.5,su:5,social:1},'career']
+ ]);
+ add('B07','03-12',3,'三分钟的春装秀','南川大学 · 小礼堂','校园创意展借给我们三分钟。清妍拿来一张空白的出场顺序表。',[
+  ['qing','走到台口十五秒，停五秒，走回去十五秒。最多五个人。'],
+  ['su','那还剩五秒呢？'],
+  ['qing','给你鞠躬。'],
+  ['me','我想让每个人穿着同一件外套上来。等车、找钥匙、抱一箱书。衣服跟着人走。'],
+  ['su',echo('B06','那我负责报幕。这回不用拿筷子了吧？','你说会让我当一次主角。我可以演搬了一箱书的那个吗？','我把咱们那份轮换计划印出来了。你先挑。','你想在里面做什么？')]
+ ],[
+  ['我来演第一个等车的人','我把公交卡攥在手里试了三趟。清妍说第三趟终于像快迟到了，前两趟都像来剪彩。',{model:.5,camera:.4},'career'],
+  ['我跟着她们走，负责调度','清妍把那张表递给我。原来表背面已经写满了哪一级台阶会响，哪个位置有风。',{major:2,qing:4,edit:.3},'study'],
+  ['我坐到台下，问观众想看什么','第一张纸条写着「下了车才发现坐反了」。我念到一半，三个人已经抢着要演。',{social:2,live:.4,su:3},'friends']
+ ]);
+ add('B08','04-23',4,'第五件外套','小礼堂 · 化妆间','五份报名表，四个衣架。最后来的阿岑跟我在门口站了很久。',[
+  ['me',s=>s.flags.modelJob?'我从拍摄棚赶过来时，衣架上已经只剩四件了。':s.flags.lookbook?'我带来雨桐要的两块补光板。衣架上却只有四件外套。':'我把公告栏上那张报名海报撕下来，仔细数了一遍。确实写了五个人。'],
+  ['阿岑','我带了自己的。你们说要同一件，就没拿出来。'],
+  ['su','第五件改袖子还没送回来。学校要在五点前录完预告。'],
+  ['qing','她的衣服挺好看的，怎么袖口有个洞？'],
+  ['阿岑','掏公交卡的。我自己拆的，背着琴不用摘手套。']
+ ],[
+  ['让她穿自己的，给那个洞一个特写','阿岑当着镜头刷了三次公交卡。第三次，清妍拿着扩音器在后面喊，「余额不足！」',{camera:.4,edit:.3,qing:3},'career'],
+  ['借她的针线，大家一起试改袖口','针脚歪得不忍看，卡倒是真的掏出来了。雨桐一边拆线一边问阿岑能不能画张图给她。',{style:.6,su:4},'study'],
+  ['把预告拍成两人交换外套的接力','镜头里有人把公交卡塞进袖口，另一只手从画面外抽走。第五个人也赶上了这趟车。',{social:2,model:.3,qing:4},'friends']
+ ]);
+ add('B09','05-11',2,'封面只够一个人','校刊编辑室','春装秀入围，编辑给了一张封面和一个问题。谁代表你们？',[
+  ['',echo('B07','他们先挑中了我攥着公交卡的那张。','他们拍到了我蹲在场边发号施令的样子。','他们认出了收纸条的我，问我能不能坐到台前来。','编辑递来一沓候选照片。')],
+  ['qing','我先说，我想上。毕业之前，想让我妈看见一张我自己挑的。'],
+  ['su','我也想。这句话练了一路，终于轮到我讲。'],
+  ['me','好巧。我也想。'],
+  ['','我们仨盯着桌上那一页纸，看着看着，忍不住一起笑出声。']
+ ],[
+  ['我去试封面，三个人各交一张','我的稿子被选上时，清妍第一个来道喜。隔了半分钟她又说，「容我酸到明天早上。」',{model:.6,fame:3,energy:-3},'career'],
+  ['争取一张拉开的折页，自己排版','编辑匀了两页内文给我。试印一拉，清妍的鼻尖正好卡在折缝里。今晚还得重排。',{edit:.6,major:3,energy:-4},'study'],
+  ['请两位都来，拍一张橱窗倒影','清妍站在玻璃里面，雨桐站在街上。我举着相机，脸从她们中间那点空隙冒了出来。',{qing:5,su:5,photo:.4},'friends']
+ ]);
+ add('B10','06-14',5,'我想重来一遍','小礼堂 · 正式演出','距离闭幕还剩四十秒，最后一位演员突然停在了台口。',[
+  ['',echo('B09','前排有人举起单人封面，喊出了我的名字。','折页贴满了过道，清妍路过时还特地摸了一下自己的鼻尖。','那张三人倒影放大在幕布上，连我的镜头盖都看得清。','聚光灯越过观众，落在台中央。')],
+  ['阿岑','对不起，我想重来一遍。'],
+  ['qing','她话筒开着。全场都听见了。'],
+  ['me','她刚才好像把琴盒落在后台了。'],
+  ['su','还有三十五秒。要我递给她吗？']
+ ],[
+  ['我把琴盒送上去，演一个追车的同伴','我边跑边喊「同学，你的琴」，台下一整排跟着喊。她接过去，终于跑完最后一段。',{model:.5,fame:2,mood:2},'career'],
+  ['请清妍重报站名，给她第二次出发','「各位乘客，本车回到始发站。」阿岑背起琴，第二次出来时冲我们比了个小小的胜利。',{qing:6,live:.4,social:1},'friends'],
+  ['把灯留给阿岑，由她自己讲','她说每天上车前都要回头确认琴在不在。今天第一次忘，居然忘在五百人面前。她自己先笑了。',{aura:2,major:2,trust:3},'study']
+ ]);
+ add('B11','07-11',3,'橱窗撤下来的那天','南川路 · 路口','工作人员在拆去年的灯箱。我第一次看见街角没有人的样子。',[
+  ['qing',echo('B05','那段实录也到期了。上面写的截止日，居然真的有人记得。','我的兔耳朵只剩一只那条围巾，最后还真有人来买。','你看看，换了春装的橱窗也没撑过夏天。','橱窗在换季了。')],
+  ['me','你会舍不得吗？'],
+  ['qing','会啊。我绕了两站路过来，就是想看最后一眼。'],
+  ['','她从袋子里抽出新一届的招募表。第一行写着「现场指导」。'],
+  ['qing','今年我来举板子。你接不接？这回，名字能写在最上面。']
+ ],[
+  ['接，我还想站一次灯下','我在模特那一栏落了笔。清妍把反光板往上挪，阳光正好打在我脸上。「先适应一下。」',{model:.6,aura:2,qing:4},'career'],
+  ['接，我想编下一场戏','我在导演栏写下名字，把第一场的地点定在一辆真的公交车里。司机由第一个报名的人来演。',{edit:.5,major:3,discipline:1},'study'],
+  ['先带一轮新人，把机位挨个试遍','第一个报名的女孩悄悄问我，可不可以只试十秒。我拿起表，「刚好，十秒一轮。」',{social:2,qing:5,su:4},'friends']
+ ]);
+ add('BEnd','08-26',4,'等我一下','南川路 · 新橱窗','向新生开放的第一场试镜开始了。雨桐把九月的照片夹在场记板上。',[
+  ['su','还记得你鞋里那粒不存在的小石子吗？'],
+  ['me','我现在穿袜子，先检查两遍。'],
+  ['',echo('B11','我走进灯里。玻璃外，清妍举起了那块熟悉的白板。','我坐在监视器前，第一次听见有人喊我「导演」。','我将十秒的计时器调好，递给第一个来试镜的女孩。','玻璃后面的计时器亮了起来。')],
+  ['qing','准备。三，二……'],
+  ['新生','等我一下！'],
+  ['','她蹦着脱下一只鞋。这次真的有粒小石子，骨碌碌滚到我脚边。']
+ ],[
+  ['「别急，你准备好了就叫我。」','没人替她喊最后那个一。她站稳，抬起头，自己说了声「开始」。也就在那一秒，整条街亮起灯来。',{flag:'ownCue',aura:3,qing:5},'friends'],
+  ['「能把这一幕写进新戏里吗？」','她点头，给石子加了个滚下车的结尾。雨桐在第一行署了我们的名字，新戏叫《等我一下》。',{flag:'newWindow',major:4,edit:.5,su:4},'study'],
+  ['「借我半边灯光，一起走一次？」','两个人一高一低跳进橱窗，玻璃外传来小朋友的笑声。这张新照片，我自己选来做了封面。',{flag:'sharedCover',fame:4,model:.6,fans:750},'career']
+ ]);
+
+ // C · 听见发令枪
+ add('C01','09-27',0,'十七号，回头','南川大学 · 田径场','我刚别好十七号号码布，就被若曦叫回交接区。',[
+  ['ruo','你刚才跑得挺好。怎么听见有人叫你就回头了？'],
+  ['me','高中的时候，只要有人喊我，就得转过去看镜头。没反应过来。'],
+  ['ruo','可你前面还有个接棒的人。她的手都在空中抓了两把了。'],
+  ['','前面那个短头发的姑娘把右手伸到背后，五根手指开花似的动了动。'],
+  ['me','抱歉，十七号的老毛病。你叫什么？'],
+  ['小满','小满。你要实在想回头，咱们交换一下，换我追你。']
+ ],[
+  ['请她再伸一次手，我想把第三棒送到','这回我盯住她的掌心，直到她喊「有了」。跑出去老远，她还把那只手举给我看。',{sport:2,ruo:4},'fit'],
+  ['交换位置，试试等棒的人在怕什么','我听见她的脚步越来越近，手却不自觉往回缩。原来被人追着，也得拿出一点勇气。',{discipline:2,social:2},'friends'],
+  ['架好手机，找出回头的那一步','慢放里有人举起相机，我先笑，才回头。若曦看了一遍，默默把相机搬到终点去了。',{photo:.3,sport:1,major:2},'study']
+ ]);
+ add('C02','10-17',4,'没有队名的报名表','东操场 · 器材室','明年六月的环校接力要开始登记了。四人一队，我们只有两个人。',[
+  ['ruo','别看我，我是校队的，不能替你们跑公开组。'],
+  ['me','可是去年明明有支队伍叫「校队来不了」。'],
+  ['ruo','所以人家叫这个名字。'],
+  ['小满',echo('C01','你递棒的手挺稳，可我跑出去还得看你在不在。','换了位置我才知道，你追上来也挺不容易的。','我看了你拍的慢放。你在笑，我那手抓得跟捞鱼似的。','上回练完，我给老同学打了电话。')],
+  ['小满','问过六个人了，都说怕拖后腿。我没敢说，我其实也怕。'],
+  ['','我在报名表最上面写下集合时间。晚上八点，新生晚课下课以后。']
+ ],[
+  ['「夜班四人组」，夜里有空就来','在图书馆上晚班的阿遥第一个签了字。她说她一直想知道，闭馆以后外面的脚步声是谁的。',{social:2,mood:3},'friends'],
+  ['「再来一棒」，每月给自己计一次时','阿遥和宁宁拿着表来找我。宁宁说她上次拿秒表还是给热水器定时。',{sport:2,discipline:1},'fit'],
+  ['「十七号以后」，把训练拍成短片','阿遥问能不能拍鞋子，宁宁问能不能收进她的喘气声。傍晚，报名表最后两行都填满了。',{photo:.4,edit:.3,major:2},'study']
+ ]);
+ const cTeam=echo('C02','夜班四人组','再来一棒','十七号以后','我们队');
+ add('C03','11-18',5,'末棒跑过了头','南川大学 · 东门','第一次合练，第四棒越过终点，一头扎进了校园巴士。',[
+  ['','阿遥隔着车窗冲我们使劲挥手。接力棒在她手里，也跟着坐车走了。'],
+  ['小满','八点四十末班。她要回家帮她妈看店。'],
+  ['me','她怎么从来没说？'],
+  ['小满','上次有人提能不能提早结束，谁在群里说，少练一天就得多追一个月？'],
+  ['me','……我。'],
+  ['ruo','队长，群名你改得挺勤。时间呢？']
+ ],[
+  ['分两组练交接，周末再合一次','星期六，阿遥带回了接力棒。她妈妈还给棒套缝了条带子，说下回跑的时候腾出手刷卡。',{discipline:2,sport:1,ruo:3},'fit'],
+  ['先问四个人最迟几点得走','宁宁还要赶去勤工岗，原来每天能聚齐的时间只有二十分钟。那天结束时，四个人头一次一起走出校门。',{social:2,trust:3},'friends'],
+  ['我去申请东门旁边那段空跑道','申请被打回来两次。第三次我把车站和路灯都画了上去，老师批了一行字，「八点半熄灯」。',{major:2,discipline:2,energy:-3},'study']
+ ]);
+ add('C04','12-21',5,'落地的两声轻响','东操场 · 第三弯道','合练结束了。收拾器材时，我听到了一个有些年头的声音。',[
+  ['',echo('C03','今天轮到我和小满练交接，另外两人已经从东门走了。','二十分钟一到，阿遥赶车，宁宁去上班。剩下我和小满收器材。','八点半，东门跑道的灯准时熄了。阿遥早就上了末班车。','阿遥赶上车了，我们在原地收器材。')],
+  ['小满','你等下，掉了个什么东西。我开手电。'],
+  ['','黑暗里啪的一声，接力棒掉在塑胶地面，弹了两下。'],
+  ['me','我高二最后一场接力，也是这声音。那次没接住。'],
+  ['ruo','你上回说，是因为主持活动太忙才不跑的。'],
+  ['me','也是真的。后来老师把话筒递过来，我特别庆幸，话筒有线，掉不了。'],
+  ['小满','你早说啊。我以为只有我一个人怕。']
+ ],[
+  ['说完那次落棒的事，再一起回去','我讲到捡错隔壁道的棒，小满笑得扶住了我。说完才发现，我好久没这么轻松地提起高中。',{mood:5,ruo:6,social:1},'friends'],
+  ['把灯下的交接拆成三个慢动作','我们移到明亮的走廊，站着练。递出去，握牢，松手。宁宁把动作编成了一支很难看的舞。',{sport:2,discipline:2},'fit'],
+  ['翻出旧比赛，看看当时究竟发生了什么','录像里前一棒也在回头找我。她跑完朝我张了张嘴。以前我总在这里关掉视频。',{edit:.4,major:2,ruo:3},'study']
+ ]);
+ add('C05','01-11',2,'迟了两年的语音','图书馆 · 楼梯平台','雨桐找到了高中接力队的群。最后一条语音，发在比赛当晚。',[
+  ['su','你那天退群退得真快。我还以为你听过了。'],
+  ['phone','知晴，我是第二棒。裁判说成绩取消了。你明天还来吧？咱们拍毕业纪念册，我给你占位置了。'],
+  ['me','我那天没去。'],
+  ['su','我知道。看第三排，大家中间空了一块。'],
+  ['','我把图片放大。那道窄窄的空隙里，有人把两根手指弯成了一颗心。']
+ ],[
+  ['现在就回她一句「我听见了」','过了整整一节自习，她回了段气喘吁吁的语音。「太好了，我还以为你一直在生我气。」',{mood:5,su:4,trust:3},'friends'],
+  ['邀请她六月来看我再跑一次','她发来一张课程表，在六月画了一颗心。这一次我认出了那两根弯弯的手指。',{discipline:2,su:4,sport:1},'fit'],
+  ['请雨桐帮我补拍一张，寄回去','我站在图书馆的白墙前，学着照片里那个人的样子，把手指弯了起来。',{photo:.4,su:6},'enjoy']
+ ]);
+ add('C06','02-22',4,'四座城的交接区','寒假 · 家门口','四个人分散在四座城。小满想知道，隔着几百公里怎么交接。',[
+  ['phone',s=>'「'+cTeam(s)+'」语音通话中。四名队员，三种风声，一辆收废品的三轮车。'],
+  ['小满','我跑到老桥底下了，换谁？'],
+  ['me','先等一下。阿遥今天看店，宁宁那边还在下雪。'],
+  ['','临时教练林若曦接入了通话。'],
+  ['ruo','我在群里看半天了。你们究竟想传一根棒，还是想约一次见面？'],
+  ['me','想听有人说，下一段我来吧。']
+ ],[
+  ['轮流拍十秒窗外，从左边递给右边','阿遥递来一把葱，宁宁接住一根胡萝卜。我把接力视频发出去，队名被临时改成了「今晚炖什么」。',{edit:.5,social:2},'friends'],
+  ['每个人挑一段熟悉的路，开学串起来','四段路合起来，从早餐铺出发，路过河边、公园和菜市场，刚好回到学校。',{sport:2,discipline:2},'fit'],
+  ['先听阿遥讲讲店里这个年怎么过的','她放下账本，带我们看藏在柜台底下的小猫。挂断前，她轻轻说了句「下一段我来吧」。',{mood:4,trust:3},'enjoy']
+ ]);
+ add('C07','03-17',4,'队长不一定跑最后','东操场 · 看台','棒次要定了。小满提出，最后一段由她来跑。',[
+  ['',echo('C06','群名还叫「今晚炖什么」。小满拉着我，说今天先不谈胡萝卜。','我把寒假画的四段路拼在一起，小满指着最后一段。','阿遥家的那只猫已经长大了。小满等她发完照片，才过来叫我。','小满把我叫到看台。')],
+  ['小满','你一到终点就听得见别人喊你。我听不见，我跑起来耳朵里只有风。'],
+  ['me','你觉得我又会回头？'],
+  ['小满','我觉得我也想撞一次线。'],
+  ['','我重新看了看那张排了四遍的名单。前三棒换来换去，最后一行从来都是我的名字。'],
+  ['ruo','一圈四百米。你最喜欢哪一段？']
+ ],[
+  ['我要第三棒，弯道出来把棒交给小满','小满把手伸到背后，五根指头又开了花。她说上次等我递过来，已经是半年前了。',{sport:2,trust:3},'fit'],
+  ['跑第一棒，我想再听一次枪响','队里最安静的宁宁想跑第三棒。她打开手机，里面全是自己画的交接路线。',{discipline:2,ruo:4},'study'],
+  ['我也想撞线，和小满公开比一次','小满先到一步。我认输认得痛快，她指着第二棒那段最长的直道，「那这里拜托你了。」',{sport:2,social:2,energy:-3},'friends']
+ ]);
+ add('C08','04-21',5,'换一个口令','东操场 · 交接区','练习赛第二回落棒。看慢放才发现，两个队伍喊了同一个口令。',[
+  ['',echo('C07','小满听到邻道喊「接」，提前把手收了回去。','我刚要递给阿遥，邻道喊了声「接」，她一下子窜出两步。','我听见邻道的「接」就伸手，阿遥的棒还隔着一大截。','两根棒几乎同时递了出来。')],
+  ['me','真奇怪。又听见那个声音，这次我只想赶快把棒捡回来。'],
+  ['ruo','那就捡。裁判没吹哨，别自己给自己判出局。'],
+  ['小满','队长，得挑个别人绝对不会喊的。']
+ ],[
+  ['喊「十七」，从九月一直记到今天','阿遥嫌两个字太短，喊成了「十七呀」。听起来像家里人隔着两条巷子喊我吃饭。',{sport:2,mood:3},'fit'],
+  ['用每个人的小名，叫到谁谁伸手','宁宁的小名叫大壮。我们在操场上笑了三分钟，终于能在一片喊声里认出彼此。',{social:2,trust:3},'friends'],
+  ['请雨眠录下场边噪音，试出最清楚的一声','隔着广播和加油声，传得最远的居然是阿遥的一声「到站」。定了。',{mian:4,major:2,edit:.3},'study']
+ ]);
+ add('C09','05-15',4,'计时器背面','器材室 · 公告栏','本月最好成绩仍然离校纪录很远。宁宁把计时器翻过来给我看。',[
+  ['','背面贴着三个数字。第一次四个人同时到齐的日子，第一次不掉棒的日子，第一次有人问我们收不收新人。'],
+  ['me','最后一个是什么时候的事？'],
+  ['小满','昨天。有个女孩跑完半圈就走，走了半圈又跑。她问我这样行不行。'],
+  ['ruo','我跟她说得问你。毕竟刚来的时候，你也老在第三个弯停下来。'],
+  ['me','我要给她留哪条道？']
+ ],[
+  ['留一条随时能停的道，我陪她走一圈','她边走边问我十七号是第十七名吗。我说是集合第一天，有个好朋友专门给我留的。',{social:2,ruo:5,mood:2},'friends'],
+  ['把我们最慢的那次计时也贴出来','第一次的成绩后面，小满用红笔补了一句，「含等末班车六分钟」。报名纸上很快多了三个名字。',{discipline:2,major:1},'study'],
+  ['邀请她来报圈，我想再试一次个人最好','我没追上前半圈的自己，最后直道却听到一个清清楚楚的声音，「还有十米！」',{sport:3,energy:-3},'fit']
+ ]);
+ const cCall=echo('C08','十七呀','大壮','到站','接');
+ const cClean=s=>(s.sport>=75?2:s.sport>=55?1:0)+(s.discipline>=60?1:0)+(s.flags.vnC04b?1:0)+(s.flags.vnC03a?1:0)>=3;
+ add('C10','06-09',4,'十七号，向前','环校接力 · 东操场','发令枪响了。跑道边有人用高中时的叫法喊了我一声。',[
+  ['',echo('C09','那天陪我走了一圈的女孩守在终点。她把两个手心都写满了「加油」。','看台上有张横幅。「今天不等末班车」。我一猜就知道是那三个新人。','今天报圈的还是那位学妹。我跟她说好了，最后十米喊大点声。','看台挤满了人。')],
+  ['ruo','看前面。你今天只管跑你自己的那一段。'],
+  ['',echo('C07','宁宁进弯。我等她的脚步声落到第三下，起跑。','这回我第一个冲出起跑线，手心里的棒被阳光晒得有点热。','阿遥的马尾在风里一跳。我伸手接稳，向那条长直道跑去。','轮到我了。')],
+  ['',s=>'看台的喇叭突然响了。四周全是加油声，只有一句「'+cCall(s)+'」从里面钻出来。'],
+  ['',s=>cClean(s)?'手掌合拢，棒子稳稳递了出去。小满冲线时，记分牌上的数字比我们最快的一次还少了半秒。':'棒头擦过掌心，掉在道上。那两声脆响过后，我们捡起来接着跑。最后过线的小满没有停，一路跑回我们面前。'],
+  ['小满','看见了吧？'],
+  ['me','看见了。这回我一直看着你。']
+ ],[
+  ['把全队的成绩写上号码布','写到最后一笔，小满握住我手腕。「等等，还有个数字。」她在下面添了个大大的四。',{sport:3,discipline:2,flag:'relayRecord'},'fit'],
+  ['请若曦进来，给五个人拍一张','若曦往外躲了两次，最后让阿遥拽进了正中间。她手上还捏着四个人的水瓶盖。',{ruo:7,photo:.4,flag:'relayFive'},'friends'],
+  ['回头找刚刚喊我的人','看台有人把两根手指弯成心。隔着整片操场，我也弯起手指，补上两年前空着的那格。',{mood:6,su:4,flag:'relayHeart'},'enjoy']
+ ]);
+ add('C11','07-16',5,'倒着走完一圈','东操场 · 暑假开放日','若曦约我去操场。她没有带秒表，也没换跑鞋。',[
+  ['ruo','今天陪我从终点走回去，行吗？'],
+  ['me','行。先从哪一步开始？'],
+  ['ruo','就从你们四个抱在一块儿的地方。那天我特别羡慕。'],
+  ['',echo('C10','我把号码布翻给她看，四下面还留着一点空。','我翻出合照，指着她攥着的那四个瓶盖。','我比了一颗不太标准的心。她笑了一下，也试了试。','看台那边吹过来一阵风。')],
+  ['ruo','以前我一直觉得，站在跑道外面的人，只能看着。']
+ ],[
+  ['把暑假的训练表交给她，问她愿不愿意带队','她看了两遍，把「教练」划掉，改成了「一起跑的人」。第一堂课她教大家怎么认彼此的脚步声。',{ruo:7,discipline:2},'fit'],
+  ['问她想不想来当一次最后一棒','她从我手里接过一瓶水，当作接力棒。经过终点时，她把瓶子高高举了起来。',{ruo:7,mood:4},'friends'],
+  ['关掉运动记录，听她讲完这一圈','走到起点时已过了四十分钟。若曦看看表，「这大概是我这辈子最慢的一圈了。」',{ruo:6,energy:5},'enjoy']
+ ]);
+ add('CEnd','08-28',4,'还有人要跑吗','东操场 · 报名桌','新生在号码布里挑了很久，偏偏抽中了十七号。',[
+  ['',echo('C11','若曦放下训练表，跑道上还回响着几个新人练习辨认的脚步声。','若曦喝完水，还是习惯拿空瓶子当接力棒。','若曦把刚走完一圈的用时给我看。她说四十分钟的纪录还在。','若曦从操场朝我走过来。')],
+  ['新生','学姐，跑一半要是掉棒了呢？'],
+  ['me','捡起来呀。'],
+  ['新生','要是别人已经到终点了呢？'],
+  ['ruo','你问她。去年她在这个桌子前，跟你问了一模一样的话。'],
+  ['me',s=>'我们队叫「'+cTeam(s)+'」。我带你去看一样东西。'],
+  ['','我掀开那只旧计时器。背后那张小纸条上，已经密密麻麻写了两面。']
+ ],[
+  ['给她看第一次训练的成绩，约下一场比赛','新生写下自己的名字。我接过笔，在她下面签了第二个。明年，我还想再听一次发令枪。',{flag:'relayAnother',sport:3,discipline:2},'fit'],
+  ['把计时器交给她，今天由她喊开始','第一声有点轻。第二声响起来，若曦和我一起冲了出去。跑过弯道，身后传来一串新的脚步。',{flag:'relayHandover',ruo:6,social:2},'friends'],
+  ['给她看队里的第一段录像','画面里那个总忍不住回头的姑娘又回了一次头。这回我留下了这一帧，做了社团招新的第一张海报。',{flag:'relayFilm',major:3,edit:.5},'study']
+ ]);
+
+ // D · 南川来信
+ add('D01','09-29',4,'纸袋上的另一行字','南川老街 · 冲印店','老师傅关了招牌灯，特地给我们留了半扇卷闸门。',[
+  ['冲印店老板','那张，你说认出来是自己。我想了几天，有件事该告诉你。'],
+  ['','师傅用手遮住纸袋上的电话号码。下面还有一行铅笔小字，「洗两张，第二张给举手的姑娘」。'],
+  ['me',s=>s.flags.firstAuthor?'我见过那条帖子。有人说，在你这里看见了样片。':'我读高中的时候，网上到处都是这张照片。'],
+  ['冲印店老板','那天一张晾在柜台，叫来买电池的人翻拍了。我发现时，人都走远了。'],
+  ['mian','要停一下吗？录音笔还没开。'],
+  ['me','师傅，我有三个问题。让我先问第一个。']
+ ],[
+  ['「把底片送来的人，来过几次？」','师傅竖起三根手指。「第三趟带了把拆线的小剪子，说相机带得缝。」',{major:2,wang:4},'study'],
+  ['「你为什么没有把它收起来？」','师傅没辩解。他去柜台下面找出一只布罩，后来每张待取的样片都盖着这个。「对不起，小姑娘。」',{trust:3,mian:4},'friends'],
+  ['「这间店关了，纸袋都去哪儿？」','他指指两只结实的铁皮箱。「跟我回家。就是有些人，下次怕找不到我了。」',{photo:.4,social:2},'career']
+ ]);
+ add('D02','10-09',3,'关门以后，信往哪儿寄','老街邮局','冲印店摘了招牌。师傅抱着一摞退回来的信，坐在邮局门前。',[
+  ['',echo('D01','我把那把拆线小剪子的事写进采访本，留了个大大的问号。','他取信的时候，还用布罩盖住了信封上的地址。','师傅说，铁皮箱搁在他家饭桌下面，坐下时老踢到。','师傅给每个纸袋都编了号。')],
+  ['冲印店老板','你看，街名换过，宿舍拆过，还有两封，上面写着查无此人。'],
+  ['me','要不我在校报上发一则启事？'],
+  ['mian','只登店名和取件办法。先让他们自己来找。'],
+  ['wang','那你的名字呢？你是记者，也是来找照片的人。这两件事，你想怎么写？']
+ ],[
+  ['从我的纸袋写起，讲清楚我为什么找','启事第一句改了六次。最后留下「如果你手里也有张发黄的取件单，我想听听你的故事」。',{major:3,wang:5},'study'],
+  ['把版面留给师傅，请他自己写','他一笔一画写完「店搬走了，人还在」，把第一张折起来寄给了以前的学徒。',{mian:4,social:2},'friends'],
+  ['借校报的信箱，做三个月转信员','编辑把一把小钥匙给了我。信箱在最底下一排，开门的时候得单膝跪下。',{discipline:2,biz:.3,wang:3},'career']
+ ]);
+ add('D03','11-10',2,'红带子是我缝的','新闻楼 · 收发室','第一张寄给冲印店的明信片上，画着一台歪歪扭扭的相机。',[
+  ['',echo('D02','我的启事剪报寄回来了。纸角粘着一张明信片。','师傅的学徒转来一张明信片。','我在最底下一排信箱里，摸到一张硬硬的明信片。','收发室递来一张明信片。')],
+  ['phone','红带子是我缝的。针脚不好，劳驾，别登照片。'],
+  ['me','她怎么知道我在找这条带子？'],
+  ['mian','明信片背后还有字。你拿反了。'],
+  ['','「听师傅说有人找我。相机是我的，按快门的人我不认识。南川中学，器材室，江阿姨。」'],
+  ['me',s=>s.flags.photoAuthor?'那张图左下角露出来的，果然是相机带。':'我把旧帖里的图放大，左下角露出半截旧得发白的红带子。'],
+  ['wang','别急着写结论。她的相机怎么到了别人手里？']
+ ],[
+  ['请江阿姨讲讲最后一次借相机的事','电话里传来钥匙串晃动的声音。「那天每个人只能拍一张。拍完，还得往下传。」',{major:3,wang:4},'study'],
+  ['问她能否画一张运动会当天的座位图','她画了看台、摊位和一条长长的虚线，从最后一排一直绕到裁判席。',{photo:.4,mian:4},'career'],
+  ['寄去一卷新线，附上我的回信','三天后她寄回半条红布。「还剩这些。以后你肩带磨破了，垫上，不勒。」',{mood:4,trust:3},'friends']
+ ]);
+ add('D04','12-16',4,'第三十六格','新闻楼 · 暗房门外','江阿姨寄来运动会的活动单。三十六格胶卷，三十六位临时摄影师。',[
+  ['',echo('D03','我把那句「拍完就往下传」抄在纸边。','江阿姨画的虚线一直连到裁判席。我顺着线，一个座位一个座位数过去。','我用那半条红布当了书签。翻到这页，正好压着一份手写的名单。','我把活动单铺在桌上。')],
+  ['me','规则是坐在看台最后一排的人拍第一张，拍完就把相机递出去。'],
+  ['mian','你那张在第几格？'],
+  ['me','三十六。按完，就得把整卷交回器材室。'],
+  ['','活动单最下面印着「请在这里写下你拍的人」。最后一栏本该是我的名字，却写着「我妈」。'],
+  ['mian','你记得那时候，你身后有谁吗？']
+ ],[
+  ['问雨桐有没有拍到看台的另一边','雨桐回了一张曝光过头的全景。跑道外侧，一排人在收遮阳棚，手举得比我还高。',{photo:.4,su:5},'friends'],
+  ['请师傅帮忙核对格号','师傅透过放大镜看了半天。「三十六，没错。可这张纸洗出来的时候，两边都裁了。」',{major:3,photo:.3},'study'],
+  ['请雨眠和我重新画一次取景框','用纸板裁出的长方形慢慢移向门边。我一站到中间，原本靠边的那个人就只剩一只手。',{edit:.4,mian:5},'career']
+ ]);
+ add('D05','01-21',3,'借我站回去一分钟','高中 · 旧看台','寒假回到母校，跑道已经翻修。只有一根生锈的旗杆还在老地方。',[
+  ['su',echo('D04','那天我拍的全景就是这儿。遮阳棚在旗杆底下。','你说照片被裁过。咱们往后再退一步试试？','纸框借我瞧瞧。你站到那块白漆旁边。','你站在那儿，我试试看。')],
+  ['me','我当时刚跑完，有人喊「这边」，我以为是叫我。'],
+  ['su','等下。你身后有个窗口。'],
+  ['','旗杆正对着广播站。走近才看清，门口贴着值班老师留下的旧纸条。'],
+  ['me','「运动会期间，家长志愿者在此领水。」']
+ ],[
+  ['找广播站要一份能公开的节目单','最后一项是感谢志愿者，备注里有行小字，「由家属点播」。我把时间抄下来。',{major:3,discipline:1},'study'],
+  ['请江阿姨替我转交一封给志愿者的信','江阿姨把信装进红色布袋。「每年开学大家还会回来的，你等我消息。」',{social:2,trust:3},'friends'],
+  ['从那扇窗反拍一张跑道','取景框里，雨桐远远冲我招手。我第一次发现，站在窗里的那个人，也会下意识举手。',{photo:.6,su:4},'career']
+ ]);
+ add('D06','02-18',5,'电话里的小孩','家里 · 阳台','江阿姨转达了我的请求。当年的志愿者回了电话。',[
+  ['',echo('D05','江阿姨核对了节目单，找到了最后那首歌的点播人。','江阿姨的红布袋终于送到了对方手里。','江阿姨把那张从窗口拍的跑道给志愿者看，有人认出了自己的位置。','阳台上有点冷。我把手机贴近耳边。')],
+  ['志愿者','我女儿那年跟你一个年级。她说想拍一张我在学校上班的样子。'],
+  ['me','您在广播站工作吗？'],
+  ['志愿者','那天帮忙发水。平时我在外地，一年也去不了学校一次。她说这样就像天天都能看见我。'],
+  ['','电话那头隐约传来一声「妈，别说了」。她笑起来，把电话递给了女儿。'],
+  ['阿禾','你就是跑道上招手的那个同学？我有件事一直没敢跟你讲。']
+ ],[
+  ['「我把录音关了。你说吧。」','阿禾小声说，她看到网上那张照片时，本来想认领，评论里全在猜哪个男生喜欢我。她就把回复删了。',{trust:5,mian:3},'friends'],
+  ['「先听听我那天为什么回头，好吗？」','我说认错了人，她说喊错了方向。电话两头都安静了一下，接着一起笑了起来。',{mood:4,social:2},'enjoy'],
+  ['「你想自己写下来，寄给我吗？」','第二天，她拍来一张写了一半的信纸。开头是「照片里还有一个人，请你帮我找回来」。',{major:3,wang:3},'study']
+ ]);
+ add('D07','03-09',4,'给举手的姑娘','老街邮局 · 长凳','阿禾带来半张取件单。撕口刚好和师傅留在纸袋上的那半张合拢。',[
+  ['阿禾','拍完那卷我就跟妈妈搬走了。等我想起来，手机也换过号了。'],
+  ['me','袋子上那句「第二张给举手的姑娘」，你写给谁的？'],
+  ['阿禾','给你啊。我妈老说，那个女孩子笑得那么开心，应该送她一张。'],
+  ['冲印店老板','今天总算能在这儿画个勾了。底片也在，收好。'],
+  ['','阿禾把最后一格举到天光里。我的肩膀旁，有一只手，一张只露出一半的笑脸。'],
+  ['阿禾','妈在这儿。']
+ ],[
+  ['请阿禾亲手把第一张送给妈妈','她打了视频电话。妈妈隔着屏幕指着照片边缘，「你看，我那时候手上还攥着你那瓶水。」',{mood:5,trust:3},'friends'],
+  ['请她授权，试着把整格重新印出来','师傅借来一台老放大机。我调焦，阿禾压相纸，第一张出来的时候，三个人的手都有点抖。',{photo:.6,major:2},'study'],
+  ['先给师傅拍下取件单合拢的瞬间','他同意只拍手。手上的铅笔顿了顿，把那个小勾，一直拉到格子外面。',{camera:.4,photo:.4},'career']
+ ]);
+ add('D08','04-13',3,'可以不把我放进去吗','新闻楼 · 样片室','短片初剪只有我们三个人看过。雨眠看完，把耳机摘下来搁在桌上。',[
+  ['',echo('D07','阿禾和妈妈同意用那天的视频通话声。片尾接上了雨眠的镜头。','暗房里重印的那一段刚播完，片尾接上了雨眠的镜头。','师傅那支铅笔在取件单上落了勾，片尾接上了雨眠的镜头。','片子快放完了。')],
+  ['mian','你在结尾加了我蹲在邮筒边上收音的那段。'],
+  ['me','嗯。我挺喜欢的，你听信掉下去的声音，一下子就笑了。'],
+  ['mian',s=>s.flags.privatePic?'还记得刚开学那张合照吗？那次我说只留在寝室。':'我好像总得先解释一下，为什么不想让人看见我的脸。'],
+  ['me','对不起。我应该先问你。那段删掉。'],
+  ['mian','可我舍不得那个声音。要不，咱们再听一次？']
+ ],[
+  ['保留信落下的声音，让画面黑三秒','黑到第二秒，耳机里传来轻轻一声笑。雨眠点了点时间线，「这里，把我的名字打出来。」',{edit:.6,mian:6},'study'],
+  ['把剪辑台让给雨眠，请她自己收尾','她把我拍到的地面裁出一小块。门缝里透出的阳光闪了一下，信落进去了。',{mian:7,trust:3},'friends'],
+  ['重录一回，请她以录音师的身份讲解','她把话筒对着两种信封，「听，薄的是明信片，重的那个，里面有照片。」',{camera:.3,mian:5,major:2},'career']
+ ]);
+ add('D09','05-19',4,'题目里那个男生','校报编辑室','校报样版送来了。标题多出了一个从来没有出现过的人。',[
+  ['me','「藏在毕业照里的暗恋，终于等到他的回信」。他是谁？'],
+  ['wang','你们的原题是什么？'],
+  ['me','《第三十六格》。'],
+  ['mian',echo('D06','阿禾连那条回复都没敢发出去。结果现在又绕回这里。','你和她那天笑了那么久。到底哪里像暗恋了？','她信里写着「还有一个人」。有人只读到了这里吧。','我把阿禾的信读了三遍，实在找不到这个人。')],
+  ['wang','今晚截版。你们想换个题目，撤下来，还是把这张样版也写进去？']
+ ],[
+  ['换成「她想拍妈妈上班的一天」','阿禾先打来电话，说妈妈抱着手机读了三遍，问报纸在外地能不能买到。',{major:3,wang:5},'study'],
+  ['撤下整版，先给当事人看完再说','截版前一分钟，空位换成了校园失物招领。雨眠指着第一条，「我那只耳机原来在这儿。」',{discipline:2,mian:5},'friends'],
+  ['征得同意，把改标题的过程写进后记','后记比正文多出三百字。王老师把红笔递给我，「这回你自己决定，哪句能删。」',{edit:.5,biz:.3,wang:4},'career']
+ ]);
+ add('D10','06-15',2,'信箱里塞不下的包裹','新闻楼 · 收发室','师傅打来电话，最后一箱待取照片只剩六袋。有人想把它们买下来。',[
+  ['',echo('D09','寄给阿禾妈妈的那份报纸退回来了。师傅说他替我问问新地址。','那篇撤下来的稿子，师傅也收到了。他说名字都对，自己念了三遍。','师傅刚读到后记，讲了两句改标题的事，就把话锋一转。','师傅问我有没有空。')],
+  ['冲印店老板','有个人想买我家那几个没人取的纸袋。说做个老街展览，摆一面墙。给的钱足够我再租半间铺子。'],
+  ['me','纸袋里的人知道吗？'],
+  ['冲印店老板','就是找不着他们，我才来问你。这回，我记得先把布罩盖上了。'],
+  ['mian','墙的尺寸有吗？我想到一个法子。'],
+  ['','她把六只空信封摆在窗前，逆着光，影子清清楚楚地落在了墙上。']
+ ],[
+  ['展出空信封，每一只留一道取件口','有人从取件口塞进一张新纸条。「我的照片已经拿到了，能不能留在这儿给下一个人看？」',{major:3,edit:.4,mian:4},'study'],
+  ['征集已经取到照片的人，请他们自愿借展','第一位报名的是师傅。他拿来一张年轻时的工作照，玻璃柜台亮得像水。',{social:2,photo:.3,wang:4},'friends'],
+  ['请展方付费租借老设备，纸袋仍归师傅','展方答应只借老机器。师傅把放大机擦了两回，说讲解那天他想自己来。',{biz:.6,discipline:2},'career']
+ ]);
+ add('D11','07-21',5,'放映前的最后一封信','老街 · 露天放映场','阿禾和妈妈同意在老街放一次未裁的相片。轮到我签字了。',[
+  ['',echo('D10','六只空信封挂在墙上，最边上一只被风吹得轻轻鼓起来。','师傅年轻时的工作照旁边，已经挂上了十几张街坊送来的照片。','放大机前排起长队，师傅讲起当年的规矩，连水都顾不上喝。','老街的展览开了。')],
+  ['mian',echo('D08','黑场那三秒也在。你听，信落下来了。','最后那道门缝的光，投出来比想象中还亮。','我录的两只信封，音响师听完也分不出来。','片子试过了，声音没问题。')],
+  ['me','我找了快一年，刚才才想起来。我自己也可以说，不想给人看。'],
+  ['wang','放映机在你手里。我们等你。']
+ ],[
+  ['只放今晚这一次，完整地放','第一排的阿禾站了起来，替妈妈指了指银幕上的自己。观众跟着她的手，第一次往我身后看。',{photo:.5,major:3,flag:'screenOnce'},'study'],
+  ['换成一张今天刚拍的合照','阿禾、妈妈和我挤进镜头，三个人一起举手。有人问谁在按快门。雨眠从后排举起第四只手。',{mian:6,social:2,flag:'screenNow'},'friends'],
+  ['这张留给自己，只放找信的过程','银幕上没有出现我的高中照。散场时有个姑娘走过来，问我，信箱还收不收信。',{discipline:2,wang:5,flag:'screenLetters'},'career']
+ ]);
+ add('DEnd','08-29',4,'南川来信','南川大学 · 收发室','九月的校报快印好了。编辑问我，那个小小的信箱还要不要留。',[
+  ['',echo('D11','那次放映后，我把原照装回纸袋，系上一小截红带子。','那张四只手的合照被我们贴在剪辑室门口，每个路过的人都会跟着举手。','散场时问起信箱的姑娘，今天真的寄来了一封信。','收发室的门下塞进一封信。')],
+  ['mian','收件人写的是「给举手的姑娘」。'],
+  ['me','又是阿禾？'],
+  ['mian','拆开看看。'],
+  ['','里面装着今年迎新站的照片。画面中央没人，边缘却有一只举起来的手。背面写着，「这是我第一次来南川，能教教我，怎么拍到自己想拍的人吗？」'],
+  ['me','这次，我得亲手回信。']
+ ],[
+  ['「先走近一点，问她愿不愿意。」','九月校报最下方多了一个窄窄的栏目。《南川来信》，第一期，写给第一次举起相机的人。',{flag:'lettersColumn',major:4,wang:5},'study'],
+  ['「明天四点，老街见。带上相机。」','雨眠取下门后的录音包。走到楼梯口，她又折回来，往我包里多塞了一块电池。',{flag:'lettersWalk',mian:6,photo:.5},'friends'],
+  ['「先告诉我，那只手是谁的？」','我贴好回邮的邮票。下一部短片有了第一个问题。寄件人那一栏，我工工整整写下自己的名字。',{flag:'lettersFilm',edit:.6,camera:.5,wang:4},'career']
+ ]);
+ return list;
+}
+
+;
+const vnAxes=['A','B','C','D'];
+const vnTitles={A:'一桌人间烟火',B:'镜头里的我',C:'听见发令枪',D:'南川来信'};
+const vnDays={A:'探店试拍',B:'线上试镜',C:'接力试训',D:'老街采访'};
+const vnActions={A:'cafe dinner club bake home cook solo shoot',B:'practice thrift model train assist shop improv retouch',C:'workout swim danceFit stretch walk spa',D:'class review photo press seminar edit transcribe proof'};
+const vnTests={A:[['appetite',43],['taste',1.6],['cook',.4],['social',78]],B:[['aura',83],['camera',1.6],['style',1.6],['fame',22]],C:[['sport',80],['discipline',73],['energy',75],['stress',25]],D:[['study',87],['photo',1.8],['major',14],['edit',1.4]]};
+function vnInit(s){
+ if(!s.vn&&s.id==='sep'&&s.date==='2026-09-01'&&!s.flow&&!s.pending&&!s.decisions?.length&&!s.seen?.firstTable)s.vn={v:1};
+ if(!s.vn)return;
+ s.qing??=0;
+ const v=s.vn;v.picks??={};v.points??={A:0,B:0,C:0,D:0};v.route??='';v.book??=[];v.album??=[];
+}
+function vnScore(s){
+ const v=s.vn;if(v?.snapshot)return v.snapshot;
+ const gained={A:Math.max(s.zhou,s.ke-25),B:Math.max(s.su-51,s.qing||0),C:s.ruo-12,D:Math.max(s.mian-15,s.wang-65)};
+ const effective=k=>{
+  if(!isSlow(k))return precise(s[k]);
+  const temp={...s,month:{traitWork:{...s.month?.traitWork}}};settleTraits(temp);return temp[k]
+ };
+ const scores={};
+ for(const key of vnAxes){
+  let active=0;const keys=vnActions[key].split(' ');
+  for(const log of s.logs){
+   if(log.date>'2026-09-23'||log.date<'2026-09-01')continue;
+   let n=0;
+   log.keys.forEach((a,i)=>{if(keys.includes(a))n+=({M:1,R:.6,A:.2,X:0}[log.intent?.[i]]||0)});
+   active+=Math.min(3,n)
+  }
+  const actions=precise(Math.min(30,active)),tests=vnTests[key].map(([k,n])=>[k,n,effective(k),k==='stress'?effective(k)<=n:effective(k)>=n]);
+  const stats=tests.filter(t=>t[3]).length*5,friends=precise(clamp(gained[key]/2,0,10)),choice=Math.min(10,v?.points?.[key]||0);
+  scores[key]={actions,stats,friends,choice,tests,total:precise(actions+stats+friends+choice)}
+ }
+ return scores
+}
+function vnRank(s){
+ const score=vnScore(s);return vnAxes.slice().sort((a,b)=>score[b].total-score[a].total||score[b].choice-score[a].choice||score[b].actions-score[a].actions)
+}
+function vnOffers(s){
+ const score=vnScore(s),best=Math.max(...vnAxes.map(k=>score[k].total));
+ return vnAxes.filter(k=>best-score[k].total<=30||s.vn?.trial===k)
+}
+function vnTrialSlot(s){
+ const d='2026-09-23';
+ return [4,5,3,2,0].find(i=>!campusAt({...s,date:d},d,i))
+}
+function vnIsTrial(s,i){
+ return !!s.vn?.booked&&s.date==='2026-09-23'&&s.vn.slot===i
+}
+function vnTrialAct(s,log){
+ const k=s.vn.tryKey;
+ const [action,where,text,effects]={
+  A:['cafe','校门口馄饨摊','可可把话筒塞进我手里。我刚说到第三个字，一颗馄饨滑回了碗里。她说这条最好，别剪。',{taste:.3,ke:3,energy:-6}],
+  B:['practice','空教室','最后一遍，雨桐忽然收走了提词板。屏幕里的我愣了愣，居然还接得上。',{camera:.3,su:3,energy:-6}],
+  C:['workout','田径场','第三棒交到我手里，若曦没松手。等我说了声「接稳了」，她才笑着放开。',{sport:1.5,ruo:3,energy:-10}],
+  D:['photo','南川老街','王老师把话筒递给我。卖藕的阿婆说着说着，给我搬了一把小凳子。',{photo:.3,wang:3,energy:-6}]
+ }[k];
+ fx(s,effects);s.vn.trial=k;log.actions.push(vnDays[k]);log.notes.push('完成'+vnDays[k]+'，收到明天的正式邀请。');
+ return {action,where,text}
+}
+function vnDay(s,log){
+ if(!s.vn)return;
+ if(s.flags.nightRest&&log.date==='2026-09-12'){s.energy=clamp(s.energy+6);delete s.flags.nightRest}
+ if(log.date==='2026-09-23')s.vn.snapshot=vnScore(s);
+ if(last(log.date)===log.date&&s.vn.album.length&&s.vn.album.length<14&&s.vn.album.at(-1)?.date!==log.date)vnPhoto(s,log.date)
+}
+function vnPhoto(s,date=s.date){
+ const dress=s.closet.find(a=>a.i===39);
+ s.vn.album.push({date,weight:round(s.weight),ids:wornIds(s),fit:dress?fitInfo(s,dress).label:'已收起'})
+}
+const vnShared=commonStories().map((e,i)=>({...e,num:i+1,main:true,when:s=>!!s.vn}));
+const vnNew=vnBranches().map(e=>({...e,main:true}));
+const vnOld=[...events1,...extra,...summer].map(e=>{
+ const oldOnly=vnShared.some(o=>o.id===e.id),main=!extra.includes(e);
+ return {...e,main,oldOnly,when:s=>(!oldOnly||!s.vn)&&(!e.when||e.when(s))&&(!s.vn||e.id!=='unusedShot'||s.vn.route==='A')}
+});
+const fixed=[...vnShared,...vnNew,...vnOld].sort((a,b)=>a.date.localeCompare(b.date)||(a.slot??3)-(b.slot??3));
 const allEvents=[...fixed,...encounters];
-const byId=(id,s)=>allEvents.find(e=>e.id===id)||(s&&typeof id==='string'&&id.startsWith('special-')?calendarLookup(id,s):null);
+function byId(id,state){
+ const e=allEvents.find(e=>e.id===id&&(state?.vn?!e.oldOnly:!e.num))||vnShared.find(e=>e.id===id);
+ if(!e)return state&&typeof id==='string'&&id.startsWith('special-')?calendarLookup(id,state):null;
+ if(e.num===3&&state?.vn&&state.cash<12){
+  const choices=e.choices.slice(),c=choices[2];choices[2]=['今天先不点啦。明天想早起。',c[1],{discipline:.5,ruo:3,flag:'earlyWalk'},...c.slice(3)];
+  return {...e,choices,answers:(s,i)=>i===2?[['ke','收到，那就先不点。'],['ruo','东门豆浆铺六点半开门。你要是起得来，我给你占座。']]:e.answers(s,i)}
+ }
+ if(!state?.vn||e.num||!e.main||!['firstKey','secondChance','julyTripod','halfBook','oldClass'].includes(id))return e;
+ const o={...e,choices:e.choices.map(c=>c.slice())};
+ if(id==='firstKey'){
+  o.body='周予安把钥匙放在餐桌上。钥匙圈里挂着一只小布丁。\n「我在店里走不开的时候，你可以先进屋等我。要是觉得太快了，我就先收着。」';
+  o.choices[0]=['收好备用钥匙，约好进门前打电话','「行，那我也得先敲门。」他说。\n「这可是你家。」\n「可你在里面啊。」',{flag:'spareKey',bond:5,zhou:6,trust:6},null,'love'];
+  o.choices[1][0]='只在周日过来，一起做晚饭';o.choices[1][1]='每周日空出两个小时，一起选菜谱。他给我发来的第一张照片是焦掉的煎蛋。';
+  o.choices[2][0]='钥匙先放他那儿，把周五留给室友';
+ }
+ if(id==='secondChance')o.body='小馆打烊了，周予安把长凳搬到门口。下过雨的路面亮得像河。他轻轻往边上挪了一点，留出一个人的空位。\n「九月五号那晚，其实我不用坐船。我家就在码头这边。」\n「我只是想跟你多坐一会儿。今天直接问了。知晴，愿意和我交往吗？」';
+ if(id==='halfBook')o.body=o.body.replace('和你的第一个半年','从渡口那天算起，半年了');
+ if(id==='oldClass')o.body='雨桐把九月发来过的样衣又改了一版。手机上跳出她的语音。\n「上回聊的是试拍，这次是我店里的正式合作。开学后，愿意坐下来谈谈吗？」';
+ if(id==='julyTripod'){
+  const days=state.loveStart?Math.round((utc(state.date)-utc(state.loveStart))/DAY)+1:0;
+  o.choices[0][0]=(days>0?'在一起第 '+days+' 天，':'')+'今晚换我给你做饭？';
+  o.choices[0][1]=o.choices[0][1].replace('「300」',days?'「'+days+'」':'今天的日期')
+ }
+ return o
+}
+function vnCapture(s,e,i){
+ if(!s.vn||!e.main)return null;
+ const v=s.vn,leader=vnRank(s)[0],lines=e.lines?.(s,leader)||vnLegacy(e,s)||[];
+ const c=e.choices[i],after=e.answers?.(s,i)||[['',c[1]]];
+ const item={id:e.id,i,pick:c[0],lines:[...lines,['me',c[0]],...after],name:heroName(s),ids:wornIds(s),kg:s.weight};
+ v.book.push(item);
+ if(e.num){
+  v.picks[e.id]=i;
+  if(e.num<15)for(const k of vnAxes)v.points[k]+=c[5]?.[k]||0;
+  if(e.num===11&&s.flags.startLine)fx(s,{ruo:5});
+  if(e.num===13){
+   if(!v.album.length)v.album.push({date:'2026-09-01',weight:45.2,ids:[39],fit:fitInfo({weight:45.2},{i:39,size:'S'}).label});
+   vnPhoto(s)
+  }
+  if(e.num===14){v.tryKey=vnAxes[i];v.slot=vnTrialSlot(s);v.booked=false}
+  if(e.num===15){
+   v.snapshot??=vnScore(s);v.route=vnAxes[i];v.final=v.snapshot[v.route].total+30;
+   v.byTrial=v.trial===v.route&&v.final<v.snapshot[leader].total;
+   if(v.route==='A')s.flags.channel=true;
+  }
+  if(e.num===3||e.num===10){
+   const snack=(e.num===3?['甜品店小蛋糕','分食小蛋糕','','半份甜品']:['炸鸡和奶茶','两块炸鸡'])[i];
+   if(snack&&s.flow)s.flow.log.snacks.push(snack)
+  }
+ }
+ return item
+}
+function vnAfter(s,e,c,item,auto){
+ if(!item||!e.num)return chatStory(s,e,c);
+ if(e.chat){
+  const contact=e.contact==='306'?'dorm':e.contact;
+  ensureChat(s);
+  if(chatAllowed(s,contact)&&item.lines.every(([key])=>key==='me'||(contact==='dorm'?['ruo','ke','mian'].includes(key):key===contact))){
+   for(const [who,t] of item.lines){
+    chatPush(s,contact,t,who,s.date);
+    if(!auto)s.chat.threads[contact].at(-1).read=true
+   }
+  }
+  return
+ }
+ if(e.id==='channelStart'){chatAdd(s,'dorm',({A:'今晚 23:47 定时发布！到时候谁替我看一眼？',B:'试镜那天我帮你带包，回来的时候记得给我们讲讲。',C:'接力赛哪天？我去占个好位置！',D:'录音笔放你桌上了，出去采访别忘了带。'})[s.vn.route],'ke');return}
+ if(e.id==='ferryDate'){chatAdd(s,'zhou','船票收好了。下次不用跑，我等你。');return}
+ if(e.id==='firstTable'||e.id==='oldFinish')chatStory(s,e,c)
+}
+
+;
+// 旧日程保留原有条件和选项。这里仅按读档时的经历切换台词。
+function vnLegacy(e,s){
+ const f=s.flags||{};
+ const n=t=>['',t],me=t=>['me',t],ke=t=>['ke',t],mian=t=>['mian',t],ruo=t=>['ruo',t],
+       zhou=t=>['zhou',t],su=t=>['su',t],wang=t=>['wang',t];
+ switch(e.id){
+  // 旧存档在开学途中读入时，沿用原时间线。
+  case 'firstTable':return [
+   ke('都往我这边挤挤。三，二……'),
+   ruo('谁的箱子！'),
+   n('行李箱顺着地砖滑了出去。咔嚓。'),
+   me('拍到了。四个人，八只手，救一部手机。'),
+   ke('给我看看，给我看看！我要把这张发到……'),
+   n('雨眠还在笑，一只手却挡住了屏幕上自己的脸。'),
+   mian('能别把我的脸发出去吗？')
+  ];
+  case 'namePhoto':return [
+   wang('今天只交一张。题目叫《有人在等你》。'),
+   me('老师，等谁都行？'),
+   wang('那得看你拍得出谁在等了。'),
+   n('我从天台往下看。美食社的周予安举着一只写了 07 的焦糖布丁，手腕都举酸了。'),
+   zhou('最后一份，有没有同学愿意尝尝？'),
+   n('操场那头，若曦蹲在起跑线上，已经两分钟没动了。'),
+   me('太阳再有十分钟就落了。拍谁呢……')
+  ];
+  case 'breakfastNote':return [
+   n('七点四十，枕边亮起一张厚蛋烧三明治的照片。'),
+   zhou('我妈听说你昨天帮了美食社，非让我拿两个去学校。你在哪儿？'),
+   me('等一下，你把镜头往右挪一点。'),
+   zhou('……挪好了。'),
+   me('我就知道。昨天是 07，今天轮到 08 号布丁了？'),
+   zhou('摄影师，这回能先告诉我，早餐往哪儿送吗？')
+  ];
+  case 'ferryDate':return [
+   n('江风把船票吹到了我脚边。周予安蹲下去捡，半天没起来。'),
+   me('找什么？两张都在这儿了呀。'),
+   zhou('找个开口的机会。'),
+   n('他站起来，手上捏着两张皱巴巴的票。'),
+   zhou('以后给你做早餐，能不能用男朋友的身份？'),
+   ['检票员','同学，先决定过不过江。末班船还有八分钟！']
+  ];
+  case 'oldFinish':return [
+   me('若曦，你怎么在看台上？还差一圈呢。'),
+   ruo('你坐一会儿。别弯腰。'),
+   n('她把脚往椅子底下缩了缩。鞋底开了个口，正好勾住长凳下的一颗螺丝。'),
+   ruo('校队选拔改到明天了。你说它可真会挑日子。'),
+   n(f.met?'旁边的周予安翻了翻书包。':'旁边的男生递来一小管鞋胶。他胸前的美食社名牌上写着周予安。'),
+   zhou('这东西粘得住鞋，上跑道我可不敢打包票。'),
+   ruo('我知道。我就是……想把这一圈跑完。')
+  ];
+  case 'channelStart':return [
+   n('馄饨捞出来的时候，可可也在收据背面写完了第十个店名。'),
+   ke('下个月吃哪家，我都替咱仨想好了。'),
+   me('你们瞒着我开了几次会？'),
+   mian('就一次。顺手剪了十五秒片头，你看。'),
+   n('一团白汽散开，屏幕上浮出五个字。《可可与晴天》。'),
+   ke('咱仨试试？要是没人看，就当给自己留本菜单。')
+  ];
+  case 'wetMarket':return [
+   n('市场只剩最后一排灯还亮着。卖藕的阿婆把散落的葱扎成小束，往隔壁摊上一搁。'),
+   ['阿婆','明早煎蛋搁一点。哎，别再给我找钱了！'],
+   n('卷帘门哗啦响了一声，一个穿校服的女孩弯腰钻了进来。'),
+   ['女孩','奶奶，回家！今天说好了我推车。'],
+   ['阿婆','你先把书包交给我，沉不沉哪？'],
+   me('糟了，只剩一格胶片。'),
+   n('女孩把书包放进小车里，朝奶奶伸出手。')
+  ];
+  case 'secondChance':return [
+   n('小馆打烊了，周予安把长凳搬到门口。下过雨的路面亮得像河。'),
+   zhou('这里干了。'),
+   n('他轻轻往旁边挪了一点，空出一个人的位置。'),
+   ...(s.vn?[
+    zhou('九月五号那晚，其实我不用坐船。我家就在码头这边。'),
+    me('那你买票做什么？'),
+    zhou('我只是想跟你多坐一会儿。'),
+    n('雨檐积着的水滴进铁皮桶里，叮的一声。他没躲开我的目光。'),
+    zhou('今天我想直接问了。你愿意和我交往吗？')
+   ]:[
+    zhou('上回没说完的话，现在还想听吗？'),
+    me('嗯。今天有时间，你慢慢说。'),
+    zhou('我喜欢你。以后店里收了摊，我想去学校接你，一起走一段。你愿意吗？')
+   ])
+  ];
+  case 'firstKey':return s.vn?[
+   n('周予安把一把钥匙搁在餐桌上。钥匙圈里的小布丁翻了个身。'),
+   me('它底下还有字。五……零……二。'),
+   zhou('我在店里走不开的时候，你可以先进屋等我。'),
+   me('难怪。你上周问我，最讨厌哪道菜。'),
+   zhou('嗯，你说，楼道里的冷风。'),
+   n('我用食指拨了拨那只小布丁。他把手缩进了毛衣袖子里。'),
+   zhou('要是觉得太快了，我就先收着。')
+  ]:[
+   n('周予安把钥匙放在餐桌上，指了指冰箱门上的家务表。'),
+   zhou('要不要试试一起住？房租、水电，还有各自想安静的时候怎么办，都可以先讲好。'),
+   me('周一到周日。洗碗那一栏，你给自己打了七个勾？'),
+   zhou('我怕你觉得，多住一个人，就得多洗一双筷子。'),
+   me('那你呢？'),
+   zhou('我就想做完饭的时候，有人先尝一口。')
+  ];
+  case 'unusedShot':return [
+   ke('自助餐厅发了试吃邀请。他们要的甜品特写，拍齐了吧？'),
+   mian('齐了。我给你们看一段没放进去的。'),
+   n('画面里，一双小鞋悬在椅子上来回晃。服务员搬来另一把椅子，挨着坐下。'),
+   ['服务员','咱们就在这儿等妈妈。你喜欢哪块蛋糕？指给我看看。'],
+   n('进度条走完，剪辑室里静了好一阵。'),
+   me('二十七秒。你舍不得剪的是这一段？'),
+   mian('嗯。我没拍到脸。你想留哪一段？')
+  ];
+  case 'laneEight':return [
+   n('第八道的领跑栏空着。若曦咬断一截胶带，把体测名单的最后一角贴牢。'),
+   ruo('教练喊我去开会，能替我照看一下最后一组吗？'),
+   me('她们怎么都躲在树底下？'),
+   ruo('刚才第一组冲得太快了。有人问我，跑到一半想停是不是很丢人。'),
+   me('你怎么回的？'),
+   ruo('我说我昨天跑到一半也想停。她们不信。'),
+   n('树下的女孩朝我们望过来。我把手拢在嘴边。')
+  ];
+  case 'firstDeal':return [
+   ['项目经理','十二月起，签六个月。每周三条视频，团队每个月保底两万。'],
+   ke('两万……等下，我把计算器打开。'),
+   me('咱俩各四成，雨眠负责剪辑，拿两成。'),
+   n('我把合同翻到最后一页。签名的横线，只有两条。'),
+   mian('请问，我签在哪儿？'),
+   ['项目经理','惯例是两位出镜人签字。你们内部怎么分，自己谈。'],
+   n('咔哒。雨眠把笔帽扣了回去。'),
+   ke('你等等。我们三个再看一遍。')
+  ];
+  case 'fridayChoice':return [
+   ['校刊编辑','后厨终于回电话了。《打烊后的厨房》，只许今晚进去拍。你能去吗？'],
+   n('手机震了两下。一张空桌的照片，桌子四角摆好了筷子。'),
+   ke('若曦提前收操，雨眠把片子剪完了，我也终于抢到靠窗这桌了。'),
+   ruo('我还给你擦了凳子。'),
+   me('下个周五呢？'),
+   mian('对过课表了。这个月四个人都有空的，就剩今晚。'),
+   ke('店员来数人头了。给你留个位？')
+  ];
+  case 'snowCard':return [
+   n('今年的第一场雪很薄。街角照相馆的灯还亮着，门把手上积了指甲盖大的一片白。'),
+   me('老板，还能洗照片吗？'),
+   ['照相馆老板','能。你要是早点来，能洗一沓。现在嘛……'],
+   n('他用两根指头比了个一。'),
+   me('只剩一张？那我得挑一挑。'),
+   ['照相馆老板','慢慢挑。我去把招牌转过来，免得又有人来抢。'],
+   n('我把相册划到底，又一点一点往回翻。')
+  ];
+  case 'lastDesk':return [
+   n('两摞书同时落在图书馆最后一张空桌上。对面女孩的英语笔记比我整学期的教材都厚。'),
+   ['女孩','你也在找座？我从一楼爬上来的。'],
+   me('我从五楼下来的。'),
+   n('我们一起笑了。她的笔记封面上贴着一张小纸条。'),
+   me('「有谁会拍人像吗？」你在这儿找摄影师呀？'),
+   ['女孩','对。昨天来问的是个背单词的，前天那位只会拍鸟。你呢？']
+  ];
+  case 'ticketsHome':return [
+   n('列车穿出隧道，妈妈的电话终于接通了。'),
+   ['妈妈','喂？今年回家，家里要不要多备一双拖鞋？'],
+   me('家里鞋柜还有好几双呢。'),
+   ['妈妈','都是你穿的尺码。'],
+   n('旁边的周予安赶紧摘掉耳机，朝我做了个口型。'),
+   zhou('我、带、了、礼、物。'),
+   ['妈妈','我都听见啦。那孩子爱吃什么？']
+  ];
+  case 'oldClass':return [
+   n('高中同学群里跳出一张毕业照。照片里，雨桐拿校服袖子替我挡太阳。'),
+   me('你头像怎么换成一把软尺了？'),
+   ...(s.vn?[
+    su('给你听个动静。'),
+    n('一串缝纫机的哒哒声。她把镜头转过来，九月那组样衣已经改了一版。'),
+    su('上回是试试。这次，我想和你谈店里的正式合作。'),
+    su('开学后，愿意坐下来聊聊吗？')
+   ]:[
+    su('我在做女装店。软尺每天跟我待的时间比我妈还长。'),
+    me('这么大的事，你就悄悄换了个头像？'),
+    su('这不就被你发现了嘛。春节过后，我缺个愿意跟我一起试衣服的人。')
+   ])
+  ];
+  case 'fourVoices':return [
+   n('雨眠把寒假拍的短片发进了寝室群。片尾并排四条音轨，最后一条空着。'),
+   ke('我知道了！又是谁忘了开麦？'),
+   mian('我。麦开着，还没想好怎么念。'),
+   me('你要自己念旁白？'),
+   mian('嗯。你们总说我不肯出镜，我想，至少可以让人听见我。'),
+   n('通话里传来翻纸的声音。隔了一会儿，同一页又翻了一遍。'),
+   mian('你们三个都看着我，我第一句就念不出来。')
+  ];
+  case 'halfBook':return [
+   n('两张起皱的船票并排贴在一本空相册里。封面上是他歪歪扭扭的字。'),
+   me(s.vn?'「从渡口那天算起，半年了。」':'「和你的第一个半年。」'),
+   zhou('嗯。先别往中间翻，前面几页还没想好。'),
+   me('你从最后一页开始做相册啊？'),
+   n('最后一页留了两处空白。左边写「我想要」，右边写「我害怕」。'),
+   zhou('左边那栏我昨晚写满过一回。右边……我想等你来了再写。')
+  ];
+  case 'newShoes':return [
+   ke('若曦，校园人气榜！我一打开就是你！'),
+   ruo('嗯。他们用了摄影师挑的那张。'),
+   n('正面，微笑，鞋带在脚背上打了两个漂亮的结。若曦把手机翻到下一张。'),
+   me('这张……你的鞋呢？'),
+   ruo('跟在后头呢，慢了半步。'),
+   n('照片里的她刚过终点，眉毛紧紧拧在一起，半只鞋已经掉了。'),
+   ruo('我喜欢这张。我可以要求他们换吗？')
+  ];
+  case 'modelContract':return [
+   n('快递站阿姨把试镜函从隔壁楼的袋子里捞了出来。信封上只写了一个大大的 306。'),
+   me('苏老板，南川大学有十几间 306，你知道吗？'),
+   su('……下次楼号我用红笔。布样没少吧？'),
+   me('齐了。我看下，四月起每月拍四次，月薪六千，非独家。'),
+   su('椅子和卷尺都备好了。对了，有句话我得先说。'),
+   su('你要是只愿意拍衣服，也直说。咱俩别因为做生意变得说话拐弯。')
+  ];
+  case 'southWindow':return [
+   n('云溪花园，十二楼。两室一厅，离学校十五分钟。窗台上有一小块晒得发白的印子。'),
+   zhou('你看次卧这儿，放张一米二的书桌，椅子还能往后退。'),
+   me('你拿什么量的？'),
+   zhou('胳膊。我刚才贴着墙走了两趟。'),
+   ['房东','你俩平摊，每人每月一千八，押一付一。定下来的话，今晚就能给钥匙。'],
+   me('头一笔，我得拿三千六……'),
+   n('予安把尺子似的两条胳膊放了下来。我们一起望向那扇朝南的窗。')
+  ];
+  case 'chairTest':return [
+   n('啪嗒。试衣间门外滚来一只银色的收腰夹。'),
+   ['摄影师','等一下，别踩，我手滑了。'],
+   su('来，你看监视器。这张站着很好看，下一张坐下来就看不清腰线了。'),
+   me('坐下的时候，布会堆在这儿。你看。'),
+   n('我捻起一小道褶子，又松开。它原原本本地落了回去。'),
+   su(f.chairIdea?'我想起那条退货留言了。「坐下来还合身吗？」':'一天里真要站着给人看的时间，好像也没多少。'),
+   su('要不要再拍一遍？你想怎么拍？')
+  ];
+  case 'noNarrator':return [
+   wang('学生纪录片展映，还剩一个名额。三分钟，一句解说词都不能有。'),
+   me('那片头能打字吗？'),
+   wang('你先听听这段。闭眼。'),
+   n('一阵金属碰撞声，接着有人轻轻踢了一脚木板。'),
+   me('我们寝室的门。若曦回来了！'),
+   wang('嗯。你看，连名字都听出来了。'),
+   n('投影幕上的光暗下去。我坐到剪辑台前，把过去八个月的素材一份份翻开。')
+  ];
+  case 'thirdShare':return [
+   n('雨眠把咖啡杯移开，露出一张工时表。七行记录，收工时间都是凌晨三点多。'),
+   mian('这七个晚上，咱们三个人都说过，明天再改吧。'),
+   ke('可第二天一早，群里就有新版本了。'),
+   mian('嗯。有人得把「明天」做出来。'),
+   n('我记得那七条消息。我给每一条都回了一个辛苦了的表情。'),
+   me('你今天约我们出来，想怎么谈？'),
+   mian('另一家公司给了我实习邀请，六月前要回复。我想留下来做策划，也想把下份合同的分成提到三成。'),
+   n('可可放下杯子，等我开口。')
+  ];
+  case 'liveOffer':return [
+   ['项目经理','新合同六月一号生效。团队月保底五万，原来每周的三条视频照旧。'],
+   ke('多出来的这张表呢？'),
+   ['项目经理','直播排班。每周还要借你们两个晚上。'],
+   n('六月第一周已经有两格画了红圈。可可把自己的课表压到旁边。'),
+   me('这两天要从几点待到几点？'),
+   ['项目经理','开播两小时。算上化妆、试灯，最好整晚都空出来。'],
+   ke('那我得再算一遍。刚才光顾着算钱了。')
+  ];
+  case 'twoExtra':return [
+   su('你看衣架最后那两件。先别翻吊牌，猜猜我给你挑的什么景。'),
+   me('要是在海边，我现在就开始收行李。'),
+   su('棚里。海是印在布上的，沙是真的。'),
+   n('两张吊牌翻过来，背面别着通告单。度假系列加拍两场，一共两千四。'),
+   me('正好是我这周仅剩的两个空下午。'),
+   su('我还联系了另一个模特。你照自己时间来，今晚我得给人家准话。')
+  ];
+  case 'friedRice':return [
+   n('《餐厅打烊以后》只差最后一个镜头。周予安端着一盘蛋炒饭坐下，伸手把葱花拢到中间。'),
+   me('今天累不累？'),
+   n('镜头里，他用勺子背一下下抹平米饭。过了好久。'),
+   zhou('有点。'),
+   n('回放到这里，可可按下暂停。'),
+   ke('台本上，他该笑着给这盘饭打个分的。'),
+   me('嗯。那会儿我都忘了还在拍。'),
+   ke('要把这一句留给观众听吗？')
+  ];
+  case 'thirdNotice':return [
+   n('班级群里，辅导员第三次发了同一张表。这回我的名字被单独圈了出来。'),
+   ['辅导员','英语和体育有出勤预警的同学，请在六月四日前来办公室说明情况，才能确认考试资格。'],
+   me('我记得那天交过请假条的。是哪天来着……'),
+   n('我把聊天记录往上翻了两个星期，手一滑，又回到了最底下。'),
+   mian('怎么了？你盯着黑屏看好久了。'),
+   n('手机里映出一张皱着眉的脸。我慢慢松开了下巴。')
+  ];
+  case 'juneNotebook':return [
+   n('啪。可可把一本薄薄的台历拍在桌上。六月四号那一格小得快挤不下字了。'),
+   me('六月二十一号这个……是鲨鱼？'),
+   ke('期末考。看见没，张着嘴就等我们呢。'),
+   ruo('我用蓝笔。训练日涂好了，别把我约到操场外面去啊。'),
+   mian('红的是我。晚上有空的格子可以蹭。'),
+   ke('到你了。自己挑个颜色，我这儿还有一支快没墨的绿笔。'),
+   n('我接过笔，在台历边上划了两下。第三下才有一点浅浅的绿。')
+  ];
+  case 'juneOffice':return [
+   mian('你看我刚才拍的这张。办公室门口换通知了。'),
+   me('明天下午两点半，锁定出勤名单……我还以为能等到放学。'),
+   n('门边摆着一摞补交单。姓名，事由，右下角一行小字，须本人手写。'),
+   mian('笔给你。我在这边等。'),
+   me('要是我现在不进去呢？'),
+   mian('那就把八月补考的日子空出来。通知下面写了，我给你拍全了。'),
+   n('隔着一扇门，能听见老师一页一页翻名册的声音。')
+  ];
+  case 'juneRehearsal':return [
+   n('二楼走廊的钟跳到两点整。最后一次联排的进场码也到了。'),
+   ke('喂，你等下在哪儿呀？导播让我数人头。'),
+   me('教学楼。办公室门口。'),
+   ke('我听见了。是那台老打印机吧？响得跟打桩一样。'),
+   n('辅导员的谈话只排到两点半。半小时，正好够从这儿赶到棚里。'),
+   ['导播','一号机前面，哪位主讲？我调一下高度。'],
+   ke('你给个信。我现在还来得及把台本翻到第一页。')
+  ];
+  case 'juneLive':return [
+   ['导播','三，二，一。进。'],
+   me('大家晚上好。今天咱们先来尝一碗……'),
+   n('直播第十一秒。勺尖碰上小馄饨薄薄的一层皮，虾仁咕噜噜滚了出来。'),
+   ke('……小馄饨。'),
+   ['弹幕','跟我煮的一模一样。'],
+   n('可可抿紧了嘴。我知道，再看她一眼我就得笑场。'),
+   ['导播','换碗，快换碗！']
+  ];
+  case 'juneTrack':return [
+   n('八百米分组表贴在铁丝网上。风把纸吹得鼓起来，我得用两只手按住才能看清自己的名字。'),
+   me('若曦，你的号码布还在水杯底下。'),
+   ruo('帮我收一下！我这组比完就得赶省队的选拔车。'),
+   n('她小跑出去两步，又折回来。'),
+   ruo('对了，最后一个弯道往左看，那里有棵长得特别像西兰花的树。过了它就快到了。'),
+   me('你比赛的时候还有空看树？'),
+   ruo('有啊。光盯着终点，跑半天它都不过来。'),
+   ['体育老师','第一组往前站，缓测的到右手边登记！']
+  ];
+  case 'juneBrand':return [
+   su('你试试。现在假装有人要给你拍照。'),
+   n('我下意识去摸裙子两侧的口袋，摸了个空。'),
+   me('……有点尴尬。那我手放哪儿？'),
+   su('对！我昨天在镜子前站了二十分钟。打样师说，做口袋得多一道工序。'),
+   n('雨桐把第一批样衣推开。桌上摊着一份联名邀请，一张沾了粉笔灰的摄影报价单。'),
+   su('我想让你来帮忙。具体帮到哪一步，你说了算。')
+  ];
+  case 'juneExam':return [
+   n('英语听力最后一道题。火车究竟在哪一站停？交卷前，我把涂好的答案擦掉，改了一次。'),
+   ['同学','你选的河东还是河西？'],
+   me('先告诉我，你听见的站名是几个字？'),
+   ['同学','和你一样。要命的是，我同桌也听见这个站名，咱仨选的都不一样。'],
+   n('走廊尽头，有人已经开始查列车时刻表了。'),
+   mian('平时分复核还剩半天。这周一出成绩就直接进教务系统了。'),
+   me('半天……够我跑一趟办公室。')
+  ];
+  case 'juneLastDoor':return [
+   n('短片放到最后，画面黑了。校刊编辑部的西窗倒映在屏幕上，顾辰正按着空格键。'),
+   ['顾辰','就差这几秒了。毕业之前，还想跟你借张照片。'],
+   me('什么样的？'),
+   ['顾辰','那种一眼看过去，就能听见声音的。'],
+   n('窗外一阵自行车铃响。我们同时回头。'),
+   me('借去以后，会给谁看？'),
+   ['顾辰','只在礼堂放一场。不过台下有人拿手机拍的话，这事我保证不了。']
+  ];
+  case 'julyTripod':return [
+   n('周予安把菜单翻过来，在背面画八月的日历。画到第三排，他才发现自己一周排了八天。'),
+   me('多出来这一天给谁呀？'),
+   zhou('给我吧。我正好缺时间。'),
+   n('他拿筷子头点了点江对岸。'),
+   zhou('北岸那边有位师傅肯教我做鱼。整个八月，每周得过去三晚。我很想去。'),
+   me('那咱们……'),
+   zhou('八月的事可以慢慢想。我想先问，今晚你想怎么过？')
+  ];
+  case 'julyLane':return [
+   n('寝室群里接连弹出两段视频。一段来自省队选拔赛，另一段是赞助商刚发的短片。'),
+   ruo('你们都看完了吗？'),
+   me('嗯。短的那条在你冲线前就切了。最后两个大字，赢家。'),
+   ruo('可我慢了七秒。名单贴出来的时候，我从头看到尾，又从尾往回看了三遍。'),
+   n('语音通话那头，若曦用力吸了一下鼻子。'),
+   ruo('你们看原片。最后那一段，我一直在追前面的人。'),
+   ruo('我想自己剪一版。那七秒，我想留着。')
+  ];
+  case 'julyKeKitchen':return [
+   ke('喂？现在能看清我爸的手吗？'),
+   me('能。你把酱油瓶转一下，商标占了小半个屏幕。'),
+   n('可可扶稳手机。唐爸爸头也不抬，拇指一压，托盘里又多了一只馄饨。'),
+   ke(f.keSoloPitch?'上回直播讲到我爸包馄饨，有好多人追着要看。':'我爸说他这个手法，全小区就他一个人会。'),
+   ['唐爸爸','什么全小区，你往大了说！'],
+   ke('我想做一期只有我和我爸的。以后，可能还会有第二期。'),
+   me('挺好啊。怎么还愁眉苦脸的？'),
+   ke('开头那句「大家好，我是……」我录了十遍。后面该怎么介绍我自己呀？')
+  ];
+  case 'julyTicket':return [
+   n('雨眠坐在行李箱上，我蹲在地上拉拉链。两个人一起使劲，拉头往前挪了半厘米。'),
+   me('你要去海边待一个月，就不能带根短点的收音杆？'),
+   mian('车最后一排到司机座，中间差着十来米呢。'),
+   me('你想好工作坊要拍什么了？'),
+   mian('末班公交。每天最后一趟，像一场散场电影。'),
+   n('她从外套里摸出一只备用耳机。听筒里先响起一串报站声，接着，空了很长一段。'),
+   mian('这一段想接家乡的声音。你能留一点给我吗？')
+  ];
+  case 'augPocket':return [
+   n('第十一次坐下，雨桐干脆把手机放在了凳子上。'),
+   me('这回挺平的。'),
+   su('那当然。要是能给每个客人都送把凳子放手机，我现在就去下单。'),
+   n('我把手机放回样衣口袋。刚一坐下，袋边又往外翻了。'),
+   su('版师说改版得晚一个星期。那就赶不上这轮上新了。'),
+   n('屏幕上又亮起一条催发货的消息。'),
+   su('预售的客人还在等。咱们今天得给人家一个答复。')
+  ];
+  case 'augNight':return [
+   n('暴雨把街口的灯晕成一团橙色。短剧停在「是否继续播放」，客厅里只剩下雨声。'),
+   me('你还知道问我一声啊。'),
+   n('手机电量剩下百分之八。屏幕顶端滚过本地电台的一条征集。'),
+   ['电台主持人','现在，请把你家的声音发过来。十秒钟就好。'],
+   me('我家现在能有什么声音……'),
+   n('我把电视静了音。冰箱咔地响了一声，楼上的拖鞋趿拉着跑过走廊。有人在抢收衣服。'),
+   me('十秒钟好像还不太够。')
+  ];
+  case 'augBus':return [
+   n('海边工作坊的线上结业展。雨眠的短片放到最后一站，空车厢里，司机弯腰从座椅下捡起一只小童鞋。'),
+   me('原来他最后绕回来，是在找这个。'),
+   mian('拍的时候我也不知道。他捡起来，看了看鞋底，笑了一下。'),
+   n('画面渐暗。耳机里传来掌声，紧接着，是雨眠压得很低的声音。'),
+   mian(f.soundCredit||f.lastBus?'你录的那一段，我坐第一排都听见了。':'我躲在幕布后面，能看见第一排有人在擦眼睛。'),
+   mian('灯亮了以后，我要上台。你觉得第一句话说什么好？')
+  ];
+  case 'augMakeup':return [
+   n('今天校园里只开着两扇门。东操场的铁门，明德楼的玻璃门。'),
+   ['报到老师','准考证给我。桌上有薄荷糖，自己拿。'],
+   me('老师，薄荷糖底下压着的那张表……'),
+   ['报到老师','秋季重修课表。风大，压着点。'],
+   n('老师蘸湿指尖，把登记簿翻到了我的名字。'),
+   ['报到老师',f.failed&&f.peRetry?'英语和体育，两场。先把今天能参加的场次核对一下。':f.peRetry?'体育补测在东操场。你再核对一下场次。':'英语补考在明德楼。你再核对一下场次。'],
+   n('我把资料袋倒过来，纸张和那颗薄荷糖一起滑到了桌面上。')
+  ];
+  case 'augThirtyOne':return [
+   ke('往上提一下！对，再推！'),
+   n('咔嗒。整整一年，306 的门还是要往上提一下才能关好。'),
+   ruo('我刚洗的床单，谁都别往上坐啊。'),
+   ke('行，那借你枕头一用。我带了贴纸回来。'),
+   n('雨眠从包里捧出一本相册。我们四个挤在同一张书桌前，跟刚来那天一样。'),
+   mian(f.privatePic?'第一张还在这儿。那天我说别发出去，你们真的替我保管了一整年。':'这一页是九月。你们看，可可那天的行李箱上还贴着托运条。'),
+   me('翻慢点。我还没看够。'),
+   n('她把手停在最后一页。四个透明的护角，中间一小块空白。'),
+   mian('明天就有新生叫我们学姐了。最后这一格，放哪张？')
+  ];
+  default:return String(e.body||'').split('\n').filter(Boolean).map(n);
+ }
+}
+
+;
+const vnSample=typeof location!=='undefined'&&(location.hash==='#september'||/(?:^|[?&])sample=1(?:&|$)/.test(location.search||''));
+const vnMarks={"qing":[446,887,224,191,291,185,262,261,41],"zhou":[453,887,216,161,286,154,260,226,38],"su":[445,887,204,201,270,188,250,263,36],"wang":[448,887,183,172,251,159,232,242,33],"ke":[510,1024,246,219,323,208,294,291,45],"mian":[524,1024,253,214,329,203,303,286,45],"ruo":[502,1024,266,215,340,212,309,289,44]};
+let vnSession=null;
+function vnName(who){
+ return !who?'旁白':who==='me'?heroName(s):people[who]||({mom:'妈妈',qing:'许清妍',forum:'校园论坛',phone:'手机',dorm:'306 寝室群'})[who]||who
+}
+function vnBG(e){
+ const t=e.where+' '+e.title;
+ return ({common01:0,firstTable:1,common03:4,namePhoto:0,breakfastNote:4,common06:5,ferryDate:2,common08:3,common09:7,common10:5,oldFinish:3,common12:6,common13:1,common14:5,channelStart:4})[e.id]??
+ (/阳台|天台|夜晚|跨年/.test(t)?5:/田径|操场|跑道|赛场|接力|体育|训练|校队/.test(t)?3:/渡|站|江|海|老街|码头|河|旅|桥|列车/.test(t)?2:/工作室|样衣|试衣|摄影棚|研究所|直播|穿搭|试镜|影棚|拍摄|商场/.test(t)?6:/店|小馆|市场|餐|厨房|馄饨|咖啡|美食|食堂/.test(t)?4:/寝室|宿舍|公寓|客厅|家|306|花园/.test(t)?(storyHour(e)===5?5:1):/教室|楼|厅|图书馆|办|编辑|公司|室|校刊/.test(t)?7:0)
+}
+function vnLabel(e){
+ if(!e.num)return s.vn?.route?vnTitles[s.vn.route]:'南川日记';
+ let list=vnShared.filter(k=>!!k.chat===!!e.chat);
+ return (e.chat?'微信':'共通线')+'  '+String(list.findIndex(x=>x.id===e.id)+1).padStart(2,'0')+' / 0'+list.length
+}
+function vnStrip(){
+ const v=s.vn;
+ if(!v)return '';
+ 
+ const progress=v.book.filter(o=>vnShared.find(e=>e.id===o.id)).length;
+ return `<div class="vnStrip"><button onclick="vnLibrary()"><span>${icon('book',16)} ${v.route?esc(vnTitles[v.route]):'九月 · 共通线'}</span><span>${v.route?'故事回顾':progress+' / 15　查看邀请'} ${icon('right',15)}</span></button>${vnTryButton()}</div>`
+}
+function vnTryButton(){
+ const v=s.vn;
+ if(!v?.tryKey||s.date>'2026-09-23'||v.trial||!Number.isInteger(v.slot)||s.date==='2026-09-23'&&s.flow?.i>v.slot)return '';
+ return `<button class="vnTry" onclick="vnBookTrial(this)" aria-pressed="${!!v.booked}">${v.booked?'已预约':'可预约'} · 9 月 23 日 ${clock[v.slot]} ${vnDays[v.tryKey]}<span>${v.booked?'取消':'占用一格 ›'}</span></button>`
+}
+function vnBookTrial(el){
+ if(!vnTryButton()||s.flow?.offer)return;
+ s.vn.booked=!s.vn.booked;draw();if(el.isConnected)el.outerHTML=vnTryButton()
+}
+function vnInbox(){
+ if(!s.vn)return '';
+ const p=byId(s.pending,s),n=s.vn.book.filter(item=>byId(item.id,s)?.chat).length;
+ return (p?.chat?`<button class="vnNotice" onclick="goDay()">${phFace(p.contact==='306'?'dorm':p.contact)}<b>${esc(p.chat)}<small>${esc(p.title)}</small></b><em>待回复</em></button>`:'')+
+ (n?`<button class="vnArchive" onclick="vnLibrary(true)">九月聊天记录 <span>${n} 段　›</span></button>`:'')
+}
+function vnAlbum(){
+ if(!s.vn?.album.length)return '';
+ return `<details><summary>衣柜里的九月 · ${s.vn.album.length} 张</summary><div class="stack">${s.vn.album.map((o,i)=>`<button class="tile" onclick="vnLook(${i})">${md(o.date)} · ${o.weight.toFixed(1)} kg<small>${o.ids.map(n=>clothes[n]).join('、')}　·　学院格裙${o.fit}</small></button>`).join('')}</div></details>`
+}
+function vnLook(i){
+ const a=s.vn.album[i];if(!a)return;
+ modal(md(a.date)+' · '+a.weight.toFixed(1)+' kg',`<div class="vnLook">${vnHero(a,0)}</div>`);wardrobeMirror.sync()
+}
+function vnDetails(){
+ const scores=vnScore(s),offers=vnOffers(s);
+ return `<div class="vnInfo"><h3>${s.vn.route?'九月二十四日 · '+vnTitles[s.vn.route]:'九月二十四日，谁会邀请我？'}</h3>
+ <p>${s.vn.route?'方向已经确定。下面是邀请发出前的记录。':'日常安排、当前属性、朋友关系和聊天选择都会算在内。9 月 23 日结束时确定邀请名单。'}</p>
+ ${vnRank(s).map(k=>{
+  const a=scores[k];
+  return `<details><summary>${vnTitles[k]}　${a.total} 分 <span>${s.vn.route===k?'已选择':s.vn.trial===k?'体验邀请':offers.includes(k)?s.vn.snapshot?'已收到':'有机会':'待争取'}</span></summary><p>日常 ${a.actions}/30　属性 ${a.stats}/20　关系 ${a.friends}/10　抉择 ${a.choice}/10</p>
+  <p>${a.tests.map(([key,n,z,ok])=>(ok?'✓ ':'○ ')+statLabels[key]+' '+z+(key==='stress'?' ≤ ':' ≥ ')+n).join('　')}</p>
+  <p>相关行动　${vnActions[k].split(' ').map(a=>acts[a][0]).join('、')}</p></details>`
+ }).join('')}
+ <p>距最高分 30 分以内可获邀。赴约完成 9 月 23 日的体验，可额外保留该方向。最终答复加 30 分，同分和体验邀请都尊重你的选择。</p></div>`
+}
+function vnLibrary(chat=false){
+ const v=s.vn;if(!v)return;
+ const list=v.book.map((o,i)=>[byId(o.id,s),i]).filter(([e])=>e&&(!chat||e.chat)).reverse();
+ modal(chat?'九月聊天记录':'我的南川故事',`<div class="stack">${chat?'':vnDetails()+vnTryButton()}
+ ${list.length?'<h3>回看记录</h3>':''}
+ ${list.map(([e,i])=>`<button class="tile" onclick="vnReplay(${i},${chat})"><small>${md(e.date)} · ${e.chat?esc(e.chat):'视觉小说'}</small><b>${esc(e.title)}</b><small>${esc(heroLine(s,v.book[i].pick||e.choices[v.book[i].i][0]))}</small></button>`).join('')}</div>`)
+}
+function vnReplay(i,chat){
+ const memory=s.vn.book[i],e=byId(memory.id,s);
+ if(e)vnPlay(e,s.date,memory,chat)
+}
+function vnHero(a,view=1){
+ return `<div id="closetStage" data-name="${esc(heroName(s))}" data-ids="${a.ids.join(',')}" data-kg="${a.kg??a.weight}" data-view="${view}" data-paused="${+matchMedia('(prefers-reduced-motion: reduce)').matches}">
+ <div class="wcFigure"></div><button class="wcLoader" hidden>载入立绘</button></div>`
+}
+function vnDispose(){
+ const r=vnSession;if(!r)return;
+ vnSession=null;clearTimeout(r.timer);clearTimeout(r.next);cancelAnimationFrame(r.raf);
+ if(!r.replay&&!r.done&&s===r.state&&s.pending===r.e.id&&s.vn){
+  s.vn.cursor={id:r.e.id,at:r.at};put('auto',s)
+ }
+ r.node?.remove();wardrobeMirror.sync()
+}
+function vnBind(){
+ dlg.addEventListener('close',()=>{if(!dlg.open){vnDispose();if(vnSample)vnSampleExit()}});
+ document.addEventListener('keydown',event=>{
+  const r=vnSession;if(!r||!dlg.open)return;
+  if(event.key==='Escape'){event.preventDefault();const zoom=r.node.querySelector('.vnZoom');if(zoom)zoom.remove();else vnClose();return}
+  if(event.target?.tagName==='BUTTON'&&event.key==='Enter')return;
+  if(['Enter',' ','ArrowRight'].includes(event.key)){event.preventDefault();if(!event.repeat)vnNext()}
+  if(event.key==='ArrowLeft'&&!r.e.chat&&!r.log&&!r.choices&&!r.end&&r.at>0){r.at--;vnLine()}
+ })
+}
+function vnClose(){
+ const r=vnSession;if(r?.log)return vnLog();
+ if(r?.replay)return vnLibrary(r.chatReturn);if(vnSample)return vnSampleExit();closeModal()
+}
+function vnCast(who){
+ if(who==='me'||Object.hasOwn(vnMarks,who))return who;
+ return Object.keys(people).find(k=>people[k]===who)||null
+}
+// The face landmarks and the shoulder plane use the same portrait coordinates.
+// The eyes close independently of the swaying body. A paused scene has no draw loop.
+function vnActor(r,who,speak){
+ let key=vnCast(who)||r.actor||'me';
+ const stage=$('vnCast');if(!stage)return;
+ r.talk=speak&&!!vnCast(who);
+ if(key===r.actor)return;
+ r.actor=key;cancelAnimationFrame(r.raf);
+ stage.classList.toggle('vnSelf',key==='me');
+ stage.classList.remove('vnEnter');void stage.offsetWidth;stage.classList.add('vnEnter');
+ const self=$('closetStage');self.dataset.paused=key==='me'&&!r.reduced?'0':'1';wardrobeMirror.sync();
+ const host=$('vnOther');
+ if(key==='me'){host.replaceChildren();return}
+ const [w,h,x1,y1,x2,y2,mx,my,eye]=vnMarks[key],pic=new Image();
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+ cv.setAttribute('aria-label',vnName(key));cv.setAttribute('role','img');
+ const ctx=cv.getContext('2d'),tilt=Math.atan2(y2-y1,x2-x1);
+ const back=document.createElement('canvas');back.width=w;back.height=h;
+ const g=back.getContext('2d');let last=-100;
+ const eyeBlink=(x,y,p)=>{
+  if(p<.05)return;
+  const a=eye*.59,b=eye*.32;
+  g.save();g.translate(x,y);g.rotate(tilt);g.beginPath();g.ellipse(0,0,a,b,0,0,Math.PI*2);g.clip();
+  g.drawImage(pic,x-a,y+b,a*2,b*.61,-a,-b,a*2,b*2);
+  if(p<.94)g.drawImage(pic,x-a,y-b,a*2,b*2,-a,-b*(1-p)+b*.21*p,a*2,b*2*(1-p));
+  g.strokeStyle='#4a302c';g.lineWidth=eye*.053;g.lineCap='round';g.beginPath();
+  g.moveTo(-a*.83,0);g.quadraticCurveTo(0,(-.96+1.53*p)*b,a*.83,-b*.13);g.stroke();g.restore()
+ };
+ const paint=ms=>{
+  if(vnSession!==r||r.actor!==key||!cv.isConnected)return;
+  if(!r.reduced)r.raf=requestAnimationFrame(paint);
+  if(ms-last<32)return;last=ms;
+  const t=r.reduced?0:ms*.001,breath=Math.sin(t*1.69),lift=breath*h*.004;
+  const blink=Math.max(0,1-Math.abs(((t+key.length*.45)%3.98)-2.85)/.126);
+  g.clearRect(0,0,w,h);g.drawImage(pic,0,0);
+  eyeBlink(x1,y1,blink);eyeBlink(x2,y2,blink);
+  if(r.talk&&!r.reduced){
+   const open=.5+.36*Math.sin(t*21)+.14*Math.sin(t*34);
+   g.save();g.translate(mx,my);g.rotate(tilt);g.beginPath();
+   g.ellipse(0,1,eye*(.26+open*.077),eye*(.016+.092*open),0,0,Math.PI*2);
+   g.fillStyle='rgba(108,43,43,.72)';g.fill();g.restore()
+  }
+  ctx.clearRect(0,0,w,h);
+  ctx.save();ctx.translate(w/2,h*.94);ctx.rotate(.009*Math.sin(t*1.14));ctx.translate(-w/2,-h*.94);
+  const hinge=my+eye*1.25;
+  // Rotate around the base of the skull; ease across the collar into the shoulders.
+  const turn=.017*Math.sin(t*1.17)+.01*Math.sin(t*1.84),nod=lift+1.45*Math.sin(t*2.13);
+  const segment=(y,end,head)=>{
+   ctx.save();ctx.translate(w*.52,hinge-nod*head);ctx.rotate(turn*head);ctx.translate(-w*.52,-hinge);
+   ctx.drawImage(back,0,y,w,end-y,0,y-(1-head)*lift*.7,w,end-y+.55);ctx.restore()
+  };
+  const start=Math.floor(hinge-eye*.6);
+  segment(0,start,1);
+  for(let k=0;k<14;k++)segment(start+k*5,start+(k+1)*5,(13-k)/14);
+  const z=start+70;
+  ctx.drawImage(back,0,z,w,h-z,0,z-lift*.7,w,h-z+lift*.7);
+  ctx.restore()
+ };
+ pic.onload=()=>{if(r===vnSession&&r.actor===key){host.replaceChildren(cv);paint(performance.now())}};
+ pic.onerror=()=>{if(r===vnSession&&r.actor===key)vnActor(r,'me',false)};
+ pic.src='art/vn/'+key+'.webp'
+}
+
+function vnPlay(e,d,memory=null,chatReturn=false){
+ vnDispose();
+ const replay=!!memory,lines=memory?.lines||e.lines?.(s,vnRank(s)[0])||vnLegacy(e,s)||[['',e.body]];
+ const resume=!replay&&s.vn?.cursor?.id===e.id&&s.vn.cursor.at;
+ const r=vnSession={e,d,state:s,lines:lines.slice(),at:resume?clamp(resume,0,lines.length-1):0,done:replay,replay,chatReturn,
+  auto:false,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,stage:vnBG(e)};
+ dlg.className='vnDlg';dlg.innerHTML=`<section class="vnScreen scene${r.stage} ${e.chat?'vnWX':''}" style="--plate:url('art/vn/bg${r.stage}.webp')" aria-label="${esc(e.title)}">
+ <div class="vnBG"></div>${e.chat?vnPhone(e):`<div id="vnCast" aria-hidden="true">${vnHero(memory||{ids:wornIds(s),kg:s.weight})}<div id="vnOther"></div></div>
+ <div class="vnVeil"></div><div class="vnRibbon"><div><small>${vnSample?'试玩 · ':r.replay?'回看 · ':''}${esc(vnLabel(e))}　 ${md(e.date)}　${clock[storyHour(e)]}</small><strong>${esc(e.title)}</strong><span>${icon('pin',14)} ${esc(e.where)}</span></div>
+ <nav><button id="vnBacklog" onclick="vnLog()">回看</button><button id="vnAuto" onclick="vnAuto()">自动</button><button onclick="vnSkip()" id="vnSkip">快进</button><button onclick="vnClose()" aria-label="暂时退出">${icon('x',17)}</button></nav></div>
+ <div id="vnPane"><div id="vnWords"><div class="vnWho"><b id="vnSpk"></b><i></i></div><p id="vnLine" aria-live="polite"></p>
+ <div class="vnFoot"><span id="vnCount"></span><i></i><button onclick="vnNext()" id="vnNext">继续　▾</button></div></div><div id="vnAnswers" hidden></div></div>
+ <div id="vnLog" hidden></div>`}</section>`;
+ r.node=dlg.firstElementChild;if(!dlg.open)dlg.showModal();
+ dlg.scrollTop=0;
+ if(e.chat){
+  const n=replay?r.lines.length:Math.min(r.lines.length,r.at+1);r.at=-1;
+  for(let j=0;j<n;j++)vnMsg(r);
+  if(!replay)vnChatTick(r);else{vnEnd(r);$('vnFeed').scrollTop=0}
+ }else{
+  r.node.addEventListener('click',ev=>{if(!ev.target.closest('button,#vnAnswers,#vnLog,.wcLoader'))vnNext()});
+  vnLine()
+ }
+}
+function vnSpeak(r,value){
+ r.talk=value&&!!vnCast(r.lines[r.at]?.[0]);const stage=$('closetStage');if(stage)stage.dataset.speaking=r.talk&&r.actor==='me'?'1':'0'
+}
+function vnLine(){
+ const r=vnSession;if(!r||r.e.chat)return;
+ clearTimeout(r.timer);clearTimeout(r.next);
+ const [who,t]=r.lines[r.at];r.text=heroLine(s,t);
+ $('vnSpk').textContent=vnName(who);
+ $('vnWords').classList.toggle('narrate',!who);
+ $('vnCount').textContent=String(r.at+1).padStart(2,'0')+' / '+r.lines.length;
+ $('vnNext').textContent='继续　▾';
+ $('vnLine').textContent='';$('vnLine').scrollTop=0;
+ vnActor(r,who,true);
+ let idx=0;r.typing=true;vnSpeak(r,true);
+ function step(){
+  if(vnSession!==r||r.log)return;
+  if(r.reduced||++idx>=r.text.length)return vnComplete(r);
+  $('vnLine').textContent=r.text.slice(0,idx);
+  r.timer=setTimeout(step,'。？！…'.includes(r.text[idx-1])?135:27)
+ }
+ step()
+}
+function vnComplete(r){
+ clearTimeout(r.timer);clearTimeout(r.next);
+ r.typing=false;vnSpeak(r,false);
+ $('vnLine').textContent=r.text;
+ if(r.at===r.lines.length-1)$('vnNext').textContent=r.done?'读完　▾':'选择　▾';
+ if(r.auto&&!r.log)r.next=setTimeout(()=>{if(vnSession===r)vnNext()},Math.min(4000,1250+r.text.length*48))
+}
+function vnNext(){
+ const r=vnSession;if(!r||r.log||r.choices||r.end)return;
+ if(r.e.chat)return vnSkip();
+ if(r.typing)return vnComplete(r);
+ if(r.at+1>=r.lines.length)return r.done?vnEnd(r):vnChoose(r);
+ r.at++;vnLine()
+}
+function vnAuto(){
+ const r=vnSession;if(!r||r.log||r.choices||r.end)return;
+ r.auto=!r.auto;$('vnAuto').setAttribute('aria-pressed',String(r.auto));
+ $('vnAuto').textContent=r.auto?'暂停':'自动';if(!r.typing)vnComplete(r)
+}
+function vnLog(){
+ const r=vnSession;if(!r||r.e.chat)return;
+ const el=$('vnLog');
+ if(r.log){r.log=false;el.hidden=true;if(!r.end&&!r.choices)vnComplete(r);return}
+ r.log=true;clearTimeout(r.timer);clearTimeout(r.next);vnSpeak(r,false);
+ el.hidden=false;el.innerHTML=`<div><header><b>对白记录</b><button onclick="vnLog()">返回剧情　×</button></header>
+ ${r.lines.slice(0,r.at+1).map(([who,t])=>`<p><b>${esc(vnName(who))}</b>${esc(heroLine(s,t))}</p>`).join('')}</div>`;
+ el.scrollTop=el.scrollHeight
+}
+function vnSkip(){
+ const r=vnSession;if(!r||r.log||r.end||r.choices)return;
+ clearTimeout(r.timer);clearTimeout(r.next);
+ if(r.e.chat){while(r.at<r.lines.length-1)vnMsg(r)}
+ else{r.at=r.lines.length-1;vnComplete(r)}
+ if(r.done)vnEnd(r);else vnChoose(r)
+}
+function vnPanel(r){
+ clearTimeout(r.timer);clearTimeout(r.next);
+ if(!r.e.chat){vnSpeak(r,false);$('vnWords').hidden=true;$('vnSkip').hidden=true;$('vnAuto').hidden=true}
+ const el=$('vnAnswers');el.hidden=false;el.scrollTop=0;return el
+}
+function vnChoose(r){
+ if(vnSession!==r||r.state!==s||s.pending!==r.e.id)return;
+ r.choices=true;
+ const e=r.e,chat=e.chat,offers=e.num===15,el=vnPanel(r);
+ el.innerHTML=`<div class="vnSelect"><div>${chat?'选择回复':offers?'我的下午，留给谁？':'我的选择'}</div>${visibleChoices(s,e).map(({c,i},j)=>{
+  const low=c[2]?.cash<0&&-c[2].cash>s.cash;
+  return `<button onclick="vnSelect(${i})" ${low?'disabled':''}><i>${chat?'':offers?vnAxes[i]:String.fromCharCode(65+j)}</i><span>${offers?'<small>'+vnTitles[vnAxes[i]]+' · '+s.vn.snapshot[vnAxes[i]].total+' 分'+(s.vn.trial===vnAxes[i]?' · 体验邀约':'')+'</small>':''}${esc(heroLine(s,c[0]))}${low?'（余额不足）':c[2]?.cash<0?'　'+yuan(-c[2].cash):''}</span>${icon(chat?'send':'right',16)}</button>`
+ }).join('')}</div>`
+ if(chat)vnBottom()
+}
+function vnSelect(i){
+ const r=vnSession;if(!r?.choices||r.done||r.state!==s||s.pending!==r.e.id)return;
+ const e=r.e,c=e.choices[i],before=sample(s),old=s.qing;
+ const tail=e.answers?.(s,i)||[['',c[1]]];
+ const text=resolve(s,i);r.done=true;r.choices=false;
+ if(s.vn)delete s.vn.cursor;
+ r.changes=changesSince(before,s);
+ if(s.qing>old)r.changes.push({label:'许清妍',key:'qing',delta:s.qing-old,from:old,to:s.qing});
+ r.summary=text;r.lines.push(['me',c[0]],...tail);draw();
+ if(e.chat){
+  $('vnAnswers').innerHTML=vnPending();vnMsg(r);vnChatTick(r)
+ }else{
+  $('vnWords').hidden=false;$('vnSkip').hidden=false;$('vnAuto').hidden=false;
+  $('vnAnswers').hidden=true;r.at+=tail[0]?.[0]==='me'||!e.num?2:1;vnLine()
+ }
+}
+function vnContinue(plan=false){
+ const r=vnSession;if(!r?.end||r.state!==s)return;
+ if(r.replay)return vnClose();
+ if(vnSample){if(r.e.num===3)return vnSampleExit();return vnSampleScene(r.e.num)}
+ vnDispose();if(plan)gotoPage(8);else goDay()
+}
+function vnEnd(r){
+ if(vnSession!==r||r.end)return;
+ r.end=true;const el=vnPanel(r),v=s.vn;
+ let route=r.e.num===15&&v?.route?'<h3>进入主线 · '+esc(vnTitles[v.route])+'</h3>':'';
+ el.innerHTML=`<div class="vnResult">${r.replay?'':route+(r.e.chat||r.e.num?'<p>'+esc(r.summary||'')+'</p>':'<p>已记入手帐 · '+esc(r.e.title)+'</p>')+sceneChanges(r.changes)+(r.e.num===14?vnTryButton():'')}
+ <div><button onclick="vnContinue()">${vnSample?(['','下一场 · 306','下一段 · 微信','结束试玩'][r.e.num]):r.replay?'返回记录':s.date===r.d?'按日程继续':'继续至 '+md(r.d)} ${icon('right',16)}</button>${r.replay||vnSample?'':'<button onclick="vnContinue(true)">调整日程</button>'}</div></div>`
+ if(r.e.chat)vnBottom()
+}
+function vnBottom(){const feed=$('vnFeed');feed.scrollTop=feed.scrollHeight}
+function vnPending(){return '<button class="vnAll" onclick="vnSkip()">显示全部消息　⌄</button>'}
+function vnPhone(e){
+ return `<section class="phone ipGlass ip-thread isWx vnPhone">${phoneStatus().replace(/<time>[^<]+/, '<time>'+({breakfastNote:'07:40',common08:'06:00',common10:'22:48'}[e.id]||clock[storyHour(e)]))}
+ <div class="ipBar"><button class="ipBack" onclick="vnClose()">${icon('left',21)}返回</button><h1>${esc(e.chat)}</h1><button onclick="vnClose()" aria-label="收起聊天">${icon('x',18)}</button></div>
+ <div id="vnFeed" class="phChatLog"><small class="phDay">${md(e.date)}　${esc(e.title)}</small></div>
+ <div id="vnAnswers">${vnPending()}</div><div class="vnBar"></div></section>`
+}
+function vnPhotoCell(t){
+ return [/半价/,/角，|分界线|糖壳/,/黑板/,/听见名字/,/等到你了/,/预备/,/两杯水/,/厚蛋烧/,/09 号/,/掀锅盖/,/鲜虾馄饨/,/葱油拌面/,/照烧鸡肉/,/终点线/,/零食、相机/,/口袋是/].findIndex(re=>re.test(t))
+}
+function vnLight(el){
+ const r=vnSession;if(!r)return;
+ const overlay=document.createElement('button');overlay.className='vnZoom';overlay.setAttribute('aria-label','收起图片');
+ const copy=el.cloneNode(true);copy.removeAttribute('onclick');overlay.append(copy);overlay.onclick=()=>overlay.remove();r.node.append(overlay)
+}
+function vnMsg(r){
+ const [who,t]=r.lines[++r.at],text=heroLine(s,t);
+ const cell=/^\[(照片|图片)\]/.test(t)?vnPhotoCell(text):-1;
+ const photo=cell>=0?`<span class="vnSnap" role="img" style="background-position:${(cell%4)*100/3}% ${Math.floor(cell/4)*100/3}%" onclick="vnLight(this)"></span>`:'';
+ const label=photo?text.replace(/^\[.*?\] */,''):text;
+ const feed=$('vnFeed'),known=who==='me'||Object.hasOwn(people,who);
+ const face=known?phFace(who):'<span class="phFace">'+esc(vnName(who).slice(0,1))+'</span>';
+ feed.insertAdjacentHTML('beforeend',`<div class="phMsg ${who==='me'?'mine':''}">${face}<div>${who!=='me'&&r.e.contact==='306'?'<small>'+esc(vnName(who))+'</small>':''}<div>${photo}${esc(label)}</div></div></div>`);
+ feed.scrollTop=feed.scrollHeight
+}
+function vnChatTick(r){
+ if(vnSession!==r)return;
+ if(r.at===r.lines.length-1)return r.done?vnEnd(r):vnChoose(r);
+ if(r.reduced)return vnSkip();
+ r.timer=setTimeout(()=>{
+  if(vnSession!==r)return;
+  const el=$('vnFeed'),top=el.scrollTop,hold=el.scrollHeight-top-el.clientHeight>60;
+  vnMsg(r);if(hold)el.scrollTop=top;vnChatTick(r)
+ },Math.min(1250,475+r.lines[r.at][1].length*20))
+}
+
+function vnSampleScene(i){
+ const e=vnShared[i];
+ s.pending=e.id;vnPlay(e,s.date)
+}
+function vnSampleExit(){
+ const url=new URL(location.href);url.hash='';url.searchParams.delete('sample');
+ location.replace(url.href)
+}
+
+
+;
 function random(s){s.seed=(Math.imul(1664525,s.seed)+1013904223)>>>0;return s.seed/4294967296}
 const pick=(s,a)=>a[Math.floor(random(s)*a.length)];
 const sample=s=>Object.fromEntries(statKeys.map(k=>[k,precise(s[k])]));
@@ -4126,18 +6410,20 @@ function selectStory(s){
 function visibleChoices(s,e){
  const bonus=wornBonus(s),current={...s};
  for(const k of Object.keys(bonus))current[k]=dressedStat(s,k,bonus);
- return e.choices.map((c,i)=>({c,i})).filter(({c})=>!c[3]||c[3](current))
+ const offers=e.num===15?vnOffers(s):null;
+ return e.choices.map((c,i)=>({c,i})).filter(({c,i})=>(!offers||offers.includes(vnAxes[i]))&&(!c[3]||c[3](current)))
 }
 function resolve(s,i,auto=false){
  let e=byId(s.pending,s),c=e.choices[i];if(!c||!visibleChoices(s,e).some(x=>x.i===i)||c[2]?.cash<0&&-c[2].cash>s.cash)throw Error('该选择暂时不可用');
  const text=e.id.startsWith('special-')?c[1]:heroLine(s,c[1]);
- fx(s,c[2],e.title);s.decisions.push({date:s.date,id:e.id,title:e.title,pick:c[0],text,slot:storyHour(e),...(e.id.startsWith('special-')?{where:e.where,body:e.body}:{}),auto,axis:c[4]||null,goal:s.goal,matched:s.growth.auto!==false&&s.inclination.active.includes(c[4])});
+ const memory=vnCapture(s,e,i);fx(s,c[2],e.title);s.decisions.push({date:s.date,id:e.id,title:e.title,pick:c[0],text,slot:storyHour(e),...(e.id.startsWith('special-')?{where:e.where,body:e.body}:{}),auto,axis:c[4]||null,goal:s.goal,matched:s.growth.auto!==false&&s.inclination.active.includes(c[4])});
  s.seen[e.id]=s.date;s.seen['@'+s.date]=1;s.pending=null;
  if(e.id==='juneLive')s.month.lives++;
- chatStory(s,e,c);
+ vnAfter(s,e,c,memory,auto);
  return text
 }
 function chooseAuto(s,e){
+ if(e.num===15)return vnAxes.indexOf(vnRank(s)[0]);
  let list=visibleChoices(s,e).filter(({c})=>!(c[2]?.cash<0&&s.cash< -c[2].cash));
  let preferred=[];
  if(s.growth.auto!==false){
@@ -4301,7 +6587,7 @@ function finishDay(s){
  for(let [name,yes] of Object.entries({'特约作者':s.major>=60,'主笔':s.major>=85,'第一卷胶片':s.photo>=3,'手里有余':s.cash>=10000,'恋爱一百天':s.loveStart&&s.date>=shift(s.loveStart,99),'十万人的餐桌':s.fans>=100000,'百万人认识我':s.fans>=1e6,'还好有你':s.mian>80&&s.ke>80&&s.ruo>60,'店主的邀请':s.flags.brand,'一整本日记':s.annual})){
  if(yes&&!s.ach.some(x=>x[1]===name))s.ach.push([s.date,name]);
  }
- delete s.flow;s.noon=false;s.date=shift(s.date);fx(s,night);
+ delete s.flow;s.noon=false;s.date=shift(s.date);fx(s,night);vnDay(s,log);
  log.night={energy:precise(s.energy-log.after.energy),stress:precise(s.stress-log.after.stress)};
  if(monthEnd){newMonth(s);money(s,2500,'每月生活费');ensureGrowth(s)}
  s.decisions=s.decisions.slice(-500);s.plan=suggest(s);return log
@@ -4867,6 +7153,7 @@ function sceneChoiceOK(s,c){
   (p.fixed?.id||'')===c.fixed&&!(s.energy<12&&acts[c.action][3]<0);
 }
 function sceneOffer(s,day){
+ if(vnIsTrial(s,day.i))return null;
  const i=day.i, p=s.plan[i],d=s.date,m=s.moments||{},seen=m.seen||{};
  if(!p||s.noon||d==='2026-09-01'||scReserved(s,i)||s.pending||
     (m.last&&shift(m.last,2)>d)||s.decisions.at(-1)?.date===d)return null;
@@ -5283,7 +7570,7 @@ function lockedStory(s,d,i){
  return !s.flags.renew?'':d==='2027-06-07'&&i===5?'首次带货直播':d==='2027-06-04'&&i===3?'联排与补交截止':''
 }
 function slotDone(s,i){return !!(s.noon&&i<3||s.flow&&i<s.flow.i)}
-function canEditSlot(s,i){
+function canEditSlot(s,i){if(vnIsTrial(s,i))return false;
  return !s.flow?.offer&&!slotDone(s,i)&&!lockedStory(s,s.date,i)&&!!s.plan[i]
 }
 function allowed(s,k,i){return potentialAction(s,k,i)&&pathAllows(s,k,i)}
@@ -5441,8 +7728,11 @@ function scheduleFrame(s,f){
  const {i,log}=f,p=s.plan[i],fixed=p.fixed,mode=p.mode||'attend',forced=lockedStory(s,s.date,i);
  const n=log.notes.length,before=sample(s);
  let source=p.repeat?'R':p.infill?'A':f.reserved||p.manual?'M':'A',k,place,plan=p;
+ let trial=null;
  if(forced)fx(s,forcedEffects(s,i));
- if(forced&&i===1){
+ if(vnIsTrial(s,i)){
+  trial=vnTrialAct(s,log);k=trial.action;place=trial.where;source='X'
+ }else if(forced&&i===1){
   k='class';source='X';log.actions.push(forced);place='考场';
   s.month.count.study=(s.month.count.study||0)+1;
  }else if(forced){
@@ -5477,7 +7767,7 @@ function scheduleFrame(s,f){
   (log.mealAt??=[0,2,4])[log.meals.length-1]=i
  }
  if(s.flags.met&&!s.chat.threads.zhou.length)ensureChat(s);
- const caption=heroLine(s,forced&&i===1?'收卷铃响过，知晴甩了甩写酸的手腕，跟着同学一起走出考场。':sceneLine(s,f,i,k,plan));
+ const caption=heroLine(s,trial?trial.text:forced&&i===1?'收卷铃响过，知晴甩了甩写酸的手腕，跟着同学一起走出考场。':sceneLine(s,f,i,k,plan));
  if(!log.highlight||fixed||p.manual)log.highlight=caption;
  place=place||acts[k]?.[1]||'南川大学';
  const changes=changesSince(before,s);
@@ -5495,6 +7785,14 @@ function stepSchedule(s,auto,animate){
  const day=openScheduleDay(s);
  while(day.i<6){
   // Resolve one-shot calendar events at their actual hour, before the action in that slot.
+  if(s.vn&&s.date==='2026-09-01'&&[3,5].includes(day.i)){
+   const id=day.i===3?'firstTable':'common03';
+   if(!s.seen[id]){
+    s.pending=id;
+    if(!auto)return {event:id};
+    resolve(s,chooseAuto(s,byId(id,s)),true)
+   }
+  }
   if(day.storyId&&day.i>=storyHour(byId(day.storyId,s))){
    s.pending=day.storyId;delete day.storyId;
    if(!auto)return {event:s.pending};
@@ -6395,6 +8693,7 @@ function forumPage(){
 ;
 // Local game-only transactions. No wall clock, network or random draws.
 function ensureLife(s){
+ vnInit(s);
  ensureWardrobe(s);ensureTraining(s);
  ensureGrowth(s);ensureChat(s);ensureSocial(s);ensureSchedule(s);ensurePaths(s);
  s.mobile??={};
@@ -7162,7 +9461,7 @@ function jrDelta(a,b){
  return html?`<details><summary>属性与关系变化</summary><table class="data"><thead><tr><th>项目</th><th>之前</th><th>之后</th><th>变化</th></tr></thead><tbody>${html}</tbody></table></details>`:'';
 }
 function jrChoice(o,full=false){
- let e=byId(o.id)||(o.body?o:null);
+ let e=byId(o.id,s)||(o.body?o:null);
  let why=o.auto?(o.matched?'按「'+(goals[o.axis||o.goal]||'当日倾向')+'」选择':'托管自由选择'):'亲自选择';
  return `<div class="stack" style="overflow-wrap:anywhere"><div class="row"><b>${esc(o.title)}</b><small>${esc(why)}</small></div>${e&&full?`<small>${esc(yd(o.date))} · ${Number.isInteger(o.slot)?esc(slots[o.slot])+' · ':''}${esc(e.where)}</small><p>${esc(heroLine(s,e.body))}</p>`:''}<div class="msg"><strong>${esc(o.pick)}</strong><div style="margin-top:6px">${esc(o.text)}</div></div></div>`
 }
@@ -7492,7 +9791,7 @@ function wxSearch(){
  return `<label class="wxSearch">${phoneGlyph('search',17)}<input type="search" placeholder="搜索" autocomplete="off" aria-label="搜索会话" oninput="phoneFilter(this,'.phRow')"></label>`
 }
 function phInbox(){
- return `<div class="wxInbox">${wxSearch()}<div class="wxChats">${phList().map(phRow).join('')}</div><div hidden class="ipMissing">没有匹配的会话</div></div>`
+ return `<div class="wxInbox">${wxSearch()}${vnInbox()}<div class="wxChats">${phList().map(phRow).join('')}</div><div hidden class="ipMissing">没有匹配的会话</div></div>`
 }
 function wxWheel(){
  return `<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">${['#fa4849','#fe8c34','#ffc600','#88c436','#1baa67','#00bfc5','#438cef','#8672d5'].map((color,i)=>`<path d="M3 12Q5 4 14 1L21 9H12L7 14Z" fill="${color}" transform="rotate(${i*45} 16 16)"/>`).join('')}</svg>`
@@ -7658,7 +9957,7 @@ function phSchedule(k){
 function phAlbum(){
  const a=s.mobile.album;
  return `<div class="stack"><section class="phWhite stack"><div class="row"><h2>开学纪念</h2><small>仅自己可见</small></div>
- <div class="phPhotos paperAlbum"><button onclick="phPicture(1)"><img src="${lakePortrait}" alt="湖边的白裙子"></button><button aria-label="湖边背影" onclick="phPicture(0)"></button><button onclick="phPicture(2)">${entryPhoto('入学照')}</button></div>
+ ${vnAlbum()}<div class="phPhotos paperAlbum"><button onclick="phPicture(1)"><img src="${lakePortrait}" alt="湖边的白裙子"></button><button aria-label="湖边背影" onclick="phPicture(0)"></button><button onclick="phPicture(2)">${entryPhoto('入学照')}</button></div>
  <small>点照片放大，湖边的两张照片还可以设为手机壁纸。</small></section>
  <section class="phWhite"><h3>拍摄手记</h3>
  ${s.flags.privatePic?'<p>306 合照 · 只留寝室群</p>':''}
@@ -7870,6 +10169,7 @@ function campusChanged(){
  if(gate&&gate.state===s&&gate.date===s.date&&!campusNeeds(s)){
   if(gate.resume)return runTo(gate.until,false,gate.animate);
  }
+ if(!gate&&s.vn&&s.date==='2026-09-01'&&!s.seen.common01&&!s.pending&&!s.flow&&!campusNeeds(s))return goDay();
  toast('课表已更新，点固定安排可以请假或改约')
 }
 function timetableEntry(){
@@ -7880,6 +10180,7 @@ function termNotice(from,d){
  return s.logs.filter(l=>l.date>=from&&l.date<=d&&l.termReport).map(l=>`<button class="termLink" onclick="campusPanel('history')">${icon('book',18)}<span>学期结算</span><small>${esc(l.termReport)}</small>${icon('right',16)}</button>`).join('')
 }
 function planName(p,i){
+ if(s.vn?.booked&&s.date==='2026-09-23'&&p===s.plan[i]&&s.vn.slot===i)return vnDays[s.vn.tryKey];
  if(!p)return '自由安排';
  if(p.fixed&&!['skip','leave'].includes(p.mode))return p.fixed.name;
  return p.text||acts[p.id]?.[0]||'新生报到'
@@ -8083,6 +10384,7 @@ function weekMeta(d,i,p){
   const name=s.flow?.log.actions[i]||arrivalNames[i]||planName(p,i);
   return {name,short:'✓',cls:'past',info:'已完成'}
  }
+ if(s.vn?.booked&&d==='2026-09-23'&&s.vn.slot===i)return {name:vnDays[s.vn.tryKey],short:'体验',cls:'event',info:'从今日页取消预约'};
  if(forced)return {name:forced,short:i===1?'考试':i===3?'联排':'直播',cls:'event',info:'固定剧情'};
  if(ev&&!['skip','leave'].includes(p.mode)){
   const shiftMode=p.mode&&p.mode!=='attend';
@@ -8157,7 +10459,7 @@ function weekPick(d,i,k,mode='',text=''){
  }
  saveWeekCell(d,i,a)
 }
-function saveWeekCell(d,i,p){
+function saveWeekCell(d,i,p){if(s.vn?.booked&&d==='2026-09-23'&&s.vn.slot===i)return toast('先在今日页取消体验预约');
  if(d<=s.date||d>weekLimit()||lockedStory(s,d,i)||!slots[i])return;
  if(p&&!p.autoFill){
   const ev=campusAt(s,d,i),attend=ev&&p.fixed?.id===ev.id&&['attend','early','late'].includes(p.mode);
@@ -8429,7 +10731,7 @@ function todayPage(){
   p?.fixed&&!['skip','leave'].includes(p.mode)?p.fixed.place:acts[p?.id]?.[1];
  const here=where&&where!=='住处'?where:homeLabel(s);
  const primary=need&&!journey?'scheduleCampus()':'goDay()';
- let button=need?'选课与社团':offer?'回应临时事件':s.pending?'继续剧情':finished?'查看日结算':journey?'继续快进':f||resolved?'继续今天':'开始今天';
+ let button=need?'选课与社团':offer?'回应临时事件':s.pending?(e?.chat?'回复微信':'继续剧情'):finished?'查看日结算':journey?'继续快进':f||resolved?'继续今天':'开始今天';
  let tag='今日一刻',heading=name,copy='',open='',symbol='sun';
  if(need){
   tag='今日 · '+campusLabel(s);heading='新学期的第一张课表';symbol='book';
@@ -8437,7 +10739,7 @@ function todayPage(){
  }else if(offer){
   tag='今日 · 临时邀约';heading=offer.title;copy=offer.body;symbol='bubble';open='goDay()';
  }else if(s.pending&&e){
-  tag='今日 · 等你决定';heading=agendaTitle(e);copy=heroLine(s,e.body);symbol='bubble';open='goDay()';
+  tag=e.chat?'微信 · 等你回复':'今日 · 等你决定';heading=agendaTitle(e);copy=heroLine(s,e.body);symbol='bubble';open='goDay()';
  }else if(finished){
   tag='今日 · 夜记';heading='今天的故事写完了';copy=f.log.highlight||f.log.notes.at(-1)||heroNick(s)+'合上手帐，手机里存着今天最后一张照片。';symbol='book';
  }else if(e){
@@ -8473,7 +10775,7 @@ function todayPage(){
   </div>
   <div class="dayBody hcBody">
    ${open?`<button class="hcScene" onclick="${open}">${story}</button>`:`<div class="hcScene">${story}</div>`}
-   ${wishStrip()}
+${vnStrip()}${wishStrip()}
    <div class="hcMoment">
     <div><span class="hcDot"></span><span>${barTag}</span>
     <b>${esc(barTitle)}</b></div>
@@ -8599,9 +10901,10 @@ function identityDetail(){
 'use strict';
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const storageKey='nanchuan.life.v4.',dlg=$('dlg');
+ vnBind();
 let inMemory=false,timer,page=0,cal=null,filter='全部',result=null;
-function get(key){try{return JSON.parse(localStorage.getItem(storageKey+key)||'null')}catch{return null}}
-function put(key,obj){try{localStorage.setItem(storageKey+key,JSON.stringify(obj));return true}catch{return false}}
+function get(key){if(vnSample)return null;try{return JSON.parse(localStorage.getItem(storageKey+key)||'null')}catch{return null}}
+function put(key,obj){if(vnSample)return true;try{localStorage.setItem(storageKey+key,JSON.stringify(obj));return true}catch{return false}}
 function valid(v){return v&&v.v===4&&(!v.identity||(cleanName(v.identity.name)&&validBirthday(v.identity.birthday)))&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&isFinite(utc(v.date))&&Number.isFinite(v.cash)&&['energy','weight','fans',...Object.keys(names),...Object.keys(skills),...Object.keys(people)].every(k=>Number.isFinite(v[k]))&&(v.goal==='neutral'||Object.hasOwn(goals,v.goal))&&Array.isArray(v.plan)&&[3,6].includes(v.plan.length)&&v.plan.every(x=>x&&typeof x.id==='string'&&(x.id==='checkin'||Object.hasOwn(acts,x.id)))&&Array.isArray(v.closet)&&v.closet.every(a=>a&&Number.isInteger(a.i)&&clothes[a.i]&&(cat(a.i)==='鞋子'?a.size==='36':sizes.includes(a.size)||(starterOutfits.includes(a.i)&&a.size==='均码')))&&v.stock.length===items.length&&v.month?.ledger&&v.seen&&v.flags&&Array.isArray(v.decisions)&&(!v.pending||byId(v.pending,v))}
 // UI state is transient. Keep the 4.0 namespace and the simulation format.
 let autoData=get('auto'),hasProgress=false;
@@ -8625,7 +10928,7 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 6.1</small></section>`
+ <small class="version">Ver. 7.0</small></section>`
 }
 function returnTitle(){closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
@@ -8659,10 +10962,11 @@ function navBar(){return `<div class="shell"><button class="brand" aria-label="�
 
 function toast(t){clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(()=>$('toast').textContent='',3000)}
 function modal(title,html,wide=false){
+ vnDispose();
  dlg.className='dialog'+(wide?' wide':'');
  dlg.innerHTML=`<div class="dhead row"><h2>${esc(title)}</h2><button class="square" aria-label="关闭" onclick="closeModal()">${icon('x')}</button></div><div class="dcontent">${html}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
-function closeModal(){dlg.close()}
+function closeModal(){vnDispose();dlg.close()}
 dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal()}})
 function ask(title,body,fn){modal(title,`<p>${esc(body)}</p><div class="actions"><button class="btn main" id="okBtn">确认</button><button class="btn" onclick="closeModal()">取消</button></div>`);$('okBtn').onclick=()=>{closeModal();fn()}}
 const title=(k,t)=>`<h2 class="section">${icon(k,21)}${t}</h2>`;
@@ -8688,7 +10992,7 @@ function dayCards(d){
  return [...main,...calendarRange(s,d,d)].filter(e=>!s.seen[e.id]).sort((a,b)=>storyHour(a)-storyHour(b))
 }
 function due(d){return dayCards(d)[0]||null}
-function agendaTitle(e){return specialNames[e.id]||e.title}
+function agendaTitle(e){return e.num?(e.chat?'微信 · ':'')+e.title:specialNames[e.id]||e.title}
 function renderCal(){
  let cur=(cal||s.date).slice(0,7),first=cur+'-01',off=(dow(first)+6)%7,end=+last(first).slice(8),list=upcoming();
  let squares=Array.from({length:end+off},(_,i)=>{
@@ -8822,6 +11126,7 @@ function answerIdea(yes){
 }
 function story(d){
  let e=byId(s.pending,s);if(!e)return;
+ if(e.main)return vnPlay(e,d);
  modal(e.title,`<small>${yd(s.date)}　·　${clock[storyHour(e)]}　·　${esc(e.where)}</small><div class="storytext">${esc(heroLine(s,e.body))}</div>
  <div class="stack">${visibleChoices(s,e).map(({c,i},j)=>{let no=c[2]?.cash<0&&s.cash< -c[2].cash;return `<button class="tile" ${no?'disabled':''} onclick="storyChoice(${i},'${d}')"><strong>${String.fromCharCode(65+j)}</strong>${esc(c[0])}${no?'（余额不足）':''}</button>`}).join('')}</div>`)
 }
@@ -8858,7 +11163,7 @@ function summary(from){
 }
 function starts(){
  modal('选择开局',`<div class="stack">
- <button class="tile intro" onclick="admission(false)"><span class="pill">2026 年 9 月 1 日</span><h2>九月新生</h2><p>你拉着行李箱推开 306 的门。三个新室友正手忙脚乱地架手机，想拍第一张合照。</p><small>大一报到 · 45.2 kg · ¥3,200</small></button>
+ <button class="tile intro" onclick="admission(false)"><span class="pill">2026 年 9 月 1 日</span><h2>九月新生</h2><p>校门口，有人认出了你。六场相遇、九段微信聊天，和九月二十四日等着你答复的邀请。</p><small>大一报到 · 45.2 kg · ¥3,200</small></button>
  <button class="tile intro" onclick="admission(true)"><span class="pill">2027 年 6 月 1 日</span><h2>六月续篇</h2><p>你和周予安刚搬进新家。期末前的学业预警，恰好撞上百万粉丝账号的首场直播彩排。</p><small>原剧情续档 · 63.2 kg · ¥60,628</small></button>
  ${hasProgress?'<small>开启新游戏前会先确认。手动存档保留。</small>':''}</div>`)
 }
@@ -8920,5 +11225,6 @@ function viewIntroLink(){
 }
 window.addEventListener('hashchange',viewIntroLink);
 viewIntroLink();
+if(vnSample)vnSampleScene(0);
 
 </script></body></html>
