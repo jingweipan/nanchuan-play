@@ -1,28 +1,40 @@
 const lakePortrait="art/v6/lake.webp";
 // Only a visible fitting room, a stored look, or a custom outfit in a scene needs the painter.
 const wardrobeMirror=(()=>{
- let painter, loading, attempt=0;
+ let painterHome, loadingHome, attemptHome=0;
+ let painterCloset, loadingCloset, attemptCloset=0;
  const stage=()=>document.querySelector('dialog[open] #vnHeroStage')||document.getElementById('closetStage')||document.getElementById('todayFigure905');
- function open(){
-  if(!loading){
-   const retry=attempt++ ? '?retry='+attempt : '';
-   loading=import('./mirror-0aa1634c47e4.js'+retry).then(m=>painter=m.default).catch(err=>{loading=null;throw err})
+ function isHome(el){return el&&el.id==='todayFigure905'}
+ function openHome(){
+  if(!loadingHome){
+   const retry=attemptHome++ ? '?retry='+attemptHome : '';
+   loadingHome=import('./mirror-8c48d9d24994.js'+retry).then(m=>painterHome=m.default).catch(err=>{loadingHome=null;throw err})
   }
-  return loading
+  return loadingHome
+ }
+ function openCloset(){
+  if(!loadingCloset){
+   const retry=attemptCloset++ ? '?retry='+attemptCloset : '';
+   loadingCloset=import('./mirror-0aa1634c47e4.js'+retry).then(m=>painterCloset=m.default).catch(err=>{loadingCloset=null;throw err})
+  }
+  return loadingCloset
  }
  function sync(){
-  if(painter)return painter.sync('./mirror-0aa1634c47e4.js',portrait73.air);
   const next=stage();
   if(!next||next.classList.contains('vnPainted'))return;
+  const home=isHome(next);
+  const painter=home?painterHome:painterCloset;
+  const mod=home?'mirror-8c48d9d24994.js':'mirror-0aa1634c47e4.js';
+  if(painter)return painter.sync('./'+mod,portrait73.air);
   const button=next.querySelector('.wcLoader');
   if(!button||button.dataset.opening)return;
   button.dataset.opening='1';
   button.hidden=false;
   button.classList.remove('error');
   button.textContent='正在载入立绘…';
-  open().then(module=>{
+  (home?openHome:openCloset)().then(module=>{
    delete button.dataset.opening;
-   if(stage()===next)module.sync('./mirror-0aa1634c47e4.js',portrait73.air)
+   if(stage()===next)module.sync('./'+mod,portrait73.air)
   },()=>{
    delete button.dataset.opening;
    if(stage()!==next)return;
@@ -32,11 +44,11 @@ const wardrobeMirror=(()=>{
   })
  }
  sync.bloomBust=async(kg,ids,current)=>{
-  const module=await open();
+  const module=await openCloset();
   if(current())return module.sync.bloomBust(kg,ids,current)
  };
  sync.dialogueCloth=async(ids,kg,current)=>{
-  const module=await open();
+  const module=await openCloset();
   if(current())return module.sync.dialogueCloth(ids,kg,current)
  };
  return {sync}
@@ -14704,9 +14716,9 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 9.0.27</small></section>`
+ <small class="version">Ver. 9.0.29</small></section>`
 }
-function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=9.0.27');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
+function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=9.0.29');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();if(pre80&&preState80==='pending')fallback80();if(pre80&&preState80==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre80,'_8.0升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
 function gotoPage(i){
  if(i===3&&page!==3)wardFrom=onTitle?0:page;
@@ -14773,6 +14785,21 @@ function profile(){return `<div class="panel prof summary902">
  <div class="resources res79"><button onclick="gotoPage(2)"><small>${icon('wallet',16)}余额</small><strong class="n">${yuan(s.cash)}</strong></button><button onclick="gotoPage(2)"><small>${icon('people',16)}粉丝</small><strong class="n">${fan(s.fans)}</strong></button><div><small>${icon('star',16)}人气</small><strong class="n">${precise(dressedStat(s,'fame'))}</strong></div></div>
  ${basics79()}
  </div>`}
+function attrSummary(){
+ const core=[
+  ['study','智力','影响学习效率、兼职收入和专业成绩'],
+  ['looks','颜值','影响社交好感与形象相关事件'],
+  ['sport','运动','影响运动消耗热量和体能活动表现'],
+  ['communication','交流','影响社交成功率和部分兼职'],
+  ['discipline','自律','影响坚持习惯和饮食控制能力'],
+  ['greed','贪食','影响进食欲望和加餐倾向'],
+  ['appetite','食量','影响每餐实际摄入份量']
+ ];
+ return '<div class="stats attrCore">'+core.map(([k,name,desc])=>{
+  const v=precise(s[k]??0);
+  return `<div class="stat attrItem"><div class="row"><span>${name}</span><b class="n">${v}</b></div><small class="attrDesc">${desc}</small></div>`
+ }).join('')+'</div>';
+}
 function bars(obj,max=100){
  return '<div class="stats">'+Object.entries(obj).map(([k,v],i)=>{
   const value=s[k];
@@ -14901,7 +14928,7 @@ function statsPage(){
  return `<div class="duo dossier902"><section class="stack">${profile()}
  <div class="panel trLong">
  <div class="row">${title('calendar','属性一览')}<span class="pill">${md(last(s.date))} 结算</span></div>
- ${bars(Object.fromEntries(slowKeys.map(key=>[key,names[key]])))}
+ ${attrSummary()}
  ${skillsPanel79()}
  ${energyRow81(true)}
  <div class="trLongNote"><button class="text" onclick="forecastDetails79()">本月积累 ${icon('right',15)}</button>
