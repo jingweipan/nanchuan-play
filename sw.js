@@ -1,13 +1,10 @@
 // Static media and content-addressed bundles only. The entry document must see
 // new releases. Saves, imported JSON, other Pages projects and writes bypass us.
 const ROOT=new URL(self.registration.scope);
-const CACHE='nanchuan-play:media:2';
+const CACHE='nanchuan-play:media:1';
 const LIMIT=240;
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
-self.addEventListener('activate',event=>event.waitUntil(Promise.all([
-  self.clients.claim(),
-  caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('nanchuan-play:')&&!k.endsWith(':2')).map(k=>caches.delete(k))))
-])));
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 
 function kind(url){
  const u=new URL(url);
@@ -38,7 +35,7 @@ async function cached(url){
 }
 // Normal visits check the server first. After a slow or failed navigation,
 // use the last playable shell only if both of its exact bundles are on disk.
-const SHELL='nanchuan-play:entry:2';
+const SHELL='nanchuan-play:entry:1';
 const ENTRY=new URL('index.html',ROOT).href;
 function isHome(u){
  return u.origin===ROOT.origin&&(u.pathname===ROOT.pathname||u.href.split(/[?#]/)[0]===ENTRY)
