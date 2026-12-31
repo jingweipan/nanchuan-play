@@ -1,28 +1,40 @@
 const lakePortrait="art/v6/lake.webp";
 // Only a visible fitting room, a stored look, or a custom outfit in a scene needs the painter.
 const wardrobeMirror=(()=>{
- let painter, loading, attempt=0;
+ let painterHome, loadingHome, attemptHome=0;
+ let painterCloset, loadingCloset, attemptCloset=0;
  const stage=()=>document.querySelector('dialog[open] #vnHeroStage')||document.getElementById('closetStage')||document.getElementById('todayFigure905');
- function open(){
-  if(!loading){
-   const retry=attempt++ ? '?retry='+attempt : '';
-   loading=import('./mirror-0aa1634c47e4.js'+retry).then(m=>painter=m.default).catch(err=>{loading=null;throw err})
+ function isHome(el){return el&&el.id==='todayFigure905'}
+ function openHome(){
+  if(!loadingHome){
+   const retry=attemptHome++ ? '?retry='+attemptHome : '';
+   loadingHome=import('./mirror-8c48d9d24994.js'+retry).then(m=>painterHome=m.default).catch(err=>{loadingHome=null;throw err})
   }
-  return loading
+  return loadingHome
+ }
+ function openCloset(){
+  if(!loadingCloset){
+   const retry=attemptCloset++ ? '?retry='+attemptCloset : '';
+   loadingCloset=import('./mirror-0aa1634c47e4.js'+retry).then(m=>painterCloset=m.default).catch(err=>{loadingCloset=null;throw err})
+  }
+  return loadingCloset
  }
  function sync(){
-  if(painter)return painter.sync('./mirror-0aa1634c47e4.js',portrait73.air);
   const next=stage();
   if(!next||next.classList.contains('vnPainted'))return;
+  const home=isHome(next);
+  const painter=home?painterHome:painterCloset;
+  const mod=home?'mirror-8c48d9d24994.js':'mirror-0aa1634c47e4.js';
+  if(painter)return painter.sync('./'+mod,portrait73.air);
   const button=next.querySelector('.wcLoader');
   if(!button||button.dataset.opening)return;
   button.dataset.opening='1';
   button.hidden=false;
   button.classList.remove('error');
   button.textContent='正在载入立绘…';
-  open().then(module=>{
+  (home?openHome:openCloset)().then(module=>{
    delete button.dataset.opening;
-   if(stage()===next)module.sync('./mirror-0aa1634c47e4.js',portrait73.air)
+   if(stage()===next)module.sync('./'+mod,portrait73.air)
   },()=>{
    delete button.dataset.opening;
    if(stage()!==next)return;
@@ -32,11 +44,11 @@ const wardrobeMirror=(()=>{
   })
  }
  sync.bloomBust=async(kg,ids,current)=>{
-  const module=await open();
+  const module=await openCloset();
   if(current())return module.sync.bloomBust(kg,ids,current)
  };
  sync.dialogueCloth=async(ids,kg,current)=>{
-  const module=await open();
+  const module=await openCloset();
   if(current())return module.sync.dialogueCloth(ids,kg,current)
  };
  return {sync}
@@ -257,10 +269,17 @@ const acts={
 };
 const slots=['清晨','上午','午间','下午','傍晚','晚上'],clock=['07:00','09:00','12:10','13:00','16:30','20:00'];
 // Saved keys 0..5 keep their meaning, including the evening action at 5.
-const periods821=[1,6,3,7,4];
-function time821(i){return i===6?'10:40':i===7?'14:45':clock[i]}
-function label821(i){return ['清晨','第1限','午间','第3限','第5限','晚上','第2限','第4限'][i]}
-function range821(i){return time821(i)+({1:' 至 10:30',6:' 至 12:10',3:' 至 14:30',7:' 至 16:15',4:' 至 18:00'}[i]||'')}
+const periods821=[10,1,6,11,3,7,12,4,8,13];
+function time821(i){
+ return i===6?'10:10':i===7?'15:40':i===8?'20:40':i===10?'07:00':i===11?'12:00':i===12?'17:30':i===13?'22:30':
+  i===1?'08:30':i===3?'14:00':i===4?'19:00':clock[i]
+}
+function label821(i){
+ return ['清晨','第1限','午间','第3限','第5限','晚上','第2限','第4限','第6限','第7限','早饭','午饭','晚饭','睡觉'][i]||'时段'
+}
+function range821(i){
+ return time821(i)+({1:' 至 10:00',6:' 至 11:40',3:' 至 15:30',7:' 至 17:10',4:' 至 20:30',8:' 至 22:10',10:' 至 08:00',11:' 至 13:00',12:' 至 18:30',13:' 至 23:30'}[i]||'')
+}
 function extraDay821(x,d=x.date){
  if(d===x.date&&x.flow)return !!x.flow.extended821;
  return d!=='2026-09-01'
@@ -268,7 +287,7 @@ function extraDay821(x,d=x.date){
 function dayPeriods821(d){return extraDay821(s,d)?periods821:periods75}
 function order821(d){return extraDay821(s,d)?runOrder821:[0,1,2,3,4,5]}
 function boardLabel821(d,i){return extraDay821(s,d)?label821(i):slots[i]}
-function visibleSlot821(d,i){return Number.isInteger(i)&&(i>=0&&i<6||extraDay821(s,d)&&(i===6||i===7))}
+function visibleSlot821(d,i){return Number.isInteger(i)&&(i>=0&&i<6||extraDay821(s,d)&&(i>=6&&i<=13))}
 function spanPlan821(x,raw,date){
  if(!extraDay821(x,date))return raw.slice(0,6);
  if(raw.length===8)return raw;
@@ -284,7 +303,7 @@ function spanPlan821(x,raw,date){
  return a
 }
 function widen821(x){
- if(x.plan?.length===6&&extraDay821(x))x.plan=applyCampus(x,x.plan)
+ if(x.plan?.length===6&&extraDay821(x))x.plan=applyCampus(x,x.plan);if(extraDay821(x)&&x.plan.length<14)x.plan.length=14
 }
 function summary821(d){
  const row=weekPlan(d);
@@ -14704,9 +14723,9 @@ function menuPage(){
  <div class="menuSub">${hasProgress?`<button class="menuBtn" onclick="starts()">${icon('plus',18)}新游戏</button>`:''}
  <button class="menuBtn" onclick="saves(true)">${icon('book',18)}读取存档</button></div>
  <div class="menuExtras"><button class="how" id="introReplay" onclick="playIntro(true)">${icon('film',17)}回看片头</button><button class="how" onclick="help()">${icon('help',16)}玩法说明</button></div></div></div>
- <small class="version">Ver. 9.0.28</small></section>`
+ <small class="version">Ver. 9.0.33</small></section>`
 }
-function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=9.0.28');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
+function returnTitle(){if(preview75)return location.replace(location.pathname+'?v=9.0.33');closeModal();onTitle=true;draw();window.scrollTo(0,0)}
 function continueGame(){if(!hasProgress)return starts();if(pre80&&preState80==='pending')fallback80();if(pre80&&preState80==='memory')return ask('升级前备份只能临时保留','浏览器存储空间不足或已关闭。点确认导出旧档后继续游戏，取消可返回首页。',()=>{exportSave(pre80,'_8.0升级前');gotoPage(0)});gotoPage(0);if(allowRegistration(s))toast('旧档可在「属性」补填姓名和生日')}
 function gotoPage(i){
  if(i===3&&page!==3)wardFrom=onTitle?0:page;
