@@ -11,14 +11,18 @@ function kind(url){
  if(u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;
  const path=u.pathname.slice(ROOT.pathname.length);
  if(/^art\/(?:[\w-]+\/)*[\w.-]+\.webp$/.test(path))return 'image/webp';
+ if(/^(?:forms|natural(?:7|19|40))-[a-f0-9]+\.webp$/.test(path))return 'image/webp';
+ if(path==='audio/chapter01.mp3')return 'audio/mpeg';
  if(/^paint-[a-f0-9]+\.json$/.test(path))return 'application/json';
  if(/^(game|mirror)-[0-9a-f]+\.js$/.test(path))return 'javascript';
  if(/^screen-[0-9a-f]+\.css$/.test(path))return 'text/css'
 }
 function valid(response,type){
- return response?.status===200 && !response.redirected &&
-   (response.headers.get('content-type')||'').split(';')[0].toLowerCase().endsWith(type) &&
-   !/no-store|private/i.test(response.headers.get('cache-control')||'')
+ if(response?.status!==200||response.redirected||response.headers.has('content-range')||
+    /no-store|private/i.test(response.headers.get('cache-control')||''))return false;
+ const mime=(response.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
+ if(type==='javascript')return mime==='text/javascript'||mime==='application/javascript';
+ return mime===type
 }
 async function store(cache,url,copy){
  try{
@@ -50,8 +54,8 @@ async function describe(response){
  const style=text.match(/id="ncStyle"[^>]*href="(screen-[a-f0-9]+\.css)"/)?.[1];
  if(version&&code&&style)return {version,files:[code,style]}
 }
-async function remember(response){
- if(!response||!await describe(response))return;
+async function remember(response,info){
+ if(!info&&!await describe(response))return;
  const cache=await caches.open(SHELL);
  await cache.put(ENTRY,response)
 }
@@ -60,40 +64,69 @@ async function lastGood(u){
  const info=await describe(saved);
  if(!info||u.searchParams.has('v')&&u.searchParams.get('v')!==info.version)return;
  const cache=await caches.open(CACHE);
- const files=await Promise.all(info.files.map(file=>cache.match(new URL(file,ROOT).href)));
- if(files.every(Boolean))return saved
+ const urls=info.files.map(file=>new URL(file,ROOT).href);
+ const files=await Promise.all(urls.map(url=>cache.match(url)));
+ if(files.every((response,i)=>valid(response,kind(urls[i]))))return saved
 }
 function navigate(event,u){
  const network=fetch(event.request,{cache:'no-cache'}).catch(()=>null);
  // Keep checking for a new release even when the local copy won the race.
- const fresh=network.then(r=>{
-  if(r?.ok)event.waitUntil(remember(r.clone()).catch(()=>{}));
-  return r
+ const fresh=network.then(async response=>{
+  // A host error can be a 200 text page. Do not let it evict the playable
+  // entry, or hide that entry just because the HTTP status looks successful.
+  const info=await describe(response).catch(()=>null);
+  return {response,info}
  });
- event.waitUntil(fresh.then(()=>{}));
+ event.waitUntil(fresh.then(({response,info})=>{
+  if(info)return remember(response.clone(),info)
+ }).catch(()=>{}));
  return (async()=>{
   let timer;
   const limit=new Promise(resolve=>{timer=setTimeout(()=>resolve(null),2500)});
   const result=await Promise.race([limit,fresh]);
   clearTimeout(timer);
-  if(result&&result.status<500)return result;
-  return await lastGood(u).catch(()=>null)||await fresh||Response.error()
+  if(result?.info)return result.response;
+  return await lastGood(u).catch(()=>null)||(await fresh).response||Response.error()
  })()
 }
 
+// Only a complete, previously validated track can serve a seek. Never fetch
+// an extra copy to fill a range miss or put a network 206 into Cache Storage.
+async function seek(response,range){
+ const [,a,b]=range;
+ const blob=await response.blob(),size=blob.size;
+ const start=a?Number(a):Math.max(size-Number(b),0);
+ const end=a&&b?Math.min(Number(b),size-1):size-1;
+ if(start>=size||end<start){
+  return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})
+ }
+ const headers=new Headers(response.headers);
+ headers.delete('Content-Encoding');
+ headers.set('Accept-Ranges','bytes');
+ headers.set('Content-Length',String(end-start+1));
+ headers.set('Content-Range','bytes '+start+'-'+end+'/'+size);
+ return new Response(blob.slice(start,end+1),{status:206,headers})
+}
 self.addEventListener('fetch',event=>{
  const r=event.request;
- if(r.method!=='GET'||r.headers.has('range'))return;
+ if(r.method!=='GET')return;
  if(r.mode==='navigate'){
   const u=new URL(r.url);
-  if(isHome(u))event.respondWith(navigate(event,u));
+  if(!r.headers.has('range')&&isHome(u))event.respondWith(navigate(event,u));
   return
  }
  const type=kind(r.url);
  if(!type)return;
+ let range;
+ if(r.headers.has('range')){
+  if(type!=='audio/mpeg'||r.headers.has('if-range'))return;
+  range=/^bytes=(\d*)-(\d*)$/i.exec(r.headers.get('range'));
+  if(!range||!range[1]&&!range[2])return;
+  if(range[1]&&range[2]&&Number(range[1])>Number(range[2]))return
+ }
  event.respondWith((async()=>{
   const [cache,found]=await cached(r.url);
-  if(found)return found;
+  if(valid(found,type))return range?seek(found,range):found;
   const response=await fetch(r);
   if(cache&&valid(response,type))event.waitUntil(store(cache,r.url,response.clone()));
   return response
@@ -118,7 +151,7 @@ self.addEventListener('message',event=>{
   const type=kind(url);
   if(!type)return;
   const [cache,found]=await cached(url);
-  if(!cache||found)return;
+  if(!cache||valid(found,type))return;
   const copy=await fetch(url,{mode:'same-origin',cache:'only-if-cached'});
   if(valid(copy,type))await store(cache,url,copy)
  })))
