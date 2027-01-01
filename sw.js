@@ -54,42 +54,87 @@ async function describe(response){
  const style=text.match(/id="ncStyle"[^>]*href="(screen-[a-f0-9]+\.css)"/)?.[1];
  if(version&&code&&style)return {version,files:[code,style]}
 }
-async function remember(response,info){
- if(!info&&!await describe(response))return;
- const cache=await caches.open(SHELL);
- await cache.put(ENTRY,response)
-}
-async function lastGood(u){
- const saved=await (await caches.open(SHELL)).match(ENTRY);
+// An update can fail between index.html and its two required bundles.
+// Retain one complete predecessor until the next complete release replaces it.
+const PREVIOUS=new URL('index.html?previous',ROOT).href;
+async function usable(saved,u){
  const info=await describe(saved);
- if(!info||u.searchParams.has('v')&&u.searchParams.get('v')!==info.version)return;
+ if(!info||u?.searchParams.has('v')&&u.searchParams.get('v')!==info.version)return;
  const cache=await caches.open(CACHE);
  const urls=info.files.map(file=>new URL(file,ROOT).href);
  const files=await Promise.all(urls.map(url=>cache.match(url)));
  if(files.every((response,i)=>valid(response,kind(urls[i]))))return saved
 }
-function navigate(event,u){
- const network=fetch(event.request,{cache:'no-cache'}).catch(()=>null);
- // Keep checking for a new release even when the local copy won the race.
- const fresh=network.then(async response=>{
-  // A host error can be a 200 text page. Do not let it evict the playable
-  // entry, or hide that entry just because the HTTP status looks successful.
-  const info=await describe(response).catch(()=>null);
-  return {response,info}
- });
- event.waitUntil(fresh.then(({response,info})=>{
-  if(info)return remember(response.clone(),info)
- }).catch(()=>{}));
- return (async()=>{
-  let timer;
-  const limit=new Promise(resolve=>{timer=setTimeout(()=>resolve(null),2500)});
-  const result=await Promise.race([limit,fresh]);
-  clearTimeout(timer);
-  if(result?.info)return result.response;
-  return await lastGood(u).catch(()=>null)||(await fresh).response||Response.error()
- })()
+let updates=Promise.resolve();
+function remember(response,info){
+ updates=updates.then(async()=>{
+  info=info||await describe(response);
+  if(!info)return;
+  const cache=await caches.open(SHELL);
+  const old=await cache.match(ENTRY);
+  const prior=await describe(old);
+  if(prior&&prior.files.join('/')!==info.files.join('/')&&await usable(old)){
+   await cache.put(PREVIOUS,old)
+  }
+  await cache.put(ENTRY,response)
+ }).catch(()=>{});
+ return updates
 }
-
+async function lastGood(u){
+ const cache=await caches.open(SHELL);
+ return await usable(await cache.match(ENTRY),u)||await usable(await cache.match(PREVIOUS),u)
+}
+async function within(p,ms){
+ let timer;
+ try{
+  return await Promise.race([p,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),ms)})])
+ }finally{clearTimeout(timer)}
+}
+async function requestHome(input,cache,signal){
+ try{
+  const response=await fetch(input,{cache,signal});
+  const info=await describe(response).catch(()=>null);
+  return {response,info,signal}
+ }catch{return {}}
+}
+function retryHome(){
+ const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>南川日记</title><style>body{margin:0;padding:26vh 8vw;text-align:center;font:16px/1.7 system-ui;color:#243854;background:#f6f5ef}h1{font:30px serif;letter-spacing:.15em}a{display:inline-block;padding:10px 24px;border-radius:24px;background:#344d73;color:white;text-decoration:none}</style><h1>南川日记</h1><p>暂时连不上首页，请检查网络后重试。<br>无需清除网站数据。</p><a href="./index.html">重新加载</a></html>';
+ return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})
+}
+function navigate(event,u){
+ let saved;
+ const decision=(async()=>{
+  const controller=()=>typeof AbortController==='undefined'?null:new AbortController();
+  const main=controller();
+  const primary=requestHome(event.request,'no-cache',main?.signal);
+  const first=await within(primary,2000);
+  if(first?.info)return first;
+  const cached=await within(lastGood(u).catch(()=>null),650);
+  // A hanging request can otherwise be reused by a later reload.
+  if(cached){main?.abort();return {response:cached}}
+  // Try one other same-origin URL. Keep the visible address and all save keys.
+  const alternate=new URL(u.pathname===ROOT.pathname?'index.html':'./',ROOT);
+  alternate.search=u.search;
+  const spare=controller();
+  const backup=requestHome(alternate.href,'reload',spare?.signal);
+  // A slow, valid primary response may still win during the second attempt.
+  const both=Promise.all([primary,backup]);
+  const candidates=[primary,backup].map(p=>p.then(x=>x.info?x:both.then(([a,b])=>a.info?a:b)));
+  const recovered=await within(Promise.race(candidates),5000);
+  if(recovered?.info){
+   if(recovered.signal===main?.signal)spare?.abort();else main?.abort();
+   return recovered
+  }
+  if(!recovered){main?.abort();spare?.abort()}
+  if(!recovered||first?.response?.ok||recovered.response?.ok)return {response:retryHome()};
+  return {response:first?.response||recovered.response||Response.error()}
+ })().then(result=>{
+  if(result.info)saved=remember(result.response.clone(),result.info);
+  return result.response
+ });
+ event.waitUntil(decision.then(()=>saved).catch(()=>{}));
+ return decision
+}
 // Only a complete, previously validated track can serve a seek. Never fetch
 // an extra copy to fill a range miss or put a network 206 into Cache Storage.
 async function seek(response,range){
@@ -141,7 +186,7 @@ self.addEventListener('message',event=>{
  if(event.source?.url){
   const u=new URL(event.source.url);
   if(isHome(u))event.waitUntil((async()=>{
-   if(await (await caches.open(SHELL)).match(ENTRY))return;
+   if(await lastGood(u))return;
    u.hash='';
    const response=await fetch(u.href,{mode:'same-origin',cache:'only-if-cached'});
    await remember(response)
