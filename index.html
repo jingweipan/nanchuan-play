@@ -1,6 +1,6 @@
 <!doctype html>
-<html data-nc-edition="9.2.14" lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f6fc"><title>校花的人生模拟器 · 南川日记</title>
-<link rel="preload" as="script" href="game-23943eb47547.js" fetchpriority="high">
+<html data-nc-edition="9.2.15" lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f6fc"><title>校花的人生模拟器 · 南川日记</title>
+<link rel="preload" as="script" href="game-ca1ccd71cfea.js" fetchpriority="high">
 <link rel="preload" as="style" href="screen-0f9093ffa210.css">
 <link rel="preload" as="image" href="art/v6/title.webp">
 <style>
@@ -14,6 +14,25 @@ html,body{margin:0;background:#f5f6fc}
 @media(prefers-reduced-motion:reduce){#ncBoot i:before{animation:none;width:100%}}
 #ncBoot button{display:block;border:1px solid #526493;border-radius:24px;margin-top:22px;padding:10px 24px;background:#fff9;color:#41557d;font:inherit}
 #ncBoot [hidden]{display:none}
+.swimFrame41 > canvas {
+  display:block;position:absolute;inset:0;width:100%;height:100%;
+  max-width:none;max-height:none;object-fit:contain;
+  transform-origin:50% 98%;pointer-events:none;
+}
+.swimFrame41 > canvas[hidden] {display:none}
+.swimFrame41.swimBust41 {
+  inset:0 -50%;overflow:hidden;
+}
+[data-swim41] .swimBust41 > canvas {
+  top:0;bottom:auto;left:0;width:100%;height:242%;
+  object-fit:contain;object-position:center top;
+  transform-origin:50% 41%;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .swimFrame41 > canvas {animation:swimBreathe41 4.5s ease-in-out infinite}
+  [data-paused="1"] .swimFrame41 > canvas,
+  .swimFrame41.swimStill41 > canvas {animation-play-state:paused}
+  }
 </style></head>
 <body><div id="ncBoot" role="status" aria-live="polite">
 <svg viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12Q16 5 3 8v25q13-3 21 4 8-7 21-4V8q-13-3-21 4v25M33 7v13l3-3 3 2V7" /><path d="M9 15q5-1 10 2M9 21q5-1 10 2"/></svg>
@@ -30,7 +49,7 @@ html,body{margin:0;background:#f5f6fc}
   if(failed)return;
   failed=true;
   clearTimeout(slow);
-  state.textContent=startup?'游戏初始化未完成。请重新载入，若仍失败请保留存档并反馈版本 9.2.14。':'游戏资源未能载入，请检查网络后重试';
+  state.textContent=startup?'游戏初始化未完成。请重新载入，若仍失败请保留存档并反馈版本 9.2.15。':'游戏资源未能载入，请检查网络后重试';
   retry.hidden=false;
   boot.querySelector('i').hidden=true
  }
@@ -63,5 +82,5 @@ html,body{margin:0;background:#f5f6fc}
 </script>
 <header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
 <link id="ncStyle" rel="stylesheet" href="screen-0f9093ffa210.css">
-<script id="ncGame" defer src="game-23943eb47547.js"></script>
+<script id="ncGame" defer src="game-ca1ccd71cfea.js"></script>
 </body></html>
