@@ -12,7 +12,7 @@ function kind(url){
  const path=u.pathname.slice(ROOT.pathname.length);
  if(/^art\/(?:[\w-]+\/)*[\w.-]+\.webp$/.test(path))return 'image/webp';
  if(/^(?:forms|natural(?:7|19|40))-[a-f0-9]+\.webp$/.test(path))return 'image/webp';
- if(path==='audio/chapter01.mp3')return 'audio/mpeg';
+ if(path==='audio/chapter01.mp3'||path==='audio/home-day-5ac212f56304.mp3'||path==='audio/outing-9767527e1608.mp3')return 'audio/mpeg';
  if(/^paint-[a-f0-9]+\.json$/.test(path))return 'application/json';
  if(/^(game|mirror)-[0-9a-f]+\.js$/.test(path))return 'javascript';
  if(/^screen-[0-9a-f]+\.css$/.test(path))return 'text/css'
