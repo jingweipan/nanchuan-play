@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f6f1">
+<title>南川日记 · 样衣试穿室</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#29394c;--blue:#385477;--line:#dededb;--paper:#fbfaf7;--muted:#767870}*{box-sizing:border-box}body,h1,p{margin:0}body{background:#eae8e1}button,input{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}button{appearance:none;background:none;border:0;padding:0;transition:background .18s,color .18s;border-radius:12px}button:focus-visible,input:focus-visible{outline:3px solid #7596b9;outline-offset:2px}button:active{filter:brightness(.94)}
+main{margin:auto;max-width:1120px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(354px,1fr);height:100vh;height:100dvh;min-height:590px;background:var(--paper);box-shadow:0 0 45px #4332240f}
+section{background:linear-gradient(178deg,#e0ddd3 0%,#f7f4eb 75%,#eee9de 86%,#dbd4c7 100%);isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+section:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(107deg,#ffffff38 11%,#fffcf266 27%,transparent 48%),repeating-linear-gradient(89deg,#b5a6901a 0px,transparent 1px,#fff6 24px,transparent 54px,#d5cec52b 76px);mask-image:linear-gradient(black 5%,#0006 45%,transparent 89%)}section:after{content:"";inset:0;z-index:-1;background:linear-gradient(140deg,transparent 41%,#fff7 41.3%,#fff5 47%,transparent 47.5%,transparent 49.2%,#fff6 49.8%,#fff3 57%,transparent 58%);filter:blur(7px);position:absolute}
+#art{height:97%;width:100%;display:block;object-fit:contain;filter:drop-shadow(3px 5px 5px #57453c13);transform-origin:50% 38%;transition:transform .28s}section.big #art{transform:scale(1.55)}section.big #art[data-outfit="11"]{transform-origin:50% 65%}.shadow{position:absolute;bottom:2.1%;left:50%;width:37%;height:3.4%;transform:translateX(-50%);background:radial-gradient(ellipse,#78675335,transparent 70%);z-index:-1}.big .shadow{display:none}
+#zoom{width:42px;height:42px;position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;border-radius:100%;background:#fffc;display:grid;place-items:center;box-shadow:0 2px 16px #56472a10}svg{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;width:23px;height:23px}#zoom[aria-pressed=true] path.plus{display:none}
+.brand{position:absolute;top:max(20px,env(safe-area-inset-top));left:20px;font:600 16px/1.4 "Songti SC",serif;letter-spacing:.13em}.brand span{display:block;font:10px/1.8 Georgia;letter-spacing:.15em;color:#687078}#status{position:absolute;bottom:7%;background:#24354be6;color:#fff;font-size:13px;border-radius:14px;padding:7px 15px}#status:empty{display:none}#status button{text-decoration:underline;color:white}
+aside{padding:clamp(22px,4vw,54px);align-self:center;display:grid;gap:clamp(20px,3.9vh,46px)}
+h1{font:600 27px/1.5 "Songti SC",serif;letter-spacing:.05em}header p,footer{font-size:13px;line-height:1.6;color:#71736f}header p{margin-top:5px}
+#outfit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#outfit button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:13px;height:84px;border:1px solid var(--line)}#outfit svg{width:32px;height:32px;stroke-width:1.4}
+#outfit button[aria-pressed=true]{background:#e6edf6;border-color:#7893b3;color:#244567;font-weight:600}
+.row{display:flex;gap:14px;align-items:center;font-size:14px;font-weight:500;letter-spacing:.04em}.switch{display:flex;flex:1;background:#edede9;border-radius:13px;padding:3px;gap:2px}.switch button{flex:1;font-size:14px;height:37px;border-radius:10px;font-weight:400}.switch button[aria-pressed=true]{background:var(--blue);color:white;font-weight:600;box-shadow:0 2px 4px #162c471a}
+#mass{display:flex;align-items:center;justify-content:space-between;font-size:14px}output{font-size:20px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}output small{font-weight:400;font-size:13px}input{width:100%;margin:0;height:29px;appearance:none;background:transparent;display:block;accent-color:var(--blue)}input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--blue) var(--fill),#dfdfda var(--fill))}input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:var(--blue);box-shadow:0 1px 5px #29394c40;margin-top:-7.5px}.ticks{display:flex;justify-content:space-between;font-size:12px;color:#777b7e}.ticks button{padding:3px 2px}.ticks button[aria-pressed=true]{color:var(--blue);font-weight:700}footer{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;padding-top:14px;border-top:1px solid var(--line)}footer a{color:var(--blue);text-decoration:none;white-space:nowrap}
+@media(max-width:720px) and (orientation:portrait){
+main{grid-template-columns:100%;grid-template-rows:minmax(310px,1fr) auto;min-height:620px}aside{padding:12px 17px max(9px,env(safe-area-inset-bottom));gap:10px}header{display:flex;align-items:baseline;justify-content:space-between;gap:4px}h1{font-size:18px;letter-spacing:0}header p{font-size:11px;margin:0}#outfit button{height:61px;font-size:12px;gap:4px}#outfit svg{width:26px;height:26px}.row{font-size:13px}.switch button{height:33px;font-size:13px}.brand{left:14px;font-size:13px}.brand span{font-size:8px}#zoom{width:36px;height:36px;right:12px}output{font-size:17px}.ticks{font-size:11px}footer{font-size:11px;padding-top:7px}.shadow{width:28%}}
+@media(orientation:landscape) and (max-height:640px){main{min-height:350px;grid-template-columns:1fr minmax(322px,.95fr)}aside{padding:11px 17px;gap:8px}header{display:flex;align-items:baseline;justify-content:space-between}h1{font-size:18px}header p,footer{font-size:11px}footer{padding-top:6px}#outfit button{height:56px;gap:4px;font-size:12px}#outfit svg{height:23px}.switch button{height:31px}.brand{font-size:12px;left:12px}.brand span{font-size:8px}output{font-size:16px}}
+@media(max-width:720px) and (orientation:portrait){
+ aside{gap:8px}main{grid-template-rows:minmax(245px,1fr) auto;min-height:0}
+}
+@media(max-height:735px) and (orientation:portrait), (max-height:435px) and (orientation:landscape){
+ aside{padding:7px 13px max(6px,env(safe-area-inset-bottom));gap:6px}#outfit button{height:49px;font-size:11px;gap:2px}#outfit svg{height:22px}.switch button{height:28px;font-size:12px}footer{padding-top:5px;font-size:10px}.ticks button{padding:0 2px}input{height:23px}.row{font-size:12px}h1{font-size:16px}#mass{font-size:12px}output{font-size:15px}
+}
+@media(orientation:portrait) and (min-width:721px) and (max-width:950px){main{grid-template-columns:1fr 345px}aside{padding:18px;gap:21px}.brand{top:10px;left:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body><main>
+<section><div class="shadow"></div><canvas id="art" width="941" height="1672" aria-label="试穿立绘" aria-busy="true"></canvas>
+<div class="brand">南川日记<span>FITTING ROOM</span></div>
+<button id="zoom" aria-label="放大查看" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg></button>
+<div id="status" role="status">正在准备样衣…</div></section>
+<aside>
+<header><h1 id="piece">原色学院格裙</h1><p id="kind">套装 · 棉布 / 卷袖</p></header>
+<div id="outfit" role="group" aria-label="试穿样衣">
+<button data-value="39" aria-pressed="true"><svg viewBox="0 0 32 32"><path d="m12 4 4 4 4-4 5 2 4 8-5 2-3-5v5l6 11H5l6-11v-5l-3 5-5-2 4-8zM11 16h10M14 18l-2 9m6-9 2 9M11 7l5 3 5-3M16 10v4"/></svg>学院格裙</button>
+<button data-value="9"><svg viewBox="0 0 32 32"><path d="M12 4Q16 9 20 4l6 3 4 16-5 2-4-12 1 14H10l1-14-4 12-5-2L6 7zM10 24h12M3 20l5 2m16 0 5-2M13 10l2 2-2 2 2 2-2 2 2 2m4-10-2 2 2 2-2 2 2 2-2 2"/></svg>针织衫</button>
+<button data-value="11"><svg viewBox="0 0 32 32"><path d="M9 3h14l2 25h-7l-2-17-2 17H7zM9 6h14M8.5 11Q13 11 13 6m10.5 5Q19 11 19 6M16 6v5M7 25h7m4 0h7"/></svg>牛仔裤</button>
+<button data-value="35"><svg viewBox="0 0 32 32"><path d="m12 3-6 4-4 18 5 1 3-13-1 15h6l1-3 1 3h6l-1-15 3 13 5-1-4-18-6-4-4 14zM12 3l-2 5 3 2-1 2 4 5 4-5-1-2 3-2-2-5M16 17v8m-5-5h3m4 0h3"/></svg>西装外套</button>
+</div>
+<div><label for="weight" id="mass">体重<output for="weight"><span id="kg">80.0</span> <small>kg</small></output></label>
+<input type="range" id="weight" min="38" max="150" step=".1" value="80" aria-label="体重（kg）">
+<div class="ticks" id="keys" aria-label="体重快捷选择"><button>38</button><button>45.2</button><button>62</button><button>80</button><button>98</button><button>119</button><button>150</button></div></div>
+<div class="row">松紧<div class="switch" id="fit" role="group" aria-label="样衣松紧"><button data-value="-1">偏紧</button><button data-value="0">合身</button><button data-value="1">宽松</button></div></div>
+<div class="row">模型<div class="switch" id="model" role="group" aria-label="试穿模型"><button data-value="0">娇小原型</button><button data-value="1">腰细胯宽</button></div></div>
+<div class="row">动作<div class="switch" id="pose" role="group" aria-label="手臂动作"><button data-value="0">比耶 · 垂臂</button><button data-value="1">比耶 · 展臂</button></div></div>
+<footer><span>仅调选中单品的松紧，不写入存档</span><a href="./">返回游戏 ↗</a></footer>
+</aside></main>
+<script type="module">
+const $=id=>document.getElementById(id),art=$('art'),status=$('status'),pen=art.getContext('2d');
+const parts={39:['原色学院格裙','套装 · 棉布 / 卷袖',[39]],9:['浅灰色针织衫','上衣 · 针织 / 罗纹袖口',[9,11]],11:['直筒牛仔裤','下装 · 牛仔布 / 直筒',[9,11]],35:['蓝灰色西装外套','外套 · 挺括面料 / 长袖',[9,11,35]]};
+const state={kg:80,outfit:39,fit:0,pose:0,model:0};let rev=0,running=false,slow,engine,again;
+function update(fast=false){
+ const {outfit,kg}=state;
+ $('kg').textContent=kg.toFixed(1);$('weight').value=kg;$('weight').style.setProperty('--fill',(kg-38)/1.12+'%');
+ $('piece').textContent=parts[outfit][0];$('kind').textContent=parts[outfit][1];
+ for(const k of ['keys','pose','outfit','fit','model'])for(const b of $(k).children)b.setAttribute('aria-pressed',k==='keys'?+b.textContent===kg:+b.dataset.value===state[k]);
+ const token=++rev;art.setAttribute('aria-busy','true');
+ clearTimeout(slow);if(fast)slow=setTimeout(()=>update(false),150);
+ clearTimeout(again);again=setTimeout(()=>{if(art.getAttribute('aria-busy')==='true')status.textContent='正在试穿…'},480);
+ render(token,fast)
+}
+async function render(token,fast){
+ if(running)return;
+ running=true;
+ const {kg,outfit,pose,fit,model}=state;
+ try{
+  engine??=await import('./mirror-3ab5e808883c.js');
+  const look=parts[outfit][2].map(n=>[n,n===outfit?fit:0]);
+  await engine.load(kg,false,fast,0,2,look);
+  if(token!==rev)return;
+  const portrait=engine.draw(kg,-2,fast,0,2,look,pose,model);
+  pen.clearRect(0,0,941,1672);pen.drawImage(portrait,0,0,941,1672);
+  portrait.width=portrait.height=1;
+  Object.assign(art.dataset,{kg,outfit,fit,pose,model});
+  art.setAttribute('aria-label',parts[outfit][0]+(model?'，腰细胯宽':'，娇小原型')+'，'+kg+' 公斤，'+['偏紧','合身','宽松'][fit+1]+'，'+(pose?'展臂':'垂臂'));
+  status.textContent=''
+ }catch(err){
+  if(token===rev){status.innerHTML='样衣加载失败，<button>点击重试</button>';status.firstElementChild.onclick=()=>engine?update():location.reload()}
+ }finally{
+  running=false;
+  if(token!==rev)render(rev,false);
+  else {clearTimeout(again);art.setAttribute('aria-busy','false')}
+ }
+}
+for(const k of ['outfit','pose','fit','keys','model'])for(const b of $(k).children)b.onclick=()=>{
+ if(k==='keys')state.kg=+b.textContent;else state[k]=+b.dataset.value;update()
+};
+$('weight').oninput=e=>{state.kg=+e.target.value;update(true)};
+$('weight').onchange=()=>update();
+$('zoom').onclick=()=>{const on=art.parentNode.classList.toggle('big');$('zoom').setAttribute('aria-pressed',on);$('zoom').setAttribute('aria-label',on?'查看全身':'放大查看')};
+update()
+</script></body></html>
