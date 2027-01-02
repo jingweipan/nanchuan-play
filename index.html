@@ -1,6 +1,6 @@
 <!doctype html>
-<html data-nc-edition="9.2.32" lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f6fc"><title>校花的人生模拟器 · 南川日记</title>
-<link rel="preload" as="script" href="game-e79a7d763566.js" integrity="sha256-55p9djVmmsNTt6HCOW47daK8OOtv65vOfaY1SEWMveM=" fetchpriority="high">
+<html data-nc-edition="9.2.33" lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f6fc"><title>校花的人生模拟器 · 南川日记</title>
+<link rel="preload" as="script" href="game-7765f1363a6a.js" integrity="sha256-d2XxNjpq06KCOHjXMz/WeSWS3KErHfJOMA0M0n+FoUw=" fetchpriority="high">
 <link rel="preload" as="style" href="screen-cf3e25a283ba.css" integrity="sha256-zz4looO6wkLJIAU1TE7SVaN2YaQM8FrtunoQNswpjMg=">
 <link rel="preload" as="image" href="art/v6/title.webp">
 <style>
@@ -40,6 +40,19 @@ html,body{margin:0;background:#f5f6fc}
 #nightLead905:has(.swimFrame41[data-victory]){aspect-ratio:1.02; -webkit-mask-image:linear-gradient(#000 83%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 83%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 86%,transparent);mask-composite:intersect}
 /* The natural swimsuit rig already drives the shoulders and hair. */
 .swimFrame41[data-idle930] > canvas,.swimFrame41[data-idle930] > img{animation:none!important}
+/* Allow for the third pose above the weight control. */
+@container (min-height:501px) {
+  #wcRoom.wcMeasuring:has(#wcStance[data-layout933="academy"]) .fpGauge { max-height:calc(100% - 336px) }
+}
+@media (orientation:portrait) {
+  @container (min-height:416px) and (max-height:500px) {
+    #wcRoom.wcMeasuring:has(#wcStance[data-layout933="academy"]) .fpGauge { max-height:calc(100% - 246px) }
+  }
+}
+@media (orientation:portrait) and (max-width:352px) {
+  #wcRoom.wcFloating:not(.wcClean):has(.fpRack):has(#closetStage[data-view="0"]):has(#wcStance[data-layout933="academy"]) .wcTools { --tap:34px }
+}
+
 </style></head>
 <body><div id="ncBoot" role="status" aria-live="polite">
 <svg viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12Q16 5 3 8v25q13-3 21 4 8-7 21-4V8q-13-3-21 4v25M33 7v13l3-3 3 2V7" /><path d="M9 15q5-1 10 2M9 21q5-1 10 2"/></svg>
@@ -112,5 +125,5 @@ html,body{margin:0;background:#f5f6fc}
 </script>
 <header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
 <link id="ncStyle" rel="stylesheet" media="print" href="screen-cf3e25a283ba.css" integrity="sha256-zz4looO6wkLJIAU1TE7SVaN2YaQM8FrtunoQNswpjMg=">
-<script id="ncGame" defer src="game-e79a7d763566.js" integrity="sha256-55p9djVmmsNTt6HCOW47daK8OOtv65vOfaY1SEWMveM="></script>
+<script id="ncGame" defer src="game-7765f1363a6a.js" integrity="sha256-d2XxNjpq06KCOHjXMz/WeSWS3KErHfJOMA0M0n+FoUw="></script>
 </body></html>
