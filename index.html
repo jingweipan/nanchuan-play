@@ -1,11 +1,15 @@
 <!doctype html>
-<html data-nc-edition="9.2.28" lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f6fc"><title>校花的人生模拟器 · 南川日记</title>
-<link rel="preload" as="script" href="game-760d8b84ed00.js" fetchpriority="high">
-<link rel="preload" as="style" href="screen-cf3e25a283ba.css">
+<html data-nc-edition="9.2.29" lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f6fc"><title>校花的人生模拟器 · 南川日记</title>
+<link rel="preload" as="script" href="game-812f4e5e0608.js" integrity="sha256-gS9OXgYIzEZZ7yv6CNyNSojwSj9dUmnu+A+Dwg+5NvA=" fetchpriority="high">
+<link rel="preload" as="style" href="screen-cf3e25a283ba.css" integrity="sha256-zz4looO6wkLJIAU1TE7SVaN2YaQM8FrtunoQNswpjMg=">
 <link rel="preload" as="image" href="art/v6/title.webp">
 <style>
 html,body{margin:0;background:#f5f6fc}
-#ncBoot{position:fixed;inset:0;z-index:20000;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 21% 9%,#fffbed,transparent 56%),linear-gradient(151deg,#e9f6fa,#f2f1fc 73%,#ffece3);font:14px/1.5 -apple-system,"PingFang SC",sans-serif;color:#41557d;letter-spacing:.15em}
+/* Contain unstyled title art until the stylesheet is active. Otherwise a
+   wide illustration can push a mobile browser's retry button off screen. */
+#ncBoot ~ #root,#ncBoot ~ #top,#ncBoot ~ #opening,#ncBoot ~ #toast{visibility:hidden!important;max-width:100vw!important;overflow:hidden!important}
+#ncBoot{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:20000;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 21% 9%,#fffbed,transparent 56%),linear-gradient(151deg,#e9f6fa,#f2f1fc 73%,#ffece3);font:14px/1.5 -apple-system,"PingFang SC",sans-serif;color:#41557d;letter-spacing:.15em}
+#ncWait{max-width:80vw;text-align:center;line-height:1.8}
 #ncBoot strong{font:650 clamp(31px,6vw,44px)/1.25 "Songti SC",STSong,serif;letter-spacing:.17em;padding-left:.17em}
 #ncBoot svg{width:45px;margin:0 0 16px;color:#6878ab}
 #ncBoot i{margin:27px 0 15px;display:block;width:152px;height:3px;border-radius:10px;overflow:hidden;background:#d9deef}
@@ -44,33 +48,56 @@ html,body{margin:0;background:#f5f6fc}
 (()=>{
  const boot=document.getElementById('ncBoot');
  const state=boot.querySelector('span'), retry=boot.querySelector('button');
- const slow=setTimeout(()=>{state.textContent='网络较慢，仍在载入…';retry.hidden=false},12000);
+ const pending=new Set(['ncStyle','ncGame']);
  let failed=false;
+ const slow=setTimeout(()=>{
+  state.textContent='网络较慢，仍在载入…';
+  retry.hidden=false
+ },8000);
  function fail(startup=false){
   if(failed)return;
   failed=true;
   clearTimeout(slow);
-  state.textContent=startup?'游戏初始化未完成。请重新载入，若仍失败请保留存档并反馈版本 9.2.28。':'游戏资源未能载入，请检查网络后重试';
+  state.textContent=startup?'游戏启动未完成，请重新加载。':'资源暂时无法载入，请检查网络后重试。';
   retry.hidden=false;
-  boot.querySelector('i').hidden=true
+  boot.querySelector('i').hidden=true;
+  if(!startup&&!navigator.onLine)addEventListener('online',()=>location.reload(),{once:true})
  }
- let ready=0;
  function scriptError(event){
   const entry=document.getElementById('ncGame');
   if(entry&&event.filename===entry.src)fail(true)
  }
- window.addEventListener('error',scriptError);
- function loaded(){
-  if(++ready!==2)return;
-  window.removeEventListener('error',scriptError);
+ function loaded(e){
+  const el=e.target;
+  if(failed||!pending.delete(el.id))return;
+  if(el.id==='ncStyle')el.media='all';
+  if(pending.size)return;
+  if(!document.getElementById('root')?.firstElementChild)return fail(true);
   clearTimeout(slow);
-  if(failed)return;
-  if(document.getElementById('root')?.firstElementChild)boot.remove();else fail(true)
+  window.removeEventListener('error',scriptError);
+  document.removeEventListener('error',missing,true);
+  document.removeEventListener('load',loaded,true);
+  boot.remove()
  }
- for(const id of ['ncStyle','ncGame']){
-  document.addEventListener('error',e=>{if(e.target.id===id)fail()},true);
-  document.addEventListener('load',e=>{if(e.target.id===id)loaded()},true)
+ function missing(e){
+  const el=e.target;
+  if(failed||!pending.has(el.id))return;
+  if(el.dataset.retry)return fail();
+  // Only retry a resource which never executed. A runtime error needs a
+  // clean reload, never a second execution in the same document.
+  const game=el.id==='ncGame',key=game?'src':'href';
+  const replacement=document.createElement(game?'script':'link');
+  const url=new URL(el[key]);
+  url.searchParams.set('nc-retry',Date.now());
+  for(const attr of el.attributes)if(attr.name!==key)replacement.setAttribute(attr.name,attr.value);
+  replacement.dataset.retry='1';
+  replacement[key]=url.href;
+  state.textContent='连接中断，正在重新载入…';
+  el.replaceWith(replacement)
  }
+ window.addEventListener('error',scriptError);
+ document.addEventListener('error',missing,true);
+ document.addEventListener('load',loaded,true);
  if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
  (async()=>{
   const cold=!navigator.serviceWorker.controller;
@@ -82,6 +109,6 @@ html,body{margin:0;background:#f5f6fc}
 })();
 </script>
 <header id="top"></header><main class="shell mainarea" id="root"></main><section hidden id="opening" tabindex="-1" aria-label="序章 · 九月的阳光"></section><dialog id="dlg" class="dialog"></dialog><div id="toast" role="status"></div><input hidden type="file" id="importer" accept=".json,application/json"><noscript>打开 JavaScript 后即可开始游戏。</noscript>
-<link id="ncStyle" rel="stylesheet" href="screen-cf3e25a283ba.css">
-<script id="ncGame" defer src="game-760d8b84ed00.js"></script>
+<link id="ncStyle" rel="stylesheet" media="print" href="screen-cf3e25a283ba.css" integrity="sha256-zz4looO6wkLJIAU1TE7SVaN2YaQM8FrtunoQNswpjMg=">
+<script id="ncGame" defer src="game-812f4e5e0608.js" integrity="sha256-gS9OXgYIzEZZ7yv6CNyNSojwSj9dUmnu+A+Dwg+5NvA="></script>
 </body></html>

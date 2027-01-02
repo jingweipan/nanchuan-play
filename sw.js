@@ -24,8 +24,27 @@ function valid(response,type){
  if(type==='javascript')return mime==='text/javascript'||mime==='application/javascript';
  return mime===type
 }
+// The core filenames contain the first 12 hex digits of the original bytes'
+// SHA-256. Reject truncated 200s and broken entries from older workers.
+function core(url){
+ const u=new URL(url);
+ if(u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;
+ return /^(?:game-([a-f0-9]{12})\.js|screen-([a-f0-9]{12})\.css)$/.exec(u.pathname.slice(ROOT.pathname.length))
+}
+async function intact(response,url){
+ const match=core(url);
+ if(!match)return true;
+ try{
+  const bytes=await response.clone().arrayBuffer();
+  if(!bytes.byteLength)return false;
+  if(!self.crypto?.subtle)return true;
+  const hash=new Uint8Array(await self.crypto.subtle.digest('SHA-256',bytes));
+  return [...hash.slice(0,6)].map(x=>x.toString(16).padStart(2,'0')).join('')===(match[1]||match[2])
+ }catch{return false}
+}
 async function store(cache,url,copy){
  try{
+  if(!await intact(copy,url))return;
   await cache.put(url,copy);
   const keys=await cache.keys();
   if(keys.length>LIMIT)await Promise.all(keys.slice(0,keys.length-LIMIT).map(key=>cache.delete(key)))
@@ -34,7 +53,9 @@ async function store(cache,url,copy){
 async function cached(url){
  try{
   const cache=await caches.open(CACHE);
-  return [cache,await cache.match(url)]
+  const found=await cache.match(url);
+  if(found&&core(url)&&(!valid(found,kind(url))||!await intact(found,url)))return [cache,null];
+  return [cache,found]
  }catch{return []}
 }
 // Normal visits check the server first. After a slow or failed navigation,
@@ -48,7 +69,7 @@ function isHome(u){
 async function describe(response){
  if(!valid(response,'text/html'))return;
  const text=await response.clone().text();
- if(text.length>40000)return;
+ if(text.length>40000||!text.includes('id="root"')||!text.includes('id="ncBoot"')||!/<\/html>\s*$/i.test(text))return;
  const version=text.match(/data-nc-edition="([\d.]+)"/)?.[1];
  const code=text.match(/id="ncGame"[^>]*src="(game-[a-f0-9]+\.js)"/)?.[1];
  const style=text.match(/id="ncStyle"[^>]*href="(screen-[a-f0-9]+\.css)"/)?.[1];
@@ -63,7 +84,8 @@ async function usable(saved,u){
  const cache=await caches.open(CACHE);
  const urls=info.files.map(file=>new URL(file,ROOT).href);
  const files=await Promise.all(urls.map(url=>cache.match(url)));
- if(files.every((response,i)=>valid(response,kind(urls[i]))))return saved
+ if(!files.every((response,i)=>valid(response,kind(urls[i]))))return;
+ if((await Promise.all(files.map((file,i)=>intact(file,urls[i])))).every(Boolean))return saved
 }
 let updates=Promise.resolve();
 function remember(response,info){
@@ -82,7 +104,12 @@ function remember(response,info){
 }
 async function lastGood(u){
  const cache=await caches.open(SHELL);
- return await usable(await cache.match(ENTRY),u)||await usable(await cache.match(PREVIOUS),u)
+ for(const key of [ENTRY,PREVIOUS]){
+  try{
+   const ready=await usable(await cache.match(key),u);
+   if(ready)return ready
+  }catch{/* Damaged entry. Try the previous complete version. */}
+ }
 }
 async function within(p,ms){
  let timer;
@@ -98,7 +125,18 @@ async function requestHome(input,cache,signal){
  }catch{return {}}
 }
 function retryHome(){
- const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>南川日记</title><style>body{margin:0;padding:26vh 8vw;text-align:center;font:16px/1.7 system-ui;color:#243854;background:#f6f5ef}h1{font:30px serif;letter-spacing:.15em}a{display:inline-block;padding:10px 24px;border-radius:24px;background:#344d73;color:white;text-decoration:none}</style><h1>南川日记</h1><p>暂时连不上首页，请检查网络后重试。<br>无需清除网站数据。</p><a href="./index.html">重新加载</a></html>';
+ // This must work with no network, no external assets and no JS.
+ const page=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fc"><title>南川日记 · 连接中断</title>
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;box-sizing:border-box;display:grid;place-items:center;padding:6vw;text-align:center;color:#41557d;background:radial-gradient(ellipse at 21% 9%,#fffbed,transparent 56%),linear-gradient(151deg,#e9f6fa,#f2f1fc 73%,#ffece3);font:16px/1.8 system-ui,sans-serif}
+h1{font:650 34px/1.3 "Songti SC",serif;letter-spacing:.17em;padding-left:.17em;margin:0 0 24px}
+p{margin:0 0 6px}small{display:block;color:#5b6885}
+a{display:inline-block;text-decoration:none;margin-top:25px;background:#425984;color:white;padding:10px 32px;border-radius:28px;letter-spacing:.08em}
+</style></head><body><main><h1>南川日记</h1><p role="status">暂时连不上首页，请稍后重试。</p>
+<small>请保留网站数据，以免丢失存档。</small><a href="">重新加载</a></main>
+<script>addEventListener('online',()=>location.reload(),{once:true})</script></body></html>`;
  return new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})
 }
 function navigate(event,u){
@@ -126,12 +164,13 @@ function navigate(event,u){
    return recovered
   }
   if(!recovered){main?.abort();spare?.abort()}
-  if(!recovered||first?.response?.ok||recovered.response?.ok)return {response:retryHome()};
-  return {response:first?.response||recovered.response||Response.error()}
+  // Neither URL produced a real index. Do not forward an empty 503, a
+  // cancelled request or an unrelated HTML page as the game document.
+  return {response:retryHome()}
  })().then(result=>{
   if(result.info)saved=remember(result.response.clone(),result.info);
   return result.response
- });
+ }).catch(()=>retryHome());
  event.waitUntil(decision.then(()=>saved).catch(()=>{}));
  return decision
 }
@@ -170,10 +209,15 @@ self.addEventListener('fetch',event=>{
   if(range[1]&&range[2]&&Number(range[1])>Number(range[2]))return
  }
  event.respondWith((async()=>{
-  const [cache,found]=await cached(r.url);
-  if(valid(found,type))return range?seek(found,range):found;
+  // A stalled CacheStorage database must not block the title. A single
+  // cache-busted retry from the boot page can repair a failed normal URL.
+  const bundle=core(r.url), url=new URL(r.url);
+  const retry=bundle&&url.searchParams.has('nc-retry');
+  if(retry)url.search='';
+  const [cache,found]=bundle?(await within(cached(url.href),900)||[]):await cached(r.url);
+  if(!retry&&valid(found,type))return range?seek(found,range):found;
   const response=await fetch(r);
-  if(cache&&valid(response,type))event.waitUntil(store(cache,r.url,response.clone()));
+  if(cache&&valid(response,type))event.waitUntil(store(cache,url.href,response.clone()));
   return response
  })())
 });
